@@ -28,8 +28,9 @@ bash dataset/external/datasheet-rag/run_eval.sh
 
 可选环境变量：`REPORT`（报告路径）、`SPLIT`、`CONCURRENCY`、`AGENT_MODEL`、`JUDGE_MODEL`。
 
-注意：.env 原配 MiniMax 系模型（agent/judge）欠费（HTTP 402）时需用上述环境变量指定可用型号；
-2026-11-30 首轮评测即采用 `RCH_SYS_YJQ_GLM_5` + `deepseek-v4-flash-yjq`（裁判 16k tokens）。
+注意：默认模型为 agent=`RCH_SYS_YJQ_GLM_5_3`、judge=`RCH_SYS_YJQ_GLM_5`（与 `.env` 一致，
+裁判 16k tokens / 300s 超时以适配推理模型输出）。2026-11-30 首轮评测因原配 MiniMax 系模型
+欠费曾临时使用 `RCH_SYS_YJQ_GLM_5` + `deepseek-v4-flash-yjq`，结果见首轮报告的限制说明。
 
 ## 结果
 
