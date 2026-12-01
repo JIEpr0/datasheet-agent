@@ -18,7 +18,7 @@ purpose: >-
   契约测试的设计期单一事实来源；运行时仍以 MCP tools/list 返回为准。
 
 publication:
-  phase1ToolCount: 8
+  phase1ToolCount: 12
   excluded:
     - name: list_section_elements
       decision: merged
@@ -26,9 +26,6 @@ publication:
     - name: ask_datasheet
       decision: rest_only
       reason: /v1/ask 直接调用 Agent；MCP 只提供检索与阅读工具，不重复提供答案生成工具。
-    - name: get_structured_parameters
-      decision: phase2
-      reason: 待结构化 Schema、审核、版本失效和影子评测机制成熟后发布。
 
 conventions:
   structuredContent: >-
@@ -157,6 +154,66 @@ TOOL_METADATA: dict[str, dict[str, Any]] = {
         "title": "获取手册产物",
         "annotations": {
             "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
+    },
+    "list_parameter_profiles": {
+        "title": "列出参数抽取模板",
+        "_meta": {
+            "com.zte.datasheet/implementation": {
+                "restEndpoint": "GET /v1/parameter-profiles",
+                "status": "implemented",
+            }
+        },
+        "annotations": {
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
+    },
+    "extract_datasheet_parameters": {
+        "title": "抽取器件手册参数",
+        "_meta": {
+            "com.zte.datasheet/implementation": {
+                "restEndpoint": "POST /v1/parameter-extractions",
+                "status": "implemented",
+            }
+        },
+        "annotations": {
+            "readOnlyHint": False,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
+    },
+    "get_structured_parameters": {
+        "title": "查询已抽取结构化参数",
+        "_meta": {
+            "com.zte.datasheet/implementation": {
+                "restEndpoint": "GET /v1/documents/{document_id}/parameters",
+                "status": "implemented",
+            }
+        },
+        "annotations": {
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
+    },
+    "compare_datasheet_parameters": {
+        "title": "对比多份手册参数",
+        "_meta": {
+            "com.zte.datasheet/implementation": {
+                "restEndpoint": "POST /v1/parameters:compare",
+                "status": "implemented",
+            }
+        },
+        "annotations": {
+            "readOnlyHint": False,
             "destructiveHint": False,
             "idempotentHint": True,
             "openWorldHint": False,
