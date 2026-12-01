@@ -26,16 +26,27 @@ from datasheet_agent.api.documents import response_for
 from datasheet_agent.datasheets import ingest_datasheet, resolve_datasheet
 from datasheet_agent.domain import ElementType
 from datasheet_agent.errors import AppError, ErrorCode
+from datasheet_agent.extraction.models import (
+    ComparisonMode,
+    ParameterDimension,
+    ParameterSpec,
+    SectionDomain,
+)
+from datasheet_agent.extraction.service import ExtractionService
 from datasheet_agent.ingestion.repository import DocumentRepository
 from datasheet_agent.mcp.models import (
+    CompareDatasheetParametersResult,
     DocumentArtifactResult,
     DocumentOutlineResult,
     EvidenceDetailResult,
+    ExtractDatasheetParametersResult,
     IngestDatasheetResult,
     IngestionStatusResult,
+    ParameterProfilesResult,
     ResolveDatasheetResult,
     SearchEvidenceResult,
     SectionReadResult,
+    StructuredParametersResult,
 )
 from datasheet_agent.reading import ReadingError
 from datasheet_agent.reading.catalog import element_block_kind
@@ -43,7 +54,7 @@ from datasheet_agent.reading.service import section_title_for
 from datasheet_agent.retrieval import RetrievalMode
 from datasheet_agent.retrieval.service import SearchBatchQuery
 
-from .inputs import EvidenceQueryInput
+from .inputs import CustomParameterInput, EvidenceQueryInput
 from .metadata import TOOL_METADATA
 from .validation import ContractValidation
 
@@ -85,6 +96,39 @@ def _bbox(value: Any) -> list[float] | None:
 
 def _repository(state: Any) -> DocumentRepository:
     return cast(DocumentRepository, state.repository)
+
+
+def _extraction_service(state: Any) -> ExtractionService:
+    service = getattr(state, "extraction_service", None)
+    if service is None:
+        raise AppError(
+            code=ErrorCode.DEPENDENCY_UNAVAILABLE,
+            message="parameter extraction service is not configured",
+            status_code=503,
+        )
+    return cast(ExtractionService, service)
+
+
+def _to_parameter_specs(
+    custom_parameters: list[CustomParameterInput] | None,
+) -> list[ParameterSpec] | None:
+    if not custom_parameters:
+        return None
+    return [
+        ParameterSpec(
+            key=item.key,
+            display_name=item.display_name,
+            symbols=list(item.symbols or []),
+            aliases=list(item.aliases or []),
+            allowed_domains=[SectionDomain(d) for d in (item.allowed_domains or [])],
+            excluded_domains=[SectionDomain(d) for d in (item.excluded_domains or [])],
+            dimension=ParameterDimension(item.dimension),
+            canonical_unit=item.canonical_unit,
+            key_conditions=list(item.key_conditions or []),
+            description=item.description,
+        )
+        for item in custom_parameters
+    ]
 
 
 async def _auth(state: Any, headers: Any | None = None) -> SRMAuth:
@@ -525,6 +569,177 @@ async def get_document_artifact_tool(
             "expires_at": None,
         },
     }
+
+
+@_tool("list_parameter_profiles", ParameterProfilesResult)
+async def list_parameter_profiles_tool(
+    *,
+    device_type: Annotated[str, Field(min_length=1, max_length=64)] = None,  # type: ignore[assignment]
+    ctx: Context,
+) -> dict[str, Any]:
+    """列出内置器件类型参数抽取模板及标准参数定义（含符号、允许语义域、量纲与标准单位）。"""
+    state = ctx.lifespan_context["state"]
+    trace_id = _trace_id(_headers())
+    service = _extraction_service(state)
+    profiles = service.list_profiles(device_type=device_type)
+    return {
+        "trace_id": trace_id,
+        "total_count": len(profiles),
+        "profiles": [profile.model_dump(mode="json") for profile in profiles],
+    }
+
+
+@_tool("extract_datasheet_parameters", ExtractDatasheetParametersResult)
+async def extract_datasheet_parameters_tool(
+    *,
+    job_id: Annotated[str, Field(min_length=1, max_length=64)] = None,  # type: ignore[assignment]
+    document_ids: Annotated[
+        list[Annotated[str, Field(min_length=1)]],
+        Field(min_length=1, max_length=20, json_schema_extra={"uniqueItems": True}),
+    ] = None,  # type: ignore[assignment]
+    component_code: Annotated[str, Field(pattern="^[0-9]{12}$")] = None,  # type: ignore[assignment]
+    profile_id: Annotated[str, Field(min_length=1, max_length=64)] = None,  # type: ignore[assignment]
+    parameter_keys: Annotated[
+        list[Annotated[str, Field(min_length=1, max_length=128)]],
+        Field(min_length=1, max_length=50, json_schema_extra={"uniqueItems": True}),
+    ] = None,  # type: ignore[assignment]
+    custom_parameters: Annotated[
+        list[CustomParameterInput],
+        Field(min_length=1, max_length=30),
+    ] = None,  # type: ignore[assignment]
+    target_mpn: Annotated[str, Field(min_length=1, max_length=128)] = None,  # type: ignore[assignment]
+    force_refresh: bool = False,
+    wait_timeout_seconds: Annotated[float, Field(gt=0, le=300)] = 60.0,
+    ctx: Context,
+) -> dict[str, Any]:
+    """对指定一份或多份已就绪手册抽取结构化参数，支持按模板、标准参数 key 或自定义参数定义抽取，优先复用同版本缓存。传入 job_id 时改为查询已有任务状态与结果。"""  # noqa: E501
+    state = ctx.lifespan_context["state"]
+    trace_id = _trace_id(_headers())
+    service = _extraction_service(state)
+    if job_id is not None:
+        job = await service.get_job(job_id)
+        if job is None:
+            raise AppError(
+                code=ErrorCode.NOT_FOUND,
+                message="parameter extraction job not found",
+                status_code=404,
+                details={"job_id": job_id},
+            )
+    else:
+        job = await service.start_extraction(
+            document_ids=document_ids,
+            component_code=component_code,
+            profile_id=profile_id,
+            parameter_keys=parameter_keys,
+            custom_parameters=_to_parameter_specs(custom_parameters),
+            target_mpn=target_mpn,
+            force_refresh=force_refresh,
+            wait=True,
+            wait_timeout_seconds=wait_timeout_seconds,
+        )
+    return {
+        "trace_id": trace_id,
+        "job_id": job.job_id,
+        "status": job.status.value,
+        "document_ids": job.document_ids,
+        "profile_id": job.profile_id,
+        "parameter_keys": job.parameter_keys,
+        "results": [item.model_dump(mode="json") for item in job.results],
+        "warnings": job.warnings,
+        "error": job.error,
+    }
+
+
+@_tool("get_structured_parameters", StructuredParametersResult)
+async def get_structured_parameters_tool(
+    *,
+    document_id: Annotated[str, Field(min_length=1)],
+    parameter_keys: Annotated[
+        list[Annotated[str, Field(min_length=1, max_length=128)]],
+        Field(min_length=1, max_length=50, json_schema_extra={"uniqueItems": True}),
+    ] = None,  # type: ignore[assignment]
+    section_domain: Literal[
+        "absolute_max_ratings",
+        "recommended_operating",
+        "electrical_characteristics",
+        "switching_timing",
+        "thermal_characteristics",
+        "pin_functions",
+        "package_ordering",
+        "application_notes",
+        "other",
+    ] = None,  # type: ignore[assignment]
+    mpn: Annotated[str, Field(min_length=1, max_length=128)] = None,  # type: ignore[assignment]
+    include_not_found: bool = False,
+    cursor: str = None,  # type: ignore[assignment]
+    limit: Annotated[int, Field(ge=1, le=200)] = 50,
+    ctx: Context,
+) -> dict[str, Any]:
+    """按 document_id 分页查询当前文档版本已缓存的结构化参数事实、归一化值与证据引用。"""
+    state = ctx.lifespan_context["state"]
+    trace_id = _trace_id(_headers())
+    service = _extraction_service(state)
+    page = await service.get_document_parameters(
+        document_id,
+        parameter_keys=parameter_keys,
+        section_domain=SectionDomain(section_domain) if section_domain else None,
+        mpn=mpn,
+        include_not_found=include_not_found,
+        cursor=cursor,
+        limit=limit,
+    )
+    return {
+        "trace_id": trace_id,
+        "document_id": page.document_id,
+        "revision": page.revision,
+        "artifact_version": page.artifact_version,
+        "parameter_keys_covered": page.parameter_keys_covered,
+        "facts": [fact.model_dump(mode="json") for fact in page.facts],
+        "truncated": page.truncated,
+        "next_cursor": page.next_cursor,
+    }
+
+
+@_tool("compare_datasheet_parameters", CompareDatasheetParametersResult)
+async def compare_datasheet_parameters_tool(
+    *,
+    mode: Literal["same_component_verify", "cross_device_compare"] = "same_component_verify",
+    document_ids: Annotated[
+        list[Annotated[str, Field(min_length=1)]],
+        Field(min_length=2, max_length=20, json_schema_extra={"uniqueItems": True}),
+    ] = None,  # type: ignore[assignment]
+    component_code: Annotated[str, Field(pattern="^[0-9]{12}$")] = None,  # type: ignore[assignment]
+    profile_id: Annotated[str, Field(min_length=1, max_length=64)] = None,  # type: ignore[assignment]
+    parameter_keys: Annotated[
+        list[Annotated[str, Field(min_length=1, max_length=128)]],
+        Field(min_length=1, max_length=50, json_schema_extra={"uniqueItems": True}),
+    ] = None,  # type: ignore[assignment]
+    custom_parameters: Annotated[
+        list[CustomParameterInput],
+        Field(min_length=1, max_length=30),
+    ] = None,  # type: ignore[assignment]
+    target_mpn: Annotated[str, Field(min_length=1, max_length=128)] = None,  # type: ignore[assignment]
+    auto_extract: bool = True,
+    force_refresh: bool = False,
+    ctx: Context,
+) -> dict[str, Any]:
+    """对多份手册进行横向参数核对或对比：same_component_verify 用于同型号多手册一致性与冲突核对，cross_device_compare 用于同类型多手册统一单位对比矩阵。"""  # noqa: E501
+    state = ctx.lifespan_context["state"]
+    trace_id = _trace_id(_headers())
+    service = _extraction_service(state)
+    result = await service.compare_parameters(
+        mode=ComparisonMode(mode),
+        document_ids=document_ids,
+        component_code=component_code,
+        profile_id=profile_id,
+        parameter_keys=parameter_keys,
+        custom_parameters=_to_parameter_specs(custom_parameters),
+        target_mpn=target_mpn,
+        auto_extract=auto_extract,
+        force_refresh=force_refresh,
+    )
+    payload = result.model_dump(mode="json")
+    return {"trace_id": trace_id, **payload}
 
 
 def create_mcp_server(*, fixed_state: Any | None = None) -> FastMCP:

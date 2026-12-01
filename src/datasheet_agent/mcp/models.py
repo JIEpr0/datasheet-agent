@@ -334,3 +334,188 @@ class DocumentArtifactResult(DocumentScopedResult):
 
     artifact_type: ArtifactType
     resource: ArtifactResource
+
+
+# Parameter extraction & comparison tools ---------------------------------------
+
+
+class ParameterSpecDTO(DTOModel):
+    """One parameter specification entry inside a profile."""
+
+    key: str
+    display_name: str
+    symbols: list[str] = Field(default_factory=list)
+    aliases: list[str] = Field(default_factory=list)
+    allowed_domains: list[str] = Field(default_factory=list)
+    excluded_domains: list[str] = Field(default_factory=list)
+    dimension: str
+    canonical_unit: str | None = None
+    expected_qualifiers: list[str] = Field(default_factory=list)
+    key_conditions: list[str] = Field(default_factory=list)
+    description: str = ""
+
+
+class ParameterProfileDTO(DTOModel):
+    """One reusable device-category parameter profile."""
+
+    profile_id: str
+    device_type: str
+    display_name: str
+    description: str = ""
+    schema_version: str
+    parameters: list[ParameterSpecDTO]
+
+
+class ParameterProfilesResult(DTOModel):
+    """Output of ``list_parameter_profiles``."""
+
+    trace_id: str
+    total_count: int = Field(ge=0)
+    profiles: list[ParameterProfileDTO]
+
+
+class ParameterRawValuesDTO(DTOModel):
+    min: str | None = None
+    typ: str | None = None
+    max: str | None = None
+    nominal: str | None = None
+    unit: str | None = None
+
+
+class ParameterNormalizedValuesDTO(DTOModel):
+    min: float | None = None
+    typ: float | None = None
+    max: float | None = None
+    nominal: float | None = None
+    expression_min: str | None = None
+    expression_typ: str | None = None
+    expression_max: str | None = None
+    expression_nominal: str | None = None
+    unit: str | None = None
+
+
+class ParameterFactEvidenceDTO(DTOModel):
+    chunk_id: str
+    page: int | None = Field(default=None, ge=1)
+    bbox: BBox | None = None
+    section_id: str | None = None
+    section_title: str | None = None
+    quote: str = ""
+
+
+class ParameterFactDTO(DTOModel):
+    """One extracted, versioned, evidence-grounded parameter fact."""
+
+    fact_id: str
+    document_id: str
+    artifact_version: str
+    component_code: ComponentCode | None = None
+    parameter_key: str
+    parameter_name: str
+    raw_name: str | None = None
+    raw_symbol: str | None = None
+    section_domain: str
+    status: str
+    value_type: str
+    raw_values: ParameterRawValuesDTO
+    normalized_values: ParameterNormalizedValuesDTO
+    conditions: dict[str, str] = Field(default_factory=dict)
+    raw_condition_text: str = ""
+    applicable_mpn: list[str] = Field(default_factory=list)
+    package: str | None = None
+    footnotes: list[str] = Field(default_factory=list)
+    evidence: list[ParameterFactEvidenceDTO] = Field(default_factory=list)
+    conflict: bool = False
+    warnings: list[str] = Field(default_factory=list)
+    extraction_method: str
+    schema_version: str
+    extractor_version: str
+    created_at: datetime
+    updated_at: datetime
+
+
+class DocumentExtractionItemDTO(DTOModel):
+    document_id: str
+    source_name: str = ""
+    component_code: ComponentCode | None = None
+    revision: str | None = None
+    artifact_version: str | None = None
+    status: str
+    cached: bool = False
+    facts: list[ParameterFactDTO] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+    error: str | None = None
+
+
+class ExtractDatasheetParametersResult(DTOModel):
+    """Output of ``extract_datasheet_parameters``."""
+
+    trace_id: str
+    job_id: str
+    status: str
+    document_ids: list[str]
+    profile_id: str | None = None
+    parameter_keys: list[str]
+    results: list[DocumentExtractionItemDTO] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+    error: str | None = None
+
+
+class StructuredParametersResult(DocumentScopedResult):
+    """Output of ``get_structured_parameters``."""
+
+    parameter_keys_covered: list[str] = Field(default_factory=list)
+    facts: list[ParameterFactDTO] = Field(default_factory=list)
+    truncated: bool = False
+    next_cursor: str | None = None
+
+
+class ComparisonDocumentMetaDTO(DTOModel):
+    document_id: str
+    source_name: str = ""
+    component_code: ComponentCode | None = None
+    revision: str | None = None
+    artifact_version: str | None = None
+    manufacturer: str | None = None
+    mpn: list[str] = Field(default_factory=list)
+
+
+class ComparisonCellDTO(DTOModel):
+    document_id: str
+    source_name: str = ""
+    status: str
+    facts: list[ParameterFactDTO] = Field(default_factory=list)
+    summary_text: str = ""
+
+
+class ConflictDetailDTO(DTOModel):
+    parameter_key: str
+    condition_key: str
+    description: str
+    document_values: dict[str, str] = Field(default_factory=dict)
+    evidence_chunk_ids: dict[str, list[str]] = Field(default_factory=dict)
+
+
+class ParameterAlignmentRowDTO(DTOModel):
+    parameter_key: str
+    parameter_name: str
+    canonical_unit: str | None = None
+    alignment_status: str
+    summary: str = ""
+    cells: list[ComparisonCellDTO] = Field(default_factory=list)
+    conflicts: list[ConflictDetailDTO] = Field(default_factory=list)
+    missing_document_ids: list[str] = Field(default_factory=list)
+    stats: dict[str, Any] = Field(default_factory=dict)
+
+
+class CompareDatasheetParametersResult(DTOModel):
+    """Output of ``compare_datasheet_parameters``."""
+
+    trace_id: str
+    mode: str
+    profile_id: str | None = None
+    parameter_keys: list[str]
+    documents: list[ComparisonDocumentMetaDTO] = Field(default_factory=list)
+    rows: list[ParameterAlignmentRowDTO] = Field(default_factory=list)
+    conflicts: list[ConflictDetailDTO] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
