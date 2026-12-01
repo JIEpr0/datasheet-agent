@@ -513,7 +513,10 @@ def _build_builtin_profiles() -> dict[str, ParameterProfile]:
             profile_id="ldo",
             device_type="ldo",
             display_name="LDO 线性稳压器核心参数模板",
-            description="覆盖 LDO 输入/输出电压、压差、静态电流、最小输入/输出电容、最大输出电流与工作温度。",
+            description=(
+                "覆盖 LDO 输入/输出电压、压差、静态电流、最小输入/输出电容、"
+                "最大输出电流与工作温度。"
+            ),
             schema_version=DEFAULT_SCHEMA_VERSION,
             parameters=[
                 _COMMON_SPECS[key]
@@ -534,7 +537,10 @@ def _build_builtin_profiles() -> dict[str, ParameterProfile]:
             profile_id="mosfet",
             device_type="mosfet",
             display_name="MOSFET 核心参数模板",
-            description="覆盖耐压 VDS/VGS、栅源阈值电压 VGS(th)、导通电阻 RDS(on)、持续电流、总栅电荷与温度。",
+            description=(
+                "覆盖耐压 VDS/VGS、栅源阈值电压 VGS(th)、导通电阻 RDS(on)、"
+                "持续电流、总栅电荷与温度。"
+            ),
             schema_version=DEFAULT_SCHEMA_VERSION,
             parameters=[
                 _COMMON_SPECS[key]
@@ -574,7 +580,10 @@ def _build_builtin_profiles() -> dict[str, ParameterProfile]:
             profile_id="crystal",
             device_type="crystal",
             display_name="晶振核心参数模板",
-            description="覆盖标称频率 F0、负载电容 CL、最大 ESR、并联电容 C0、晶体类型、振荡模式与工作温度。",
+            description=(
+                "覆盖标称频率 F0、负载电容 CL、最大 ESR、并联电容 C0、"
+                "晶体类型、振荡模式与工作温度。"
+            ),
             schema_version=DEFAULT_SCHEMA_VERSION,
             parameters=[
                 _COMMON_SPECS[key]
@@ -694,11 +703,11 @@ class ProfileRegistry:
                 filtered: dict[str, ParameterSpec] = {}
                 unknown: list[str] = []
                 for key in parameter_keys:
-                    spec = resolved.get(key) or self.get_spec(key)
-                    if spec is None:
+                    matched = resolved.get(key) or self.get_spec(key)
+                    if matched is None:
                         unknown.append(key)
                     else:
-                        filtered[key] = spec
+                        filtered[key] = matched
                 if unknown:
                     raise AppError(
                         code=ErrorCode.INVALID_REQUEST,
@@ -710,11 +719,11 @@ class ProfileRegistry:
             else:
                 unknown = []
                 for key in parameter_keys:
-                    spec = self.get_spec(key)
-                    if spec is None:
+                    matched = self.get_spec(key)
+                    if matched is None:
                         unknown.append(key)
                     else:
-                        resolved[key] = spec
+                        resolved[key] = matched
                 if unknown:
                     raise AppError(
                         code=ErrorCode.INVALID_REQUEST,

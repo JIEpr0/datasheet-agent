@@ -372,9 +372,7 @@ def is_symbol_confused(
     normalized_known = {_normalize_symbol_token(s) for s in known_symbols}
     if actual in normalized_known:
         name_low = (raw_name or "").lower()
-        if any(alias.lower() in name_low for alias in spec.aliases):
-            return False
-        return True
+        return not any(alias.lower() in name_low for alias in spec.aliases)
     return False
 
 
@@ -664,24 +662,24 @@ def validate_and_merge_candidates(
 
     final_facts: list[ExtractedParameterFact] = []
     for spec in specs:
-        found_items = grouped_valid[spec.key]
+        found_items: list[ExtractedParameterFact] = grouped_valid[spec.key]
         if not found_items:
             # Determine whether any candidate explicitly marked ambiguous / not_applicable.
-            non_found = grouped_non_found[spec.key]
+            non_found: list[RawCandidateFact] = grouped_non_found[spec.key]
             chosen_status = ExtractionStatus.NOT_FOUND
             notes: list[str] = []
-            for item in non_found:
-                if item.status is ExtractionStatus.AMBIGUOUS:
+            for raw_item in non_found:
+                if raw_item.status is ExtractionStatus.AMBIGUOUS:
                     chosen_status = ExtractionStatus.AMBIGUOUS
-                    if item.notes:
-                        notes.append(item.notes)
+                    if raw_item.notes:
+                        notes.append(raw_item.notes)
                 elif (
-                    item.status is ExtractionStatus.NOT_APPLICABLE
+                    raw_item.status is ExtractionStatus.NOT_APPLICABLE
                     and chosen_status is ExtractionStatus.NOT_FOUND
                 ):
                     chosen_status = ExtractionStatus.NOT_APPLICABLE
-                    if item.notes:
-                        notes.append(item.notes)
+                    if raw_item.notes:
+                        notes.append(raw_item.notes)
             final_facts.append(
                 ExtractedParameterFact(
                     fact_id=_make_fact_id(

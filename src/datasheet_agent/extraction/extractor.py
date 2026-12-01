@@ -1,5 +1,6 @@
 """Controlled OpenAI-compatible LLM extractor for datasheet parameter candidates."""
 
+# ruff: noqa: E501 -- 中文提示词按语义断行，宽度检查不适用
 from __future__ import annotations
 
 import asyncio

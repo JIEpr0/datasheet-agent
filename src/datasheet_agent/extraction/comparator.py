@@ -24,7 +24,7 @@ from datasheet_agent.extraction.normalizer import _values_equivalent, canonical_
 
 def _format_fact_summary(fact: ExtractedParameterFact) -> str:
     if fact.status is not ExtractionStatus.FOUND:
-        return fact.status.value
+        return str(fact.status.value)
     nv = fact.normalized_values
     parts: list[str] = []
     for label, num_attr, expr_attr in (
@@ -33,12 +33,14 @@ def _format_fact_summary(fact: ExtractedParameterFact) -> str:
         ("max", "max", "expression_max"),
         ("nom", "nominal", "expression_nominal"),
     ):
-        num = getattr(nv, num_attr)
-        expr = getattr(nv, expr_attr)
+        num = getattr(nv, num_attr, None)
+        expr = getattr(nv, expr_attr, None)
+        assert num is None or isinstance(num, (int, float))
+        expr_text = expr if isinstance(expr, str) else None
         if num is not None:
             parts.append(f"{label}={num:g}")
-        elif expr:
-            parts.append(f"{label}={expr}")
+        elif expr_text:
+            parts.append(f"{label}={expr_text}")
     value_str = ", ".join(parts) if parts else "-"
     unit = nv.unit or fact.raw_values.unit or ""
     if unit:

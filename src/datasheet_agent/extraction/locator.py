@@ -81,7 +81,9 @@ _DOMAIN_RULES: list[tuple[SectionDomain, re.Pattern[str]]] = [
         SectionDomain.APPLICATION_NOTES,
         re.compile(
             r"application|design\s+requirements?|capacitor\s+selection|layout\s+guidelines?|"
-            r"functional\s+description|detailed\s+description|features|应用说明|应用信息|电容选择",
+            r"functional\s+description|detailed\s+description|features|"
+            r"(?:input\s+and\s+output\s+)?capacitor\s+requirements?|"
+            r"应用说明|应用信息|电容选择|电容要求",
             re.IGNORECASE,
         ),
     ),
@@ -234,10 +236,15 @@ class CandidateLocator:
         for section in sections:
             domain = classify_section_domain(section.heading_path or (section.title,))
             has_tables = section.element_counts.get("table", 0) > 0
-            if any_unrestricted and has_tables or domain in wanted_domains or (
-                domain is SectionDomain.OTHER
+            if (
+                any_unrestricted
                 and has_tables
-                and SectionDomain.OTHER in wanted_domains
+                or domain in wanted_domains
+                or (
+                    domain is SectionDomain.OTHER
+                    and has_tables
+                    and SectionDomain.OTHER in wanted_domains
+                )
             ):
                 selected.append((section, domain))
 
