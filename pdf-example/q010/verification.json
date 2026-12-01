@@ -1,0 +1,184 @@
+{
+  "question_id": "q010",
+  "question": "器件代码为006030100133，芯片型号是S25FL512S（NOR Flash存储器）。请判断pin_name为RESET_N|RFU的pin 3的管脚类型，即判断它是输入管脚还是输出管脚。然后根据管脚类型查询相关信息：如果它是输入管脚，请查询复位输入电平阈值（VIH/VIL）、复位输入最小脉冲宽度要求、复位输入上升/下降时间要求、上电复位电平要求（高电平有效还是低电平有效）。如果它是输出管脚，请查询复位输出高电平阈值(VOH)、复位输出低电平阈值(VOL)、复位输出脉冲宽度、复位输出上升/下降时间(tr/tf)、是否有内部上拉/下拉电阻。",
+  "verified_at": "2026-11-16",
+  "verification_method": "pdftotext -layout 全文提取 + 关键表格页 pdftoppm 渲染目视复核；订货型号解码逐字段比对手册 Part Number Ordering 解码表；仅依据手册本身，未使用任何外部资料",
+  "merged_answer_check": {
+    "verdict": "partially_correct",
+    "summary": "全部时序/电压数值（tRP=200ns、tRS=tRH=50ns、tRPH=35µs、tRLRH 50ns/10µs/10µs/1µs/1µs/1µs、tRHSL、tRB、各家 VIL/VIH 通用限值、2.4/1.5/5ns AC 测试条件、POR 行为、DOSILICON 外接 VCC 要求）均与手册一致，各家信号命名差异与'低有效输入、输出分支不适用'的判断正确。但合并答案的两处核心判定性结论有误：1) 称 INFINEON S25FL512SAGMFIG10 的 pin 3 键合选项'无答案、须确认订货选项'——手册 p140 订货解码表明确 G = 'EHPLC, SO footprint with RESET#'，型号后缀 G1（+0 Tray）且 p141 Valid Combinations 列出 AG+MFI+G1 为有效组合，故该型号 pin 3 已键合 RESET#，是可判定的低有效输入；2) 称 MICRON MT25QL512ABB8ESF-0SIT '无答案、不能认定 pin 3 已键合'——手册 p2 Figure 1 解码表第 7 位为 Pin Configuration Option（1=HOLD#/3=RESET#/8=RESET# and HOLD#），该型号第 7 位为 8，即 pin 3 已键合 RESET#（同时 pin 7 HOLD#）。",
+    "errors": [
+      "INFINEON 部分：'实际 pin 3 类型无答案，须确认订货选项'不成立——S25FL512SAGMFIG10 的选项字段 G1 可由手册订货解码表唯一确定 pin 3 = RESET#（输入）",
+      "MICRON 部分：'MD 未建立 MT25QL512ABB8ESF-0SIT 与 pin 3 键合选项的明确对应，无答案'不成立——订货号第 7 位 '8' = RESET# and HOLD#，pin 3 已键合 RESET#（输入）"
+    ],
+    "conflict_handling": "厂商间参数差异（各型号复位脉宽 50ns/200ns/10µs/1µs）均按厂商分列、未强行合并，正确；但把两家'型号可解码'说成'无答案'，导致题目第一问（pin 3 输入还是输出）在最核心的 S25FL512S 上未给出应有结论。"
+  },
+  "document_checks": [
+    {
+      "file": "5af64bd54226cfe14fb7d9ac60465851bb255a9efc8645c04f7ba02b9c53dfd5/FDS20171024082721152.pdf",
+      "brand_name": "MICRON",
+      "brand_style": "MT25QL512ABB8ESF-0SIT",
+      "answer_verdict": "partially_correct",
+      "based_on_document": true,
+      "claims": [
+        {"claim": "16-pin SOP2（SF）pin 3 标为 RESET#/DNU，随订货型号变化", "verdict": "confirmed",
+         "doc_evidence": "p2 解码表 'SF = 16-pin SOP2, 300 mil'；p10 Signal Assignments–Package Code SF：pin 3 = RESET#/DNU（pin 14 = DNU）",
+         "location": {"page": 10, "section": "Signal Assignments – Package Code: SF", "table": null}},
+        {"claim": "MD 未建立 MT25QL512ABB8ESF-0SIT 与 pin 3 键合选项的明确对应，无答案：不能认定实际 pin 3 已键合 RESET#", "verdict": "incorrect",
+         "doc_evidence": "p2 Figure 1 Part Number Ordering：模板 MT 25Q L xxx A BA [n] E SF-0 S IT，第 7 位为 Pin Configuration Option，'8 = RESET# and HOLD# pin'。MT25QL512ABB8ESF 的第 7 位为 8 → pin 3 键合 RESET#、pin 7 键合 HOLD#，判定可由手册直接作出",
+         "location": {"page": 2, "section": "Part Number Ordering", "table": "Figure 1"}},
+        {"claim": "启用 RESET# 时 tRLRH 最小 50 ns；小于 50 ns 可能复位但不保证，参数为表征保证、非 100% 产测", "verdict": "confirmed",
+         "doc_evidence": "p82 'Reset pulse tRLRH2 … 50 ns'；Note 2 'The device reset is possible but not guaranteed if tRLRH < 50ns'；Note 1 'guaranteed by characterization and not 100% tested in production'",
+         "location": {"page": 82, "section": "AC Characteristics", "table": "Reset 时序表"}},
+        {"claim": "通用输入表 VIL −0.5～0.3VCC V、VIH 0.7VCC～VCC+0.4 V；1.5 ns Max 为 AC 测试输入条件", "verdict": "confirmed",
+         "doc_evidence": "p78 'VIL –0.5 0.3VCC'、'VIH 0.7VCC VCC+0.4'；p77 'Input rise and fall times – 1.5 ns'（AC Measurement Conditions）",
+         "location": {"page": 78, "section": "DC Characteristics", "table": null}},
+        {"claim": "RESET# 低有效输入；输出分支不适用", "verdict": "confirmed",
+         "doc_evidence": "p11 Signal Descriptions：RESET# 为 Hardware Reset Pin Active Low 类输入；手册无复位输出定义",
+         "location": {"page": 11, "section": "Signal Descriptions", "table": null}}
+      ],
+      "quotes_authentic": "true",
+      "issues": ["核心判定'无答案'与订货解码表矛盾（见上）；其余数值与条件引用属实。"]
+    },
+    {
+      "file": "5c98715f181e20a349ba7625e141645f66cdde0499a66ec9a3daf39940534742/FDS2019031310253287.pdf",
+      "brand_name": "MXIC",
+      "brand_style": "MX25L51245GMI-08G",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {"claim": "16-pin SOP pin 3 是低有效硬件复位输入 RESET#", "verdict": "confirmed",
+         "doc_evidence": "p7 引脚表：'RESET# 3'；'RESET# Hardware Reset Pin Active low'",
+         "location": {"page": 7, "section": "Pin Description", "table": null}},
+        {"claim": "tRLRH 最小 10 µs，Power On 与 Other Operation 两表均如此；tRHSL 最小 10 µs", "verdict": "confirmed",
+         "doc_evidence": "p114 两处 'tRHSL Reset# high before CS# low 10 us' 与两处 'tRLRH Reset# low pulse width 10 us'",
+         "location": {"page": 114, "section": "AC Characteristics（Power On / Other Operation 两表）", "table": null}},
+        {"claim": "通用 DC 表 VIL Min/Max=−0.5/0.8 V、VIH Min/Max=0.7VCC/(VCC+0.4) V；输入 rise/fall <5 ns 是测试波形条件", "verdict": "confirmed",
+         "doc_evidence": "p118 'VIL Input Low Voltage -0.5 0.8 V'、'VIH Input High Voltage 0.7VCC VCC+0.4 V'；'Note: Input pulse rise and fall time are <5ns'",
+         "location": {"page": 118, "section": "DC Characteristics", "table": null}}
+      ],
+      "quotes_authentic": "true",
+      "issues": []
+    },
+    {
+      "file": "30b321bd0d254673684e39822435aad67feba2c061122bd140cb17147aea9429/Spec2021022400136.pdf",
+      "brand_name": "GIGADEVICE",
+      "brand_style": "GD25B512MEFFRY",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {"claim": "SOP16 pin 3 为 RESET#，I/O=I、Reset Input，低有效", "verdict": "confirmed",
+         "doc_evidence": "p5 引脚表：'3  RESET#  I  Reset Input'",
+         "location": {"page": 5, "section": "Pin Assignments/Description", "table": null}},
+        {"claim": "tRLRH 最小 1 µs；tRHSL 最小 50 ns；tRB 是恢复时间 Max 40 µs（读/编程）或 25 ms（擦除），不是复位脉宽", "verdict": "confirmed",
+         "doc_evidence": "p69：'tRLRH Reset Pulse Width 1 μs'、'tRHSL Reset Hold time before next Operation 50 ns'、'tRB Reset Recovery Time (From Read or Program) 40 μs / (From Erase) 25 ms'，且 Note 2 说明 tRB 为 RESET# 低后就绪时间",
+         "location": {"page": 69, "section": "AC Characteristics", "table": "Reset 时序表"}},
+        {"claim": "通用输入表 VIL Min/Max=−0.5 V/0.3VCC、VIH Min/Max=0.7VCC/(VCC+0.4 V)", "verdict": "confirmed",
+         "doc_evidence": "p59-61 DC 表：'VIL Input Low Voltage -0.5 0.3VCC V'、'VIH Input High Voltage 0.7VCC VCC+0.4 V'",
+         "location": {"page": 59, "section": "DC Characteristics", "table": null}}
+      ],
+      "quotes_authentic": "true",
+      "issues": []
+    },
+    {
+      "file": "86163fc54a92db0fbc3150bc8e78e53225ee9a170398f53615a444d525826cfc/Spec2021120200196.pdf",
+      "brand_name": "WINBOND",
+      "brand_style": "W25Q512JVFIM",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {"claim": "SOIC-16 pin 3 为 /RESET，I/O=I、Reset Input，低有效", "verdict": "confirmed",
+         "doc_evidence": "p8 引脚表：'3  /RESET  I  Reset Input(3)'",
+         "location": {"page": 8, "section": "Pin Description", "table": null}},
+        {"claim": "tRESET 最小 1 µs（设计/表征保证、非 100% 产测）；数百 ns 更短脉冲也可能复位，但推荐 1 µs", "verdict": "confirmed",
+         "doc_evidence": "p109 'tRESET(2) 1(4) µs'；Note 4：'It is possible to reset the device with shorter tRESET (as short as a few hundred ns), a 1us minimum is recommended…'",
+         "location": {"page": 109, "section": "AC Characteristics", "table": null}},
+        {"claim": "通用输入表 VIL Min/Max=−0.5 V/0.3VCC、VIH Min/Max=0.7VCC/(VCC+0.4 V)；TR/TF Max 5 ns 是 AC 测试输入条件", "verdict": "confirmed",
+         "doc_evidence": "p106 'VIL … –0.5 VCC x 0.3'、'VIH … VCC x 0.7 VCC + 0.4'；p107 'Input Rise and Fall Times TR, TF 5 ns'（9.5 AC Measurement Conditions）",
+         "location": {"page": 106, "section": "DC / AC Measurement Conditions", "table": null}}
+      ],
+      "quotes_authentic": "true",
+      "issues": []
+    },
+    {
+      "file": "682c51f784408d16e3ad4d999ebac6409239e5ca41e3ae6cd36fd25c58e50ff0/NewItemSSCM20120502813119.pdf",
+      "brand_name": "INFINEON",
+      "brand_style": "S25FL512SAGMFIG10",
+      "answer_verdict": "partially_correct",
+      "based_on_document": true,
+      "claims": [
+        {"claim": "SOIC16 pin 3 标为 RESET#/RFU；某些型号键合 RESET#，另一些将内部 RESET# 接 VCC、外部引脚悬空；RFU 非输出", "verdict": "confirmed",
+         "doc_evidence": "p47 Figure 7.1 16-Lead SOIC：pin 3 = RESET#/RFU（pin 14 = VIO/RFU）；p46：'RESET# or RFU - Some device models bond this connector to the device RESET# signal, other models bond the RESET# signal to Vcc within the package leaving this package connector unconnected.'",
+         "location": {"page": 47, "section": "7.1.1 SOIC 16 Connection Diagram", "table": "Figure 7.1"}},
+        {"claim": "MD 未明确 S25FL512SAGMFIG10 的 pin 3 键合选项，实际 pin 3 类型无答案，须确认订货选项", "verdict": "incorrect",
+         "doc_evidence": "p140 订货解码表：Model Number 字段 'G = EHPLC, SO footprint with RESET#'（R 才是 RESET# and VIO；'1 = Uniform 256-kB sectors'；'0 = Tray'）。S25FL512SAGMFIG10 = AG(133MHz)+M(16-SO)+F(Pb-free)+I(工业)+G1(选项)+0(Tray)；p141 Valid Combinations 明确 'AG | MFI, MFV | 01, G1, R1' 为有效组合 → 该订货型号 pin 3 已键合 RESET#，为低有效输入，可判定",
+         "location": {"page": 140, "section": "12. Ordering Information", "table": "订货解码表"}},
+        {"claim": "键合为 RESET# 时低有效输入；tRP 最小 200 ns；tRS 最小 50 ns、tRPH 最小 35 µs、tRH 最小 50 ns", "verdict": "confirmed",
+         "doc_evidence": "p39 Table 6.3：'tRS … Min 50 ns'、'tRPH Reset Pulse Hold - RESET# low to CS# low … 35 µs'、'tRP RESET# Pulse Width … 200 ns'、'tRH Reset Hold - RESET# high before CS# low … 50 ns'",
+         "location": {"page": 39, "section": "6.3 Reset", "table": "Table 6.3"}},
+        {"claim": "复位低电平写为 VIL；VIL Min/Max=−0.5 V/0.2×VIO、VIH Min/Max=0.7×VIO/(VIO+0.4 V)", "verdict": "confirmed",
+         "doc_evidence": "'When RESET# is driven to logic low (VIL) for at least a period of tRP'；p36 DC 表：'VIL Input Low Voltage -0.5 0.2 x VIO'、'VIH 0.7 x VIO VIO+0.4'",
+         "location": {"page": 36, "section": "5.4 DC Characteristics", "table": null}},
+        {"claim": "POR 期间忽略 RESET#；低电平跨越 tPU 结束时返回高后 CS# 须保持高至少 tRH；再次拉低前 RESET# 须返回高超过 tRS", "verdict": "confirmed",
+         "doc_evidence": "p38：'RESET# is ignored during POR. If RESET# is low during POR and remains low through and beyond the end of tPU, CS# must remain high until tRH after RESET# returns high. RESET# must return high for greater than tRS before returning low to initiate a hardware reset.'",
+         "location": {"page": 38, "section": "6.3.1 Power-On (Cold) Reset", "table": null}},
+        {"claim": "RESET# 专属 tr/tf 无答案；2.4 ns Max 是 AC 测试输入条件", "verdict": "confirmed",
+         "doc_evidence": "p37 'Input Rise and Fall Times 2.4 ns'（AC 测量条件表）；手册未给 RESET# 专属沿时间",
+         "location": {"page": 37, "section": "AC Measurement Conditions", "table": null}}
+      ],
+      "quotes_authentic": "true",
+      "issues": ["核心判定'无答案'与 p140/p141 订货解码矛盾（见上）；所引数值本身全部属实。另：答案称复位低电平写法出自'3.3 节'，实际该表述在 6.1/6.3 复位描述处，章节号引用不精确（VIL 定义本身在 Table 3.1/5.4）。"]
+    },
+    {
+      "file": "db423e9011bc0270834e70dbde4cd67c13d938ac54b140f50f3a270e7ae4299b/Spec2026010400131.pdf",
+      "brand_name": "DOSILICON",
+      "brand_style": "DS25Q4CB-16IA2",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {"claim": "16-pin SOP pin 3 为 /RESET，I/O=I、Reset Input，低有效", "verdict": "confirmed",
+         "doc_evidence": "p7 引脚表：'3  /RESET  I  Reset Input'",
+         "location": {"page": 7, "section": "Pin Description", "table": null}},
+        {"claim": "tRLRH(tRESET) 最小 1 µs；tRHSL 最小 40 ns；tRB Max=40 µs（读/编程）/25 ms（擦除）为恢复时间非脉宽；更短脉冲通常可复位但推荐 1 µs", "verdict": "confirmed",
+         "doc_evidence": "p92：'tRLRH(tRESET) Reset Pulse Width 1 μs'、'tRHSL Reset Hold time before next Operation 40 ns'、'tRB Reset Recovery Time (From Read or Program) 40 μs / (From Erase) 25 ms'；正文 '~1us (tRESET*) will reset/interrupt any on-going…'",
+         "location": {"page": 92, "section": "AC Characteristics", "table": "Reset 时序表"}},
+        {"claim": "通用输入表 VIL/VIH 与各家相同；未使用硬复位时须外接 VCC，不可假定存在内部上拉", "verdict": "confirmed",
+         "doc_evidence": "p89 'VIL -0.5 0.3VCC'、'VIH 0.7VCC VCC+0.4'；p7 注 3：'If hardware reset function is not used, the separate hardware /RESET pin must be connected to VCC in system.'",
+         "location": {"page": 7, "section": "Pin Description 注", "table": null}}
+      ],
+      "quotes_authentic": "true",
+      "issues": []
+    },
+    {
+      "file": "2925588884969b866b6cd337ce79251d58a3d730c0d5e66d2572f41c4634bb30/Spec2026020200201.pdf",
+      "brand_name": "MXIC",
+      "brand_style": "MX25L51245GMI-10G",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {"claim": "16-pin SOP pin 3 为低有效硬件复位输入 RESET#", "verdict": "confirmed",
+         "doc_evidence": "引脚表：'RESET# 3'，'RESET# Hardware Reset Pin Active low'（与 -08G 版手册同构）",
+         "location": {"page": 7, "section": "Pin Description", "table": null}},
+        {"claim": "tRLRH 最小 10 µs（Power On 与 Other Operation 均如此）；tRHSL 最小 10 µs；Power On 表要求 CS# 低之前 RESET# 高至少 10 µs", "verdict": "confirmed",
+         "doc_evidence": "p117 两处 'tRLRH Reset# low pulse width 10 us' 与两处 'tRHSL Reset# high before CS# low 10 us'",
+         "location": {"page": 117, "section": "AC Characteristics（Power On / Other Operation）", "table": null}},
+        {"claim": "通用 DC 表 VIL −0.5/0.8 V、VIH 0.7VCC/(VCC+0.4) V；输入 rise/fall <5 ns 为测试条件", "verdict": "confirmed",
+         "doc_evidence": "p121 'VIL … -0.5 0.8 V'、'VIH … 0.7VCC VCC+0.4 V'；'Note: Input pulse rise and fall time are <5ns'",
+         "location": {"page": 121, "section": "DC Characteristics", "table": null}}
+      ],
+      "quotes_authentic": "true",
+      "issues": []
+    }
+  ],
+  "conciseness_review": {
+    "document_answers": [
+      {"file": "5af64bd54226cfe14fb7d9ac60465851bb255a9efc8645c04f7ba02b9c53dfd5/FDS20171024082721152.pdf", "assessment": "verbose", "suggestion": "单段长文信息密度过高：建议按问题结构分条（管脚判定/脉宽/电平/极性/无答案项）；'无答案'辨析保留但应修正为订货解码结论。"},
+      {"file": "5c98715f181e20a349ba7625e141645f66cdde0499a66ec9a3daf39940534742/FDS2019031310253287.pdf", "assessment": "slightly_verbose", "suggestion": "可分条；数值+条件已齐全，保留。"},
+      {"file": "30b321bd0d254673684e39822435aad67feba2c061122bd140cb17147aea9429/Spec2021022400136.pdf", "assessment": "slightly_verbose", "suggestion": "同上；tRB 与脉宽的辨析有价值保留。"},
+      {"file": "86163fc54a92db0fbc3150bc8e78e53225ee9a170398f53615a444d525826cfc/Spec2021120200196.pdf", "assessment": "slightly_verbose", "suggestion": "同上。"},
+      {"file": "682c51f784408d16e3ad4d999ebac6409239e5ca41e3ae6cd36fd25c58e50ff0/NewItemSSCM20120502813119.pdf", "assessment": "verbose", "suggestion": "同文档1；且'无答案'结论需按订货解码改为可判定。"},
+      {"file": "db423e9011bc0270834e70dbde4cd67c13d938ac54b140f50f3a270e7ae4299b/Spec2026010400131.pdf", "assessment": "slightly_verbose", "suggestion": "同上。"},
+      {"file": "2925588884969b866b6cd337ce79251d58a3d730c0d5e66d2572f41c4634bb30/Spec2026020200201.pdf", "assessment": "slightly_verbose", "suggestion": "同上。"}
+    ],
+    "merged_answer": {"assessment": "verbose", "suggestion": "重复模式明显：'输出分支不适用于 RESET# 输入功能；RFU 也无复位输出定义'在每份答案出现一次共 7 次，合并答案又再述；'（文档X～文档X）'引用格式冗余（单文档却写'文档5～文档5'）；'这些其他 SRM 型号分别处理，不能冒充 S25FL512S'与前文重复。建议改为按参数横向汇总表（型号×脉宽×tRHSL×恢复时间×极性），'无答案'项单列一行说明原因，可缩短约一半且不丢关键信息。另需修正 INFINEON/MICRON 两处判定。"}
+  }
+}

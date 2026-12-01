@@ -1,0 +1,118 @@
+{
+  "question_id": "q003",
+  "question": "器件代码为005100100002，该器件在 YOUT 引脚上的输出高电平电压 VOH 是多少？手册是否给出 VOH @ VDD=X 条件式输出范围？请给出具体的 VOH_min 值。",
+  "verified_at": "2026-11-16",
+  "verification_method": "pdftotext -layout 全文定位 + pdftoppm 150dpi 渲染关键页 + 视觉模型逐格转录表格，数值均经文本层与图像层双通道确认；仅依据手册本身，未使用任何外部资料",
+  "merged_answer_check": {
+    "verdict": "correct",
+    "summary": "四家手册的 VOH_min 数值、温度档、测试条件在合并答案中全部与手册原文一致；'均未给出 VOH_max，不能形成完整最小～最大范围'的结论正确（四份手册 VOH 均无 MAX 值，Nexperia/中微爱芯 Typ/Max 列为空，SG MICRO 仅 Typ 无 Max，TI 仅 MIN）。对问题中 'YOUT 引脚' 的处理合理：开头即指出四份手册输出引脚均命名为 Y（第 4 脚）。",
+    "errors": [],
+    "conflict_handling": "部分指出：TI 在 −40～125℃、IOH=−100µA 时 VOH_min=VCC−0.15，而 Nexperia/中微爱芯同条件为 VCC−0.1、SG MICRO 单档（−40～125℃）为 VCC−0.1——这一厂商间差异在各段落中分别写明但未作显式横向对比，建议在结尾汇总一句。另外合并答案未明确说明手册中不存在名为 'YOUT' 的引脚（最接近的是 Y），仅以'均命名为 Y'间接回应，表述可更直接。"
+  },
+  "document_checks": [
+    {
+      "file": "471449bcb2e9f2f9d5dc3be625d53ba9145d20f3aca57b3ed96b7c8d05ba3682/SPEC2019120900075.pdf",
+      "brand_name": "TEXAS INSTRUMENTS",
+      "brand_style": "SN74LVC1G08DCKR",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {"claim": "手册输出引脚名为 Y（第 4 脚）", "verdict": "confirmed",
+         "doc_evidence": "Pin Functions 表：Y 行，DBV/DCK/DRL/YZP/DRY/DSF 封装均为 4 脚，DPW 封装 4 脚，Description=Output",
+         "location": {"page": 3, "section": "Pin Functions", "table": "Pin Functions"}},
+        {"claim": "IOH=−100µA、VCC=1.65～5.5V 时 VOH_min 为 VCC−0.1V（−40～85℃）或 VCC−0.15V（−40～125℃）", "verdict": "confirmed",
+         "doc_evidence": "VOH 行：I_OH=−100µA, 1.65V to 5.5V → MIN 列 −40°C to 85°C 组为 VCC−0.1，−40°C to 125°C 组为 VCC−0.15（视觉逐格转录确认，此行两档数值不同，曾被存疑，已用 150dpi 渲染复核）",
+         "location": {"page": 6, "section": "Electrical Characteristics", "table": "Table 6-5"}},
+        {"claim": "带载条件：1.65V/−4mA→1.2V；2.3V/−8mA→1.9V；3.0V/−16mA→2.4V；3.0V/−24mA→2.3V；4.5V/−32mA→3.8V，两档温度数值相同", "verdict": "confirmed",
+         "doc_evidence": "同表 VOH 各行：−4mA@1.65V=1.2/1.2；−8mA@2.3V=1.9/1.9；−16mA@3V=2.4/2.4；−24mA@3V=2.3/2.3；−32mA@4.5V=3.8/3.8（两温度档同值）",
+         "location": {"page": 6, "section": "Electrical Characteristics", "table": "Table 6-5"}},
+        {"claim": "未给出 VOH_max", "verdict": "confirmed",
+         "doc_evidence": "VOH 参数仅有 MIN 值，TYP 仅注¹说明、MAX 列无值",
+         "location": {"page": 6, "section": "Electrical Characteristics", "table": "Table 6-5"}}
+      ],
+      "quotes_authentic": "true",
+      "issues": []
+    },
+    {
+      "file": "a3485fa56d2a5084c353e5667dd72e3ffed9387780e8c4459933220db4154488/SPEC2010071900029.pdf",
+      "brand_name": "Nexperia",
+      "brand_style": "74LVC1G08GW",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {"claim": "手册输出引脚名为 Y（第 4 脚）", "verdict": "confirmed",
+         "doc_evidence": "引脚描述：Y 4 data output；GND 3；VCC 5/6（两封装变体）",
+         "location": {"page": 3, "section": "Pin description", "table": "Pin description"}},
+        {"claim": "IOH=−100µA、VCC=1.65～5.5V 时两档温度下均为 VOH_min=VCC−0.1V", "verdict": "confirmed",
+         "doc_evidence": "VOH 行：I_O=−100µA, VCC=1.65V~5.5V → −40~+85°C Min=VCC−0.1；−40~+125°C Min=VCC−0.1（视觉逐格转录确认）",
+         "location": {"page": 5, "section": "Static characteristics", "table": "Table 6"}},
+        {"claim": "带载：1.65V/−4mA→1.2(0.95)；2.3V/−8mA→1.9(1.7)；2.7V/−12mA→2.2(1.9)；3.0V/−24mA→2.3(2.0)；4.5V/−32mA→3.8(3.4)，括号外为−40～85℃、括号内为−40～125℃", "verdict": "confirmed",
+         "doc_evidence": "同表各行：−4mA@1.65V=1.2/0.95；−8mA@2.3V=1.9/1.7；−12mA@2.7V=2.2/1.9；−24mA@3.0V=2.3/2.0；−32mA@4.5V=3.8/3.4",
+         "location": {"page": 5, "section": "Static characteristics", "table": "Table 6"}},
+        {"claim": "未给出 VOH_max", "verdict": "confirmed",
+         "doc_evidence": "VOH 的 Typ[1]/Max 列均为 '—'",
+         "location": {"page": 5, "section": "Static characteristics", "table": "Table 6"}}
+      ],
+      "quotes_authentic": "true",
+      "issues": []
+    },
+    {
+      "file": "7b2efeb27a89ddbbc7d9590426a97ca6394b16b78004bd90d4fc47678a171d58/Spec2024021900091.pdf",
+      "brand_name": "SG MICRO",
+      "brand_style": "74LVC1G08XC5G/TR",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {"claim": "手册输出引脚名为 Y（第 4 脚）", "verdict": "confirmed",
+         "doc_evidence": "Pin Description：4  Y  Data Output（封装图 GND 3 / Y 4 亦一致）",
+         "location": {"page": 3, "section": "Pin Description", "table": "Pin Description"}},
+        {"claim": "在 −40～125℃（单一温度档 Full）、IOH=−100µA、VCC=1.65～5.5V 时 VOH_min=VCC−0.1V", "verdict": "confirmed",
+         "doc_evidence": "VOH 行：VCC=1.65V to 5.5V, IOH=−100µA, TEMP=Full → MIN=VCC−0.1（TYP=VCC−0.01，答案未引用 TYP 不影响正确性）；表为单一温度档，Full=−40°C~+125°C，视觉确认列头",
+         "location": {"page": 4, "section": "Electrical Characteristics", "table": "DC Electrical Characteristics"}},
+        {"claim": "带载：1.65V/−4mA→1.2；2.3V/−8mA→1.9；2.7V/−12mA→2.2；3.0V/−16mA→2.4；3.0V/−24mA→2.3；4.5V/−32mA→3.8", "verdict": "confirmed",
+         "doc_evidence": "同表 MIN 列：1.2/1.9/2.2/2.4/2.3/3.8（含 −16mA@3.0V=2.4 行，与答案一致）",
+         "location": {"page": 4, "section": "Electrical Characteristics", "table": "DC Electrical Characteristics"}},
+        {"claim": "未给出 VOH_max", "verdict": "confirmed",
+         "doc_evidence": "MAX 列无值，仅有 MIN/TYP",
+         "location": {"page": 4, "section": "Electrical Characteristics", "table": "DC Electrical Characteristics"}}
+      ],
+      "quotes_authentic": "true",
+      "issues": []
+    },
+    {
+      "file": "ced77dbabd41041bcf2fff2e51fa2e0ab19a8f73ffa9902c27b15dc50211e187/Spec2025061800332.pdf",
+      "brand_name": "中微爱芯",
+      "brand_style": "AiP74LVC1G08GC353.TR",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {"claim": "手册输出引脚名为 Y（第 4 脚），电源命名为 VDD", "verdict": "confirmed",
+         "doc_evidence": "引脚功能表：'4  4  Y  数据输出'（两封装变体均为 4 脚）；参数表条件列用 VDD 命名",
+         "location": {"page": 4, "section": "引脚功能", "table": "引脚功能表"}},
+        {"claim": "IOH=−100µA、VDD=1.65～5.5V 时两档温度下均为 VOH_min=VDD−0.1V", "verdict": "confirmed",
+         "doc_evidence": "直流参数1（Tamb=−40～+85℃，p6）：IO=−100µA；VDD=1.65V～5.5V → 最小 VDD−0.1；直流参数2（Tamb=−40～+125℃，p7）：同一行最小仍为 VDD−0.1（视觉逐格转录确认，非 VDD−0.15）",
+         "location": {"page": 6, "section": "3.3.1 直流参数1", "table": "表835-11-B5"}},
+        {"claim": "带载（−40～85℃）：1.65V/−4mA→1.2；2.3V/−8mA→1.9；2.7V/−12mA→2.2；3.0V/−24mA→2.3；4.5V/−32mA→3.8", "verdict": "confirmed",
+         "doc_evidence": "p6 表：IO=−4mA；VDD=1.65V=1.2；−8mA；2.3V=1.9；−12mA；2.7V=2.2；−24mA；3.0V=2.3；−32mA；4.5V=3.8（无 −16mA 行，与答案一致）",
+         "location": {"page": 6, "section": "3.3.1 直流参数1", "table": "表835-11-B5"}},
+        {"claim": "带载（−40～125℃）：0.95；1.7；1.9；2.0；3.4", "verdict": "confirmed",
+         "doc_evidence": "p7 表：−4mA@1.65V=0.95；−8mA@2.3V=1.7；−12mA@2.7V=1.9；−24mA@3.0V=2.0；−32mA@4.5V=3.4",
+         "location": {"page": 7, "section": "3.3.2 直流参数2", "table": "表835-11-B5"}},
+        {"claim": "未给出 VOH_max", "verdict": "confirmed",
+         "doc_evidence": "VOH 行典型/最大列均为 '—'",
+         "location": {"page": 6, "section": "3.3.1 直流参数1", "table": "表835-11-B5"}}
+      ],
+      "quotes_authentic": "true",
+      "issues": []
+    }
+  ],
+  "conciseness_review": {
+    "document_answers": [
+        {"file": "471449bcb2e9f2f9d5dc3be625d53ba9145d20f3aca57b3ed96b7c8d05ba3682/SPEC2019120900075.pdf", "assessment": "slightly_verbose", "suggestion": "结构清晰可保留；带载表各行是'VOH @ VDD=X'问题的直接支撑，不建议删。可将每段结尾重复的'手册按供电电压、负载电流和温度给出 VOH 下限，未给出 VOH_max'句合并到总结说一次。"},
+        {"file": "a3485fa56d2a5084c353e5667dd72e3ffed9387780e8c4459933220db4154488/SPEC2010071900029.pdf", "assessment": "slightly_verbose", "suggestion": "同上；两档温度用双列表格已是最紧凑形式，保留。"},
+        {"file": "7b2efeb27a89ddbbc7d9590426a97ca6394b16b78004bd90d4fc47678a171d58/Spec2024021900091.pdf", "assessment": "slightly_verbose", "suggestion": "同上；单温度档表格本身简洁。"},
+        {"file": "ced77dbabd41041bcf2fff2e51fa2e0ab19a8f73ffa9902c27b15dc50211e187/Spec2025061800332.pdf", "assessment": "slightly_verbose", "suggestion": "同上；两档数值表与 Nexperia 完全相同，在合并答案层面可合并陈述。"}
+    ],
+    "merged_answer": {"assessment": "slightly_verbose", "suggestion": "三处可精简而不丢关键信息：1) Nexperia 与中微爱芯两段的两档带载表数值完全相同，可合并为一段并用一个表格注明'两厂商数值相同'；2) 每段重复的'手册按…未给出 VOH_max'句式说一次即可；3) 开头 4 次重复'输出引脚名为 Y（第 4 脚）'可只在总起句说一次。建议结尾增加一句横向对比：TI 在 −100µA/125℃ 时 VCC−0.15，其余三家为 VCC/VDD−0.1——这既精简又补上了厂商差异总结。"}
+  }
+}

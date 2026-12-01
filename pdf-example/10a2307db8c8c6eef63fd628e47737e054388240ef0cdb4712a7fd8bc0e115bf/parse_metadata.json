@@ -1,0 +1,58 @@
+{
+  "document_id": "doc_10a2307db8c8c6ee",
+  "sha256": "10a2307db8c8c6eef63fd628e47737e054388240ef0cdb4712a7fd8bc0e115bf",
+  "attachment_path": "answer_artifacts/documents/10a2307db8c8c6eef63fd628e47737e054388240ef0cdb4712a7fd8bc0e115bf/SPT202105247875849.pdf",
+  "file_type": "PDF",
+  "sources": [
+    {
+      "item_no": "003010200242",
+      "item_uuid": "4213608",
+      "item_name": "3A低压LDO电压调节器",
+      "brand_no": "20479",
+      "brand_name": "TEXAS INSTRUMENTS",
+      "brand_enname": "TEXAS INSTRUMENTS",
+      "brand_style": "TPS7A8401ARGRR",
+      "srm_mpn": "M20071300008",
+      "supplier_no": "03000600",
+      "supplier_name": "Texas Instruments China Sales Limited",
+      "supplier_record_id": "107914257",
+      "material_status": "PL",
+      "material_status_name": "批量",
+      "attachment_field": "specwordFile",
+      "original_file_name": "DS-TPS7A84A-2021.pdf",
+      "file_url": "http://scmftp.dt.zte.com.cn/STEP_FILE/TECH/InvtApply/CommonFile/SPT202105247875849.pdf",
+      "spec_updated_at": "1999-01-01 00:00:00",
+      "param_raw": "输出电流范围:Typ3A~;工作电压:Min1.1V~Typ1.2V~Max6.5V;硫化风险等级:低;",
+      "fetched_at": "2026-11-01T11:38:08.806509Z"
+    }
+  ],
+  "material_codes": [
+    "003010200242"
+  ],
+  "mineru": {
+    "base_url": "http://10.233.179.130:7000/v1",
+    "tier": "advanced",
+    "ocr_mode": "auto",
+    "task_id": "job_e19b5c3bb7ec9cd9dd286f2e",
+    "request": {
+      "files": [
+        {
+          "source": {
+            "type": "file_id",
+            "file_id": "file-4723906765b3f539dd8f4b49"
+          },
+          "page_range": "all"
+        }
+      ],
+      "tier": "advanced",
+      "ocr_mode": "auto",
+      "output_formats": [
+        "zip"
+      ]
+    },
+    "mime_type": "application/pdf"
+  },
+  "status": "completed",
+  "md_path": "answer_artifacts/documents/10a2307db8c8c6eef63fd628e47737e054388240ef0cdb4712a7fd8bc0e115bf/parsed/markdown.md",
+  "result_package": "answer_artifacts/documents/10a2307db8c8c6eef63fd628e47737e054388240ef0cdb4712a7fd8bc0e115bf/result.zip"
+}

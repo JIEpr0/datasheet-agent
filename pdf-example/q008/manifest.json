@@ -1,0 +1,23 @@
+{
+  "question_id": "q008",
+  "question": "器件代码为030012000084，请问该晶振的以下参数：晶振标称频率 F0（单位 Hz）、标称负载电容 CL_target（pF）、最大等效串联电阻 ESR_max（Ω）、等效并联电容 C0（pF）、晶体类型（并联/串联谐振）、振荡模式（基频/泛音）、工作温度范围（℃）。请逐项列出。\n",
+  "material_code": 30012000084,
+  "documents": [
+    {
+      "file": "88eeb147923a77c0eb9bc667ec92bc226caecd68a77d2e6c0e64cca056c28769/Spec2017051900059.pdf",
+      "attachment_path": "answer_artifacts/documents/88eeb147923a77c0eb9bc667ec92bc226caecd68a77d2e6c0e64cca056c28769/Spec2017051900059.pdf",
+      "brand_name": "IQG",
+      "brand_style": "5YAA20000181SF50T1",
+      "item_name": "20M 3225 晶体谐振器",
+      "item_no": 30012000084
+    },
+    {
+      "file": "a45a61c629a2e7280b1218ac8f2d173cd0ed6b91d52403aeb0e8bad0b915f6a0/Spec2017051900058.pdf",
+      "attachment_path": "answer_artifacts/documents/a45a61c629a2e7280b1218ac8f2d173cd0ed6b91d52403aeb0e8bad0b915f6a0/Spec2017051900058.pdf",
+      "brand_name": "HLX",
+      "brand_style": "K-F-20.000M-18-1030-4085-50",
+      "item_name": "20M 3225 晶体谐振器",
+      "item_no": 30012000084
+    }
+  ]
+}

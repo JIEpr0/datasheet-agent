@@ -1,0 +1,47 @@
+{
+  "job_id": "job_e34f73a693f4e2382d734793",
+  "status": "completed",
+  "created_at": "2026-11-01T11:38:19Z",
+  "started_at": "2026-11-01T11:39:27Z",
+  "finished_at": "2026-11-01T11:40:02Z",
+  "tier": "advanced",
+  "output_formats": [
+    "zip"
+  ],
+  "access_level": "anonymous",
+  "progress": {
+    "completed": 1,
+    "failed": 0,
+    "total": 1
+  },
+  "files": [
+    {
+      "file_id": "file-56028c7404c9e9da14dc3b41",
+      "name": "Spec2024021900091.pdf",
+      "page_range": "1-11",
+      "status": "completed",
+      "parse": {
+        "model_used": null,
+        "duration_ms": 35462,
+        "parser_version": "4.0.2"
+      },
+      "output_files": {
+        "markdown": null,
+        "middle_json": null,
+        "structured_content": null,
+        "html": null,
+        "latex": null,
+        "docx": null,
+        "zip": {
+          "file_id": "file-9c3adf36bc192fe3cb9d09f9",
+          "bytes": 2478437
+        }
+      },
+      "error": null
+    }
+  ],
+  "links": {
+    "self": "/v1/parse/jobs/job_e34f73a693f4e2382d734793",
+    "cancel": "/v1/parse/jobs/job_e34f73a693f4e2382d734793"
+  }
+}

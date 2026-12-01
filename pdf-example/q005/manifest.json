@@ -1,0 +1,23 @@
+{
+  "question_id": "q005",
+  "question": "器件代码为044050200016，请提取当前保险丝器件的额定电流信息及材质信息（陶瓷 or 电子）。注意：1. 对于同一个代码读取规格书可能不止一个，且规格书内的电流值可能不是一个固定值，这种情况可取电流值并集回答；2. 读取额定电流时，注意不要读AGENCY APPROVALS中的信息。\n",
+  "material_code": "044050200016",
+  "documents": [
+    {
+      "file": "4f396137af5fdb643ce557d940d707340190cfcdba1fab36f44d330fc18961e0/20160329498797.pdf",
+      "attachment_path": "answer_artifacts/documents/4f396137af5fdb643ce557d940d707340190cfcdba1fab36f44d330fc18961e0/20160329498797.pdf",
+      "brand_name": "LITTELFUSE",
+      "brand_style": "0324025.MXP",
+      "item_name": "25A轴向引线陶瓷保险丝管",
+      "item_no": "044050200016"
+    },
+    {
+      "file": "fa7ecb1691f9d4dd0ee894bf91d25dac985e6eb251dca94aec93c526c0beb10e/Spec2020060300015.pdf",
+      "attachment_path": "answer_artifacts/documents/fa7ecb1691f9d4dd0ee894bf91d25dac985e6eb251dca94aec93c526c0beb10e/Spec2020060300015.pdf",
+      "brand_name": "BETTER",
+      "brand_style": "613  2250208",
+      "item_name": "25A轴向引线陶瓷保险丝管",
+      "item_no": "044050200016"
+    }
+  ]
+}

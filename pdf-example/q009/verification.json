@@ -1,0 +1,176 @@
+{
+  "question_id": "q009",
+  "question": "器件代码为042111900205，该器件是什么类型的元器件？如果是连接器或其他类型的器件，它是否具有输出高电平电压参数 VOH？该器件能否作为信号输出器件提供确定的逻辑高电平？\n",
+  "verified_at": "2026-11-16",
+  "merged_answer_check": {
+    "verdict": "partially_correct",
+    "summary": "核心结论全部正确且可由手册直接支持：四份手册的物料代码均为 042111900205，均为连接器规格书（AMPHENOL/FIT 标题为标准间距/高速 IO 连接器供方规格书，物料名称 SLIM-SAS X4直式连接器；LOTES 产品名称 SlimSAS VT 4X 85 REC；STWXE 规格型号 Slim SAS VT 4X REC）。对全部四份 docx 的 word/document.xml 做全文检索，VOH、高电平、输出电平、逻辑电平、驱动等词均零命中，电气特性表仅含接触电阻/额定电流/工作电压/耐压/绝缘电阻/阻抗/串扰/插损/回损等无源互连参数，故'无 VOH 参数、不能主动提供确定逻辑高电平'成立；'工作电压和耐压是连接器额定参数，不是 VOH'的说明也与手册一致。唯一具体错误是 STWXE 物料名称被抄写为 HHB2-38AT-1-UHR，手册原文为 HBH2-38AT-1-UHR。另有两处属表述而非事实错误：开头'手册均描述 SlimSAS X4 直式连接器'是对 LOTES/STWXE 原文'SlimSAS VT 4X 85 REC'/'Slim SAS VT 4X REC'（VT=vertical 即直式）的概括，各厂商条目已给出准确原名；'线路上的逻辑电平由所连接的驱动器及其电路决定'为工程推断，手册未直接陈述，但不与手册冲突。",
+    "errors": [
+      "STWXE 条目将手册物料名称误写为 HHB2-38AT-1-UHR；手册封面与基本信息页两处均为 HBH2-38AT-1-UHR（数据集元数据 brand_style 亦为 HBH2-38AT-1-UHR），属字符顺序抄写错误，不影响器件类型与 VOH 结论。",
+      "首段'手册均描述 SlimSAS X4 直式连接器'系概括表述；严格按原文，LOTES 为 SlimSAS VT 4X 85 REC、STWXE 为 Slim SAS VT 4X REC，只有 AMPHENOL 与 FIT 手册字面写有'SLIM-SAS X4直式连接器'。"
+    ],
+    "conflict_handling": "四家厂商结论完全一致（均为连接器、均无 VOH 参数、均不能作为逻辑高电平驱动源），合并答案如实分列各家要点并统一给出'各手册均未提供 VOH'的结论，未虚构或遗漏差异，处理正确。"
+  },
+  "document_checks": [
+    {
+      "file": "a7e820eb869c2c0cee7c4eb8f39a614668c19365e69614dd35e46a24ea853b47/Spec2021122500007.docx",
+      "brand_name": "LOTES",
+      "brand_style": "ASASS008-P201A",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {
+          "claim": "该器件为连接器：SlimSAS VT 4X 85 REC，型号 ASASS008-P201A，供方 LOTES",
+          "verdict": "confirmed",
+          "doc_evidence": "首行：'连接器规格书'；'产品名称：SlimSAS VT 4X 85 REC'；'产品型号：  ASASS008-P201A'；'供方名称：LOTES'；正文'●物料名称：SlimSAS VT 4X 85 REC'、'●规格型号：ASASS008-P201A'",
+          "location": {"page": null, "section": "文档首部产品信息栏 + '中兴通讯连接器代码级规格书-基本信息'", "table": "无（封面字段与正文条目）"}
+        },
+        {
+          "claim": "手册未提供 VOH 输出高电平电压参数或主动逻辑电平输出功能",
+          "verdict": "confirmed",
+          "doc_evidence": "全文检索 'VOH/高电平/输出电平/逻辑电平/电平/output/driver' 均无命中；'■电气特性'表仅列：接触电阻 20 mΩ Max.、额定电流 0.5A、耐压 30V AC(RMS)/DC per contact.、绝缘电阻 1000MΩ min.、频率范围 N/A、特性阻抗 85+/-10Ω、插头、座配合插入损耗 >-1.5db(0~8GHz)、驻波比 N/A",
+          "location": {"page": null, "section": "技术参数 - ■电气特性", "table": "连接器基础电性能参数表（A~H 项）"}
+        },
+        {
+          "claim": "不能作为逻辑高电平驱动源",
+          "verdict": "confirmed",
+          "doc_evidence": "手册电气特性与机械特性表中仅有电阻/电流/耐压/绝缘/阻抗/插损/驻波比等无源互连参数，并给出'互配关系: 配套使用连接器Slimline 8x Cable'，未定义任何有源输出或驱动功能",
+          "location": {"page": null, "section": "技术参数 - ■电气特性 / ■机械特性；基本信息-物料简介", "table": "连接器基础电性能参数表、机械性能表"}
+        }
+      ],
+      "quotes_authentic": "true",
+      "issues": [
+        "claimed_quotes 中的 ** 加粗标记与 <u> 下划线标记为数据集排版符号，手册原文无此符号，剥除后文字逐字一致。",
+        "'C、耐 压' 与手册原文 'C、耐    压' 存在空格排版差异；表格以 ' | ' 分隔，语义与行列不变。"
+      ]
+    },
+    {
+      "file": "0d06e67c58fbe848f9fa738c920d27cbcbc188cbf81592f57a1eaa60c512bde9/Spec2025101000101.docx",
+      "brand_name": "AMPHENOL",
+      "brand_style": "U10DH3825002T",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {
+          "claim": "AMPHENOL U10DH3825002T 为 SLIM-SAS X4 直式连接器",
+          "verdict": "confirmed",
+          "doc_evidence": "文档标题'04208标准间距连接器供方规格书'；'物料代码：042111900205'；'物料名称：SLIM-SAS X4直式连接器'；'物料品牌：Amphenol'；'规格型号：U10DH3825002T'；'供方名称：Amphenol'；'●产品标准：SFF-8654'、'●互配关系: SLIMSAS PLUG'",
+          "location": {"page": null, "section": "封面 + 1 基本信息", "table": "封面信息栏 / 基本信息条目"}
+        },
+        {
+          "claim": "手册未提供 VOH 参数、对应测试条件或主动产生逻辑高电平的功能",
+          "verdict": "confirmed",
+          "doc_evidence": "全文检索 'VOH/高电平/输出电平/逻辑电平/电平/driver' 零命中；'4. 电气性能'表内容为：信号类型 差分/Differential、传输速率 24G、阻抗 85±10% Ohm、Skew 3ps Max、插入损耗 -0.5dB@10GHz / -1dB@15GHz、回波损耗 -15dB@10GHz、串扰 -40dB@15GHz、额定电流 0.5A/PIN、额定电压 30VDC、耐电压 300VAC、接触电阻 80mΩ; △20mΩ、绝缘电阻 1000MΩ、热插拔 不涉及、温升 30℃ max",
+          "location": {"page": null, "section": "2 技术参数 - 4 电气性能", "table": "电气性能表（条目/说明/举例/指标参数）"}
+        },
+        {
+          "claim": "不能作为逻辑高电平驱动源",
+          "verdict": "confirmed",
+          "doc_evidence": "电气性能表与结构/机械章节只给出差分信号传输类参数（阻抗、插损、回损、串扰）与被动可靠性参数，文档未定义任何有源逻辑输出或驱动电路",
+          "location": {"page": null, "section": "2 技术参数 - 4 电气性能；3.1 连接器结构规格要求", "table": "电气性能表"}
+        }
+      ],
+      "quotes_authentic": "true",
+      "issues": [
+        "claimed_quotes 为空，答案未附任何原文引用（无引用可核）；其否定性论断已由全文检索 + 电气性能表逐项核实。"
+      ]
+    },
+    {
+      "file": "595b4b70886fbec422dcb20dede7b03d2ce8ac714ab20c34ab72218a9842858c/Spec2026070800217.docx",
+      "brand_name": "FOXCONN",
+      "brand_style": "LDL2383-24E37-9H",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {
+          "claim": "FIT LDL2383-24E37-9H 为 SLIM-SAS X4 直式高速 IO 连接器",
+          "verdict": "confirmed",
+          "doc_evidence": "文档标题'04215高速IO连接器供方规格书'；'物料代码：042111900205'、'0421119A0205'；'物料名称：SLIM-SAS X4直式连接器'；'物料品牌：FIT'；'规格型号：LDL2383-24E37-9H'；'供方名称：裕栢海外有限公司'；'●互配关系: QSFP PLUG'、'●适用标准:SFF-8654'",
+          "location": {"page": null, "section": "封面 + 1 基本信息", "table": "封面信息栏 / 基本信息条目"}
+        },
+        {
+          "claim": "为无源互连器件",
+          "verdict": "confirmed",
+          "doc_evidence": "手册全部电气参数均为无源互连参数（额定电流、工作电压、接触电阻、绝缘电阻、耐压、信号瞬断、电容、感抗、特性阻抗、串扰、插损、回损、EMC 屏蔽、温升），无任何有源/输出类参数；'无源互连器件'为对手册内容的合理归类，手册未使用该词",
+          "location": {"page": null, "section": "2 技术参数 - 2.4 电气性能", "table": "电气性能表"}
+        },
+        {
+          "claim": "手册电气性能为工作电压、接触电阻、绝缘电阻、耐压和传输特性等，无 VOH 参数",
+          "verdict": "confirmed",
+          "doc_evidence": "'工作电压/Working voltage 30VDC'、'接触电阻 30mΩ; △20mΩ'、'绝缘电阻 1,000MΩ min'、'耐压 300VAC (1 minutes)'、传输特性：特性阻抗 85±10%、串扰 ≤5% max of signal swing、插损 -3dB max @12.5GHz、回损 -10dB min @12.5GHz；全文无 VOH/高电平/电平/输出 等字样",
+          "location": {"page": null, "section": "2 技术参数 - 2.4 电气性能", "table": "电气性能表"}
+        },
+        {
+          "claim": "该器件不能主动产生确定的逻辑高电平",
+          "verdict": "confirmed",
+          "doc_evidence": "同上，电气/机械/环境章节均为被动互连与可靠性参数，手册未定义信号输出或驱动功能",
+          "location": {"page": null, "section": "2 技术参数 - 2.4 电气性能", "table": "电气性能表"}
+        }
+      ],
+      "quotes_authentic": "true",
+      "issues": [
+        "claimed_quotes 为空，答案未附原文引用（无引用可核）；论断已由全文检索与电气性能表核实。",
+        "数据集元数据 brand_name 标为 'FOXCONN'，但手册品牌栏写的是 'FIT'、供方名称为 '裕栢海外有限公司'，全文未出现 FOXCONN 字样；答案正文使用 'FIT' 与手册一致，元数据品牌名属手册外信息（不构成答案错误）。"
+      ]
+    },
+    {
+      "file": "db14f04f370a4738febfdc05291e6494b73258aa630fa08efcf1137ccc38c680/Spec2026070100249.docx",
+      "brand_name": "STWXE",
+      "brand_style": "HBH2-38AT-1-UHR",
+      "answer_verdict": "partially_correct",
+      "based_on_document": true,
+      "claims": [
+        {
+          "claim": "该器件为高速 IO 连接器/插座，规格型号 Slim SAS VT 4X REC，品牌 STWXE",
+          "verdict": "confirmed",
+          "doc_evidence": "文档标题'04215高速IO连接器供方规格书'；'物料代码：042111900205'；'物料名称：HBH2-38AT-1-UHR'；'物料品牌：STWXE'；'规格型号：Slim SAS VT 4X REC'；'供方名称：深台帏翔电子有限公司'；正文含'插座针形/PIN type of socket'、'插座定位柱长度/Post length of socket'、'●互配关系: Slimline 4x Cable'",
+          "location": {"page": null, "section": "封面 + 1 基本信息；3.1 连接器结构尺寸", "table": "封面信息栏 / 基本信息条目"}
+        },
+        {
+          "claim": "手册物料名称为 HHB2-38AT-1-UHR",
+          "verdict": "incorrect",
+          "doc_evidence": "手册封面：'物料名称：  HBH2-38AT-1-UHR'；基本信息：'●物料名称：HBH2-38AT-1-UHR'。原文 XML 中两处分别为连续文本 'HBH2-38AT-1-UHR' 与跨文本节点的 'HBH2-' + '38AT-1-UHR'；全文检索 'HHB2' 命中 0 次",
+          "location": {"page": null, "section": "封面信息栏 + 1 基本信息（物料名称字段）", "table": "无（字段文本）"}
+        },
+        {
+          "claim": "手册未提供 VOH 参数，未定义主动逻辑电平输出功能，不能作为逻辑高电平驱动源",
+          "verdict": "confirmed",
+          "doc_evidence": "全文检索 'VOH/高电平/输出电平/逻辑电平/电平/驱动/driver' 零命中；'2.4 电气性能'表为：额定电流 0.5A、工作电压 30VDC、接触电阻（LLCR: 20 mohms Max for sensor pin）、绝缘电阻 1,000MΩ min、耐压 300VAC、信号瞬断、电容、感抗、特性阻抗 85+/-10Ω、串扰、插损 -3dB max@12.5GHz、回损 -10dB min@12.5GHz、差分偏移、模式转换、EMC 屏蔽、温升",
+          "location": {"page": null, "section": "2 技术参数 - 2.4 电气性能", "table": "电气性能表"}
+        }
+      ],
+      "quotes_authentic": "true",
+      "issues": [
+        "物料名称抄写错误：手册为 'HBH2-38AT-1-UHR'，答案写作 'HHB2-38AT-1-UHR'（字符顺序颠倒），其余论断均与手册一致。"
+      ]
+    }
+  ],
+  "conciseness_review": {
+    "document_answers": [
+      {
+        "file": "a7e820eb869c2c0cee7c4eb8f39a614668c19365e69614dd35e46a24ea853b47/Spec2021122500007.docx",
+        "assessment": "concise",
+        "suggestion": "答案一句话已覆盖器件类型与 VOH 结论，无需精简；仅建议清理 claimed_quotes 中的 ** / <u> 排版标记，使其可直接与手册原文比对。"
+      },
+      {
+        "file": "0d06e67c58fbe848f9fa738c920d27cbcbc188cbf81592f57a1eaa60c512bde9/Spec2025101000101.docx",
+        "assessment": "concise",
+        "suggestion": "已是四家中最短的答案，未冗余；但完全无原文引用，可补 1 行电气性能表条目（如'额定电压 30VDC、耐电压 300VAC'）以支撑'无 VOH'，属增强而非精简。"
+      },
+      {
+        "file": "595b4b70886fbec422dcb20dede7b03d2ce8ac714ab20c34ab72218a9842858c/Spec2026070800217.docx",
+        "assessment": "concise",
+        "suggestion": "两句结构紧凑，保留'工作电压/接触电阻/绝缘电阻/耐压/传输特性'的列举有助于证明'无 VOH'，不必精简。"
+      },
+      {
+        "file": "db14f04f370a4738febfdc05291e6494b73258aa630fa08efcf1137ccc38c680/Spec2026070100249.docx",
+        "assessment": "concise",
+        "suggestion": "长度合适；仅需更正物料名称拼写（HBH2-38AT-1-UHR），无需删减内容。"
+      }
+    ],
+    "merged_answer": {
+      "assessment": "slightly_verbose",
+      "suggestion": "同一信息重复三次：首段'不能单独作为信号源产生确定的逻辑高电平'、四个厂商条目各自重复的'不能作为逻辑高电平驱动源/不能主动产生确定的逻辑高电平'、末段'各手册均未提供输出高电平电压 VOH'。可删除条目中的重复短语（每条只保留器件名 + 类型 + 关键电气参数 + 无 VOH），并在末段统一给出一句总结；保留'工作电压和耐压是连接器额定参数，不是 VOH'这一澄清句（对提问有直接价值）。另需把 HHB2-38AT-1-UHR 改为 HBH2-38AT-1-UHR，并把首段概括表述改为'均为 SlimSAS X4 类连接器（各家原名见下）'以免与 LOTES/STWXE 原文名称不符。"
+    }
+  }
+}

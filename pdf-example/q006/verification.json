@@ -1,0 +1,70 @@
+{
+  "question_id": "q006",
+  "question": "器件代码为003030200180，请判断器件XDPE152C4D的pin14, pin15, pin48管脚类型和引脚名称。请仔细查找器件手册中的引脚封装图和引脚功能描述表的对应关系，确定物理封装pin14、pin15、pin48分别对应哪个信号引脚名称，并判断这些引脚类型。分类及判断标准：\na.OC（Open-Collector）/OD（Open-Drain）类型的输出管脚；\nb.会拉低信号的输入管脚；\nc.不会拉低的输入管脚；\nd.三极管的输入管脚；\ne.其他输入管脚；\nf.其他输出管脚。",
+  "verified_at": "2026-11-16",
+  "merged_answer_check": {
+    "verdict": "correct",
+    "summary": "合并答案与唯一厂商答案完全一致，且与手册一致：pin14=SCL（I/O，Open Drain），pin15=MP_SMBALERT#（O，Open Drain/CMOS），pin48=VD12（S，Internal Supply）。三个引脚的信号名、I/O 类型、Type 列、功能描述均在 Table 3（第 9、12 页）逐字核实，Figure 2 封装顶视图（第 6 页）中 pin48/VD12 位于左上角、SDA/SCL/MP_SMBALERT# 依次为底边 13/14/15 脚，对应关系正确。题目分类判断合理：SCL 输出功能为 a 类；MP_SMBALERT# 开漏模式 a 类、CMOS 模式 f 类（第 54 页 8.16 节明确该类多功能脚可配置为 open-drain 或 CMOS push-pull）；VD12 为电源脚，a~f 分类不适用。",
+    "errors": [],
+    "conflict_handling": "not_applicable（单文档）"
+  },
+  "document_checks": [
+    {
+      "file": "264144be672025deddd3f4ca0c408e1c8388b50e9c7d97ca6e44d418a007cd95/NewItemSSCM202112022961782.pdf",
+      "brand_name": "INFINEON",
+      "brand_style": "XDPE152C4D-0000",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {
+          "claim": "pin14 = SCL，类型 I/O，Open Drain，SMBus/I²C 双向串行时钟；输出功能属 a 类（OD），同时具有输入功能",
+          "verdict": "confirmed",
+          "doc_evidence": "Table 3 行：| 14 | SCL | I/O | Open Drain | SMBus/I2C bi-directional serial clock interface. |",
+          "location": {"page": 9, "section": "4 Pin definitions and functions", "table": "Table 3 Pin definitions and functions"}
+        },
+        {
+          "claim": "pin15 = MP_SMBALERT#，类型 O，Open Drain/CMOS，多功能可配置输出；开漏模式为 a 类、CMOS 模式为 f 类，未指定配置时不能唯一归类",
+          "verdict": "confirmed",
+          "doc_evidence": "Table 3 行：| 15 | MP_SMBALERT# | O | Open Drain/ CMOS | Multipurpose pin configurable as SMBALERT# signal for a PMBus device, Low-power Mode (LPM#) enable, BVREN, or GPIO. |；另第 54 页 8.16 节：\"The pins configurable as VALRT#, VRDY, VCLKEN, SMBALERT#, and SALERT# can be configured either as open-drain outputs or as CMOS push-pull outputs.\"",
+          "location": {"page": 9, "section": "4 Pin definitions and functions / 8.16 SVID Alert and SMBus channels multiplexing", "table": "Table 3 Pin definitions and functions"}
+        },
+        {
+          "claim": "pin48 = VD12，类型 S，Internal Supply，内部生成的 1.2 V 电源/参考；电源引脚，题目 a~f 分类未覆盖",
+          "verdict": "confirmed",
+          "doc_evidence": "Table 3 行：| 48 | VD12 | S | Internal Supply | Internally generated 1.2 V voltage reference used to power digital core logic and to provide a reference voltage for external Power Stages. ... Do not apply voltage to or ground this pin. |；图例 Key: I = Input / O = Output / S = Supply",
+          "location": {"page": 12, "section": "4 Pin definitions and functions", "table": "Table 3 Pin definitions and functions"}
+        },
+        {
+          "claim": "pin48 用于连接外部去耦电容，应接 1.0 μF 与 0.1 μF 陶瓷电容，不得外加电压或接地",
+          "verdict": "confirmed",
+          "doc_evidence": "The pin is provided for attaching external decoupling capacitors. Decouple using high quality 1.0 μF + 0.1 μF ceramic capacitors. Do not apply voltage to or ground this pin.",
+          "location": {"page": 12, "section": "4 Pin definitions and functions", "table": "Table 3 Pin definitions and functions"}
+        },
+        {
+          "claim": "封装为 48 引脚 QFN（PG-VQFN-48），封装图与引脚表 pin 编号一一对应，无其他封装变体",
+          "verdict": "confirmed",
+          "doc_evidence": "Table 1：XDPE152C4D | 48-lead 6 mm x 6 mm QFN / PG-VQFN-48；Figure 2 Package top view 中底边左起 13 SDA、14 SCL、15 MP_SMBALERT#，顶边左上角 48 VD12、47 VDD；第 73-74 页 Figure 34/Table 32 为 PG-VQFN-48-900，48 焊盘每边 12 个，手册仅此一种封装。",
+          "location": {"page": 2, "section": "Table 1 Part number and package summary / Figure 2 Package top view (p.6) / Section 9 Package outlines (p.73-74)", "table": "Table 1、Figure 2、Figure 34"}
+        }
+      ],
+      "quotes_authentic": "true",
+      "issues": [
+        "微瑕（不影响结论）：claimed_quotes 第 4 条将 Table 1 中两行单元格 \"48-lead 6 mm x 6 mm QFN\" 与 \"PG-VQFN-48\" 直接拼接为 \"QFNPG-VQFN-48\"，系换行拼接痕迹，内容本身真实；第 3 条 \"Key: I = Input / O = Output / S = Supply\" 为 Table 3 图例原文，真实。",
+        "表述说明：答案对 pin14 只给出\"输出属 a 类且具有输入功能\"，未对其输入侧进一步归入 b/c/e；SCL 为开漏 I/O，此处理方式可接受，非与手册矛盾。"
+      ]
+    }
+  ],
+  "conciseness_review": {
+    "document_answers": [
+      {
+        "file": "264144be672025deddd3f4ca0c408e1c8388b50e9c7d97ca6e44d418a007cd95/NewItemSSCM202112022961782.pdf",
+        "assessment": "concise",
+        "suggestion": "表格 + 两条补充说明的结构已足够精炼。可选精简：末句 pin48 去耦电容值（1.0 μF + 0.1 μF）超出题目所问，可删去或压缩为\"仅接去耦电容，勿外加电压/接地\"，可省约 30 字而不丢关键信息。"
+      }
+    ],
+    "merged_answer": {
+      "assessment": "concise",
+      "suggestion": "与单文档答案完全一致，同样可精简 pin48 的去耦电容细节；其余保持现状。"
+    }
+  }
+}

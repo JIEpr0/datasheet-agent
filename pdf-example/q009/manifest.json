@@ -1,0 +1,39 @@
+{
+  "question_id": "q009",
+  "question": "器件代码为042111900205，该器件是什么类型的元器件？如果是连接器或其他类型的器件，它是否具有输出高电平电压参数 VOH？该器件能否作为信号输出器件提供确定的逻辑高电平？\n",
+  "material_code": 42111900205,
+  "documents": [
+    {
+      "file": "a7e820eb869c2c0cee7c4eb8f39a614668c19365e69614dd35e46a24ea853b47/Spec2021122500007.docx",
+      "attachment_path": "answer_artifacts/documents/a7e820eb869c2c0cee7c4eb8f39a614668c19365e69614dd35e46a24ea853b47/Spec2021122500007.docx",
+      "brand_name": "LOTES",
+      "brand_style": "ASASS008-P201A",
+      "item_name": "SLIM-SAS X4直式连接器",
+      "item_no": 42111900205
+    },
+    {
+      "file": "0d06e67c58fbe848f9fa738c920d27cbcbc188cbf81592f57a1eaa60c512bde9/Spec2025101000101.docx",
+      "attachment_path": "answer_artifacts/documents/0d06e67c58fbe848f9fa738c920d27cbcbc188cbf81592f57a1eaa60c512bde9/Spec2025101000101.docx",
+      "brand_name": "AMPHENOL",
+      "brand_style": "U10DH3825002T",
+      "item_name": "SLIM-SAS X4直式连接器",
+      "item_no": 42111900205
+    },
+    {
+      "file": "595b4b70886fbec422dcb20dede7b03d2ce8ac714ab20c34ab72218a9842858c/Spec2026070800217.docx",
+      "attachment_path": "answer_artifacts/documents/595b4b70886fbec422dcb20dede7b03d2ce8ac714ab20c34ab72218a9842858c/Spec2026070800217.docx",
+      "brand_name": "FOXCONN",
+      "brand_style": "LDL2383-24E37-9H",
+      "item_name": "SLIM-SAS X4直式连接器",
+      "item_no": 42111900205
+    },
+    {
+      "file": "db14f04f370a4738febfdc05291e6494b73258aa630fa08efcf1137ccc38c680/Spec2026070100249.docx",
+      "attachment_path": "answer_artifacts/documents/db14f04f370a4738febfdc05291e6494b73258aa630fa08efcf1137ccc38c680/Spec2026070100249.docx",
+      "brand_name": "STWXE",
+      "brand_style": "HBH2-38AT-1-UHR",
+      "item_name": "SLIM-SAS X4直式连接器",
+      "item_no": 42111900205
+    }
+  ]
+}

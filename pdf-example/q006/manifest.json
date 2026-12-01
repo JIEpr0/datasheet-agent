@@ -1,0 +1,15 @@
+{
+  "question_id": "q006",
+  "question": "器件代码为003030200180，请判断器件XDPE152C4D的pin14, pin15, pin48管脚类型和引脚名称。请仔细查找器件手册中的引脚封装图和引脚功能描述表的对应关系，确定物理封装pin14、pin15、pin48分别对应哪个信号引脚名称，并判断这些引脚类型。分类及判断标准：\na.OC（Open-Collector）/OD（Open-Drain）类型的输出管脚；\nb.会拉低信号的输入管脚；\nc.不会拉低的输入管脚；\nd.三极管的输入管脚；\ne.其他输入管脚；\nf.其他输出管脚。\n",
+  "material_code": 3030200180,
+  "documents": [
+    {
+      "file": "264144be672025deddd3f4ca0c408e1c8388b50e9c7d97ca6e44d418a007cd95/NewItemSSCM202112022961782.pdf",
+      "attachment_path": "answer_artifacts/documents/264144be672025deddd3f4ca0c408e1c8388b50e9c7d97ca6e44d418a007cd95/NewItemSSCM202112022961782.pdf",
+      "brand_name": "INFINEON",
+      "brand_style": "XDPE152C4D-0000",
+      "item_name": "12 Phase 控制器",
+      "item_no": 3030200180
+    }
+  ]
+}

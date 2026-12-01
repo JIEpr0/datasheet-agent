@@ -1,0 +1,4158 @@
+{
+  "metadata": {
+    "file_suffix": "pdf",
+    "producer": {
+      "name": "mineru",
+      "version": "4.0.2"
+    },
+    "document": {
+      "created_at": "2024-01-16T09:20:42+08:00",
+      "modified_at": "2024-01-16T09:21:42+08:00",
+      "creator_application": "Acrobat PDFMaker 20 Word 版",
+      "producer_application": "Adobe PDF Library 20.5.75",
+      "page_count": 11,
+      "page_count_kind": "physical"
+    }
+  },
+  "extensions": {
+    "mineru": {
+      "tier": "advanced",
+      "parse_mode": "txt"
+    },
+    "docvortex_layout": {
+      "version": 1,
+      "pages": [
+        {
+          "page_idx": 0,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562
+        },
+        {
+          "page_idx": 1,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562
+        },
+        {
+          "page_idx": 2,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562
+        },
+        {
+          "page_idx": 3,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562
+        },
+        {
+          "page_idx": 4,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562
+        },
+        {
+          "page_idx": 5,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562
+        },
+        {
+          "page_idx": 6,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562
+        },
+        {
+          "page_idx": 7,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562
+        },
+        {
+          "page_idx": 8,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562
+        },
+        {
+          "page_idx": 9,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562
+        },
+        {
+          "page_idx": 10,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562
+        }
+      ]
+    }
+  },
+  "pages": [
+    {
+      "page_idx": 0,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.068,
+            0.079,
+            0.238,
+            0.121
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "O"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "index": 1,
+          "bbox": [
+            0.068,
+            0.127,
+            0.236,
+            0.147
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SGMICRO"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "index": 2,
+          "bbox": [
+            0.76,
+            0.101,
+            0.929,
+            0.121
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "74LVC1G08"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "index": 3,
+          "bbox": [
+            0.453,
+            0.125,
+            0.93,
+            0.15
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Single 2-Input Positive AND Gate"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 4,
+          "bbox": [
+            0.068,
+            0.165,
+            0.375,
+            0.184
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "GENERAL DESCRIPTION"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 5,
+          "bbox": [
+            0.066,
+            0.199,
+            0.484,
+            0.271
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The 74LVC1G08 provides a single 2-input positive AND gate that is designed for 1.65V to 5.5V "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\nabla _ { \\mathrm { C C } }"
+            },
+            {
+              "type": "text",
+              "content": " operation. The d"
+            },
+            {
+              "type": "text",
+              "content": "evice",
+              "styles": [
+                "underline"
+              ]
+            },
+            {
+              "type": "text",
+              "content": " features the Boolean function "
+            },
+            {
+              "type": "equation_inline",
+              "content": "Y = A \\cdot B"
+            },
+            {
+              "type": "text",
+              "content": " or "
+            },
+            {
+              "type": "equation_inline",
+              "content": "Y = \\overline{A} + \\overline{B}"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.066,
+            0.282,
+            0.484,
+            0.336
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The 74LVC1G08 is capable of holding high output drive while low static power dissipation can be maintained over supply voltage operating range."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 7,
+          "bbox": [
+            0.066,
+            0.346,
+            0.484,
+            0.4
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The 74LVC1G08 is available in Green SC70-5 and SOT-23-5 packages and supports "
+            },
+            {
+              "type": "equation_inline",
+              "content": "- 4 0 ^ { \\circ } \\mathbf { C }"
+            },
+            {
+              "type": "text",
+              "content": " to "
+            },
+            {
+              "type": "equation_inline",
+              "content": "+ 1 2 5 ^ { \\circ } C"
+            },
+            {
+              "type": "text",
+              "content": " temperature range."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 8,
+          "bbox": [
+            0.067,
+            0.423,
+            0.262,
+            0.442
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "APPLICATIONS"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 9,
+          "bbox": [
+            0.067,
+            0.457,
+            0.354,
+            0.472
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Computing: Server, PC and Notebook"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 10,
+          "bbox": [
+            0.069,
+            0.476,
+            0.216,
+            0.491
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Medical Equipment"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 11,
+          "bbox": [
+            0.069,
+            0.495,
+            0.227,
+            0.51
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Industrial Equipment"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 12,
+          "bbox": [
+            0.069,
+            0.515,
+            0.221,
+            0.529
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Telecom Equipment"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 13,
+          "bbox": [
+            0.069,
+            0.533,
+            0.223,
+            0.548
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Wireless Equipment"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 14,
+          "bbox": [
+            0.069,
+            0.552,
+            0.282,
+            0.567
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Battery Powered Equipment"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "index": 16,
+          "bbox": [
+            0.074,
+            0.612,
+            0.477,
+            0.72
+          ],
+          "content": [
+            {
+              "type": "table_caption",
+              "index": 15,
+              "bbox": [
+                0.068,
+                0.583,
+                0.294,
+                0.601
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "FUNCTION TABLE"
+                }
+              ]
+            },
+            {
+              "type": "table_body",
+              "index": 16,
+              "bbox": [
+                0.074,
+                0.612,
+                0.477,
+                0.72
+              ],
+              "image_path": "images/page_0_table_body_16.jpg",
+              "content": "<table><tr><td colspan=\"2\">INPUTS</td><td>OUTPUT</td></tr><tr><td>A</td><td>B</td><td>Y</td></tr><tr><td>H</td><td>H</td><td>H</td></tr><tr><td>L</td><td>X</td><td>L</td></tr><tr><td>X</td><td>L</td><td>L</td></tr></table>"
+            }
+          ]
+        },
+        {
+          "type": "equation",
+          "index": 17,
+          "bbox": [
+            0.068,
+            0.726,
+            0.235,
+            0.74
+          ],
+          "image_path": "images/page_0_equation_17.jpg",
+          "content": "\\mathrm{Y} = \\mathrm{A} \\cdot \\mathrm{B} \\text {or} \\mathrm{Y} = \\overline {{\\overline {{\\mathrm{A}}} + \\overline {{\\mathrm{B}}}}}"
+        },
+        {
+          "type": "text",
+          "index": 18,
+          "bbox": [
+            0.069,
+            0.745,
+            0.227,
+            0.759
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "H = High Voltage Level"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 19,
+          "bbox": [
+            0.07,
+            0.762,
+            0.221,
+            0.775
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "L = Low Voltage Level"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 20,
+          "bbox": [
+            0.069,
+            0.778,
+            0.172,
+            0.79
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "X = Don’t Care"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 21,
+          "bbox": [
+            0.514,
+            0.165,
+            0.655,
+            0.184
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "FEATURES"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "list",
+          "index": 22,
+          "bbox": [
+            0.514,
+            0.199,
+            0.926,
+            0.386
+          ],
+          "content": [
+            {
+              "type": "text",
+              "index": 23,
+              "bbox": [
+                0.514,
+                0.199,
+                0.876,
+                0.215
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "● "
+                },
+                {
+                  "type": "text",
+                  "content": "Wide Supply Voltage Range: 1.65V to 5.5V",
+                  "styles": [
+                    "bold"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "index": 24,
+              "bbox": [
+                0.515,
+                0.218,
+                0.81,
+                0.234
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "● "
+                },
+                {
+                  "type": "text",
+                  "content": "Inputs Accept Voltages up to 5.5V",
+                  "styles": [
+                    "bold"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "index": 25,
+              "bbox": [
+                0.515,
+                0.237,
+                0.88,
+                0.252
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "● +24mA/-24mA Output Current at "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "\\mathrm{V_{cc}} = 3.0\\mathrm{V}"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "index": 26,
+              "bbox": [
+                0.515,
+                0.256,
+                0.86,
+                0.272
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "● "
+                },
+                {
+                  "type": "text",
+                  "content": "Low Quiescent Current: ICC = 2μA (MAX)",
+                  "styles": [
+                    "bold"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "index": 27,
+              "bbox": [
+                0.515,
+                0.275,
+                0.893,
+                0.291
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "● Propagation Delay: 4.0ns (TYP) at "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "\\mathrm { V _ { \\mathrm { C C } } } = 3 . 3 \\mathrm { V }"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "index": 28,
+              "bbox": [
+                0.515,
+                0.294,
+                0.801,
+                0.31
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "● Support Down Translation to "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "v _ { c c }"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "index": 29,
+              "bbox": [
+                0.515,
+                0.313,
+                0.858,
+                0.346
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "● "
+                },
+                {
+                  "type": "text",
+                  "content": "Support Partial-Power-Down Mode, Live Insertion and Back-Drive Protection",
+                  "styles": [
+                    "bold"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "index": 30,
+              "bbox": [
+                0.514,
+                0.351,
+                0.906,
+                0.367
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "● "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "- 4 0 ^ { \\circ } C"
+                },
+                {
+                  "type": "text",
+                  "content": " "
+                },
+                {
+                  "type": "text",
+                  "content": "to",
+                  "styles": [
+                    "bold"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": " "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "+ 1 2 5 ^ { \\circ } C"
+                },
+                {
+                  "type": "text",
+                  "content": " "
+                },
+                {
+                  "type": "text",
+                  "content": "Operating Temperature Range",
+                  "styles": [
+                    "bold"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "index": 31,
+              "bbox": [
+                0.515,
+                0.37,
+                0.925,
+                0.386
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "● "
+                },
+                {
+                  "type": "text",
+                  "content": "Available in Green SC70-5 and SOT-23-5 Packages",
+                  "styles": [
+                    "bold"
+                  ]
+                }
+              ]
+            }
+          ],
+          "sub_type": "text"
+        },
+        {
+          "type": "image",
+          "index": 33,
+          "bbox": [
+            0.596,
+            0.462,
+            0.847,
+            0.548
+          ],
+          "content": [
+            {
+              "type": "image_caption",
+              "index": 32,
+              "bbox": [
+                0.514,
+                0.417,
+                0.714,
+                0.435
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "LOGIC SYMBOL"
+                }
+              ]
+            },
+            {
+              "type": "image_body",
+              "index": 33,
+              "bbox": [
+                0.596,
+                0.462,
+                0.847,
+                0.548
+              ],
+              "image_path": "images/page_0_image_body_33.jpg",
+              "content": "1 A\n2 B Y 4"
+            }
+          ],
+          "sub_type": "text_image"
+        },
+        {
+          "type": "image",
+          "index": 35,
+          "bbox": [
+            0.553,
+            0.623,
+            0.89,
+            0.707
+          ],
+          "content": [
+            {
+              "type": "image_caption",
+              "index": 34,
+              "bbox": [
+                0.514,
+                0.579,
+                0.726,
+                0.597
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "LOGIC DIAGRAM"
+                }
+              ]
+            },
+            {
+              "type": "image_body",
+              "index": 35,
+              "bbox": [
+                0.553,
+                0.623,
+                0.89,
+                0.707
+              ],
+              "image_path": "images/page_0_image_body_35.jpg",
+              "content": "```mermaid\ngraph LR\n  A[\"A\"] --> C[\"Central Loop\"]\n  B[\"B\"] --> C\n  C --> D[\"Output Y\"]\n```"
+            }
+          ],
+          "sub_type": "flowchart"
+        },
+        {
+          "type": "footer",
+          "index": 36,
+          "bbox": [
+            0.068,
+            0.921,
+            0.136,
+            0.948
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SGMICRO"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 37,
+          "bbox": [
+            0.137,
+            0.924,
+            0.256,
+            0.946
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SG Micro Corp www.sg-micro.com"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 38,
+          "bbox": [
+            0.78,
+            0.924,
+            0.928,
+            0.935
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "JANUARY 2024 – REV. A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 1,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.069,
+            0.071,
+            0.212,
+            0.089
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "74LVC1G08"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "index": 1,
+          "bbox": [
+            0.531,
+            0.071,
+            0.93,
+            0.092
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Single 2-Input Positive AND Gate"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "index": 3,
+          "bbox": [
+            0.069,
+            0.137,
+            0.931,
+            0.233
+          ],
+          "content": [
+            {
+              "type": "table_caption",
+              "index": 2,
+              "bbox": [
+                0.068,
+                0.108,
+                0.527,
+                0.127
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "PACKAGE/ORDERING INFORMATION"
+                }
+              ]
+            },
+            {
+              "type": "table_body",
+              "index": 3,
+              "bbox": [
+                0.069,
+                0.137,
+                0.931,
+                0.233
+              ],
+              "image_path": "images/page_1_table_body_3.jpg",
+              "content": "<table><tr><td>MODEL</td><td>PACKAGE DESCRIPTION</td><td>SPECIFIED TEMPERATURE RANGE</td><td>ORDERING NUMBER</td><td>PACKAGE MARKING</td><td>PACKING OPTION</td></tr><tr><td rowspan=\"2\">74LVC1G08</td><td>SC70-5</td><td>-40°C to +125°C</td><td>74LVC1G08XC5G/TR</td><td>07JXX</td><td>Tape and Reel, 3000</td></tr><tr><td>SOT-23-5</td><td>-40°C to +125°C</td><td>74LVC1G08XN5G/TR</td><td>07IXX</td><td>Tape and Reel, 3000</td></tr></table>"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 4,
+          "bbox": [
+            0.068,
+            0.247,
+            0.317,
+            0.262
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "MARKING INFORMATION"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 5,
+          "bbox": [
+            0.068,
+            0.266,
+            0.236,
+            0.279
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "NOTE: XX = Date Code."
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 6,
+          "bbox": [
+            0.08,
+            0.281,
+            0.3,
+            0.337
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 6,
+              "bbox": [
+                0.08,
+                0.281,
+                0.3,
+                0.337
+              ],
+              "image_path": "images/page_1_image_body_6.jpg",
+              "content": "YYY X X\nDate Code - Week\nDate Code - Year\nSerial Number"
+            }
+          ],
+          "sub_type": "text_image"
+        },
+        {
+          "type": "text",
+          "index": 7,
+          "bbox": [
+            0.066,
+            0.348,
+            0.932,
+            0.375
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Green (RoHS & HSF): SG Micro Corp defines \"Green\" to mean Pb-Free (RoHS compatible) and free of halogen substances. If you have additional comments or questions, please contact your SGMICRO representative directly."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 8,
+          "bbox": [
+            0.068,
+            0.392,
+            0.404,
+            0.409
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "ABSOLUTE MAXIMUM RATINGS (1)"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 9,
+          "bbox": [
+            0.068,
+            0.412,
+            0.48,
+            0.427
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Supply Voltage, VCC....... .. -0.5V to 6.5V"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 10,
+          "bbox": [
+            0.068,
+            0.427,
+            0.479,
+            0.442
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Input Voltage, "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathsf { V } _ { \\mathsf { I } } ^ { \\mathrm { ~ ( 2 ) ~ } }"
+            },
+            {
+              "type": "text",
+              "content": " . -0.5V to 6.5V"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 11,
+          "bbox": [
+            0.068,
+            0.442,
+            0.216,
+            0.457
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Output Voltage, "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm { V o } ^ { ( 2 ) }"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 12,
+          "bbox": [
+            0.076,
+            0.458,
+            0.479,
+            0.473
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "High-State or Low-State...... -0.5V to MIN(6.5V, V"
+            },
+            {
+              "type": "text",
+              "content": "CC",
+              "styles": [
+                "subscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": " + 0.5V)"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 13,
+          "bbox": [
+            0.076,
+            0.474,
+            0.479,
+            0.488
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "High-Impedance or Power-Off Mode .............. -0.5V to 6.5V"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 14,
+          "bbox": [
+            0.068,
+            0.489,
+            0.479,
+            0.503
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Junction Temperature (3) ..+150℃"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 15,
+          "bbox": [
+            0.068,
+            0.505,
+            0.479,
+            0.519
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Storage Temperature Range ....................... -65℃ to +150℃"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 16,
+          "bbox": [
+            0.068,
+            0.52,
+            0.478,
+            0.535
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Lead Temperature (Soldering, 10s)... ........................+260℃"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 17,
+          "bbox": [
+            0.068,
+            0.536,
+            0.197,
+            0.55
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "ESD Susceptibility"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 18,
+          "bbox": [
+            0.068,
+            0.551,
+            0.479,
+            0.565
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "HBM... ..6000V"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 19,
+          "bbox": [
+            0.068,
+            0.567,
+            0.479,
+            0.581
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "CDM .. ..1000V"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 20,
+          "bbox": [
+            0.068,
+            0.596,
+            0.482,
+            0.611
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "RECOMMENDED OPERATING CONDITIONS"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 21,
+          "bbox": [
+            0.068,
+            0.614,
+            0.48,
+            0.628
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Supply Voltage, V"
+            },
+            {
+              "type": "text",
+              "content": "CC",
+              "styles": [
+                "subscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "........ ....1.65V to 5.5V"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 22,
+          "bbox": [
+            0.068,
+            0.629,
+            0.479,
+            0.644
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Input Voltage, VI..... ...0V to 5.5V"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 23,
+          "bbox": [
+            0.068,
+            0.645,
+            0.479,
+            0.659
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Output Voltage, VO...... .. 0V to V"
+            },
+            {
+              "type": "text",
+              "content": "CC",
+              "styles": [
+                "subscript"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 24,
+          "bbox": [
+            0.068,
+            0.66,
+            0.479,
+            0.675
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Operating Temperature Range .................... -40℃ to +125℃"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 25,
+          "bbox": [
+            0.514,
+            0.394,
+            0.755,
+            0.409
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "OVERSTRESS CAUTION"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "list",
+          "index": 29,
+          "bbox": [
+            0.513,
+            0.412,
+            0.931,
+            0.61
+          ],
+          "content": [
+            {
+              "type": "text",
+              "index": 26,
+              "bbox": [
+                0.513,
+                0.412,
+                0.93,
+                0.502
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "1. Stresses beyond those listed in Absolute Maximum Ratings may cause permanent damage to the device. Exposureto absolute maximum rating conditions for extended periods may affect reliability. Functional operation of the device at any conditions beyond those indicated in the Recommended Operating Conditions section is not implied."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "index": 27,
+              "bbox": [
+                0.513,
+                0.511,
+                0.931,
+                0.541
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "2. The input and output voltage ratings may be exceeded if the input and output clamp current ratings are observed."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "index": 28,
+              "bbox": [
+                0.513,
+                0.549,
+                0.93,
+                0.61
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "3. The performance capability of a high-performance integrated circuit in conjunction with its thermal environment can create junction temperatures which are detrimental to reliability."
+                }
+              ]
+            }
+          ],
+          "sub_type": "text"
+        },
+        {
+          "type": "paragraph_title",
+          "index": 30,
+          "bbox": [
+            0.514,
+            0.625,
+            0.787,
+            0.64
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "ESD SENSITIVITY CAUTION"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 31,
+          "bbox": [
+            0.512,
+            0.642,
+            0.931,
+            0.771
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "This integrated circuit can be damaged if ESD protections are not considered carefully. SGMICRO recommends that all integrated circuits be handled with appropriate precautions. Failure to observe proper handling and installation procedures can cause damage. ESD damage can range from subtle performance degradation to complete device failure. Precision integrated circuits may be more susceptible to damage because even small parametric changes could cause the device not to meet the published specifications."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 32,
+          "bbox": [
+            0.514,
+            0.785,
+            0.645,
+            0.8
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "DISCLAIMER"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 33,
+          "bbox": [
+            0.513,
+            0.804,
+            0.93,
+            0.834
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SG Micro Corp reserves the right to make any change in circuit design, or specifications without prior notice."
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 34,
+          "bbox": [
+            0.068,
+            0.921,
+            0.136,
+            0.948
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SGMICRO"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 35,
+          "bbox": [
+            0.137,
+            0.924,
+            0.256,
+            0.946
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SG Micro Corp www.sg-micro.com"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 36,
+          "bbox": [
+            0.832,
+            0.924,
+            0.928,
+            0.935
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "JANUARY 2024"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 37,
+          "bbox": [
+            0.918,
+            0.941,
+            0.928,
+            0.949
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 2,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.069,
+            0.071,
+            0.212,
+            0.089
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "74LVC1G08"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "index": 1,
+          "bbox": [
+            0.531,
+            0.071,
+            0.93,
+            0.091
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Single 2-Input Positive AND Gate"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 2,
+          "bbox": [
+            0.068,
+            0.108,
+            0.351,
+            0.126
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "PIN CONFIGURATIONS"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "image",
+          "index": 3,
+          "bbox": [
+            0.37,
+            0.141,
+            0.631,
+            0.291
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 3,
+              "bbox": [
+                0.37,
+                0.141,
+                0.631,
+                0.291
+              ],
+              "image_path": "images/page_2_image_body_3.jpg",
+              "content": "(TOP VIEW)\nA 1\nB 2\nGND 3\nSC70-5/SOT-23-5\n5 Vcc\n4 Y"
+            }
+          ],
+          "sub_type": "text_image"
+        },
+        {
+          "type": "paragraph_title",
+          "index": 4,
+          "bbox": [
+            0.068,
+            0.307,
+            0.294,
+            0.325
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "PIN DESCRIPTION"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "table",
+          "index": 5,
+          "bbox": [
+            0.073,
+            0.336,
+            0.719,
+            0.477
+          ],
+          "content": [
+            {
+              "type": "table_body",
+              "index": 5,
+              "bbox": [
+                0.073,
+                0.336,
+                0.719,
+                0.477
+              ],
+              "image_path": "images/page_2_table_body_5.jpg",
+              "content": "<table><tr><td>PIN</td><td>NAME</td><td>FUNCTION</td></tr><tr><td>1, 2</td><td>A, B</td><td>Data Inputs.</td></tr><tr><td>3</td><td>GND</td><td>Ground.</td></tr><tr><td>4</td><td>Y</td><td>Data Output.</td></tr><tr><td>5</td><td><eq>V_{CC}</eq></td><td>Supply Voltage.</td></tr></table>"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 6,
+          "bbox": [
+            0.069,
+            0.921,
+            0.136,
+            0.948
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SGMICRO"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 7,
+          "bbox": [
+            0.138,
+            0.924,
+            0.256,
+            0.945
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SG Micro Corp www.sg-micro.com"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 8,
+          "bbox": [
+            0.833,
+            0.924,
+            0.928,
+            0.935
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "JANUARY 2024"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 9,
+          "bbox": [
+            0.919,
+            0.941,
+            0.928,
+            0.949
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 3,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.069,
+            0.072,
+            0.21,
+            0.089
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "74LVC1G08"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "index": 1,
+          "bbox": [
+            0.532,
+            0.072,
+            0.929,
+            0.091
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Single 2-Input Positive AND Gate"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "index": 4,
+          "bbox": [
+            0.073,
+            0.146,
+            0.933,
+            0.642
+          ],
+          "content": [
+            {
+              "type": "table_caption",
+              "index": 2,
+              "bbox": [
+                0.068,
+                0.109,
+                0.48,
+                0.126
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "ELECTRICAL CHARACTERISTICS"
+                }
+              ]
+            },
+            {
+              "type": "table_caption",
+              "index": 3,
+              "bbox": [
+                0.07,
+                0.131,
+                0.82,
+                0.145
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "(Full = -40℃ to +125℃, all typical values are measured at "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "T _ { \\mathrm { A } } = + 2 5 ^ { \\circ } \\mathrm { C }"
+                },
+                {
+                  "type": "text",
+                  "content": " and "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "V _ { \\mathrm { C C } } = 3 . 3 V ,"
+                },
+                {
+                  "type": "text",
+                  "content": " unless otherwise noted.)"
+                }
+              ]
+            },
+            {
+              "type": "table_body",
+              "index": 4,
+              "bbox": [
+                0.073,
+                0.146,
+                0.933,
+                0.642
+              ],
+              "image_path": "images/page_3_table_body_4.jpg",
+              "content": "<table><tr><td>PARAMETER</td><td>SYMBOL</td><td colspan=\"2\">CONDITIONS</td><td>TEMP</td><td>MIN</td><td>TYP</td><td>MAX</td><td>UNITS</td></tr><tr><td rowspan=\"4\">High-Level Input Voltage</td><td rowspan=\"4\"><eq>V_{IH}</eq></td><td colspan=\"2\"><eq>V_{CC}=1.65V to 1.95V</eq></td><td>Full</td><td>0.67 × <eq>V_{CC}</eq></td><td></td><td></td><td rowspan=\"4\">V</td></tr><tr><td colspan=\"2\"><eq>V_{CC}=2.3V to 2.7V</eq></td><td>Full</td><td>1.7</td><td></td><td></td></tr><tr><td colspan=\"2\"><eq>V_{CC}=2.7V to 3.6V</eq></td><td>Full</td><td>2.0</td><td></td><td></td></tr><tr><td colspan=\"2\"><eq>V_{CC}=4.5V to 5.5V</eq></td><td>Full</td><td>0.7 × <eq>V_{CC}</eq></td><td></td><td></td></tr><tr><td rowspan=\"4\">Low-Level Input Voltage</td><td rowspan=\"4\"><eq>V_{IL}</eq></td><td colspan=\"2\"><eq>V_{CC}=1.65V to 1.95V</eq></td><td>Full</td><td></td><td></td><td>0.35 × <eq>V_{CC}</eq></td><td rowspan=\"4\">V</td></tr><tr><td colspan=\"2\"><eq>V_{CC}=2.3V to 2.7V</eq></td><td>Full</td><td></td><td></td><td>0.7</td></tr><tr><td colspan=\"2\"><eq>V_{CC}=2.7V to 3.6V</eq></td><td>Full</td><td></td><td></td><td>0.8</td></tr><tr><td colspan=\"2\"><eq>V_{CC}=4.5V to 5.5V</eq></td><td>Full</td><td></td><td></td><td>0.3 × <eq>V_{CC}</eq></td></tr><tr><td rowspan=\"7\">High-Level Output Voltage</td><td rowspan=\"7\"><eq>V_{OH}</eq></td><td rowspan=\"7\"><eq>V_I=V_{IH} or V_{IL}</eq></td><td><eq>V_{CC}=1.65V to 5.5V, I_{OH}=-100μA</eq></td><td>Full</td><td><eq>V_{CC}-0.1</eq></td><td><eq>V_{CC}-0.01</eq></td><td></td><td rowspan=\"7\">V</td></tr><tr><td><eq>V_{CC}=1.65V, I_{OH}=-4mA</eq></td><td>Full</td><td>1.2</td><td>1.55</td><td></td></tr><tr><td><eq>V_{CC}=2.3V, I_{OH}=-8mA</eq></td><td>Full</td><td>1.9</td><td>2.15</td><td></td></tr><tr><td><eq>V_{CC}=2.7V, I_{OH}=-12mA</eq></td><td>Full</td><td>2.2</td><td>2.5</td><td></td></tr><tr><td><eq>V_{CC}=3.0V, I_{OH}=-16mA</eq></td><td>Full</td><td>2.4</td><td>2.7</td><td></td></tr><tr><td><eq>V_{CC}=3.0V, I_{OH}=-24mA</eq></td><td>Full</td><td>2.3</td><td>2.7</td><td></td></tr><tr><td><eq>V_{CC}=4.5V, I_{OH}=-32mA</eq></td><td>Full</td><td>3.8</td><td>4.5</td><td></td></tr><tr><td rowspan=\"7\">Low-Level Output Voltage</td><td rowspan=\"7\"><eq>V_{OL}</eq></td><td rowspan=\"7\"><eq>V_I=V_{IH} or V_{IL}</eq></td><td><eq>V_{CC}=1.65V to 5.5V, I_{OL}=100μA</eq></td><td>Full</td><td></td><td>0.01</td><td>0.1</td><td rowspan=\"7\">V</td></tr><tr><td><eq>V_{CC}=1.65V, I_{OL}=4mA</eq></td><td>Full</td><td></td><td>0.1</td><td>0.45</td></tr><tr><td><eq>V_{CC}=2.3V, I_{OL}=8mA</eq></td><td>Full</td><td></td><td>0.15</td><td>0.3</td></tr><tr><td><eq>V_{CC}=2.7V, I_{OL}=12mA</eq></td><td>Full</td><td></td><td>0.2</td><td>0.4</td></tr><tr><td><eq>V_{CC}=3.0V, I_{OL}=16mA</eq></td><td>Full</td><td></td><td>0.2</td><td>0.4</td></tr><tr><td><eq>V_{CC}=3.0V, I_{OL}=24mA</eq></td><td>Full</td><td></td><td>0.3</td><td>0.55</td></tr><tr><td><eq>V_{CC}=4.5V, I_{OL}=32mA</eq></td><td>Full</td><td></td><td>0.35</td><td>0.55</td></tr><tr><td>Input Leakage Current</td><td><eq>I_I</eq></td><td colspan=\"2\">A or B input, <eq>V_{CC}=0V to 5.5V, V_I=5.5V or GND</eq></td><td>Full</td><td></td><td>±0.1</td><td>±2</td><td>μA</td></tr><tr><td>Power-Off Leakage Current</td><td><eq>I_{OFF}</eq></td><td colspan=\"2\"><eq>V_{CC}=0V, V_I or V_O=5.5V</eq></td><td>Full</td><td></td><td>±0.1</td><td>±2</td><td>μA</td></tr><tr><td>Supply Current</td><td><eq>I_{CC}</eq></td><td colspan=\"2\"><eq>V_{CC}=1.65V to 5.5V, V_I=5.5V or GND, I_O=0A</eq></td><td>Full</td><td></td><td>0.1</td><td>2</td><td>μA</td></tr><tr><td>Additional Supply Current</td><td><eq>\\Delta I_{CC}</eq></td><td colspan=\"2\"><eq>V_{CC}=3.0V to 5.5V, one input at V_I=V_{CC}-0.6V, other inputs at V_{CC} or GND</eq></td><td>Full</td><td></td><td>0.1</td><td>5</td><td>μA</td></tr><tr><td>Input Capacitance</td><td><eq>C_I</eq></td><td colspan=\"2\"><eq>V_{CC}=3.3V, V_I=V_{CC} or GND</eq></td><td>+25°C</td><td></td><td>4</td><td></td><td>pF</td></tr></table>"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 5,
+          "bbox": [
+            0.069,
+            0.921,
+            0.136,
+            0.948
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SGMICRO"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 6,
+          "bbox": [
+            0.138,
+            0.924,
+            0.256,
+            0.946
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SG Micro Corp www.sg-micro.com"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 7,
+          "bbox": [
+            0.833,
+            0.925,
+            0.928,
+            0.935
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "JANUARY 2024"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 8,
+          "bbox": [
+            0.918,
+            0.941,
+            0.928,
+            0.949
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 4,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.069,
+            0.072,
+            0.21,
+            0.089
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "74LVC1G08"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "index": 1,
+          "bbox": [
+            0.531,
+            0.072,
+            0.929,
+            0.091
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Single 2-Input Positive AND Gate"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 2,
+          "bbox": [
+            0.068,
+            0.109,
+            0.438,
+            0.126
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "DYNAMIC CHARACTERISTICS"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 3,
+          "bbox": [
+            0.068,
+            0.129,
+            0.904,
+            0.143
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(See Figure 1 for test circuit. Full = -40℃ to +125℃, all typical values are measured at "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathsf{T}_{\\mathsf{A}} = + 25^{\\circ}\\mathsf{C},"
+            },
+            {
+              "type": "text",
+              "content": " unless otherwise noted.)"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "index": 4,
+          "bbox": [
+            0.072,
+            0.148,
+            0.934,
+            0.308
+          ],
+          "content": [
+            {
+              "type": "table_body",
+              "index": 4,
+              "bbox": [
+                0.072,
+                0.148,
+                0.934,
+                0.308
+              ],
+              "image_path": "images/page_4_table_body_4.jpg",
+              "content": "<table><tr><td>PARAMETER</td><td>SYMBOL</td><td colspan=\"2\">CONDITIONS</td><td>TEMP</td><td><eq>MIN^{(1)}</eq></td><td>TYP</td><td><eq>MAX^{(1)}</eq></td><td>UNITS</td></tr><tr><td rowspan=\"4\"><eq>Propagation\\ Delay^{(2)}</eq></td><td rowspan=\"4\"><eq>t_{PD}</eq></td><td rowspan=\"4\">A or B to Y, see Table 1</td><td><eq>V_{CC}=1.8V±0.15V</eq></td><td>Full</td><td>1.0</td><td>8.25</td><td>16.5</td><td rowspan=\"4\">ns</td></tr><tr><td><eq>V_{CC}=2.5V±0.2V</eq></td><td>Full</td><td>0.5</td><td>4.75</td><td>9.0</td></tr><tr><td><eq>V_{CC}=3.3V±0.3V</eq></td><td>Full</td><td>0.5</td><td>4.00</td><td>8.0</td></tr><tr><td><eq>V_{CC}=5.0V±0.5V</eq></td><td>Full</td><td>0.5</td><td>4.00</td><td>7.5</td></tr><tr><td rowspan=\"4\"><eq>Power\\ Dissipation\\ Capacitance^{(3)}</eq></td><td rowspan=\"4\"><eq>C_{PD}</eq></td><td rowspan=\"4\">f = 10MHz</td><td><eq>V_{CC}=1.8V</eq></td><td>+25°C</td><td></td><td>31</td><td></td><td rowspan=\"4\">pF</td></tr><tr><td><eq>V_{CC}=2.5V</eq></td><td>+25°C</td><td></td><td>30</td><td></td></tr><tr><td><eq>V_{CC}=3.3V</eq></td><td>+25°C</td><td></td><td>29</td><td></td></tr><tr><td><eq>V_{CC}=5.0V</eq></td><td>+25°C</td><td></td><td>34</td><td></td></tr></table>"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 5,
+          "bbox": [
+            0.068,
+            0.317,
+            0.128,
+            0.328
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "NOTES:"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "list",
+          "index": 9,
+          "bbox": [
+            0.068,
+            0.332,
+            0.54,
+            0.376
+          ],
+          "content": [
+            {
+              "type": "text",
+              "index": 6,
+              "bbox": [
+                0.068,
+                0.332,
+                0.514,
+                0.345
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "1. Specified by design and characterization; not production tested."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "index": 7,
+              "bbox": [
+                0.068,
+                0.348,
+                0.299,
+                0.36
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "2. t"
+                },
+                {
+                  "type": "text",
+                  "content": "PD",
+                  "styles": [
+                    "subscript"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": " is the same as t"
+                },
+                {
+                  "type": "text",
+                  "content": "PLH",
+                  "styles": [
+                    "subscript"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": " and t"
+                },
+                {
+                  "type": "text",
+                  "content": "PHL",
+                  "styles": [
+                    "subscript"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "index": 8,
+              "bbox": [
+                0.068,
+                0.363,
+                0.54,
+                0.376
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "3. C"
+                },
+                {
+                  "type": "text",
+                  "content": "PD",
+                  "styles": [
+                    "subscript"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": " is used to determine the dynamic power dissipation "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "\\mathsf { ( P _ { D } }"
+                },
+                {
+                  "type": "text",
+                  "content": " in μW)."
+                }
+              ]
+            }
+          ],
+          "sub_type": "text"
+        },
+        {
+          "type": "equation",
+          "index": 10,
+          "bbox": [
+            0.091,
+            0.377,
+            0.383,
+            0.392
+          ],
+          "image_path": "images/page_4_equation_10.jpg",
+          "content": "P _ {D} = C _ {P D} \\times V _ {C C} ^ {2} \\times f _ {i} \\times N + \\Sigma (C _ {L} \\times V _ {C C} ^ {2} \\times f _ {o})"
+        },
+        {
+          "type": "text",
+          "index": 11,
+          "bbox": [
+            0.091,
+            0.394,
+            0.142,
+            0.405
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "where:"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 12,
+          "bbox": [
+            0.091,
+            0.409,
+            0.279,
+            0.422
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "f"
+            },
+            {
+              "type": "text",
+              "content": "i",
+              "styles": [
+                "subscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": " = Input frequency in MHz."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 13,
+          "bbox": [
+            0.091,
+            0.425,
+            0.294,
+            0.438
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "f"
+            },
+            {
+              "type": "text",
+              "content": "o",
+              "styles": [
+                "subscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": " = Output frequency in MHz."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 14,
+          "bbox": [
+            0.091,
+            0.44,
+            0.333,
+            0.453
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "C"
+            },
+            {
+              "type": "text",
+              "content": "L",
+              "styles": [
+                "subscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": " = Output load capacitance in pF."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 15,
+          "bbox": [
+            0.091,
+            0.456,
+            0.294,
+            0.469
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "V"
+            },
+            {
+              "type": "text",
+              "content": "CC",
+              "styles": [
+                "subscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": " = Supply voltage in Volts."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 16,
+          "bbox": [
+            0.091,
+            0.471,
+            0.31,
+            0.484
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "N = Number of inputs switching."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 17,
+          "bbox": [
+            0.091,
+            0.485,
+            0.329,
+            0.5
+          ],
+          "content": [
+            {
+              "type": "equation_inline",
+              "content": "\\Sigma ( C _ { L } \\times V _ { C C } ^ { 2 } \\times f _ { 0 } ) = S"
+            },
+            {
+              "type": "text",
+              "content": " um of outputs."
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 18,
+          "bbox": [
+            0.069,
+            0.921,
+            0.136,
+            0.948
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SGMICRO"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 19,
+          "bbox": [
+            0.138,
+            0.924,
+            0.256,
+            0.945
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SG Micro Corp www.sg-micro.com"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 20,
+          "bbox": [
+            0.832,
+            0.924,
+            0.928,
+            0.935
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "JANUARY 2024"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 21,
+          "bbox": [
+            0.918,
+            0.94,
+            0.928,
+            0.949
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 5,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.069,
+            0.071,
+            0.212,
+            0.089
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "74LVC1G08"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "index": 1,
+          "bbox": [
+            0.531,
+            0.071,
+            0.93,
+            0.091
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Single 2-Input Positive AND Gate"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 2,
+          "bbox": [
+            0.068,
+            0.108,
+            0.248,
+            0.126
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "TEST CIRCUIT"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "image",
+          "index": 3,
+          "bbox": [
+            0.264,
+            0.14,
+            0.734,
+            0.515
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 3,
+              "bbox": [
+                0.264,
+                0.14,
+                0.734,
+                0.515
+              ],
+              "image_path": "images/page_5_image_body_3.jpg",
+              "content": ""
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 4,
+          "bbox": [
+            0.067,
+            0.532,
+            0.313,
+            0.545
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Test conditions are given in Table 1."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 5,
+          "bbox": [
+            0.067,
+            0.547,
+            0.242,
+            0.559
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Definitions for test circuit:"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.067,
+            0.563,
+            0.208,
+            0.575
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "R"
+            },
+            {
+              "type": "text",
+              "content": "L",
+              "styles": [
+                "subscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": ": Load resistance."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 7,
+          "bbox": [
+            0.067,
+            0.578,
+            0.381,
+            0.592
+          ],
+          "content": [
+            {
+              "type": "equation_inline",
+              "content": "\\mathbb { C } _ { \\mathsf { L } } ;"
+            },
+            {
+              "type": "text",
+              "content": " Load capacitance (includes jig and probe)."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 8,
+          "bbox": [
+            0.067,
+            0.593,
+            0.627,
+            0.607
+          ],
+          "content": [
+            {
+              "type": "equation_inline",
+              "content": "\\mathsf { R r } ;"
+            },
+            {
+              "type": "text",
+              "content": " Termination resistance (equals to output impedance Zo of the pulse generator)."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 9,
+          "bbox": [
+            0.067,
+            0.609,
+            0.461,
+            0.623
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "V"
+            },
+            {
+              "type": "text",
+              "content": "EXT",
+              "styles": [
+                "subscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": ": External voltage is used to measure switching times."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "index": 12,
+          "bbox": [
+            0.068,
+            0.678,
+            0.933,
+            0.789
+          ],
+          "content": [
+            {
+              "type": "table_caption",
+              "index": 10,
+              "bbox": [
+                0.307,
+                0.634,
+                0.691,
+                0.648
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 1. Test Circuit for Measuring Switching Times"
+                }
+              ]
+            },
+            {
+              "type": "table_caption",
+              "index": 11,
+              "bbox": [
+                0.068,
+                0.66,
+                0.247,
+                0.673
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Table 1. Test Conditions"
+                }
+              ]
+            },
+            {
+              "type": "table_body",
+              "index": 12,
+              "bbox": [
+                0.068,
+                0.678,
+                0.933,
+                0.789
+              ],
+              "image_path": "images/page_5_table_body_12.jpg",
+              "content": "<table><tr><td>SUPPLY VOLTAGE</td><td colspan=\"2\">INPUT</td><td colspan=\"2\">LOAD</td><td><eq>V_{EXT}</eq></td></tr><tr><td><eq>V_{CC}</eq></td><td><eq>V_I</eq></td><td><eq>t_R, t_F</eq></td><td><eq>C_L</eq></td><td><eq>R_L</eq></td><td><eq>t_{PLH}, t_{PHL}</eq></td></tr><tr><td>1.8V ± 0.15V</td><td><eq>V_{CC}</eq></td><td>≤ 2.0ns</td><td>30pF</td><td>1kΩ</td><td>Open</td></tr><tr><td>2.5V ± 0.2V</td><td><eq>V_{CC}</eq></td><td>≤ 2.0ns</td><td>30pF</td><td>500Ω</td><td>Open</td></tr><tr><td>3.3V ± 0.3V</td><td>3.0V</td><td>≤ 2.5ns</td><td>50pF</td><td>500Ω</td><td>Open</td></tr><tr><td>5.0V ± 0.5V</td><td><eq>V_{CC}</eq></td><td>≤ 2.5ns</td><td>50pF</td><td>500Ω</td><td>Open</td></tr></table>"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 13,
+          "bbox": [
+            0.068,
+            0.921,
+            0.136,
+            0.948
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SGMICRO"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 14,
+          "bbox": [
+            0.138,
+            0.924,
+            0.256,
+            0.946
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SG Micro Corp www.sg-micro.com"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 15,
+          "bbox": [
+            0.832,
+            0.924,
+            0.928,
+            0.935
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "JANUARY 2024"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 16,
+          "bbox": [
+            0.918,
+            0.94,
+            0.929,
+            0.949
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 6,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.069,
+            0.071,
+            0.212,
+            0.089
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "74LVC1G08"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "index": 1,
+          "bbox": [
+            0.531,
+            0.071,
+            0.93,
+            0.091
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Single 2-Input Positive AND Gate"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 2,
+          "bbox": [
+            0.067,
+            0.108,
+            0.24,
+            0.126
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "WAVEFORMS"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "image",
+          "index": 3,
+          "bbox": [
+            0.285,
+            0.14,
+            0.75,
+            0.325
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 3,
+              "bbox": [
+                0.285,
+                0.14,
+                0.75,
+                0.325
+              ],
+              "image_path": "images/page_6_image_body_3.jpg",
+              "content": "V_I\nA or B Input\nGND\nV_OH\nY Output\nV_OL\nV_M\nt_PHL\nV_M\nt_PLH\nV_M"
+            }
+          ],
+          "sub_type": "text_image"
+        },
+        {
+          "type": "text",
+          "index": 4,
+          "bbox": [
+            0.067,
+            0.345,
+            0.312,
+            0.359
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Test conditions are given in Table 1."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 5,
+          "bbox": [
+            0.067,
+            0.361,
+            0.348,
+            0.374
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Measurement points are given in Table 2."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.067,
+            0.376,
+            0.667,
+            0.39
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Logic levels: "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\nabla _ { \\mathsf { O L } }"
+            },
+            {
+              "type": "text",
+              "content": " and "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathsf { V } _ { \\mathsf { O H } }"
+            },
+            {
+              "type": "text",
+              "content": " are typical output voltage levels that occur with the output load."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "index": 9,
+          "bbox": [
+            0.069,
+            0.448,
+            0.703,
+            0.557
+          ],
+          "content": [
+            {
+              "type": "table_caption",
+              "index": 7,
+              "bbox": [
+                0.292,
+                0.402,
+                0.704,
+                0.417
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 2. Input (A or B) to Output (Y) Propagation Delays"
+                }
+              ]
+            },
+            {
+              "type": "table_caption",
+              "index": 8,
+              "bbox": [
+                0.068,
+                0.43,
+                0.28,
+                0.442
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Table 2. Measurement Points"
+                }
+              ]
+            },
+            {
+              "type": "table_body",
+              "index": 9,
+              "bbox": [
+                0.069,
+                0.448,
+                0.703,
+                0.557
+              ],
+              "image_path": "images/page_6_table_body_9.jpg",
+              "content": "<table><tr><td>SUPPLY VOLTAGE</td><td colspan=\"2\">INPUT</td><td>OUTPUT</td></tr><tr><td><eq>V_{CC}</eq></td><td><eq>V_I</eq></td><td><eq>V_M^{(1)}</eq></td><td><eq>V_M</eq></td></tr><tr><td>1.8V ± 0.15V</td><td><eq>V_{CC}</eq></td><td>0.5 × <eq>V_{CC}</eq></td><td>0.5 × <eq>V_{CC}</eq></td></tr><tr><td>2.5V ± 0.2V</td><td><eq>V_{CC}</eq></td><td>0.5 × <eq>V_{CC}</eq></td><td>0.5 × <eq>V_{CC}</eq></td></tr><tr><td>3.3V ± 0.3V</td><td>3.0V</td><td>1.5V</td><td>1.5V</td></tr><tr><td>5.0V ± 0.5V</td><td><eq>V_{CC}</eq></td><td>0.5 × <eq>V_{CC}</eq></td><td>0.5 × <eq>V_{CC}</eq></td></tr></table>"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 10,
+          "bbox": [
+            0.068,
+            0.565,
+            0.118,
+            0.577
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "NOTE:"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 11,
+          "bbox": [
+            0.068,
+            0.579,
+            0.733,
+            0.593
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "1. The measurement points should be V"
+            },
+            {
+              "type": "text",
+              "content": "IH",
+              "styles": [
+                "subscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": " or V"
+            },
+            {
+              "type": "text",
+              "content": "IL",
+              "styles": [
+                "subscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": " when the input rising or falling time exceeds 2.5ns."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 12,
+          "bbox": [
+            0.068,
+            0.818,
+            0.312,
+            0.836
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "REVISION HISTORY"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 13,
+          "bbox": [
+            0.067,
+            0.839,
+            0.724,
+            0.853
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "NOTE: Page numbers for previous revisions may differ from page numbers in the current version."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 14,
+          "bbox": [
+            0.068,
+            0.868,
+            0.391,
+            0.881
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Changes from Original (JANUARY 2024) to REV.A",
+              "styles": [
+                "bold"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 15,
+          "bbox": [
+            0.89,
+            0.869,
+            0.926,
+            0.882
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Page",
+              "styles": [
+                "bold"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 16,
+          "bbox": [
+            0.068,
+            0.887,
+            0.928,
+            0.899
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Changed from product preview to production data.. . All"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 17,
+          "bbox": [
+            0.068,
+            0.921,
+            0.136,
+            0.948
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SGMICRO"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 18,
+          "bbox": [
+            0.138,
+            0.924,
+            0.256,
+            0.946
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SG Micro Corp www.sg-micro.com"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 19,
+          "bbox": [
+            0.832,
+            0.924,
+            0.928,
+            0.935
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "JANUARY 2024"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 20,
+          "bbox": [
+            0.918,
+            0.94,
+            0.928,
+            0.949
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 7,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.619,
+            0.071,
+            0.93,
+            0.089
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "PACKAGE INFORMATION"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 1,
+          "bbox": [
+            0.068,
+            0.108,
+            0.484,
+            0.128
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "PACKAGE OUTLINE DIMENSIONS"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "paragraph_title",
+          "index": 2,
+          "bbox": [
+            0.07,
+            0.139,
+            0.16,
+            0.158
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SC70-5"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "image",
+          "index": 3,
+          "bbox": [
+            0.191,
+            0.18,
+            0.434,
+            0.374
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 3,
+              "bbox": [
+                0.191,
+                0.18,
+                0.434,
+                0.374
+              ],
+              "image_path": "images/page_7_image_body_3.jpg",
+              "content": "D\ne1\ne\nE1\nE\nb"
+            }
+          ],
+          "sub_type": "text_image"
+        },
+        {
+          "type": "chart",
+          "index": 4,
+          "bbox": [
+            0.569,
+            0.203,
+            0.78,
+            0.394
+          ],
+          "content": [
+            {
+              "type": "chart_body",
+              "index": 4,
+              "bbox": [
+                0.569,
+                0.203,
+                0.78,
+                0.394
+              ],
+              "image_path": "images/page_7_chart_body_4.jpg",
+              "content": "| Section | Top Side Value | Bottom Side Value |\n| --- | --- | --- |\n| Left (Top) | 0.65 | — |\n| Middle (Top) | — | 1.9 |\n| Right (Bottom) | — | 0.75 |\n| Bottom (Bottom) | — | 0.4 |\n| Right (Bottom) | — | 1.3 |"
+            },
+            {
+              "type": "chart_caption",
+              "index": 5,
+              "bbox": [
+                0.551,
+                0.401,
+                0.804,
+                0.414
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "RECOMMENDED LAND PATTERN (Unit: mm)"
+                }
+              ]
+            }
+          ],
+          "sub_type": "wireframe"
+        },
+        {
+          "type": "image",
+          "index": 6,
+          "bbox": [
+            0.18,
+            0.447,
+            0.456,
+            0.544
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 6,
+              "bbox": [
+                0.18,
+                0.447,
+                0.456,
+                0.544
+              ],
+              "image_path": "images/page_7_image_body_6.jpg",
+              "content": "A1\nA2\nA"
+            }
+          ],
+          "sub_type": "text_image"
+        },
+        {
+          "type": "image",
+          "index": 7,
+          "bbox": [
+            0.521,
+            0.434,
+            0.791,
+            0.544
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 7,
+              "bbox": [
+                0.521,
+                0.434,
+                0.791,
+                0.544
+              ],
+              "image_path": "images/page_7_image_body_7.jpg",
+              "content": "L\nL1\nθ\n0.20\nc"
+            }
+          ],
+          "sub_type": "text_image"
+        },
+        {
+          "type": "table",
+          "index": 8,
+          "bbox": [
+            0.2,
+            0.587,
+            0.8,
+            0.854
+          ],
+          "content": [
+            {
+              "type": "table_body",
+              "index": 8,
+              "bbox": [
+                0.2,
+                0.587,
+                0.8,
+                0.854
+              ],
+              "image_path": "images/page_7_table_body_8.jpg",
+              "content": "<table><tr><td rowspan=\"2\">Symbol</td><td colspan=\"2\">DimensionsIn Millimeters</td><td colspan=\"2\">DimensionsIn Inches</td></tr><tr><td>MIN</td><td>MAX</td><td>MIN</td><td>MAX</td></tr><tr><td>A</td><td>0.800</td><td>1.100</td><td>0.031</td><td>0.043</td></tr><tr><td>A1</td><td>0.000</td><td>0.100</td><td>0.000</td><td>0.004</td></tr><tr><td>A2</td><td>0.800</td><td>1.000</td><td>0.031</td><td>0.039</td></tr><tr><td>b</td><td>0.150</td><td>0.350</td><td>0.006</td><td>0.014</td></tr><tr><td>c</td><td>0.080</td><td>0.220</td><td>0.003</td><td>0.009</td></tr><tr><td>D</td><td>2.000</td><td>2.200</td><td>0.079</td><td>0.087</td></tr><tr><td>E</td><td>1.150</td><td>1.350</td><td>0.045</td><td>0.053</td></tr><tr><td>E1</td><td>2.150</td><td>2.450</td><td>0.085</td><td>0.096</td></tr><tr><td>e</td><td colspan=\"2\">0.65 TYP</td><td colspan=\"2\">0.026 TYP</td></tr><tr><td>e1</td><td colspan=\"2\">1.300 BSC</td><td colspan=\"2\">0.051 BSC</td></tr><tr><td>L</td><td colspan=\"2\">0.525 REF</td><td colspan=\"2\">0.021 REF</td></tr><tr><td>L1</td><td>0.260</td><td>0.460</td><td>0.010</td><td>0.018</td></tr><tr><td>θ</td><td>0°</td><td>8°</td><td>0°</td><td>8°</td></tr></table>"
+            },
+            {
+              "type": "table_footnote",
+              "index": 9,
+              "bbox": [
+                0.069,
+                0.871,
+                0.123,
+                0.882
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "NOTES:"
+                }
+              ]
+            },
+            {
+              "type": "table_footnote",
+              "index": 10,
+              "bbox": [
+                0.069,
+                0.882,
+                0.429,
+                0.894
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "1. Body dimensions do not include mode flash or protrusion."
+                }
+              ]
+            },
+            {
+              "type": "table_footnote",
+              "index": 11,
+              "bbox": [
+                0.069,
+                0.894,
+                0.376,
+                0.905
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "2. This drawing is subject to change without notice."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 13,
+          "bbox": [
+            0.069,
+            0.921,
+            0.136,
+            0.938
+          ],
+          "content": []
+        },
+        {
+          "type": "footer",
+          "index": 14,
+          "bbox": [
+            0.138,
+            0.924,
+            0.229,
+            0.935
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SG Micro Corp"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 15,
+          "bbox": [
+            0.069,
+            0.938,
+            0.136,
+            0.948
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SGMICRO"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 16,
+          "bbox": [
+            0.138,
+            0.936,
+            0.256,
+            0.946
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "www.sg-micro.com"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 17,
+          "bbox": [
+            0.85,
+            0.925,
+            0.927,
+            0.935
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "TX00043.001"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 8,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.619,
+            0.071,
+            0.929,
+            0.089
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "PACKAGE INFORMATION"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 1,
+          "bbox": [
+            0.068,
+            0.108,
+            0.484,
+            0.127
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "PACKAGE OUTLINE DIMENSIONS"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "paragraph_title",
+          "index": 2,
+          "bbox": [
+            0.07,
+            0.139,
+            0.185,
+            0.157
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SOT-23-5"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "image",
+          "index": 3,
+          "bbox": [
+            0.125,
+            0.182,
+            0.42,
+            0.368
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 3,
+              "bbox": [
+                0.125,
+                0.182,
+                0.42,
+                0.368
+              ],
+              "image_path": "images/page_8_image_body_3.jpg",
+              "content": "D\ne1\nE1\nE\nb\ne"
+            }
+          ],
+          "sub_type": "text_image"
+        },
+        {
+          "type": "chart",
+          "index": 4,
+          "bbox": [
+            0.589,
+            0.182,
+            0.871,
+            0.393
+          ],
+          "content": [
+            {
+              "type": "chart_body",
+              "index": 4,
+              "bbox": [
+                0.589,
+                0.182,
+                0.871,
+                0.393
+              ],
+              "image_path": "images/page_8_chart_body_4.jpg",
+              "content": "| Component | Dimension 1 | Dimension 2 | Dimension 3 | Dimension 4 |\n| --- | --- | --- | --- | --- |\n| Top | 1.90 | — | — | — |\n| Middle-Top | — | — | — | — |\n| Bottom-Left | 0.99 | — | — | — |\n| Bottom-Middle | — | 0.69 | — | — |\n| Bottom-Right | — | — | 0.95 | — |\n| Total Height | 2.59 | — | — | — |"
+            },
+            {
+              "type": "chart_caption",
+              "index": 5,
+              "bbox": [
+                0.584,
+                0.406,
+                0.871,
+                0.419
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "RECOMMENDED LAND PATTERN (Unit: mm)"
+                }
+              ]
+            }
+          ],
+          "sub_type": "wireframe"
+        },
+        {
+          "type": "image",
+          "index": 6,
+          "bbox": [
+            0.127,
+            0.466,
+            0.526,
+            0.552
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 6,
+              "bbox": [
+                0.127,
+                0.466,
+                0.526,
+                0.552
+              ],
+              "image_path": "images/page_8_image_body_6.jpg",
+              "content": "A\nA2\nA1\nCCC C\nSEATING PLANE\nC"
+            }
+          ],
+          "sub_type": "text_image"
+        },
+        {
+          "type": "image",
+          "index": 7,
+          "bbox": [
+            0.572,
+            0.453,
+            0.857,
+            0.555
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 7,
+              "bbox": [
+                0.572,
+                0.453,
+                0.857,
+                0.555
+              ],
+              "image_path": "images/page_8_image_body_7.jpg",
+              "content": "L\nθ\n0.25\nc"
+            }
+          ],
+          "sub_type": "text_image"
+        },
+        {
+          "type": "table",
+          "index": 8,
+          "bbox": [
+            0.212,
+            0.579,
+            0.789,
+            0.844
+          ],
+          "content": [
+            {
+              "type": "table_body",
+              "index": 8,
+              "bbox": [
+                0.212,
+                0.579,
+                0.789,
+                0.844
+              ],
+              "image_path": "images/page_8_table_body_8.jpg",
+              "content": "<table><tr><td rowspan=\"2\">Symbol</td><td colspan=\"3\">Dimensions In Millimeters</td></tr><tr><td>MIN</td><td>MOD</td><td>MAX</td></tr><tr><td>A</td><td>-</td><td>-</td><td>1.450</td></tr><tr><td>A1</td><td>0.000</td><td>-</td><td>0.150</td></tr><tr><td>A2</td><td>0.900</td><td>-</td><td>1.300</td></tr><tr><td>b</td><td>0.300</td><td>-</td><td>0.500</td></tr><tr><td>c</td><td>0.080</td><td>-</td><td>0.220</td></tr><tr><td>D</td><td>2.750</td><td>-</td><td>3.050</td></tr><tr><td>E</td><td>1.450</td><td>-</td><td>1.750</td></tr><tr><td>E1</td><td>2.600</td><td>-</td><td>3.000</td></tr><tr><td>e</td><td colspan=\"3\">0.950 BSC</td></tr><tr><td>e1</td><td colspan=\"3\">1.900 BSC</td></tr><tr><td>L</td><td>0.300</td><td>-</td><td>0.600</td></tr><tr><td>θ</td><td>0°</td><td>-</td><td>8°</td></tr><tr><td>ccc</td><td colspan=\"3\">0.100</td></tr></table>"
+            },
+            {
+              "type": "table_footnote",
+              "index": 9,
+              "bbox": [
+                0.069,
+                0.857,
+                0.122,
+                0.867
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "NOTES:"
+                }
+              ]
+            },
+            {
+              "type": "table_footnote",
+              "index": 11,
+              "bbox": [
+                0.07,
+                0.868,
+                0.375,
+                0.879
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "1. This drawing is subject to change without notice."
+                }
+              ]
+            },
+            {
+              "type": "table_footnote",
+              "index": 12,
+              "bbox": [
+                0.07,
+                0.879,
+                0.506,
+                0.89
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "2. The dimensions do not include mold flashes, protrusions or gate burrs."
+                }
+              ]
+            },
+            {
+              "type": "table_footnote",
+              "index": 13,
+              "bbox": [
+                0.07,
+                0.89,
+                0.253,
+                0.9
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "3. Reference JEDEC MO-178."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 14,
+          "bbox": [
+            0.069,
+            0.922,
+            0.136,
+            0.949
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SGMICRO"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 15,
+          "bbox": [
+            0.139,
+            0.924,
+            0.229,
+            0.935
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SG Micro Corp"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 16,
+          "bbox": [
+            0.138,
+            0.936,
+            0.256,
+            0.946
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "www.sg-micro.com"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 17,
+          "bbox": [
+            0.85,
+            0.925,
+            0.927,
+            0.935
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "TX00033.001"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 9,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.619,
+            0.071,
+            0.929,
+            0.089
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "PACKAGE INFORMATION"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 1,
+          "bbox": [
+            0.068,
+            0.108,
+            0.456,
+            0.127
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "TAPE AND REEL INFORMATION"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "image",
+          "index": 3,
+          "bbox": [
+            0.078,
+            0.182,
+            0.368,
+            0.433
+          ],
+          "content": [
+            {
+              "type": "image_caption",
+              "index": 2,
+              "bbox": [
+                0.125,
+                0.151,
+                0.317,
+                0.167
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "REEL DIMENSIONS"
+                }
+              ]
+            },
+            {
+              "type": "image_body",
+              "index": 3,
+              "bbox": [
+                0.078,
+                0.182,
+                0.368,
+                0.433
+              ],
+              "image_path": "images/page_9_image_body_3.jpg",
+              "content": "Reel Diameter\nReel Width (W1)"
+            }
+          ],
+          "sub_type": "text_image"
+        },
+        {
+          "type": "image",
+          "index": 5,
+          "bbox": [
+            0.403,
+            0.226,
+            0.93,
+            0.453
+          ],
+          "content": [
+            {
+              "type": "image_caption",
+              "index": 4,
+              "bbox": [
+                0.572,
+                0.19,
+                0.761,
+                0.207
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "TAPE DIMENSIONS"
+                }
+              ]
+            },
+            {
+              "type": "image_body",
+              "index": 5,
+              "bbox": [
+                0.403,
+                0.226,
+                0.93,
+                0.453
+              ],
+              "image_path": "images/page_9_image_body_5.jpg",
+              "content": "P2\nP0\nW\nQ1 Q2\nQ3 Q4\nQ1 Q2\nQ3 Q4\nQ1 Q2\nQ3 Q4\nB0\nP1\nA0\nK0\nDIRECTION OF FEED"
+            },
+            {
+              "type": "image_footnote",
+              "index": 6,
+              "bbox": [
+                0.067,
+                0.482,
+                0.614,
+                0.496
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "NOTE: The picture is only for reference. Please make the object as the standard."
+                }
+              ]
+            }
+          ],
+          "sub_type": "text_image"
+        },
+        {
+          "type": "table",
+          "index": 8,
+          "bbox": [
+            0.069,
+            0.537,
+            0.912,
+            0.637
+          ],
+          "content": [
+            {
+              "type": "table_caption",
+              "index": 7,
+              "bbox": [
+                0.068,
+                0.513,
+                0.494,
+                0.529
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "KEY PARAMETER LIST OF TAPE AND REEL"
+                }
+              ]
+            },
+            {
+              "type": "table_body",
+              "index": 8,
+              "bbox": [
+                0.069,
+                0.537,
+                0.912,
+                0.637
+              ],
+              "image_path": "images/page_9_table_body_8.jpg",
+              "content": "<table><tr><td>Package Type</td><td>Reel Diameter</td><td>Reel Width W1 (mm)</td><td>A0 (mm)</td><td>B0 (mm)</td><td>K0 (mm)</td><td>P0 (mm)</td><td>P1 (mm)</td><td>P2 (mm)</td><td>W (mm)</td><td>Pin1 Quadrant</td></tr><tr><td>SC70-5</td><td>7&quot;</td><td>9.5</td><td>2.40</td><td>2.50</td><td>1.20</td><td>4.0</td><td>4.0</td><td>2.0</td><td>8.0</td><td>Q3</td></tr><tr><td>SOT-23-5</td><td>7&quot;</td><td>9.5</td><td>3.20</td><td>3.20</td><td>1.40</td><td>4.0</td><td>4.0</td><td>2.0</td><td>8.0</td><td>Q3</td></tr></table>"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 9,
+          "bbox": [
+            0.914,
+            0.604,
+            0.925,
+            0.629
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "D000"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 10,
+          "bbox": [
+            0.069,
+            0.921,
+            0.136,
+            0.949
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SGMICRO"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 11,
+          "bbox": [
+            0.138,
+            0.924,
+            0.256,
+            0.946
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SG Micro Corp www.sg-micro.com"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 12,
+          "bbox": [
+            0.85,
+            0.924,
+            0.929,
+            0.935
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "TX10000.000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 10,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.619,
+            0.071,
+            0.929,
+            0.089
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "PACKAGE INFORMATION"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 2,
+          "bbox": [
+            0.075,
+            0.136,
+            0.481,
+            0.361
+          ],
+          "content": [
+            {
+              "type": "image_caption",
+              "index": 1,
+              "bbox": [
+                0.068,
+                0.107,
+                0.342,
+                0.123
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "CARTON BOX DIMENSIONS"
+                }
+              ]
+            },
+            {
+              "type": "image_body",
+              "index": 2,
+              "bbox": [
+                0.075,
+                0.136,
+                0.481,
+                0.361
+              ],
+              "image_path": "images/page_10_image_body_2.jpg",
+              "content": "W\nL\nH"
+            },
+            {
+              "type": "image_footnote",
+              "index": 3,
+              "bbox": [
+                0.068,
+                0.364,
+                0.614,
+                0.378
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "NOTE: The picture is only for reference. Please make the object as the standard."
+                }
+              ]
+            }
+          ],
+          "sub_type": "text_image"
+        },
+        {
+          "type": "table",
+          "index": 5,
+          "bbox": [
+            0.071,
+            0.439,
+            0.658,
+            0.539
+          ],
+          "content": [
+            {
+              "type": "table_caption",
+              "index": 4,
+              "bbox": [
+                0.068,
+                0.416,
+                0.47,
+                0.431
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "KEY PARAMETER LIST OF CARTON BOX"
+                }
+              ]
+            },
+            {
+              "type": "table_body",
+              "index": 5,
+              "bbox": [
+                0.071,
+                0.439,
+                0.658,
+                0.539
+              ],
+              "image_path": "images/page_10_table_body_5.jpg",
+              "content": "<table><tr><td>Reel Type</td><td>Length (mm)</td><td>Width (mm)</td><td>Height (mm)</td><td>Pizza/Carton</td></tr><tr><td>7&quot; (Option)</td><td>368</td><td>227</td><td>224</td><td>8</td></tr><tr><td>7&quot;</td><td>442</td><td>410</td><td>224</td><td>18</td></tr></table>"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.66,
+            0.507,
+            0.671,
+            0.531
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "D000"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 7,
+          "bbox": [
+            0.069,
+            0.921,
+            0.136,
+            0.948
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SGMICRO"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 8,
+          "bbox": [
+            0.139,
+            0.924,
+            0.256,
+            0.945
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SG Micro Corp www.sg-micro.com"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 9,
+          "bbox": [
+            0.85,
+            0.925,
+            0.928,
+            0.935
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "TX20000.000"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "is_full_document": true,
+  "schema": "docvortex.middle",
+  "schema_version": "2.0"
+}

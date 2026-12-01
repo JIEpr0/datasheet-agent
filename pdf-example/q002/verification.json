@@ -1,0 +1,183 @@
+{
+  "question_id": "q002",
+  "question": "器件代码为014030300030，该 MOSFET 的栅源阈值电压 Vgs(th) 的最大值 Vgs(th)max 是多少？",
+  "verified_at": "2026-11-16",
+  "merged_answer_check": {
+    "verdict": "correct",
+    "summary": "合并答案对四家厂商分别给出的 Vgs(th)max（Nexperia 1.25 V / LRC 1 V / VISHAY 1.5 V / JSCJ 1.1 V）及各自测试条件均与手册原文一致，未取错列（各手册 min/typ/max 列均已逐一目视核对：Nexperia 0.75/1/1.25，LRC 0.3/0.65/1，VISHAY 0.6/-/1.5，JSCJ 0.35/0.54/1.1）。四家测试条件相同（V_DS=V_GS、I_D=250 μA、25 °C），数值可直接比较，差异为器件本身差异，合并答案未错误地合并成单一值。",
+    "errors": [],
+    "conflict_handling": "correct —— 四家数值不同（1.25/1/1.5/1.1 V），合并答案按厂商逐条列出并各附条件与文档出处，未强行给出单一数值；因测试条件一致，数值差异即厂商器件差异，表述无歧义。"
+  },
+  "document_checks": [
+    {
+      "file": "70f97f78f6633aaf6bcadf446cb2969e95a611be5aedcb23ed52cd36027f3cf0/SPT202005217652414.pdf",
+      "brand_name": "Nexperia",
+      "brand_style": "PMGD175XNE",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {
+          "claim": "Vgs(th)max = 1.25 V",
+          "verdict": "confirmed",
+          "doc_evidence": "Table 7 Characteristics：V_GSth | gate-source threshold voltage | I_D = 250 μA; V_DS = V_GS; T_j = 25 °C | Min 0.75 | Typ 1 | Max 1.25 | V",
+          "location": {"page": 7, "section": "10. Characteristics", "table": "Table 7 Characteristics, 行 V_GSth（Static characteristics 部分）"}
+        },
+        {
+          "claim": "条件为每个晶体管（per transistor）、I_D = 250 μA、V_DS = V_GS、T_j = 25 °C",
+          "verdict": "confirmed",
+          "doc_evidence": "表内分组标题 \"Static characteristics (per transistor)\"；该行 Conditions 列 \"I_D = 250 μA; V_DS = V_GS; T_j = 25 °C\"",
+          "location": {"page": 7, "section": "10. Characteristics", "table": "Table 7 Characteristics"}
+        },
+        {
+          "claim": "引用的静态/动态特性表其余数值（V_(BR)DSS min 30 V、R_DSon 211/252 等三行、g_fs 3.5 S、Q_G(tot) 1.05/1.65 nC、C_iss 81 pF、V_SD max 1.2 V 等）均真实",
+          "verdict": "confirmed",
+          "doc_evidence": "逐项与 Table 7 比对全部一致（V_(BR)DSS 30 V min；R_DSon 4.5V/0.9A/25°C→211/252 mΩ，4.5V/0.9A/150°C→344/411 mΩ，2.5V/0.8A/25°C→267/319 mΩ；Q_G(tot) 1.05/1.65 nC、Q_GS 0.15、Q_GD 0.27；C_iss 81/C_oss 13/C_rss 9 pF；t_d(on) 7/t_r 14/t_d(off) 17/t_f 6 ns；V_SD 0.7/1.2 V）",
+          "location": {"page": 7, "section": "10. Characteristics", "table": "Table 7 Characteristics"}
+        },
+        {
+          "claim": "引用的封装表（PMGD175XNE / TSSOP6 / SOT363）",
+          "verdict": "confirmed",
+          "doc_evidence": "Table 3 Ordering information：PMGD175XNE | TSSOP6 | plastic surface-mounted package; 6 leads | SOT363",
+          "location": {"page": 2, "section": "6. Ordering information", "table": "Table 3 Ordering information"}
+        }
+      ],
+      "quotes_authentic": "true",
+      "issues": [
+        "数据集 item_name 标注\"20V 0.9A\"，但该手册为 30 V 器件：V_(BR)DSS min = 30 V、I_D max = 0.95 A（页面标题\"30 V, Dual N-channel Trench MOSFET\"）。这是文档与物料名称层面的不一致，不影响本题 Vgs(th) 答案的正确性，建议另行核查该文档是否配错物料码。",
+        "引用 HTML 中 Conditions 与 Min 之间多出一个空 <td> 列（原文表格无此列），属排版转换差异，数值未变。"
+      ]
+    },
+    {
+      "file": "780fdf2e82f5b8e4df0d9ae35335413554c8f4cc79103eaee03947ceb0f218d0/SPT202005216418669.pdf",
+      "brand_name": "LRC",
+      "brand_style": "LSI1012DW1T1G",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {
+          "claim": "Vgs(th)max = 1 V",
+          "verdict": "confirmed",
+          "doc_evidence": "Gate Threshold Voltage (VDS = VGS, IDS = 250 μA) | VGS(th) | Min. 0.3 | Typ. 0.65 | Max. 1 | V",
+          "location": {"page": 2, "section": "5. ELECTRICAL CHARACTERISTICS (Ta= 25ºC)", "table": "静态特性表 Static Characteristics, 行 Gate Threshold Voltage"}
+        },
+        {
+          "claim": "条件为 V_DS = V_GS、I_DS = 250 μA、Ta = 25 °C",
+          "verdict": "confirmed",
+          "doc_evidence": "该行条件 \"(VDS = VGS, IDS = 250 μA)\"；整表标题 \"5. ELECTRICAL CHARACTERISTICS (Ta= 25ºC)\"（LRC 以环境温度 Ta 规定）",
+          "location": {"page": 2, "section": "5. ELECTRICAL CHARACTERISTICS (Ta= 25ºC)", "table": "同上"}
+        },
+        {
+          "claim": "引用表其余数值（BVDSS 20 V、IDSS 1/30 μA、IGSS ±10 μA、RDS(ON) max 0.4/0.65/0.8 Ω、VSD 1.3 V、Ciss 67 pF、Qg 1.4 nC 等）均真实",
+          "verdict": "confirmed",
+          "doc_evidence": "逐项与第 2 页电气特性表比对一致（含 td(on) 2.8/tr 20/td(off) 23/tf 23 nS、Qg 1.4/Qgs 0.22/Qgd 0.21 nC）",
+          "location": {"page": 2, "section": "5. ELECTRICAL CHARACTERISTICS (Ta= 25ºC)", "table": "整表"}
+        }
+      ],
+      "quotes_authentic": "true",
+      "issues": [],
+      "note": "该器件为 20 V / 0.9 A（Maximum Ratings：VDSS 20 V、ID 0.9 A），与 item_name 一致。"
+    },
+    {
+      "file": "89e207f5a96131d1a3c1bca0a144d4eb7b4c64e72f528f912cdf3cadb20dbf60/SPEC2023020900232.pdf",
+      "brand_name": "VISHAY",
+      "brand_style": "SI1902DL-T1-E3-Z",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {
+          "claim": "Vgs(th)max = 1.5 V",
+          "verdict": "confirmed",
+          "doc_evidence": "SPECIFICATIONS (TJ = 25 °C, unless otherwise noted)：Gate threshold voltage | V_GS(th) | V_DS = V_GS, I_D = 250 μA | MIN. 0.6 | TYP. - | MAX. 1.5 | V",
+          "location": {"page": 2, "section": "SPECIFICATIONS (TJ = 25 °C, unless otherwise noted)", "table": "Static 部分, 行 Gate threshold voltage"}
+        },
+        {
+          "claim": "条件为 V_DS = V_GS、I_D = 250 μA、T_J = 25 °C",
+          "verdict": "confirmed",
+          "doc_evidence": "该行 TEST CONDITIONS \"V_DS = V_GS, I_D = 250 μA\"；表头 \"SPECIFICATIONS (TJ = 25 °C, unless otherwise noted)\"",
+          "location": {"page": 2, "section": "SPECIFICATIONS 表头", "table": "同上"}
+        },
+        {
+          "claim": "VISHAY 该行 Typ 列为 \"-\"（无典型值），答案未误引 typ/min 列",
+          "verdict": "confirmed",
+          "doc_evidence": "TYP. 列为 \"-\"，MIN. 0.6，MAX. 1.5",
+          "location": {"page": 2, "section": "SPECIFICATIONS", "table": "行 Gate threshold voltage"}
+        },
+        {
+          "claim": "引用表其余数值（IGSS ±100 nA、IDSS 1/5 μA、R_DS(on) 0.385/0.630 Ω、g_fs 1.5 S、Q_g 0.8/1.2 nC、R_g 0.2/1/1.7 Ω、t_rr 20/40 ns 等）及封装/订货信息（SC-70 6 leads SOT-363；Si1902DL-T1-E3 / -GE3）均真实",
+          "verdict": "confirmed",
+          "doc_evidence": "逐项与第 2 页规格表及第 1 页 PRODUCT SUMMARY / ORDERING INFORMATION 比对一致",
+          "location": {"page": 2, "section": "SPECIFICATIONS / Notes", "table": "整表；第 1 页 ORDERING INFORMATION"}
+        }
+      ],
+      "quotes_authentic": "true",
+      "issues": [
+        "brand_style 元数据 \"SI1902DL-T1-E3-Z\" 在本手册订货信息表中无对应行（表中仅列 Si1902DL-T1-E3 与 Si1902DL-T1-GE3），\"-Z\" 后缀未见于本文档；答案正文写 \"Si1902DL\" 与文档标题一致，不影响结论。",
+        "引用 HTML 存在两处 OCR 排版瑕疵：\"V_DS^3 5 V\" 应为 \"V_DS ≥ 5 V\"；\"V_DS = 16 V_GS = 0 V, T_J = 85°C\" 漏一逗号。均不改变数值、单位与结论。"
+      ]
+    },
+    {
+      "file": "1e884c303a99e00f36d8e1df8f0399a773eb7ca5e74b88946f971f83291d5fa9/Spec2026083100094.pdf",
+      "brand_name": "JSCJ",
+      "brand_style": "CJ3134KDW",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {
+          "claim": "Vgs(th)max = 1.1 V",
+          "verdict": "confirmed",
+          "doc_evidence": "MOSFET ELECTRICAL CHARACTERISTICS（T_a=25 °C unless otherwise specified）：Gate threshold voltage (note 1) | V_GS(TH) | V_DS=V_GS, I_D=250μA | Min 0.35 | Typ 0.54 | Max 1.1 | V",
+          "location": {"page": 2, "section": "MOSFET ELECTRICAL CHARACTERISTICS / STATIC PARAMETERS", "table": "行 Gate threshold voltage (note 1)"}
+        },
+        {
+          "claim": "条件为 V_DS = V_GS、I_D = 250 μA、Ta = 25 °C",
+          "verdict": "confirmed",
+          "doc_evidence": "该行 Test Condition \"V_DS=V_GS, I_D=250μA\"；表上方注明 \"T_a=25 °C unless otherwise specified\"",
+          "location": {"page": 2, "section": "MOSFET ELECTRICAL CHARACTERISTICS", "table": "同上"}
+        },
+        {
+          "claim": "脉冲测试宽度 ≤300 μs、占空比 ≤0.5%（note 1 适用于该行）",
+          "verdict": "confirmed",
+          "doc_evidence": "Notes：\"1. Pulse Test : Pulse width≤300µs, duty cycle≤0.5%.\"；该行参数名标注 \"(note 1)\"",
+          "location": {"page": 2, "section": "表下 Notes 第 1 条", "table": "同表"}
+        },
+        {
+          "claim": "引用表其余数值（V_(BR)DSS 20 V、IDSS 1 μA、IGSS ±20 μA、R_DS(on) max 380/450/800 mΩ、g_FS 1.6 S、V_SD 1.2 V、Ciss max 120 pF、td(on) 6.7 ns、Qg 750 pC 等）及标题 CJ3134KDW 均真实",
+          "verdict": "confirmed",
+          "doc_evidence": "逐项与第 2 页电气特性表比对一致；第 1 页标题 \"CJ3134KDW  Dual N-Channel MOSFET\"",
+          "location": {"page": 2, "section": "MOSFET ELECTRICAL CHARACTERISTICS", "table": "整表；第 1 页标题"}
+        }
+      ],
+      "quotes_authentic": "true",
+      "issues": [],
+      "note": "该器件为 20 V / 0.75 A（V_(BR)DSS 20 V、I_D 0.75 A），与 item_name 的 20V 一致（电流 0.75 A 与 0.9 A 略有出入，属数据集物料描述层面，非本题答案错误）。"
+    }
+  ],
+  "conciseness_review": {
+    "document_answers": [
+      {
+        "file": "70f97f78f6633aaf6bcadf446cb2969e95a611be5aedcb23ed52cd36027f3cf0/SPT202005217652414.pdf",
+        "assessment": "concise",
+        "suggestion": "无需精简：数值+单位+条件（含 per transistor 界定）齐全。"
+      },
+      {
+        "file": "780fdf2e82f5b8e4df0d9ae35335413554c8f4cc79103eaee03947ceb0f218d0/SPT202005216418669.pdf",
+        "assessment": "concise",
+        "suggestion": "无需精简：数值+单位+条件齐全，Ta 与 TJ 的用词与手册一致，应保留。"
+      },
+      {
+        "file": "89e207f5a96131d1a3c1bca0a144d4eb7b4c64e72f528f912cdf3cadb20dbf60/SPEC2023020900232.pdf",
+        "assessment": "concise",
+        "suggestion": "无需精简；可补充 min=0.6 V、typ 无（-）以更完整，但非必需。"
+      },
+      {
+        "file": "1e884c303a99e00f36d8e1df8f0399a773eb7ca5e74b88946f971f83291d5fa9/Spec2026083100094.pdf",
+        "assessment": "concise",
+        "suggestion": "脉冲条件来自手册 note 1 且确系该行标注，应保留；如需压缩可省略 min/typ，但当前写法合理。"
+      }
+    ],
+    "merged_answer": {
+      "assessment": "concise",
+      "suggestion": "四行列表式结构信息密度高，数值+单位+条件+文档出处齐全，无需精简。可选优化：开头加一句\"四家测试条件相同（V_DS=V_GS、I_D=250 μA、25 °C），数值可直接比较\"；另建议在数据层面核查 Nexperia 文档（30 V/0.95 A 器件）与物料描述\"20V 0.9A\"是否匹配。"
+    }
+  }
+}

@@ -1,0 +1,6424 @@
+{
+  "pages": [
+    {
+      "page_idx": 0,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.133,
+            0.08,
+            0.195,
+            0.128
+          ],
+          "content": "BUS"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.274,
+            0.072,
+            0.491,
+            0.1
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.272,
+            0.108,
+            0.644,
+            0.125
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.273,
+            0.129,
+            0.51,
+            0.146
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.747,
+            0.13,
+            0.918,
+            0.144
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.08,
+            0.193,
+            0.348,
+            0.212
+          ],
+          "level": 2,
+          "content": "1. General description"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.246,
+            0.227,
+            0.91,
+            0.288
+          ],
+          "content": "The PCA9548A is an octal bidirectional translating switch controlled via the I<sup>2</sup>C-bus. The SCL/SDA upstream pair fans out to eight downstream pairs, or channels. Any individual SCx/SDx channel or combination of channels can be selected, determined by the contents of the programmable control register."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.246,
+            0.297,
+            0.915,
+            0.357
+          ],
+          "content": "An active LOW reset input allows the PCA9548A to recover fro<u>m a situ</u>ation where one of the downstream I<sup>2</sup>C-buses is stuck in a LOW state. Pulling the RESET pin LOW resets the I<sup>2</sup>C-bus state machine and causes all the channels to be deselected as does the internal Power-on reset function."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.246,
+            0.367,
+            0.915,
+            0.442
+          ],
+          "content": "The pass gates of the switches are constructed such that the V<sub>DD</sub> pin can be used to limit the maximum high voltage which will be passed by the PCA9548A. This allows the use of different bus voltages on each pair, so that 1.8 V or 2.5 V or 3.3 V parts can communicate with 5 V parts without any additional protection. External pull-up resistors pull the bus up to the desired voltage level for each channel. All I/O pins are 6 V tolerant."
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.079,
+            0.459,
+            0.371,
+            0.476
+          ],
+          "level": 2,
+          "content": "2. Features and benefits"
+        },
+        {
+          "type": "list",
+          "bbox": [
+            0.249,
+            0.494,
+            0.861,
+            0.8
+          ],
+          "sub_type": "text",
+          "content": " 1-of-8 bidirectional translating switches\n I<sup>2</sup>C-bus interface logic; compatible with SMBus standards\n Active LOW reset input\n Three address pins allowing up to eight devices on the I<sup>2</sup>C-bus\n Channel selection via $1 2 \\mathbb { C } \\cdot$ -bus, in any combination\n Power-up with all switch channels deselected\n Low $\\mathsf { R _ { o n } }$ switches\n Allows voltage level translation between 1.8 V, 2.5 V, 3.3 V and 5 V buses\n No glitch on power-up\n Supports hot insertion\n Low standby current\n Operating power supply voltage range of 2.3 V to 5.5 V\n 6 V tolerant inputs\n 0 Hz to 400 kHz clock frequency\n ESD protection exceeds 2000 V HBM per JESD22-A114 and 1000 V CDM per JESD22-C101\n Latch-up testing is done to JEDEC Standard JESD78 which exceeds 100 mA\n Three packages offered: SO24, TSSOP24, and HVQFN24"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.723,
+            0.885,
+            0.922,
+            0.938
+          ],
+          "content": "NXP"
+        }
+      ]
+    },
+    {
+      "page_idx": 1,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.081,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.744,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.095,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.08,
+            0.138,
+            0.363,
+            0.158
+          ],
+          "level": 2,
+          "content": "3. Ordering information"
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.082,
+            0.19,
+            0.917,
+            0.308
+          ],
+          "content": "<table><tr><td rowspan=\"2\">Type number</td><td rowspan=\"2\">Topside marking</td><td colspan=\"3\">Package</td></tr><tr><td>Name</td><td>Description</td><td>Version</td></tr><tr><td>PCA9548ABS</td><td>548A</td><td>HVQFN24</td><td>plastic thermal enhanced very thin quad flat package; no leads; 24 terminals; body  $4 \\times 4 \\times 0.85$  mm</td><td>SOT616-1</td></tr><tr><td>PCA9548AD</td><td>PCA9548AD</td><td>SO24</td><td>plastic small outline package; 24 leads; body width 7.5 mm</td><td>SOT137-1</td></tr><tr><td>PCA9548APW</td><td>PCA9548A</td><td>TSSOP24</td><td>plastic thin shrink small outline package; 24 leads; body width 4.4 mm</td><td>SOT355-1</td></tr></table>",
+          "captions": [
+            {
+              "bbox": [
+                0.081,
+                0.175,
+                0.317,
+                0.189
+              ],
+              "content": "Table 1. Ordering information"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_1_table_body_5.jpg"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.202,
+            0.321,
+            0.418,
+            0.339
+          ],
+          "level": 2,
+          "content": "3.1 Ordering options"
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.082,
+            0.364,
+            0.917,
+            0.53
+          ],
+          "content": "<table><tr><td>Type number</td><td>Orderable part number</td><td>Package</td><td>Packing method</td><td>Minimum order quantity</td><td>Temperature</td></tr><tr><td rowspan=\"2\">PCA9548ABS</td><td>PCA9548ABS,118</td><td>HVQFN24</td><td>Reel pack, SMD, 13-inch</td><td>6000</td><td> $T_{amb}$ = -40 °C to +85 °C</td></tr><tr><td>PCA9548ABSHP</td><td>HVQFN24</td><td>Reel pack, SMD, 13-inch, turned</td><td>6000</td><td> $T_{amb}$ = -40 °C to +85 °C</td></tr><tr><td rowspan=\"2\">PCA9548AD</td><td>PCA9548AD,112</td><td>SO24</td><td>Tube, bulk pack</td><td>1200</td><td> $T_{amb}$ = -40 °C to +85 °C</td></tr><tr><td>PCA9548AD,118</td><td>SO24</td><td>Reel pack, SMD, 13-inch</td><td>1000</td><td> $T_{amb}$ = -40 °C to +85 °C</td></tr><tr><td rowspan=\"2\">PCA9548APW</td><td>PCA9548APW,112</td><td>TSSOP24</td><td>Tube, bulk pack</td><td>1575</td><td> $T_{amb}$ = -40 °C to +85 °C</td></tr><tr><td>PCA9548APW,118</td><td>TSSOP24</td><td>Reel pack, SMD, 13-inch</td><td>2500</td><td> $T_{amb}$ = -40 °C to +85 °C</td></tr></table>",
+          "captions": [
+            {
+              "bbox": [
+                0.081,
+                0.349,
+                0.289,
+                0.362
+              ],
+              "content": "Table 2. Ordering options"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_1_table_body_8.jpg"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.913,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.632,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.916,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.926,
+            0.206,
+            0.937
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.926,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.871,
+            0.926,
+            0.917,
+            0.937
+          ],
+          "content": "2 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 2,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.081,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.745,
+            0.063,
+            0.917,
+            0.086
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.095,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.08,
+            0.138,
+            0.29,
+            0.158
+          ],
+          "level": 2,
+          "content": "4. Block diagram"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.152,
+            0.189,
+            0.849,
+            0.791
+          ],
+          "sub_type": "flowchart",
+          "content": "```mermaid\ngraph TD\n  SC0[\"SC0\"] -->|\"RESET\"| VSS[\"Vss\"]\n  VSS -->|\"RESET CIRCUIT\"| RESET[\"RESET CIRCUIT\"]\n  RESET -->|\"RESET\"| SCL[\"SCL\"]\n  SCL -->|\"RESET\"| SDA[\"SDA\"]\n  SDA -->|\"RESET\"| INPUTFilter[\"INPUT FILTER\"]\n  INPUTFilter -->|\"RESET\"| I²C_BUS[\"I²C-BUS CONTROL\"]\n  ICBus[\"I²C_BUS\"] -->|\"RESET\"| SwitchLogic[\"SWITCH CONTROL LOGIC\"]\n  SwitchLogic -->|\"RESET\"| RESET\n  RESET -->|\"RESET\"| VSS\n  VSS -->|\"RESET\"| VSS\n  VSS -->|\"RESET\"| RESET\n  RESET -->|\"RESET\"| ICBus\n  ICBus -->|\"RESET\"| A0[\"A0\"]\n  ICBus -->|\"RESET\"| A1[\"A1\"]\n  ICBus -->|\"RESET\"| A2[\"A2\"]\n```",
+          "captions": [
+            {
+              "bbox": [
+                0.09,
+                0.802,
+                0.36,
+                0.816
+              ],
+              "content": "Fig 1. Block diagram of PCA9548A"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_2_image_body_4.jpg"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.913,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.633,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.916,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.926,
+            0.206,
+            0.938
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.926,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.871,
+            0.926,
+            0.917,
+            0.937
+          ],
+          "content": "3 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 3,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.081,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.745,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.095,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.08,
+            0.138,
+            0.349,
+            0.158
+          ],
+          "level": 2,
+          "content": "5. Pinning information"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.203,
+            0.179,
+            0.329,
+            0.197
+          ],
+          "level": 2,
+          "content": "5.1 Pinning"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.296,
+            0.222,
+            0.543,
+            0.419
+          ],
+          "sub_type": "text_image",
+          "content": "A0 1\nA1 2\nRESET 3\nSD0 4\nSC0 5\nSD1 6\nSC1 7\nSD2 8\nSC2 9\nSD3 10\nSC3 11\nVss 12\nPCA9548AD\n24 VDD\n23 SDA\n22 SCL\n21 A2\n20 SC7\n19 SD7\n18 SC6\n17 SD6\n16 SC5\n15 SD5\n14 SC4\n13 SD4\n002aab199",
+          "captions": [
+            {
+              "bbox": [
+                0.259,
+                0.43,
+                0.516,
+                0.445
+              ],
+              "content": "Fig 2. Pin configuration for SO24"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_3_image_body_5.jpg"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.616,
+            0.222,
+            0.886,
+            0.42
+          ],
+          "sub_type": "text_image",
+          "content": "A0 1\nA1 2\nRESET 3\nSD0 4\nSC0 5\nSD1 6\nSC1 7\nSD2 8\nSC2 9\nSD3 10\nSC3 11\nVss 12\nPCA9548APW\n24 VDD\n23 SDA\n22 SCL\n21 A2\n20 SC7\n19 SD7\n18 SC6\n17 SD6\n16 SC5\n15 SD5\n14 SC4\n13 SD4\n002aab200",
+          "captions": [
+            {
+              "bbox": [
+                0.591,
+                0.43,
+                0.877,
+                0.445
+              ],
+              "content": "Fig 3. Pin configuration for TSSOP24"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_3_image_body_7.jpg"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.437,
+            0.46,
+            0.729,
+            0.658
+          ],
+          "sub_type": "text_image",
+          "content": "terminal 1\nindex area\nRESET\nA1 A0 VDD SDA SCL\n24 23 22 21 20 19\nSD0 1\nSC0 2\nSD1 3\nSC1 4\nSD2 5\nSC2 6\nPCA9548ABS\n18 A2\n17 SC7\n16 SD7\n15 SC6\n14 SD6\n13 SC5\n7 8 9 10 11 12\nSD3 SC3 Vss SD4 SC4 SD5\nTransparent top view\n002aab201",
+          "captions": [
+            {
+              "bbox": [
+                0.258,
+                0.667,
+                0.709,
+                0.682
+              ],
+              "content": "Fig 4. Pin configuration for HVQFN24 (transparent top view)"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_3_image_body_9.jpg"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.913,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.632,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.776,
+            0.913,
+            0.916,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.926,
+            0.206,
+            0.937
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.926,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.871,
+            0.926,
+            0.917,
+            0.937
+          ],
+          "content": "4 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 4,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.081,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.745,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.094,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.203,
+            0.138,
+            0.4,
+            0.155
+          ],
+          "level": 2,
+          "content": "5.2 Pin description"
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.249,
+            0.18,
+            0.919,
+            0.647
+          ],
+          "content": "<table><tr><td rowspan=\"2\">Symbol</td><td colspan=\"2\">Pin</td><td rowspan=\"2\">Description</td></tr><tr><td>SO24, TSSOP24</td><td>HVQFN24</td></tr><tr><td>A0</td><td>1</td><td>22</td><td>address input 0</td></tr><tr><td>A1</td><td>2</td><td>23</td><td>address input 1</td></tr><tr><td>RESET</td><td>3</td><td>24</td><td>active LOW reset input</td></tr><tr><td>SD0</td><td>4</td><td>1</td><td>serial data 0</td></tr><tr><td>SC0</td><td>5</td><td>2</td><td>serial clock 0</td></tr><tr><td>SD1</td><td>6</td><td>3</td><td>serial data 1</td></tr><tr><td>SC1</td><td>7</td><td>4</td><td>serial clock 1</td></tr><tr><td>SD2</td><td>8</td><td>5</td><td>serial data 2</td></tr><tr><td>SC2</td><td>9</td><td>6</td><td>serial clock 2</td></tr><tr><td>SD3</td><td>10</td><td>7</td><td>serial data 3</td></tr><tr><td>SC3</td><td>11</td><td>8</td><td>serial clock 3</td></tr><tr><td> $V_{ss}$ </td><td>12</td><td>9[1]</td><td>supply ground</td></tr><tr><td>SD4</td><td>13</td><td>10</td><td>serial data 4</td></tr><tr><td>SC4</td><td>14</td><td>11</td><td>serial clock 4</td></tr><tr><td>SD5</td><td>15</td><td>12</td><td>serial data 5</td></tr><tr><td>SC5</td><td>16</td><td>13</td><td>serial clock 5</td></tr><tr><td>SD6</td><td>17</td><td>14</td><td>serial data 6</td></tr><tr><td>SC6</td><td>18</td><td>15</td><td>serial clock 6</td></tr><tr><td>SD7</td><td>19</td><td>16</td><td>serial data 7</td></tr><tr><td>SC7</td><td>20</td><td>17</td><td>serial clock 7</td></tr><tr><td>A2</td><td>21</td><td>18</td><td>address input 2</td></tr><tr><td>SCL</td><td>22</td><td>19</td><td>serial clock line</td></tr><tr><td>SDA</td><td>23</td><td>20</td><td>serial data line</td></tr><tr><td> $V_{DD}$ </td><td>24</td><td>21</td><td>supply voltage</td></tr></table>",
+          "captions": [
+            {
+              "bbox": [
+                0.249,
+                0.166,
+                0.443,
+                0.179
+              ],
+              "content": "Table 3. Pin description"
+            }
+          ],
+          "footnotes": [
+            {
+              "bbox": [
+                0.248,
+                0.652,
+                0.913,
+                0.713
+              ],
+              "content": "[1] HVQFN24 package die supply ground is connected to both the V<sub>SS</sub> pin and the exposed center pad. The V<sub>SS</sub> pin must be connected to supply ground for proper device operation. For enhanced thermal, electrical, and board-level performance, the exposed pad needs to be soldered to the board using a corresponding thermal pad on the board, and for proper heat conduction through the board thermal vias need to be incorporated in the PCB in the thermal pad region."
+            }
+          ],
+          "image_source": "images/page_4_table_body_5.jpg"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.913,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.632,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.916,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.926,
+            0.206,
+            0.937
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.926,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.871,
+            0.926,
+            0.917,
+            0.937
+          ],
+          "content": "5 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 5,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.081,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.744,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.095,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.08,
+            0.138,
+            0.38,
+            0.158
+          ],
+          "level": 2,
+          "content": "6. Functional description"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.247,
+            0.172,
+            0.611,
+            0.188
+          ],
+          "content": "Refer to <u>Figure 1 “Block diagram of PCA9548A”</u>."
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.202,
+            0.205,
+            0.402,
+            0.22
+          ],
+          "level": 2,
+          "content": "6.1 Device address"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.246,
+            0.228,
+            0.898,
+            0.287
+          ],
+          "content": "Following a START condition, the bus master must output the address of the slave it is accessing. The address of the PCA9548A is shown in <u>Figure 5</u>. To conserve power, no internal pull-up resistors are incorporated on the hardware selectable address pins and they must be pulled HIGH or LOW."
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.465,
+            0.314,
+            0.7,
+            0.379
+          ],
+          "sub_type": "text_image",
+          "content": "1 1 1 0 A2 A1 A0 R/W\nfixed hardware\nselectable\n002aab189",
+          "captions": [
+            {
+              "bbox": [
+                0.258,
+                0.39,
+                0.426,
+                0.404
+              ],
+              "content": "Fig 5. Slave address"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_5_image_body_7.jpg"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.247,
+            0.417,
+            0.875,
+            0.447
+          ],
+          "content": "The last bit of the slave address defines the operation to be performed. When set to logic 1 a read is selected, while a logic 0 selects a write operation."
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.202,
+            0.464,
+            0.405,
+            0.481
+          ],
+          "level": 2,
+          "content": "6.2 Control register"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.246,
+            0.487,
+            0.914,
+            0.545
+          ],
+          "content": "Following the successful acknowledgement of the slave address, the bus master will send a byte to the PCA9548A, which will be stored in the control register. If multiple bytes are received by the PCA9548A, it will save the last byte received. This register can be written and read via the I<sup>2</sup>C-bus."
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.432,
+            0.573,
+            0.735,
+            0.747
+          ],
+          "sub_type": "text_image",
+          "content": "channel selection bits\n(read/write)\n7 6 5 4 3 2 1 0\nB7 B6 B5 B4 B3 B2 B1 B0\nchannel 0\nchannel 1\nchannel 2\nchannel 3\nchannel 4\nchannel 5\nchannel 6\nchannel 7\n002aab204",
+          "captions": [
+            {
+              "bbox": [
+                0.258,
+                0.759,
+                0.437,
+                0.773
+              ],
+              "content": "Fig 6. Control register"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_5_image_body_12.jpg"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.913,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.632,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.916,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.926,
+            0.206,
+            0.937
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.926,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.871,
+            0.926,
+            0.917,
+            0.937
+          ],
+          "content": "6 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 6,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.081,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.744,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.094,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.19,
+            0.138,
+            0.48,
+            0.154
+          ],
+          "level": 2,
+          "content": "6.2.1 Control register definition"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.246,
+            0.159,
+            0.913,
+            0.263
+          ],
+          "content": "One or several SCx/SDx downstream pair, or channel, is selected by the contents of the control register. This register is written after the PCA9548A has been addressed. The 2 LSBs of the control byte are used to determine which channel is to be selected. When a channel is selected, the channel will become active after a STOP condition has been placed on the I<sup>2</sup>C-bus. This ensures that all SCx/SDx lines will be in a HIGH state when the channel is made active, so that no false conditions are generated at the time of connection."
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.248,
+            0.289,
+            0.917,
+            0.595
+          ],
+          "content": "<table><tr><td>B7</td><td>B6</td><td>B5</td><td>B4</td><td>B3</td><td>B2</td><td>B1</td><td>B0</td><td>Command</td></tr><tr><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td>0</td><td>channel 0 disabled</td></tr><tr><td>1</td><td>channel 0 enabled</td></tr><tr><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">0/1</td><td rowspan=\"2\">X</td><td>channel 1 disabled</td></tr><tr><td>channel 1 enabled</td></tr><tr><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">0/1</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td>channel 2 disabled</td></tr><tr><td>channel 2 enabled</td></tr><tr><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">0/1</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td>channel 3 disabled</td></tr><tr><td>channel 3 enabled</td></tr><tr><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">0/1</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td>channel 4 disabled</td></tr><tr><td>channel 4 enabled</td></tr><tr><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">0/1</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td>channel 5 disabled</td></tr><tr><td>channel 5 enabled</td></tr><tr><td rowspan=\"2\">X</td><td rowspan=\"2\">0/1</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td>channel 6 disabled</td></tr><tr><td>channel 6 enabled</td></tr><tr><td rowspan=\"2\">0/1</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td rowspan=\"2\">X</td><td>channel 7 disabled</td></tr><tr><td>channel 7 enabled</td></tr></table>",
+          "captions": [
+            {
+              "bbox": [
+                0.248,
+                0.274,
+                0.803,
+                0.288
+              ],
+              "content": "Table 4. Control register: Write—channel selection; Read—channel status"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_6_table_body_6.jpg"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.246,
+            0.6,
+            0.905,
+            0.659
+          ],
+          "content": "**Remark:** Multiple channels can be enabled at the same time. Example: $\\mathsf{B}7 = 0,   \\mathsf{B}6 = 1$ B5 = 0, B4 = 0, B3 = 1, B2 = 1, B1 = 0, B0 = 0, means that channels 7, 5, 4, 1 and 0 are disabled and channels $6 , 3 ,$ and 2 are enabled. Care should be taken not to exceed the maximum bus capacitance. Default condition is all zeroes."
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.202,
+            0.676,
+            0.376,
+            0.694
+          ],
+          "level": 2,
+          "content": "6.3 RESET input"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.246,
+            0.699,
+            0.913,
+            0.759
+          ],
+          "content": "The RESET input is an active LOW signal which may be used to recover from a bus fault condition. By asserting this signal LOW for a minimum of $t _ { w ( r s t ) L }$ , the PCA<u>9548A w</u>ill reset its register and I<sup>2</sup>C-bus state machine and will deselect all channels. The RESET input must be connected to $\\nabla _ { \\mathrm { D D } }$ through a pull-up resistor."
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.202,
+            0.776,
+            0.4,
+            0.792
+          ],
+          "level": 2,
+          "content": "6.4 Power-on reset"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.246,
+            0.799,
+            0.913,
+            0.873
+          ],
+          "content": "When power is applied to $\\mathsf { V _ { D D } } ,$ an internal Power-On Reset (POR) holds the PCA9548A in a reset condition until $\\mathsf { V _ { D D } }$ has reached $\\mathsf { V _ { P O R } }$ . At this point, the reset condition is released and the PCA9548A register and I<sup>2</sup>C-bus state machine are initialized to their default states (all zeroes) causing all the channels to be deselected. Thereafter, $\\nabla _ { \\mathrm { D D } }$ must be lowered below 0.2 V to reset the device."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.913,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.632,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.916,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.926,
+            0.206,
+            0.937
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.412,
+            0.926,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.871,
+            0.926,
+            0.917,
+            0.937
+          ],
+          "content": "7 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 7,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.081,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.744,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.095,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.202,
+            0.138,
+            0.433,
+            0.155
+          ],
+          "level": 2,
+          "content": "6.5 Voltage translation"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.246,
+            0.161,
+            0.915,
+            0.191
+          ],
+          "content": "The pass gate transistors of the PCA9548A are constructed such that the $\\mathsf { V _ { D D } }$ voltage can be used to limit the maximum voltage that will be passed from one $1 2 \\mathbb { C } .$ -bus to another."
+        },
+        {
+          "type": "chart",
+          "bbox": [
+            0.399,
+            0.217,
+            0.73,
+            0.442
+          ],
+          "sub_type": "line",
+          "content": "| VDD (V) | (1) Vo(sw) (V) | (2) Vo(sw) (V) | (3) Vo(sw) (V) |\n| --- | --- | --- | --- |\n| 2.0 | ~1.4 | ~1.1 | — |\n| 2.5 | ~1.8 | ~1.5 | ~1.2 |\n| 3.0 | ~2.2 | ~1.9 | ~1.6 |\n| 3.5 | ~2.6 | ~2.3 | ~2.0 |\n| 4.0 | ~3.0 | ~2.7 | ~2.4 |\n| 4.5 | ~3.4 | ~3.1 | ~2.8 |\n| 5.0 | ~3.8 | ~3.5 | ~3.2 |\n| 5.5 | ~4.2 | ~3.9 | ~3.6 |",
+          "captions": [],
+          "footnotes": [
+            {
+              "bbox": [
+                0.291,
+                0.454,
+                0.382,
+                0.467
+              ],
+              "content": "(1) maximum"
+            },
+            {
+              "bbox": [
+                0.293,
+                0.47,
+                0.362,
+                0.482
+              ],
+              "content": "(2) typical"
+            },
+            {
+              "bbox": [
+                0.293,
+                0.486,
+                0.378,
+                0.497
+              ],
+              "content": "(3) minimum"
+            }
+          ],
+          "image_source": "images/page_7_chart_body_5.jpg"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.258,
+            0.503,
+            0.614,
+            0.517
+          ],
+          "content": "Fig 7. Pass gate voltage versus supply voltage"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.246,
+            0.529,
+            0.915,
+            0.678
+          ],
+          "content": "Figure 7 shows the voltage characteristics of the pass gate transistors (note that the PCA9548A is only tested at the points specified in Section 11 “Static characteristics” of this data sheet). In order for the PCA9548A to act as a voltage translator, the $\\mathsf { V } _ { \\mathsf { o } ( \\mathsf { s w } ) }$ voltage should be equal to, or lower than the lowest bus voltage. For example, if the main bus was running at 5 V, and the downstream buses were 3.3 V and 2.7 V, then $\\mathsf { V _ { o ( s w ) } }$ should be equal to or below 2.7 V to effectively clamp the downstream bus voltages. Looking at Figure 7, we see that $V _ { 0 ( \\mathrm { S W } ) ( \\mathrm { m a x } ) }$ will be at 2.7 V when the PCA9548A supply voltage is 3.5 V or lower, so the PCA9548A supply voltage could be set to 3.3 V. Pull-up resistors can then be used to bring the bus voltages to their appropriate levels (see Figure 14)."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.247,
+            0.688,
+            0.915,
+            0.718
+          ],
+          "content": "More Information can be found in Application Note AN262: PCA954X family of I<sup>2</sup>C/SMBus multiplexers and switches."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.913,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.632,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.915,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.926,
+            0.206,
+            0.937
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.926,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.871,
+            0.926,
+            0.917,
+            0.937
+          ],
+          "content": "8 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 8,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.081,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.744,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.095,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.08,
+            0.138,
+            0.458,
+            0.156
+          ],
+          "level": 2,
+          "content": "7. Characteristics of the I<sup>2</sup>C-bus"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.246,
+            0.172,
+            0.915,
+            0.233
+          ],
+          "content": "The I<sup>2</sup>C-bus is for 2-way, 2-line communication between different ICs or modules. The two lines are a serial data line (SDA) and a serial clock line (SCL). Both lines must be connected to a positive supply via a pull-up resistor when connected to the output stages of a device. Data transfer may be initiated only when the bus is not busy."
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.202,
+            0.25,
+            0.362,
+            0.266
+          ],
+          "level": 2,
+          "content": "7.1 Bit transfer"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.246,
+            0.272,
+            0.915,
+            0.318
+          ],
+          "content": "One data bit is transferred during each clock pulse. The data on the SDA line must remain stable during the HIGH period of the clock pulse as changes in the data line at this time will be interpreted as control signals (see <u>Figure 8</u>)."
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.378,
+            0.344,
+            0.791,
+            0.453
+          ],
+          "sub_type": "text_image",
+          "content": "SDA\nSCL\ndata line\nstable;\ndata valid\nchange of data\nallowed\nmba607",
+          "captions": [
+            {
+              "bbox": [
+                0.258,
+                0.463,
+                0.405,
+                0.477
+              ],
+              "content": "Fig 8. Bit transfer"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_8_image_body_7.jpg"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.202,
+            0.497,
+            0.53,
+            0.513
+          ],
+          "level": 2,
+          "content": "7.2 START and STOP conditions"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.246,
+            0.52,
+            0.915,
+            0.581
+          ],
+          "content": "Both data and clock lines remain HIGH when the bus is not busy. A HIGH-to-LOW transition of the data line while the clock is HIGH is defined as the START condition (S). A LOW-to-HIGH transition of the data line while the clock is HIGH is defined as the STOP condition (P) (see <u>Figure 9</u>)."
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.312,
+            0.603,
+            0.858,
+            0.715
+          ],
+          "sub_type": "text_image",
+          "content": "SDA\nSCL\nSTART condition\nP\nSTOP condition\nmba608",
+          "captions": [
+            {
+              "bbox": [
+                0.257,
+                0.725,
+                0.625,
+                0.74
+              ],
+              "content": "Fig 9. Definition of START and STOP conditions"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_8_image_body_11.jpg"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.202,
+            0.76,
+            0.461,
+            0.777
+          ],
+          "level": 2,
+          "content": "7.3 System configuration"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.246,
+            0.783,
+            0.913,
+            0.829
+          ],
+          "content": "A device generating a message is a ‘transmitter’, a device receiving is the ‘receiver’. The device that controls the message is the ‘master’ and the devices which are controlled by the master are the ‘slaves’ (see <u>Figure 10</u>)."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.913,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.633,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.916,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.926,
+            0.207,
+            0.938
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.926,
+            0.587,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.871,
+            0.926,
+            0.917,
+            0.937
+          ],
+          "content": "9 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 9,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.081,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.744,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.095,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.133,
+            0.157,
+            0.868,
+            0.293
+          ],
+          "sub_type": "flowchart",
+          "content": "```mermaid\ngraph LR\n  SDA[\"SDA\"] --> MASTER_TRANSMITTER/RECEIVER[\"MASTER TRANSMITTER/RECEIVER\"]\n  SCL[\"SCL\"] --> SLAVE[\"SLAVE RECEIVER\"]\n  SDA --> SLAVE_TRANSMITTER/RECEIVER[\"SLAVE TRANSMITTER/RECEIVER\"]\n  SDA --> MASTER_TRANSMITTER[\"MASTER TRANSMITTER\"]\n  SDA --> MASTER_TRANSMITTER/RECEIVER[\"MASTER TRANSMITTER/RECEIVER\"]\n  SDA --> I2C_BUS_Multiplexer[\"I2C-BUS MULTIPLEXER\"]\n  SLAVE --> Slave[\"SLAVE\"]\n  Slave --> ...[\"...\"]\n  node[\"...\"] --> I2CBusMultiplexer[\"I2C_BUS Multiplexer\"]\n```",
+          "captions": [
+            {
+              "bbox": [
+                0.09,
+                0.303,
+                0.31,
+                0.318
+              ],
+              "content": "Fig 10. System configuration"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_9_image_body_3.jpg"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.203,
+            0.335,
+            0.383,
+            0.352
+          ],
+          "level": 2,
+          "content": "7.4 Acknowledge"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.246,
+            0.358,
+            0.913,
+            0.418
+          ],
+          "content": "The number of data bytes transferred between the START and the STOP conditions from transmitter to receiver is not limited. Each byte of eight bits is followed by one acknowledge bit. The acknowledge bit is a HIGH level put on the bus by the transmitter, whereas the master generates an extra acknowledge related clock pulse."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.246,
+            0.428,
+            0.915,
+            0.517
+          ],
+          "content": "A slave receiver which is addressed must generate an acknowledge after the reception of each byte. Also, a master must generate an acknowledge after the reception of each byte that has been clocked out of the slave transmitter. The device that acknowledges has to pull down the SDA line during the acknowledge clock pulse so that the SDA line is stable LOW during the HIGH period of the acknowledge related clock pulse; set-up and hold times must be taken into account."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.246,
+            0.528,
+            0.891,
+            0.587
+          ],
+          "content": "A master receiver must signal an end of data to the transmitter by not generating an acknowledge on the last byte that has been clocked out of the slave. In this event, the transmitter must leave the data line HIGH to enable the master to generate a STOP condition."
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.331,
+            0.611,
+            0.837,
+            0.771
+          ],
+          "sub_type": "text_image",
+          "content": "data output\nby transmitter\ndata output\nby receiver\nSCL from master\nSTART condition\nS\n1\n2\n8\n9\nnot acknowledge\nacknowledge\nclock pulse for\nacknowledgement\n002aaa987",
+          "captions": [
+            {
+              "bbox": [
+                0.258,
+                0.783,
+                0.565,
+                0.798
+              ],
+              "content": "Fig 11. Acknowledgement on the I<sup>2</sup>C-bus"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_9_image_body_9.jpg"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.913,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.632,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.916,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.926,
+            0.206,
+            0.937
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.926,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.865,
+            0.926,
+            0.917,
+            0.937
+          ],
+          "content": "10 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 10,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.081,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.744,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.095,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.203,
+            0.138,
+            0.417,
+            0.154
+          ],
+          "level": 2,
+          "content": "7.5 Bus transactions"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.247,
+            0.16,
+            0.9,
+            0.191
+          ],
+          "content": "Data is transmitted to the PCA9548A control register using the Write mode as shown in <u>Figure 12</u>."
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.276,
+            0.217,
+            0.891,
+            0.332
+          ],
+          "sub_type": "text_image",
+          "content": "SDA\nSTART condition\nslave address\nR/W\nacknowledge from slave\ncontrol register\nacknowledge from slave\nSTOP condition\n002aab205",
+          "captions": [
+            {
+              "bbox": [
+                0.258,
+                0.344,
+                0.477,
+                0.358
+              ],
+              "content": "Fig 12. Write control register"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_10_image_body_5.jpg"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.248,
+            0.37,
+            0.807,
+            0.385
+          ],
+          "content": "Data is read from PCA9548A using the Read mode as shown in <u>Figure 13</u>."
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.277,
+            0.411,
+            0.891,
+            0.533
+          ],
+          "sub_type": "text_image",
+          "content": "SDA\nslave address\nSTART condition\nR/W\nacknowledge from slave\ncontrol register\nlast byte\nno acknowledge from master\nSTOP condition\n002aab206",
+          "captions": [
+            {
+              "bbox": [
+                0.258,
+                0.543,
+                0.476,
+                0.557
+              ],
+              "content": "Fig 13. Read control register"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_10_image_body_8.jpg"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.913,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.632,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.916,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.926,
+            0.206,
+            0.937
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.926,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.865,
+            0.926,
+            0.916,
+            0.937
+          ],
+          "content": "11 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 11,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.081,
+            0.07,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.745,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.094,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.08,
+            0.138,
+            0.502,
+            0.158
+          ],
+          "level": 2,
+          "content": "8. Application design-in information"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.307,
+            0.189,
+            0.866,
+            0.854
+          ],
+          "sub_type": "text_image",
+          "content": "VDD = 2.7 V to 5.5 V\nSDA\nSCL\nI²C/SMBus master\nRESET\nVDD = 3.3 V\nSD0\nSC0\nSD1\nSC1\nSD2\nSC2\nSD3\nSC3\nPCA9548A\nV = 2.7 V to 5.5 V\nchannel 0\nV = 2.7 V to 5.5 V\nchannel 1\nV = 2.7 V to 5.5 V\nchannel 2\nV = 2.7 V to 5.5 V\nchannel 3\nV = 2.7 V to 5.5 V\nchannel 4\nV = 2.7 V to 5.5 V\nchannel 5\nV = 2.7 V to 5.5 V\nchannel 6\nV = 2.7 V to 5.5 V\nchannel 7\nA2\nA1\nA0\nVSS\nSD7\nSC7\n002aab203",
+          "captions": [
+            {
+              "bbox": [
+                0.258,
+                0.864,
+                0.46,
+                0.879
+              ],
+              "content": "Fig 14. Typical application"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_11_image_body_4.jpg"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.913,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.632,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.916,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.926,
+            0.206,
+            0.937
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.926,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.865,
+            0.926,
+            0.917,
+            0.937
+          ],
+          "content": "12 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 12,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.081,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.744,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.094,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.08,
+            0.138,
+            0.299,
+            0.157
+          ],
+          "level": 2,
+          "content": "9. Limiting values"
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.248,
+            0.215,
+            0.917,
+            0.416
+          ],
+          "content": "| Symbol | Parameter | Conditions | Min | Max | Unit |\n| --- | --- | --- | --- | --- | --- |\n| $V_{DD}$ | supply voltage |  | -0.5 | +7.0 | V |\n| $V_I$ | input voltage |  | -0.5 | +7.0 | V |\n| $I_I$ | input current |  | - | ±20 | mA |\n| $I_O$ | output current |  | - | ±25 | mA |\n| $I_{DD}$ | supply current |  | - | ±100 | mA |\n| $I_{SS}$ | ground supply current |  | - | ±100 | mA |\n| $P_{tot}$ | total power dissipation |  | - | 400 | mW |\n| $T_{j(max)}$ | maximum junction temperature |  | [1] - | 125 | °C |\n| $T_{stg}$ | storage temperature |  | -60 | +150 | °C |\n| $T_{amb}$ | ambient temperature | operating | -40 | +85 | °C |",
+          "captions": [
+            {
+              "bbox": [
+                0.248,
+                0.175,
+                0.444,
+                0.188
+              ],
+              "content": "Table 5. Limiting values"
+            },
+            {
+              "bbox": [
+                0.248,
+                0.188,
+                0.911,
+                0.215
+              ],
+              "content": "In accordance with the Absolute Maximum Rating System (IEC 60134). Voltages are referenced to V<sub>SS</sub> (ground = 0 V)."
+            }
+          ],
+          "footnotes": [
+            {
+              "bbox": [
+                0.248,
+                0.42,
+                0.901,
+                0.457
+              ],
+              "content": "[1] The performance capability of a high-performance integrated circuit in conjunction with its thermal environment can create junction temperatures which are detrimental to reliability. The maximum junction temperature of this integrated circuit should not exceed 125 C."
+            }
+          ],
+          "image_source": "images/page_12_table_body_6.jpg"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.081,
+            0.473,
+            0.392,
+            0.49
+          ],
+          "level": 2,
+          "content": "10. Thermal characteristics"
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.248,
+            0.524,
+            0.917,
+            0.599
+          ],
+          "content": "<table><tr><td>Symbol</td><td>Parameter</td><td>Conditions</td><td>Typ</td><td>Unit</td></tr><tr><td rowspan=\"3\"> $R_{th(j-a)}$ </td><td rowspan=\"3\">thermal resistance from junction to ambient</td><td>HVQFN24 package</td><td>40</td><td>°C/W</td></tr><tr><td>SO24 package</td><td>77</td><td>°C/W</td></tr><tr><td>TSSOP24 package</td><td>128</td><td>°C/W</td></tr></table>",
+          "captions": [
+            {
+              "bbox": [
+                0.248,
+                0.51,
+                0.503,
+                0.523
+              ],
+              "content": "Table 6. Thermal characteristics"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_12_table_body_10.jpg"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.913,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.632,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.916,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.926,
+            0.206,
+            0.937
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.926,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.865,
+            0.926,
+            0.917,
+            0.937
+          ],
+          "content": "13 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 13,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.081,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.745,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.094,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.081,
+            0.138,
+            0.362,
+            0.155
+          ],
+          "level": 2,
+          "content": "11. Static characteristics"
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.081,
+            0.204,
+            0.917,
+            0.766
+          ],
+          "content": "<table><tr><td>Symbol</td><td>Parameter</td><td>Conditions</td><td>Min</td><td>Typ</td><td>Max</td><td>Unit</td></tr><tr><td colspan=\"7\">Supply</td></tr><tr><td> $V_{DD}$ </td><td>supply voltage</td><td></td><td>2.3</td><td>-</td><td>3.6</td><td>V</td></tr><tr><td> $I_{DD}$ </td><td>supply current</td><td>operating mode;  $V_{DD}=3.6 V$ ; no load; $V_I=V_{DD} or V_{SS}; f_{SCL}=100 kHz$ </td><td>-</td><td>30</td><td>50</td><td>μA</td></tr><tr><td> $I_{stb}$ </td><td>standby current</td><td>standby mode;  $V_{DD}=3.6 V$ ; no load; $V_I=V_{DD} or V_{SS}$ </td><td>-</td><td>0.1</td><td>1</td><td>μA</td></tr><tr><td> $V_{POR}$ </td><td>power-on reset voltage</td><td>no load;  $V_I=V_{DD} or V_{SS}$ </td><td>[2]</td><td>1.6</td><td>2.1</td><td>V</td></tr><tr><td colspan=\"7\">Input SCL; input/output SDA</td></tr><tr><td> $V_{IL}$ </td><td>LOW-level input voltage</td><td></td><td>-0.5</td><td>-</td><td>+0.3 $V_{DD}$ </td><td>V</td></tr><tr><td> $V_{IH}$ </td><td>HIGH-level input voltage</td><td></td><td>0.7 $V_{DD}$ </td><td>-</td><td>6</td><td>V</td></tr><tr><td rowspan=\"2\"> $I_{OL}$ </td><td rowspan=\"2\">LOW-level output current</td><td> $V_{OL}=0.4 V$ </td><td>3</td><td>6</td><td>-</td><td>mA</td></tr><tr><td> $V_{OL}=0.6 V$ </td><td>6</td><td>9</td><td>-</td><td>mA</td></tr><tr><td> $I_L$ </td><td>leakage current</td><td> $V_I=V_{DD} or V_{SS}$ </td><td>-1</td><td>-</td><td>+1</td><td>μA</td></tr><tr><td> $C_i$ </td><td>input capacitance</td><td> $V_I=V_{SS}$ </td><td>-</td><td>15</td><td>21</td><td>pF</td></tr><tr><td colspan=\"7\">Select inputs A0 to A2, RESET</td></tr><tr><td> $V_{IL}$ </td><td>LOW-level input voltage</td><td></td><td>-0.5</td><td>-</td><td>+0.3 $V_{DD}$ </td><td>V</td></tr><tr><td> $V_{IH}$ </td><td>HIGH-level input voltage</td><td></td><td>0.7 $V_{DD}$ </td><td>-</td><td>6</td><td>V</td></tr><tr><td> $I_{LI}$ </td><td>input leakage current</td><td>pin at  $V_{DD}$  or  $V_{SS}$ </td><td>-1</td><td>-</td><td>+1</td><td>μA</td></tr><tr><td> $C_i$ </td><td>input capacitance</td><td> $V_I=V_{SS}$ </td><td>-</td><td>2</td><td>5</td><td>pF</td></tr><tr><td colspan=\"7\">Pass gate</td></tr><tr><td rowspan=\"2\"> $R_{on}$ </td><td rowspan=\"2\">ON-state resistance</td><td> $V_{DD}=3.0 V to 3.6 V; V_O=0.4 V;$  $I_O=15 mA$ </td><td>5</td><td>11</td><td>30</td><td>Ω</td></tr><tr><td> $V_{DD}=2.3 V to 2.7 V; V_O=0.4 V;$  $I_O=10 mA$ </td><td>7</td><td>16</td><td>55</td><td>Ω</td></tr><tr><td rowspan=\"4\"> $V_{o(sw)}$ </td><td rowspan=\"4\">switch output voltage</td><td> $V_{i(sw)}=V_{DD}=3.3 V; I_{o(sw)}=-100 μA$ </td><td>-</td><td>1.9</td><td>-</td><td>V</td></tr><tr><td> $V_{i(sw)}=V_{DD}=3.0 V to 3.6 V;$  $I_{o(sw)}=-100 μA$ </td><td>1.6</td><td>-</td><td>2.8</td><td>V</td></tr><tr><td> $V_{i(sw)}=V_{DD}=2.5 V; I_{o(sw)}=-100 μA$ </td><td>-</td><td>1.5</td><td>-</td><td>V</td></tr><tr><td> $V_{i(sw)}=V_{DD}=2.3 V to 2.7 V;$  $I_{o(sw)}=-100 μA$ </td><td>1.1</td><td>-</td><td>2.0</td><td>V</td></tr><tr><td> $I_L$ </td><td>leakage current</td><td> $V_I=V_{DD} or V_{SS}$ </td><td>-1</td><td>-</td><td>+1</td><td>μA</td></tr><tr><td> $C_{io}$ </td><td>input/output capacitance</td><td> $V_I=V_{SS}$ </td><td>-</td><td>3</td><td>5</td><td>pF</td></tr></table>",
+          "captions": [
+            {
+              "bbox": [
+                0.081,
+                0.175,
+                0.476,
+                0.188
+              ],
+              "content": "Table 7. Static characteristics at $\\mathsf { V _ { D D } } = 2 . 3 \\; \\mathsf { V }$ to 3.6 V"
+            },
+            {
+              "bbox": [
+                0.081,
+                0.188,
+                0.851,
+                0.202
+              ],
+              "content": "$V_{SS}=O V; T_{amb}=-40^{\\circ}C to +85^{\\circ}C;$ unless otherwise specified. See Table 8 on page 15 for $V _ { D D }   =   4 . 5 ^ { \\circ }$ V to 5.5 V.<sup>[1]</sup>"
+            }
+          ],
+          "footnotes": [
+            {
+              "bbox": [
+                0.081,
+                0.772,
+                0.7,
+                0.786
+              ],
+              "content": "[1] For operation between published voltage ranges, refer to the worst-case parameter in both ranges."
+            },
+            {
+              "bbox": [
+                0.081,
+                0.789,
+                0.419,
+                0.802
+              ],
+              "content": "[2] $\\nabla _ { \\mathsf { D D } }$ must be lowered to 0.2 V in order to reset part."
+            }
+          ],
+          "image_source": "images/page_13_table_body_6.jpg"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.081,
+            0.913,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.632,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.915,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.081,
+            0.926,
+            0.206,
+            0.937
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.926,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.865,
+            0.926,
+            0.917,
+            0.937
+          ],
+          "content": "14 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 14,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.081,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.745,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.094,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.081,
+            0.168,
+            0.918,
+            0.697
+          ],
+          "content": "<table><tr><td>Symbol</td><td>Parameter</td><td>Conditions</td><td>Min</td><td>Typ</td><td>Max</td><td>Unit</td></tr><tr><td colspan=\"7\">Supply</td></tr><tr><td> $V_{DD}$ </td><td>supply voltage</td><td></td><td>4.5</td><td>-</td><td>5.5</td><td>V</td></tr><tr><td> $I_{DD}$ </td><td>supply current</td><td>operating mode;  $V_{DD}= 5.5 V$ ; no load;  $V_I= V_{DD} or V_{SS}$ ;  $f_{SCL}= 100 kHz$ </td><td>-</td><td>65</td><td>100</td><td>μA</td></tr><tr><td> $I_{stb}$ </td><td>standby current</td><td>standby mode;  $V_{DD}= 5.5 V$ ; no load;  $V_I= V_{DD} or V_{SS}$ </td><td>-</td><td>0.2</td><td>1</td><td>μA</td></tr><tr><td> $V_{POR}$ </td><td>power-on reset voltage</td><td>no load;  $V_I= V_{DD} or V_{SS}$ </td><td>[2]</td><td>1.7</td><td>2.1</td><td>V</td></tr><tr><td colspan=\"7\">Input SCL; input/output SDA</td></tr><tr><td> $V_{IL}$ </td><td>LOW-level input voltage</td><td></td><td>-0.5</td><td>-</td><td>+0.3 $V_{DD}$ </td><td>V</td></tr><tr><td> $V_{IH}$ </td><td>HIGH-level input voltage</td><td></td><td>0.7 $V_{DD}$ </td><td>-</td><td>6</td><td>V</td></tr><tr><td rowspan=\"2\"> $I_{OL}$ </td><td rowspan=\"2\">LOW-level output current</td><td> $V_{OL}= 0.4 V$ </td><td>3</td><td>-</td><td>-</td><td>mA</td></tr><tr><td> $V_{OL}= 0.6 V$ </td><td>6</td><td>-</td><td>-</td><td>mA</td></tr><tr><td> $I_{IL}$ </td><td>LOW-level input current</td><td> $V_I= V_{SS}$ </td><td>-1</td><td>-</td><td>+1</td><td>μA</td></tr><tr><td> $I_{IH}$ </td><td>HIGH-level input current</td><td> $V_I= V_{DD}$ </td><td>-1</td><td>-</td><td>+1</td><td>μA</td></tr><tr><td> $C_i$ </td><td>input capacitance</td><td> $V_I= V_{SS}$ </td><td>-</td><td>15</td><td>21</td><td>pF</td></tr><tr><td colspan=\"7\">Select inputs A0 to A2, RESET</td></tr><tr><td> $V_{IL}$ </td><td>LOW-level input voltage</td><td></td><td>-0.5</td><td>-</td><td>+0.3 $V_{DD}$ </td><td>V</td></tr><tr><td> $V_{IH}$ </td><td>HIGH-level input voltage</td><td></td><td>0.7 $V_{DD}$ </td><td>-</td><td>6</td><td>V</td></tr><tr><td> $I_{LI}$ </td><td>input leakage current</td><td>pin at  $V_{DD}\\ or \\ V_{SS}$ </td><td>-1</td><td>-</td><td>+1</td><td>μA</td></tr><tr><td> $C_i$ </td><td>input capacitance</td><td> $V_I= V_{SS}$ </td><td>-</td><td>2</td><td>5</td><td>pF</td></tr><tr><td colspan=\"7\">Pass gate</td></tr><tr><td> $R_{on}$ </td><td>ON-state resistance</td><td> $V_{DD}= 4.5 V to 5.5 V; V_O= 0.4 V;$  $I_O= 15 mA$ </td><td>4</td><td>9</td><td>24</td><td>Ω</td></tr><tr><td rowspan=\"2\"> $V_{o(sw)}$ </td><td rowspan=\"2\">switch output voltage</td><td> $V_{i(sw)}= V_{DD}= 5.0 V;$  $I_{o(sw)}=-100 μA$ </td><td>-</td><td>3.6</td><td>-</td><td>V</td></tr><tr><td> $V_{i(sw)}= V_{DD}= 4.5 V to 5.5 V;$  $I_{o(sw)}=-100 μA$ </td><td>2.6</td><td>-</td><td>4.5</td><td>V</td></tr><tr><td> $I_L$ </td><td>leakage current</td><td> $V_I= V_{DD} or V_{SS}$ </td><td>-1</td><td>-</td><td>+1</td><td>μA</td></tr><tr><td> $C_{io}$ </td><td>input/output capacitance</td><td> $V_I= V_{SS}$ </td><td>-</td><td>3</td><td>5</td><td>pF</td></tr></table>",
+          "captions": [
+            {
+              "bbox": [
+                0.081,
+                0.141,
+                0.476,
+                0.154
+              ],
+              "content": "Table 8. Static characteristics at $\\mathsf { V _ { D D } } = 4 . 5 \\; \\mathsf { V }$ to 5.5 V"
+            },
+            {
+              "bbox": [
+                0.081,
+                0.154,
+                0.853,
+                0.167
+              ],
+              "content": "$V _ { \\mathcal { S S } }   =   O V ;$ $T _ { a m b } = - 4 0 ^ { \\circ } C$ to +85 C; unless otherwise specified. See Table 7 on page 14 for $V _ { D D }   =   2 . 3 \\mathrm { ~ V ~ }$ to 3.6 $V ^ { [ 7 ] }$"
+            }
+          ],
+          "footnotes": [
+            {
+              "bbox": [
+                0.081,
+                0.702,
+                0.701,
+                0.716
+              ],
+              "content": "[1] For operation between published voltage ranges, refer to the worst-case parameter in both ranges."
+            },
+            {
+              "bbox": [
+                0.081,
+                0.719,
+                0.42,
+                0.732
+              ],
+              "content": "[2] $\\nabla _ { \\mathsf { D D } }$ must be lowered to 0.2 V in order to reset part."
+            }
+          ],
+          "image_source": "images/page_14_table_body_5.jpg"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.081,
+            0.913,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.632,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.916,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.081,
+            0.926,
+            0.206,
+            0.937
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.926,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.865,
+            0.926,
+            0.917,
+            0.937
+          ],
+          "content": "15 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 15,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.081,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.745,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.095,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.081,
+            0.138,
+            0.398,
+            0.157
+          ],
+          "level": 2,
+          "content": "12. Dynamic characteristics"
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.08,
+            0.19,
+            0.919,
+            0.668
+          ],
+          "content": "<table><tr><td rowspan=\"2\">Symbol</td><td rowspan=\"2\">Parameter</td><td rowspan=\"2\">Conditions</td><td colspan=\"2\">Standard-mode I2C-bus</td><td colspan=\"2\">Fast-mode I2C-bus</td><td rowspan=\"2\">Unit</td></tr><tr><td>Min</td><td>Max</td><td>Min</td><td>Max</td></tr><tr><td> $t_{PD}$ </td><td>propagation delay</td><td>from SDA to SDx, or SCL to SCx</td><td>-</td><td>0.3[1]</td><td>-</td><td>0.3[1]</td><td>ns</td></tr><tr><td> $f_{SCL}$ </td><td>SCL clock frequency</td><td></td><td>0</td><td>100</td><td>0</td><td>400</td><td>kHz</td></tr><tr><td> $t_{BUF}$ </td><td>bus free time between a STOP and START condition</td><td></td><td>4.7</td><td>-</td><td>1.3</td><td>-</td><td>μs</td></tr><tr><td> $t_{HD;STA}$ </td><td>hold time (repeated) START condition</td><td></td><td>[2]</td><td>4.0</td><td>-</td><td>0.6</td><td>- μs</td></tr><tr><td> $t_{LOW}$ </td><td>LOW period of the SCL clock</td><td></td><td>4.7</td><td>-</td><td>1.3</td><td>-</td><td>μs</td></tr><tr><td> $t_{HIGH}$ </td><td>HIGH period of the SCL clock</td><td></td><td>4.0</td><td>-</td><td>0.6</td><td>-</td><td>μs</td></tr><tr><td> $t_{SU;STA}$ </td><td>set-up time for a repeated START condition</td><td></td><td>4.7</td><td>-</td><td>0.6</td><td>-</td><td>μs</td></tr><tr><td> $t_{SU;STO}$ </td><td>set-up time for STOP condition</td><td></td><td>4.0</td><td>-</td><td>0.6</td><td>-</td><td>μs</td></tr><tr><td> $t_{HD;DAT}$ </td><td>data hold time</td><td></td><td>0[3]</td><td>[4]</td><td>0[3]</td><td>[4]</td><td>μs</td></tr><tr><td> $t_{SU;DAT}$ </td><td>data set-up time</td><td></td><td>250</td><td>-</td><td>100</td><td>-</td><td>ns</td></tr><tr><td> $t_r$ </td><td>rise time of both SDA and SCL signals</td><td></td><td>-</td><td>1000</td><td>20 + 0.1 $C_b^{[5]}$ </td><td>300</td><td>ns</td></tr><tr><td> $t_f$ </td><td>fall time of both SDA and SCL signals</td><td></td><td>-</td><td>300</td><td>20 + 0.1 $C_b^{[5]}$ </td><td>300</td><td>ns</td></tr><tr><td> $C_b$ </td><td>capacitive load for each bus line</td><td></td><td>-</td><td>400</td><td>-</td><td>400</td><td>pF</td></tr><tr><td> $t_{SP}$ </td><td>pulse width of spikes that must be suppressed by the input filter</td><td></td><td>-</td><td>50</td><td>-</td><td>50</td><td>ns</td></tr><tr><td rowspan=\"2\"> $t_{VD;DAT}$ </td><td rowspan=\"2\">data valid time</td><td>HIGH-to-LOW</td><td>[6]</td><td>-</td><td>1</td><td>-</td><td>μs</td></tr><tr><td>LOW-to-HIGH</td><td>[6]</td><td>-</td><td>0.6</td><td>-</td><td>0.6 μs</td></tr><tr><td> $t_{VD;ACK}$ </td><td>data valid acknowledge time</td><td></td><td>-</td><td>1</td><td>-</td><td>1</td><td>μs</td></tr><tr><td colspan=\"8\">RESET</td></tr><tr><td> $t_{w(rst)L}$ </td><td>LOW-level reset time</td><td></td><td>4</td><td>-</td><td>4</td><td>-</td><td>ns</td></tr><tr><td> $t_{rst}$ </td><td>reset time</td><td>SDA clear</td><td>-</td><td>500</td><td>-</td><td>500</td><td>ns</td></tr><tr><td> $t_{REC;STA}$ </td><td>recovery time to START condition</td><td></td><td>0</td><td>-</td><td>0</td><td>-</td><td>ns</td></tr></table>",
+          "captions": [
+            {
+              "bbox": [
+                0.081,
+                0.175,
+                0.34,
+                0.189
+              ],
+              "content": "Table 9. Dynamic characteristics"
+            }
+          ],
+          "footnotes": [
+            {
+              "bbox": [
+                0.081,
+                0.678,
+                0.71,
+                0.691
+              ],
+              "content": "[1] Pass gate propagation delay is calculated from the 20  typical $\\mathsf { R _ { o n } }$ and the 15 pF load capacitance."
+            },
+            {
+              "bbox": [
+                0.081,
+                0.694,
+                0.412,
+                0.707
+              ],
+              "content": "[2] After this period, the first clock pulse is generated."
+            },
+            {
+              "bbox": [
+                0.08,
+                0.711,
+                0.906,
+                0.736
+              ],
+              "content": "[3] A device must internally provide a hold time of at least 300 ns for the SDA signal (referred to the $V _ { \\sf H ( m i n ) }$ of the SCL signal) in order to bridge the undefined region of the falling edge of SCL."
+            },
+            {
+              "bbox": [
+                0.08,
+                0.739,
+                0.915,
+                0.775
+              ],
+              "content": "[4] The maximum $\\mathsf { t _ { H D ; D A T } }$ could be 3.45 $\\mu \\mathbf { S }$ and $0 . 9 ~ \\mu \\mathbf { s }$ for Standard-mode and Fast-mode, but must be less than the maximum of t<sub>VD</sub>;DAT or t<sub>VD</sub>;ACK by a transition time. This maximum must only be met if the device does not stretch the LOW period $( \\mathfrak { t } _ { \\mathsf { L O W } } )$ of the SCL signal. If the clock stretches the SCL, the data must be valid by the set-up time before it releases the clock."
+            },
+            {
+              "bbox": [
+                0.081,
+                0.78,
+                0.373,
+                0.793
+              ],
+              "content": "[5] $\\mathsf { C _ { b } }$ = total capacitance of one bus line in pF."
+            },
+            {
+              "bbox": [
+                0.081,
+                0.796,
+                0.489,
+                0.81
+              ],
+              "content": "[6] Measurements taken with 1 k pull-up resistor and 50 pF load."
+            }
+          ],
+          "image_source": "images/page_15_table_body_5.jpg"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.081,
+            0.913,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.632,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.916,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.081,
+            0.926,
+            0.206,
+            0.938
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.926,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.865,
+            0.926,
+            0.917,
+            0.937
+          ],
+          "content": "16 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 16,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.082,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.745,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.63,
+            0.095,
+            0.919,
+            0.109
+          ],
+          "content": "**8-channel I**<strong><sup>2</sup></strong>**C-bus switch with reset**"
+        },
+        {
+          "type": "chart",
+          "bbox": [
+            0.092,
+            0.152,
+            0.909,
+            0.319
+          ],
+          "sub_type": "wireframe",
+          "content": "| Signal | Time Interval | Value |\n| --- | --- | --- |\n| SDA | tBUF | 0.7 x VDD |\n| SDA | tBUF | 0.3 x VDD |\n| SCL | tHD;STA | 0.7 x VDD |\n| SCL | tHD;DAT | 0.3 x VDD |\n| SCL | tHIGH | 0.7 x VDD |\n| SCL | tSU;DAT | 0.3 x VDD |\n| SCL | Sr | 0.7 x VDD |\n| SCL | tSU;STA | 0.3 x VDD |\n| SCL | tSU;STO | 0.7 x VDD |\n| SCL | P | 0.3 x VDD |",
+          "captions": [
+            {
+              "bbox": [
+                0.09,
+                0.342,
+                0.402,
+                0.356
+              ],
+              "content": "Fig 15. Definition of timing on the I<sup>2</sup>C-bus"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_16_chart_body_3.jpg"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.191,
+            0.39,
+            0.808,
+            0.562
+          ],
+          "sub_type": "text_image",
+          "content": "START\nACK or read cycle\nSCL\nSDA\n30 %\nτrst\nRESET\n50 % 50 % 50 %\ntREC;STA\ntw(rst)L\n002aac549",
+          "captions": [
+            {
+              "bbox": [
+                0.09,
+                0.573,
+                0.349,
+                0.588
+              ],
+              "content": "Fig 16. Definition of RESET timing"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_16_image_body_5.jpg"
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.175,
+            0.622,
+            0.511,
+            0.661
+          ],
+          "content": "| protocol | START condition (S) | bit 7 MSB (A7) | bit 6 (A6) |  |\n| --- | --- | --- | --- | --- |",
+          "captions": [],
+          "footnotes": [],
+          "image_source": "images/page_16_table_body_7.jpg"
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.53,
+            0.623,
+            0.748,
+            0.66
+          ],
+          "content": "| bit 0(R/W) | acknowledge(A) | STOP condition(P) |  |\n| --- | --- | --- | --- |",
+          "captions": [],
+          "footnotes": [],
+          "image_source": "images/page_16_table_body_8.jpg"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.195,
+            0.671,
+            0.517,
+            0.797
+          ],
+          "sub_type": "text_image",
+          "content": "tSU;STA\ntLOW\ntHIGH\n1 / fSCL\nSCL\ntBUF\ntr\ntf\nSDA\ntHD;STA\ntSU;DAT\ntHD;DAT",
+          "captions": [],
+          "footnotes": [],
+          "image_source": "images/page_16_image_body_9.jpg"
+        },
+        {
+          "type": "chart",
+          "bbox": [
+            0.529,
+            0.689,
+            0.822,
+            0.796
+          ],
+          "sub_type": "line",
+          "content": "| Signal | Voltage Level |\n| --- | --- |\n| Top Waveform | \\(0.7 \\times V_{DD}\\) |\n| Bottom Waveform | \\(0.3 \\times V_{DD}\\) |",
+          "captions": [],
+          "footnotes": [
+            {
+              "bbox": [
+                0.768,
+                0.798,
+                0.822,
+                0.807
+              ],
+              "content": "002aab175"
+            }
+          ],
+          "image_source": "images/page_16_chart_body_10.jpg"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.09,
+            0.82,
+            0.322,
+            0.835
+          ],
+          "content": "Fig 17. I<sup>2</sup>C-bus timing diagram"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.913,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.633,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.916,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.926,
+            0.206,
+            0.937
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.926,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.865,
+            0.926,
+            0.917,
+            0.937
+          ],
+          "content": "17 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 17,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.081,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.745,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.095,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.081,
+            0.138,
+            0.307,
+            0.158
+          ],
+          "level": 2,
+          "content": "13. Package outline"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.094,
+            0.188,
+            0.578,
+            0.202
+          ],
+          "content": "**SO24: plastic small outline package; 24 leads; body width 7.5 mm**"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.828,
+            0.188,
+            0.901,
+            0.201
+          ],
+          "content": "**SOT137-1**"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.142,
+            0.283,
+            0.49,
+            0.374
+          ],
+          "sub_type": "text_image",
+          "content": "D\ny",
+          "captions": [],
+          "footnotes": [],
+          "image_source": "images/page_17_image_body_6.jpg"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.532,
+            0.285,
+            0.864,
+            0.372
+          ],
+          "sub_type": "text_image",
+          "content": "E\nA\nX\nC\nH_E\n≡ v Ⓜ A",
+          "captions": [],
+          "footnotes": [],
+          "image_source": "images/page_17_image_body_7.jpg"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.151,
+            0.392,
+            0.516,
+            0.599
+          ],
+          "sub_type": "text_image",
+          "content": "Z\n24\npin 1 index\n1\n13\n12\ne\nbp\n⊕ w Ⓜ",
+          "captions": [],
+          "footnotes": [],
+          "image_source": "images/page_17_image_body_8.jpg"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.574,
+            0.453,
+            0.804,
+            0.58
+          ],
+          "sub_type": "text_image",
+          "content": "A₂\nA₁\nQ\n(A₃)\nA\nθ\nLₚ\nL\ndetail X",
+          "captions": [],
+          "footnotes": [],
+          "image_source": "images/page_17_image_body_9.jpg"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.391,
+            0.645,
+            0.634,
+            0.673
+          ],
+          "content": "",
+          "captions": [],
+          "footnotes": [],
+          "image_source": "images/page_17_image_body_10.jpg"
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.113,
+            0.699,
+            0.885,
+            0.774
+          ],
+          "content": "<table><tr><td>UNIT</td><td>A max.</td><td> $A_1$ </td><td> $A_2$ </td><td> $A_3$ </td><td> $b_p$ </td><td>c</td><td> $D^{(1)}$ </td><td> $E^{(1)}$ </td><td>e</td><td> $H_E$ </td><td>L</td><td> $L_p$ </td><td>Q</td><td>v</td><td>w</td><td>y</td><td> $Z^{(1)}$ </td><td>θ</td></tr><tr><td>mm</td><td>2.65</td><td>0.30.1</td><td>2.452.25</td><td>0.25</td><td>0.490.36</td><td>0.320.23</td><td>15.615.2</td><td>7.67.4</td><td>1.27</td><td>10.6510.00</td><td>1.4</td><td>1.10.4</td><td>1.11.0</td><td>0.25</td><td>0.25</td><td>0.1</td><td>0.90.4</td><td rowspan=\"2\"> $8^{\\circ}$  $0^{\\circ}$ </td></tr><tr><td>inches</td><td>0.1</td><td>0.0120.004</td><td>0.0960.089</td><td>0.01</td><td>0.0190.014</td><td>0.0130.009</td><td>0.610.60</td><td>0.300.29</td><td>0.05</td><td>0.4190.394</td><td>0.055</td><td>0.0430.016</td><td>0.0430.039</td><td>0.01</td><td>0.01</td><td>0.004</td><td>0.0350.016</td></tr></table>",
+          "captions": [
+            {
+              "bbox": [
+                0.112,
+                0.688,
+                0.54,
+                0.699
+              ],
+              "content": "DIMENSIONS (inch dimensions are derived from the original mm dimensions)"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_17_table_body_12.jpg"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.113,
+            0.783,
+            0.142,
+            0.792
+          ],
+          "level": 2,
+          "content": "Note"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.113,
+            0.795,
+            0.578,
+            0.806
+          ],
+          "content": "1. Plastic or metal protrusions of 0.15 mm (0.006 inch) maximum per side are not included."
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.113,
+            0.814,
+            0.885,
+            0.871
+          ],
+          "content": "<table><tr><td rowspan=\"2\">OUTLINE VERSION</td><td colspan=\"4\">REFERENCES</td><td rowspan=\"2\">EUROPEAN PROJECTION</td><td rowspan=\"2\">ISSUE DATE</td></tr><tr><td>IEC</td><td>JEDEC</td><td>JEITA</td><td></td></tr><tr><td>SOT137-1</td><td>075E05</td><td>MS-013</td><td></td><td></td><td></td><td>99-12-2703-02-19</td></tr></table>",
+          "captions": [
+            {
+              "bbox": [
+                0.08,
+                0.894,
+                0.387,
+                0.907
+              ],
+              "content": "Fig 18. Package outline SOT137-1 (SO24)"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_17_table_body_15.jpg"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.081,
+            0.914,
+            0.127,
+            0.922
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.632,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.916,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.081,
+            0.927,
+            0.206,
+            0.937
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.927,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.865,
+            0.927,
+            0.917,
+            0.937
+          ],
+          "content": "18 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 18,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.082,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.745,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.095,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.096,
+            0.188,
+            0.692,
+            0.202
+          ],
+          "content": "**TSSOP24: plastic thin shrink small outline package; 24 leads; body width 4.4 mm**"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.829,
+            0.189,
+            0.901,
+            0.2
+          ],
+          "content": "**SOT355-1**"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.184,
+            0.288,
+            0.457,
+            0.364
+          ],
+          "sub_type": "text_image",
+          "content": "D\ny",
+          "captions": [],
+          "footnotes": [],
+          "image_source": "images/page_18_image_body_5.jpg"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.52,
+            0.286,
+            0.831,
+            0.364
+          ],
+          "sub_type": "text_image",
+          "content": "E\nA\nX\nc\nH_E\n≡ v Ⓜ A",
+          "captions": [],
+          "footnotes": [],
+          "image_source": "images/page_18_image_body_6.jpg"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.191,
+            0.384,
+            0.492,
+            0.58
+          ],
+          "sub_type": "text_image",
+          "content": "Z\n24\n13\npin 1 index\n1\n12\ne\nbp\n⊕ w Ⓜ",
+          "captions": [],
+          "footnotes": [],
+          "image_source": "images/page_18_image_body_7.jpg"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.547,
+            0.433,
+            0.804,
+            0.564
+          ],
+          "sub_type": "text_image",
+          "content": "A₂\nA₁\nQ\n(A₃)\nA\nθ\nLₚ\nL\ndetail X",
+          "captions": [],
+          "footnotes": [],
+          "image_source": "images/page_18_image_body_8.jpg"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.417,
+            0.671,
+            0.601,
+            0.698
+          ],
+          "content": "",
+          "captions": [],
+          "footnotes": [],
+          "image_source": "images/page_18_image_body_9.jpg"
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.114,
+            0.724,
+            0.885,
+            0.774
+          ],
+          "content": "| UNIT | A max. | $A_1$ | $A_2$ | $A_3$ | $b_p$ | c | $D^{(1)}$ | $E^{(2)}$ | e | $H_E$ | L | $L_p$ | Q | v | w | y | $Z^{(1)}$ | θ |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| mm | 1.1 | 0.150.05 | 0.950.80 | 0.25 | 0.300.19 | 0.20.1 | 7.97.7 | 4.54.3 | 0.65 | 6.66.2 | 1 | 0.750.50 | 0.40.3 | 0.2 | 0.13 | 0.1 | 0.50.2 | $8^\\circ$$0^\\circ$ |",
+          "captions": [
+            {
+              "bbox": [
+                0.113,
+                0.713,
+                0.373,
+                0.723
+              ],
+              "content": "DIMENSIONS (mm are the original dimensions)"
+            }
+          ],
+          "footnotes": [
+            {
+              "bbox": [
+                0.114,
+                0.779,
+                0.149,
+                0.788
+              ],
+              "content": "Notes"
+            },
+            {
+              "bbox": [
+                0.114,
+                0.79,
+                0.515,
+                0.8
+              ],
+              "content": "1. Plastic or metal protrusions of 0.15 mm maximum per side are not included."
+            },
+            {
+              "bbox": [
+                0.114,
+                0.802,
+                0.516,
+                0.813
+              ],
+              "content": "2. Plastic interlead protrusions of 0.25 mm maximum per side are not included."
+            }
+          ],
+          "image_source": "images/page_18_table_body_11.jpg"
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.114,
+            0.814,
+            0.885,
+            0.871
+          ],
+          "content": "<table><tr><td rowspan=\"2\">OUTLINE VERSION</td><td colspan=\"4\">REFERENCES</td><td rowspan=\"2\">EUROPEAN PROJECTION</td><td rowspan=\"2\">ISSUE DATE</td></tr><tr><td>IEC</td><td>JEDEC</td><td>JEITA</td><td></td></tr><tr><td>SOT355-1</td><td></td><td>MO-153</td><td></td><td></td><td></td><td>99-12-2703-02-19</td></tr></table>",
+          "captions": [
+            {
+              "bbox": [
+                0.08,
+                0.894,
+                0.417,
+                0.907
+              ],
+              "content": "Fig 19. Package outline SOT355-1 (TSSOP24)"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_18_table_body_16.jpg"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.914,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.632,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.916,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.927,
+            0.206,
+            0.937
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.927,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.865,
+            0.927,
+            0.916,
+            0.937
+          ],
+          "content": "19 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 19,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.082,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.745,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.095,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.096,
+            0.189,
+            0.644,
+            0.216
+          ],
+          "content": "**HVQFN24: plastic thermal enhanced very thin quad flat package; no leads; 24 terminals; body 4 x 4 x 0.85 mm**"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.827,
+            0.202,
+            0.9,
+            0.214
+          ],
+          "content": "**SOT616-1**"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.182,
+            0.246,
+            0.535,
+            0.436
+          ],
+          "sub_type": "text_image",
+          "content": "terminal 1\nindex area\nD\nB A\nE",
+          "captions": [],
+          "footnotes": [],
+          "image_source": "images/page_19_image_body_5.jpg"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.62,
+            0.299,
+            0.837,
+            0.386
+          ],
+          "sub_type": "text_image",
+          "content": "A\nA₁\nC\ndetail X",
+          "captions": [],
+          "footnotes": [],
+          "image_source": "images/page_19_image_body_6.jpg"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.184,
+            0.45,
+            0.591,
+            0.683
+          ],
+          "sub_type": "text_image",
+          "content": "e1\n7\ne\n1/2 e\nb\n12\nL\n6\nEh\n1\nterminal 1\nindex area\n24\nDh\n19\n13\ne\ne2\n1/2 e\n18",
+          "captions": [],
+          "footnotes": [],
+          "image_source": "images/page_19_image_body_7.jpg"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.614,
+            0.452,
+            0.791,
+            0.683
+          ],
+          "sub_type": "flowchart",
+          "content": "```mermaid\ngraph LR\n  A[\"C\"] --> B[\"y\"]\n  B --> C[\"x\"]\n  D[\"// y1 C\"] --> E[\"Stacked Data Points\"]\n```",
+          "captions": [],
+          "footnotes": [],
+          "image_source": "images/page_19_image_body_8.jpg"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.359,
+            0.694,
+            0.652,
+            0.723
+          ],
+          "content": "",
+          "captions": [],
+          "footnotes": [],
+          "image_source": "images/page_19_image_body_9.jpg"
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.115,
+            0.735,
+            0.77,
+            0.786
+          ],
+          "content": "| UNIT | $A^{(1)}$max. | $A_1$ | b | c | $D^{(1)}$ | $D_h$ | $E^{(1)}$ | $E_h$ | e | $e_1$ | $e_2$ | L | v | w | y | $y_1$ |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| mm | 1 | 0.050.00 | 0.300.18 | 0.2 | 4.13.9 | 2.251.95 | 4.13.9 | 2.251.95 | 0.5 | 2.5 | 2.5 | 0.50.3 | 0.1 | 0.05 | 0.05 | 0.1 |",
+          "captions": [
+            {
+              "bbox": [
+                0.114,
+                0.724,
+                0.373,
+                0.734
+              ],
+              "content": "DIMENSIONS (mm are the original dimensions)"
+            },
+            {
+              "bbox": [
+                0.115,
+                0.79,
+                0.144,
+                0.798
+              ],
+              "content": "Note"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_19_table_body_11.jpg"
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.115,
+            0.815,
+            0.885,
+            0.872
+          ],
+          "content": "<table><tr><td rowspan=\"2\">OUTLINE VERSION</td><td colspan=\"4\">REFERENCES</td><td rowspan=\"2\">EUROPEAN PROJECTION</td><td rowspan=\"2\">ISSUE DATE</td></tr><tr><td>IEC</td><td>JEDEC</td><td>JEITA</td><td></td></tr><tr><td>SOT616-1</td><td>---</td><td>MO-220</td><td>---</td><td></td><td></td><td>01-08-0802-10-22</td></tr></table>",
+          "captions": [
+            {
+              "bbox": [
+                0.116,
+                0.802,
+                0.521,
+                0.812
+              ],
+              "content": "1. Plastic or metal protrusions of 0.075 mm maximum per side are not included."
+            },
+            {
+              "bbox": [
+                0.08,
+                0.894,
+                0.419,
+                0.907
+              ],
+              "content": "Fig 20. Package outline SOT616-1 (HVQFN24)"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_19_table_body_14.jpg"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.914,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.632,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.916,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.927,
+            0.206,
+            0.937
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.927,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.864,
+            0.927,
+            0.916,
+            0.937
+          ],
+          "content": "20 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 20,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.081,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.744,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.094,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.08,
+            0.138,
+            0.436,
+            0.158
+          ],
+          "level": 2,
+          "content": "14. Soldering of SMD packages"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.246,
+            0.173,
+            0.913,
+            0.217
+          ],
+          "content": "This text provides a very brief insight into a complex technology. A more in-depth account of soldering ICs can be found in Application Note AN10365 “Surface mount reflow soldering description”."
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.192,
+            0.235,
+            0.492,
+            0.253
+          ],
+          "level": 2,
+          "content": "14.1 Introduction to soldering"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.246,
+            0.258,
+            0.913,
+            0.362
+          ],
+          "content": "Soldering is one of the most common methods through which packages are attached to Printed Circuit Boards (PCBs), to form electrical circuits. The soldered joint provides both the mechanical and the electrical connection. There is no single soldering method that is ideal for all IC packages. Wave soldering is often preferred when through-hole and Surface Mount Devices (SMDs) are mixed on one printed wiring board; however, it is not suitable for fine pitch SMDs. Reflow soldering is ideal for the small pitches and high densities that come with increased miniaturization."
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.192,
+            0.379,
+            0.509,
+            0.396
+          ],
+          "level": 2,
+          "content": "14.2 Wave and reflow soldering"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.246,
+            0.402,
+            0.913,
+            0.432
+          ],
+          "content": "Wave soldering is a joining technology in which the joints are made by solder coming from a standing wave of liquid solder. The wave soldering process is suitable for the following:"
+        },
+        {
+          "type": "list",
+          "bbox": [
+            0.258,
+            0.442,
+            0.908,
+            0.476
+          ],
+          "sub_type": "text",
+          "content": "• Through-hole components\n• Leaded or leadless SMDs, which are glued to the surface of the printed circuit board"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.246,
+            0.487,
+            0.908,
+            0.547
+          ],
+          "content": "Not all SMDs can be wave soldered. Packages with solder balls, and some leadless packages which have solder lands underneath the body, cannot be wave soldered. Also, leaded SMDs with leads having a pitch smaller than \\~0.6 mm cannot be wave soldered, due to an increased probability of bridging."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.246,
+            0.557,
+            0.871,
+            0.603
+          ],
+          "content": "The reflow soldering process involves applying solder paste to a board, followed by component placement and exposure to a temperature profile. Leaded packages, packages with solder balls, and leadless packages are all reflow solderable."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.247,
+            0.613,
+            0.681,
+            0.627
+          ],
+          "content": "Key characteristics in both wave and reflow soldering are:"
+        },
+        {
+          "type": "list",
+          "bbox": [
+            0.258,
+            0.638,
+            0.805,
+            0.752
+          ],
+          "sub_type": "text",
+          "content": "• Board specifications, including the board finish, solder masks and vias\n• Package footprints, including solder thieves and orientation\n• The moisture sensitivity level of the packages\n• Package placement\n• Inspection and repair\n• Lead-free soldering versus SnPb soldering"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.192,
+            0.769,
+            0.402,
+            0.786
+          ],
+          "level": 2,
+          "content": "14.3 Wave soldering"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.247,
+            0.792,
+            0.562,
+            0.806
+          ],
+          "content": "Key characteristics in wave soldering are:"
+        },
+        {
+          "type": "list",
+          "bbox": [
+            0.258,
+            0.817,
+            0.892,
+            0.881
+          ],
+          "sub_type": "text",
+          "content": "• Process issues, such as application of adhesive and flux, clinching of leads, board transport, the solder wave parameters, and the time during which components are exposed to the wave\n• Solder bath specifications, including temperature and impurities"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.081,
+            0.913,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.632,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.916,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.081,
+            0.926,
+            0.206,
+            0.937
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.412,
+            0.926,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.863,
+            0.926,
+            0.917,
+            0.937
+          ],
+          "content": "21 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 21,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.081,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.744,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.094,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.192,
+            0.138,
+            0.416,
+            0.156
+          ],
+          "level": 2,
+          "content": "14.4 Reflow soldering"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.247,
+            0.161,
+            0.569,
+            0.176
+          ],
+          "content": "Key characteristics in reflow soldering are:"
+        },
+        {
+          "type": "list",
+          "bbox": [
+            0.258,
+            0.186,
+            0.913,
+            0.374
+          ],
+          "sub_type": "text",
+          "content": "• Lead-free versus SnPb soldering; note that a lead-free reflow process usually leads to higher minimum peak temperatures (see <u>Figure 21</u>) than a SnPb process, thus reducing the process window\n• Solder paste printing issues including smearing, release, and adjusting the process window for a mix of large and small components on one board\nReflow temperature profile; this profile includes preheat, reflow (in which the board is heated to the peak temperature) and cooling down. It is imperative that the peak temperature is high enough for the solder to make reliable solder joints (a solder paste characteristic). In addition, the peak temperature must be low enough that the packages and/or boards are not damaged. The peak temperature of the package depends on package thickness and volume and is classified in accordance with <u>Table 10</u> and 11"
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.25,
+            0.399,
+            0.917,
+            0.491
+          ],
+          "content": "<table><tr><td rowspan=\"3\">Package thickness (mm)</td><td colspan=\"2\">Package reflow temperature (°C)</td></tr><tr><td colspan=\"2\">Volume (mm3)</td></tr><tr><td>&lt; 350</td><td>≥ 350</td></tr><tr><td>&lt; 2.5</td><td>235</td><td>220</td></tr><tr><td>≥ 2.5</td><td>220</td><td>220</td></tr></table>",
+          "captions": [
+            {
+              "bbox": [
+                0.249,
+                0.385,
+                0.633,
+                0.399
+              ],
+              "content": "Table 10. SnPb eutectic process (from J-STD-020C)"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_21_table_body_10.jpg"
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.25,
+            0.52,
+            0.917,
+            0.631
+          ],
+          "content": "<table><tr><td rowspan=\"3\">Package thickness (mm)</td><td colspan=\"3\">Package reflow temperature (°C)</td></tr><tr><td colspan=\"3\">Volume (mm3)</td></tr><tr><td>&lt; 350</td><td>350 to 2000</td><td>&gt; 2000</td></tr><tr><td>&lt; 1.6</td><td>260</td><td>260</td><td>260</td></tr><tr><td>1.6 to 2.5</td><td>260</td><td>250</td><td>245</td></tr><tr><td>&gt; 2.5</td><td>250</td><td>245</td><td>245</td></tr></table>",
+          "captions": [
+            {
+              "bbox": [
+                0.249,
+                0.506,
+                0.6,
+                0.52
+              ],
+              "content": "Table 11. Lead-free process (from J-STD-020C)"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_21_table_body_12.jpg"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.247,
+            0.635,
+            0.889,
+            0.664
+          ],
+          "content": "Moisture sensitivity precautions, as indicated on the packing, must be respected at all times."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.247,
+            0.675,
+            0.86,
+            0.707
+          ],
+          "content": "Studies have shown that small packages reach higher temperatures during reflow soldering, see <u>Figure 21</u>."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.913,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.632,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.916,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.926,
+            0.206,
+            0.937
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.926,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.863,
+            0.926,
+            0.917,
+            0.937
+          ],
+          "content": "22 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 22,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.082,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.745,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.63,
+            0.095,
+            0.919,
+            0.109
+          ],
+          "content": "**8-channel I**<strong><sup>2</sup></strong>**C-bus switch with reset**"
+        },
+        {
+          "type": "chart",
+          "bbox": [
+            0.31,
+            0.154,
+            0.862,
+            0.383
+          ],
+          "sub_type": "area",
+          "content": "| Metric | Description |\n| --- | --- |\n| Y-axis | Temperature |\n| X-axis | Time |\n| Max Peak Temperature | Maximum peak temperature = MSL limit, damage level |\n| Min Peak Temperature | Minimum peak temperature = minimum soldering temperature |\n| Peak Temperature | Peak temperature |",
+          "captions": [],
+          "footnotes": [
+            {
+              "bbox": [
+                0.32,
+                0.392,
+                0.513,
+                0.405
+              ],
+              "content": "MSL: Moisture Sensitivity Level"
+            }
+          ],
+          "image_source": "images/page_22_chart_body_3.jpg"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.258,
+            0.41,
+            0.706,
+            0.425
+          ],
+          "content": "Fig 21. Temperature profiles for large and small components"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.248,
+            0.436,
+            0.865,
+            0.466
+          ],
+          "content": "For further information on temperature profiles, refer to Application Note AN10365 “Surface mount reflow soldering description”."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.913,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.633,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.916,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.926,
+            0.206,
+            0.937
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.926,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.864,
+            0.926,
+            0.917,
+            0.937
+          ],
+          "content": "23 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 23,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.081,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.745,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.095,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.081,
+            0.138,
+            0.415,
+            0.158
+          ],
+          "level": 2,
+          "content": "15. Soldering: PCB footprints"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.094,
+            0.188,
+            0.476,
+            0.201
+          ],
+          "content": "**Footprint information for reflow soldering of SO24 package**"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.839,
+            0.188,
+            0.903,
+            0.199
+          ],
+          "content": "**SOT137-1**"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.209,
+            0.291,
+            0.791,
+            0.583
+          ],
+          "sub_type": "text_image",
+          "content": "Hx\nGx\nP2\n(0.125)\n(0.125)\nBy\nAy\nHy\nGy\nC\nD2 (4x)\nP1\nD1",
+          "captions": [
+            {
+              "bbox": [
+                0.434,
+                0.595,
+                0.564,
+                0.606
+              ],
+              "content": "Generic footprint pattern"
+            },
+            {
+              "bbox": [
+                0.358,
+                0.609,
+                0.64,
+                0.62
+              ],
+              "content": "Refer to the package outline drawing for actual layout"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_23_image_body_6.jpg"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.174,
+            0.725,
+            0.207,
+            0.748
+          ],
+          "content": "",
+          "captions": [
+            {
+              "bbox": [
+                0.212,
+                0.731,
+                0.273,
+                0.741
+              ],
+              "content": "solder land"
+            }
+          ],
+          "footnotes": [
+            {
+              "bbox": [
+                0.171,
+                0.761,
+                0.291,
+                0.77
+              ],
+              "content": "occupied area"
+            }
+          ],
+          "image_source": "images/page_23_image_body_9.jpg"
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.107,
+            0.822,
+            0.601,
+            0.863
+          ],
+          "content": "| P1 | P2 | Ay | By | C | D1 | D2 | Gx | Gy | Hx | Hy |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 1.270 | 1.320 | 11.200 | 6.400 | 2.400 | 0.700 | 0.800 | 15.120 | 8.600 | 17.000 | 11.450 |",
+          "captions": [
+            {
+              "bbox": [
+                0.108,
+                0.809,
+                0.221,
+                0.819
+              ],
+              "content": "DIMENSIONS in mm"
+            },
+            {
+              "bbox": [
+                0.08,
+                0.875,
+                0.521,
+                0.889
+              ],
+              "content": "Fig 22. PCB footprint for SOT137-1 (SO24); reflow soldering"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_23_table_body_13.jpg"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.837,
+            0.852,
+            0.892,
+            0.861
+          ],
+          "content": "sot137-1\\_fr"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.913,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.632,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.916,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.927,
+            0.206,
+            0.937
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.927,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.864,
+            0.927,
+            0.917,
+            0.937
+          ],
+          "content": "24 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 24,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.082,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.745,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.095,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.094,
+            0.153,
+            0.502,
+            0.166
+          ],
+          "content": "**Footprint information for reflow soldering of TSSOP24 package**"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.839,
+            0.153,
+            0.903,
+            0.164
+          ],
+          "content": "**SOT355-1**"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.209,
+            0.257,
+            0.791,
+            0.549
+          ],
+          "sub_type": "text_image",
+          "content": "Hx\nGx\nP2\n(0.125)\n(0.125)\nBy\nAy\nHy\nGy\nC\nD2 (4x)\nP1\nD1",
+          "captions": [
+            {
+              "bbox": [
+                0.434,
+                0.56,
+                0.564,
+                0.571
+              ],
+              "content": "Generic footprint pattern"
+            },
+            {
+              "bbox": [
+                0.358,
+                0.574,
+                0.64,
+                0.586
+              ],
+              "content": "Refer to the package outline drawing for actual layout"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_24_image_body_5.jpg"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.174,
+            0.69,
+            0.208,
+            0.714
+          ],
+          "content": "",
+          "captions": [
+            {
+              "bbox": [
+                0.212,
+                0.696,
+                0.274,
+                0.706
+              ],
+              "content": "solder land"
+            },
+            {
+              "bbox": [
+                0.171,
+                0.726,
+                0.291,
+                0.735
+              ],
+              "content": "occupied area"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_24_image_body_8.jpg"
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.108,
+            0.787,
+            0.601,
+            0.829
+          ],
+          "content": "| P1 | P2 | Ay | By | C | D1 | D2 | Gx | Gy | Hx | Hy |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 0.650 | 0.750 | 7.200 | 4.500 | 1.350 | 0.400 | 0.600 | 8.200 | 5.300 | 8.600 | 7.450 |",
+          "captions": [
+            {
+              "bbox": [
+                0.108,
+                0.775,
+                0.221,
+                0.785
+              ],
+              "content": "DIMENSIONS in mm"
+            },
+            {
+              "bbox": [
+                0.08,
+                0.84,
+                0.551,
+                0.854
+              ],
+              "content": "Fig 23. PCB footprint for SOT355-1 (TSSOP24); reflow soldering"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_24_table_body_12.jpg"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.837,
+            0.817,
+            0.892,
+            0.827
+          ],
+          "content": "sot355-1\\_fr"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.913,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.632,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.916,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.927,
+            0.206,
+            0.937
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.927,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.864,
+            0.927,
+            0.917,
+            0.937
+          ],
+          "content": "25 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 25,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.082,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.745,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.095,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.182,
+            0.196,
+            0.825,
+            0.611
+          ],
+          "sub_type": "text_image",
+          "content": "Hx\nGx\nD\nP\n0.025\nC\n0.025\n(0.105)\nHy Gy\nnSPx\nSPx\nSPy\nSPy tot\nnSPy\nSPx tot\nSLy By Ay\nSLx\nBx\nAx",
+          "captions": [
+            {
+              "bbox": [
+                0.094,
+                0.153,
+                0.504,
+                0.166
+              ],
+              "content": "Footprint information for reflow soldering of HVQFN24 package"
+            },
+            {
+              "bbox": [
+                0.839,
+                0.153,
+                0.903,
+                0.164
+              ],
+              "content": "SOT616-1"
+            },
+            {
+              "bbox": [
+                0.437,
+                0.619,
+                0.567,
+                0.629
+              ],
+              "content": "Generic footprint pattern"
+            },
+            {
+              "bbox": [
+                0.361,
+                0.632,
+                0.644,
+                0.644
+              ],
+              "content": "Refer to the package outline drawing for actual layout"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_25_image_body_5.jpg"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.177,
+            0.635,
+            0.21,
+            0.658
+          ],
+          "content": "",
+          "captions": [
+            {
+              "bbox": [
+                0.216,
+                0.641,
+                0.277,
+                0.651
+              ],
+              "content": "solder land"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_25_image_body_8.jpg"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.178,
+            0.663,
+            0.21,
+            0.686
+          ],
+          "content": "",
+          "captions": [
+            {
+              "bbox": [
+                0.216,
+                0.669,
+                0.325,
+                0.68
+              ],
+              "content": "solder paste deposit"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_25_image_body_10.jpg"
+        },
+        {
+          "type": "image",
+          "bbox": [
+            0.178,
+            0.692,
+            0.21,
+            0.715
+          ],
+          "content": "",
+          "captions": [
+            {
+              "bbox": [
+                0.216,
+                0.697,
+                0.369,
+                0.709
+              ],
+              "content": "solder land plus solder paste"
+            }
+          ],
+          "footnotes": [
+            {
+              "bbox": [
+                0.175,
+                0.727,
+                0.294,
+                0.737
+              ],
+              "content": "occupied area"
+            }
+          ],
+          "image_source": "images/page_25_image_body_12.jpg"
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.8,
+            0.719,
+            0.892,
+            0.76
+          ],
+          "content": "| nSPx | nSPy |\n| --- | --- |\n| 2 | 2 |",
+          "captions": [],
+          "footnotes": [],
+          "image_source": "images/page_25_table_body_15.jpg"
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.107,
+            0.774,
+            0.894,
+            0.835
+          ],
+          "content": "<table><tr><td>P</td><td>Ax</td><td>Ay</td><td>Bx</td><td>By</td><td>C</td><td>D</td><td>SLx</td><td>SLy</td><td>SPx tot</td><td>SPy tot</td><td>SPx</td><td>SPy</td><td>Gx</td><td>Gy</td><td>Hx</td><td>Hy</td></tr><tr><td>0.500</td><td>5.000</td><td>5.000</td><td>3.200</td><td>3.200</td><td>0.900</td><td>0.240</td><td>2.100</td><td>2.100</td><td>1.200</td><td>1.200</td><td>0.450</td><td>0.450</td><td>4.300</td><td>4.300</td><td>5.250</td><td>5.250</td></tr><tr><td>Issue date</td><td colspan=\"2\">-07-05-07-09-06-15</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>sot616-1_fr</td></tr></table>",
+          "captions": [
+            {
+              "bbox": [
+                0.108,
+                0.763,
+                0.208,
+                0.773
+              ],
+              "content": "Dimensions in mm"
+            },
+            {
+              "bbox": [
+                0.08,
+                0.84,
+                0.553,
+                0.854
+              ],
+              "content": "Fig 24. PCB footprint for SOT616-1 (HVQFN24); reflow soldering"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_25_table_body_17.jpg"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.913,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.632,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.916,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.927,
+            0.206,
+            0.937
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.927,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.864,
+            0.927,
+            0.917,
+            0.937
+          ],
+          "content": "26 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 26,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.081,
+            0.07,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.744,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.094,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.081,
+            0.138,
+            0.284,
+            0.155
+          ],
+          "level": 2,
+          "content": "16. Abbreviations"
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.249,
+            0.19,
+            0.919,
+            0.407
+          ],
+          "content": "| Acronym | Description |\n| --- | --- |\n| CDM | Charged Device Model |\n| ESD | ElectroStatic Discharge |\n| HBM | Human Body Model |\n| IC | Integrated Circuit |\n| $I^2C$-bus | Inter-Integrated Circuit bus |\n| I/O | Input/Output |\n| LSB | Least Significant Bit |\n| MSB | Most Significant Bit |\n| PCB | Printed-Circuit Board |\n| POR | Power-On Reset |\n| SMBus | System Management Bus |",
+          "captions": [
+            {
+              "bbox": [
+                0.249,
+                0.175,
+                0.434,
+                0.187
+              ],
+              "content": "Table 12. Abbreviations"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_26_table_body_5.jpg"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.081,
+            0.423,
+            0.31,
+            0.443
+          ],
+          "level": 2,
+          "content": "17. Revision history"
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.082,
+            0.475,
+            0.917,
+            0.877
+          ],
+          "content": "<table><tr><td>Document ID</td><td>Release date</td><td>Data sheet status</td><td>Change notice</td><td>Supersedes</td></tr><tr><td>PCA9548A v.4</td><td>20130215</td><td>Product data sheet</td><td>-</td><td>PCA9548A v.3</td></tr><tr><td>Modifications:</td><td colspan=\"4\">Section 1 “General description”, third paragraph corrected from “5 V tolerant” to “6 V tolerant”Section 2 “Features and benefits”:13th bullet item: corrected from “5 V tolerant” to “6 V tolerant”15th bullet item: deleted phrase “200 V MM per JESD22-A115”Table 1 “Ordering information”: added column “Topside marking”Table 2 “Ordering options” re-writtenTable 5 “Limiting values”: added  $T_{j(max)}$  limitsAdded Section 10 “Thermal characteristics”Table 7 “Static characteristics at  $V_{DD} = 2.3$  V to 3.6 V”, sub-section “Select inputs A0 to A2, RESET”: Max value for  $V_{IH}$  corrected from “ $\\overline{V_{DD}} + 0.5$  V” to “6 V”Table 8 “Static characteristics at  $V_{DD} = 4.5$  V to 5.5 V”, sub-section “Select inputs A0 to A2, RESET”: Max value for  $V_{IH}$  corrected from “ $\\overline{V_{DD}} + 0.5$  V” to “6 V”Table 9 “Dynamic characteristics”: $t_{HD;DAT}$  Max value for Standard-mode changed from “3.45 μs” to “(reference to Table note [4])” $t_{HD;DAT}$  Max value for Fast-mode changed from “0.9 μs” to “(reference to Table note [4])”added (new) Table note [4]sub-section “ $\\overline{RESET}$ ”:  $t_{rst}$  Min corrected from “500 ns” to “-” (both Standard-mode and Fast-mode)sub-section “ $\\overline{RESET}$ ”:  $t_{rst}$  Min corrected from “-” to “500 ns” (both Standard-mode and Fast-mode)Added Section 15 “Soldering: PCB footprints”</td></tr><tr><td>PCA9548A v.3</td><td>20090707</td><td>Product data sheet</td><td>-</td><td>PCA9548A v.2</td></tr><tr><td>PCA9548A v.2</td><td>20060925</td><td>Product data sheet</td><td>-</td><td>PCA9548A v.1</td></tr><tr><td>PCA9548A v.1</td><td>20050415</td><td>Product data sheet</td><td>-</td><td>-</td></tr></table>",
+          "captions": [
+            {
+              "bbox": [
+                0.081,
+                0.46,
+                0.284,
+                0.473
+              ],
+              "content": "Table 13. Revision history"
+            }
+          ],
+          "footnotes": [],
+          "image_source": "images/page_26_table_body_8.jpg"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.913,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.632,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.916,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.926,
+            0.206,
+            0.937
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.926,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.863,
+            0.926,
+            0.917,
+            0.937
+          ],
+          "content": "27 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 27,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.081,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.745,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.095,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.081,
+            0.138,
+            0.325,
+            0.157
+          ],
+          "level": 2,
+          "content": "18. Legal information"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.081,
+            0.18,
+            0.31,
+            0.195
+          ],
+          "level": 2,
+          "content": "18.1 Data sheet status"
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.082,
+            0.209,
+            0.917,
+            0.273
+          ],
+          "content": "| Document status[1][2] | Product status[3] | Definition |\n| --- | --- | --- |\n| Objective [short] data sheet | Development | This document contains data from the objective specification for product development. |\n| Preliminary [short] data sheet | Qualification | This document contains data from the preliminary specification. |\n| Product [short] data sheet | Production | This document contains the product specification. |",
+          "captions": [],
+          "footnotes": [
+            {
+              "bbox": [
+                0.081,
+                0.281,
+                0.514,
+                0.291
+              ],
+              "content": "[1] Please consult the most recently issued document before initiating or completing a design."
+            },
+            {
+              "bbox": [
+                0.081,
+                0.294,
+                0.393,
+                0.304
+              ],
+              "content": "[2] The term ‘short data sheet’ is explained in section “Definitions”."
+            },
+            {
+              "bbox": [
+                0.08,
+                0.307,
+                0.914,
+                0.327
+              ],
+              "content": "[3] The product status of device(s) described in this document may have changed since this document was published and may differ in case of multiple devices. The latest product status information is available on the Internet at URL [http://www.nxp.com](http://www.nxp.com)."
+            }
+          ],
+          "image_source": "images/page_27_table_body_5.jpg"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.081,
+            0.341,
+            0.248,
+            0.357
+          ],
+          "level": 2,
+          "content": "18.2 Definitions"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.08,
+            0.369,
+            0.484,
+            0.433
+          ],
+          "content": "**Draft —** The document is a draft version only. The content is still under internal review and subject to formal approval, which may result in modifications or additions. NXP Semiconductors does not give any representations or warranties as to the accuracy or completeness of information included herein and shall have no liability for the consequences of use of such information."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.08,
+            0.438,
+            0.484,
+            0.513
+          ],
+          "content": "**Short data sheet —** A short data sheet is an extract from a full data sheet with the same product type number(s) and title. A short data sheet is intended for quick reference only and should not be relied upon to contain detailed and full information. For detailed and full information see the relevant full data sheet, which is available on request via the local NXP Semiconductors sales office. In case of any inconsistency or conflict with the short data sheet, the full data sheet shall prevail."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.08,
+            0.518,
+            0.469,
+            0.592
+          ],
+          "content": "**Product specification —** The information and data provided in a Product data sheet shall define the specification of the product as agreed between NXP Semiconductors and its customer, unless NXP Semiconductors and customer have explicitly agreed otherwise in writing. In no event however, shall an agreement be valid in which the NXP Semiconductors product is deemed to offer functions and qualities beyond those described in the Product data sheet."
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.081,
+            0.61,
+            0.257,
+            0.625
+          ],
+          "level": 2,
+          "content": "18.3 Disclaimers"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.08,
+            0.638,
+            0.483,
+            0.713
+          ],
+          "content": "**Limited warranty and liability —** Information in this document is believed to be accurate and reliable. However, NXP Semiconductors does not give any representations or warranties, expressed or implied, as to the accuracy or completeness of such information and shall have no liability for the consequences of use of such information. NXP Semiconductors takes no responsibility for the content in this document if provided by an information source outside of NXP Semiconductors."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.08,
+            0.716,
+            0.484,
+            0.781
+          ],
+          "content": "In no event shall NXP Semiconductors be liable for any indirect, incidental, punitive, special or consequential damages (including - without limitation - lost profits, lost savings, business interruption, costs related to the removal or replacement of any products or rework charges) whether or not such damages are based on tort (including negligence), warranty, breach of contract or any other legal theory."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.08,
+            0.784,
+            0.484,
+            0.826
+          ],
+          "content": "Notwithstanding any damages that customer might incur for any reason whatsoever, NXP Semiconductors’ aggregate and cumulative liability towards customer for the products described herein shall be limited in accordance with the Terms and conditions of commercial sale of NXP Semiconductors."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.08,
+            0.831,
+            0.484,
+            0.885
+          ],
+          "content": "**Right to make changes —** NXP Semiconductors reserves the right to make changes to information published in this document, including without limitation specifications and product descriptions, at any time and without notice. This document supersedes and replaces all information supplied prior to the publication hereof."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.51,
+            0.342,
+            0.914,
+            0.438
+          ],
+          "content": "**Suitability for use —** NXP Semiconductors products are not designed, authorized or warranted to be suitable for use in life support, life-critical or safety-critical systems or equipment, nor in applications where failure or malfunction of an NXP Semiconductors product can reasonably be expected to result in personal injury, death or severe property or environmental damage. NXP Semiconductors and its suppliers accept no liability for inclusion and/or use of NXP Semiconductors products in such equipment or applications and therefore such inclusion and/or use is at the customer’s own risk."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.51,
+            0.443,
+            0.902,
+            0.486
+          ],
+          "content": "**Applications —** Applications that are described herein for any of these products are for illustrative purposes only. NXP Semiconductors makes no representation or warranty that such applications will be suitable for the specified use without further testing or modification."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.51,
+            0.489,
+            0.915,
+            0.586
+          ],
+          "content": "Customers are responsible for the design and operation of their applications and products using NXP Semiconductors products, and NXP Semiconductors accepts no liability for any assistance with applications or customer product design. It is customer’s sole responsibility to determine whether the NXP Semiconductors product is suitable and fit for the customer’s applications and products planned, as well as for the planned application and use of customer’s third party customer(s). Customers should provide appropriate design and operating safeguards to minimize the risks associated with their applications and products."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.51,
+            0.589,
+            0.911,
+            0.675
+          ],
+          "content": "NXP Semiconductors does not accept any liability related to any default, damage, costs or problem which is based on any weakness or default in the customer’s applications or products, or the application or use by customer’s third party customer(s). Customer is responsible for doing all necessary testing for the customer’s applications and products using NXP Semiconductors products in order to avoid a default of the applications and the products or of the application or use by customer’s third party customer(s). NXP does not accept any liability in this respect."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.51,
+            0.68,
+            0.913,
+            0.765
+          ],
+          "content": "**Limiting values —** Stress above one or more limiting values (as defined in the Absolute Maximum Ratings System of IEC 60134) will cause permanent damage to the device. Limiting values are stress ratings only and (proper) operation of the device at these or any other conditions above those given in the Recommended operating conditions section (if present) or the Characteristics sections of this document is not warranted. Constant or repeated exposure to limiting values will permanently and irreversibly affect the quality and reliability of the device."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.51,
+            0.77,
+            0.91,
+            0.856
+          ],
+          "content": "**Terms and conditions of commercial sale —** NXP Semiconductors products are sold subject to the general terms and conditions of commercial sale, as published at [http://www.nxp.com/profile/terms](http://www.nxp.com/profile/terms), unless otherwise agreed in a valid written individual agreement. In case an individual agreement is concluded only the terms and conditions of the respective agreement shall apply. NXP Semiconductors hereby expressly objects to applying the customer’s general terms and conditions with regard to the purchase of NXP Semiconductors products by customer."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.51,
+            0.86,
+            0.915,
+            0.903
+          ],
+          "content": "**No offer to sell or license —** Nothing in this document may be interpreted or construed as an offer to sell products that is open for acceptance or the grant, conveyance or implication of any license under any copyrights, patents or other industrial or intellectual property rights."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.081,
+            0.913,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.632,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.915,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.927,
+            0.206,
+            0.937
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.927,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.864,
+            0.927,
+            0.917,
+            0.937
+          ],
+          "content": "28 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 28,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.081,
+            0.071,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.745,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.095,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.08,
+            0.139,
+            0.465,
+            0.171
+          ],
+          "content": "**Export control —** This document as well as the item(s) described herein may be subject to export control regulations. Export might require a prior authorization from competent authorities."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.08,
+            0.176,
+            0.484,
+            0.24
+          ],
+          "content": "**Non-automotive qualified products —** Unless this data sheet expressly states that this specific NXP Semiconductors product is automotive qualified, the product is not suitable for automotive use. It is neither qualified nor tested in accordance with automotive testing or application requirements. NXP Semiconductors accepts no liability for inclusion and/or use of non-automotive qualified products in automotive equipment or applications."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.08,
+            0.243,
+            0.484,
+            0.308
+          ],
+          "content": "In the event that customer uses the product for design-in and use in automotive applications to automotive specifications and standards, customer (a) shall use the product without NXP Semiconductors’ warranty of the product for such automotive applications, use and specifications, and (b) whenever customer uses the product for automotive applications beyond NXP Semiconductors’ specifications such use shall be solely at customer’s"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.51,
+            0.139,
+            0.915,
+            0.182
+          ],
+          "content": "own risk, and (c) customer fully indemnifies NXP Semiconductors for any liability, damages or failed product claims resulting from customer design and use of the product for automotive applications beyond NXP Semiconductors’ standard warranty and NXP Semiconductors’ product specifications."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.51,
+            0.186,
+            0.908,
+            0.219
+          ],
+          "content": "**Translations —** A non-English (translated) version of a document is for reference only. The English version shall prevail in case of any discrepancy between the translated and English versions."
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.511,
+            0.236,
+            0.689,
+            0.251
+          ],
+          "level": 2,
+          "content": "18.4 Trademarks"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.51,
+            0.258,
+            0.915,
+            0.28
+          ],
+          "content": "Notice: All referenced brands, product names, service names and trademarks are the property of their respective owners."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.511,
+            0.283,
+            0.744,
+            0.295
+          ],
+          "content": "I<strong><sup>2</sup></strong>**C-bus —** logo is a trademark of NXP B.V."
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.081,
+            0.325,
+            0.35,
+            0.342
+          ],
+          "level": 2,
+          "content": "19. Contact information"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.08,
+            0.359,
+            0.503,
+            0.374
+          ],
+          "content": "For more information, please visit: <strong><u>http://www.nxp.com</u></strong>"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.08,
+            0.38,
+            0.688,
+            0.395
+          ],
+          "content": "For sales office addresses, please send an email to: <strong><u>salesaddresses@nxp.com</u></strong>"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.913,
+            0.127,
+            0.921
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.365,
+            0.913,
+            0.632,
+            0.922
+          ],
+          "content": "All information provided in this document is subject to legal disclaimers."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.775,
+            0.913,
+            0.916,
+            0.922
+          ],
+          "content": "© NXP B.V. 2013. All rights reserved."
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.082,
+            0.926,
+            0.206,
+            0.937
+          ],
+          "content": "Product data sheet"
+        },
+        {
+          "type": "footer",
+          "bbox": [
+            0.413,
+            0.926,
+            0.586,
+            0.938
+          ],
+          "content": "Rev. 4 — 15 February 2013"
+        },
+        {
+          "type": "page_number",
+          "bbox": [
+            0.864,
+            0.926,
+            0.917,
+            0.937
+          ],
+          "content": "29 of 30"
+        }
+      ]
+    },
+    {
+      "page_idx": 29,
+      "blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0.081,
+            0.07,
+            0.29,
+            0.086
+          ],
+          "content": "NXP Semiconductors"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.745,
+            0.063,
+            0.917,
+            0.085
+          ],
+          "content": "PCA9548A"
+        },
+        {
+          "type": "header",
+          "bbox": [
+            0.63,
+            0.094,
+            0.918,
+            0.109
+          ],
+          "content": "8-channel I<sup>2</sup>C-bus switch with reset"
+        },
+        {
+          "type": "paragraph_title",
+          "bbox": [
+            0.081,
+            0.138,
+            0.228,
+            0.155
+          ],
+          "level": 2,
+          "content": "20. Contents"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.173,
+            0.486,
+            0.186
+          ],
+          "content": "1 General description . . . . . . . . ."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.189,
+            0.485,
+            0.201
+          ],
+          "content": "2 Features and benefits . . . ."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.204,
+            0.486,
+            0.216
+          ],
+          "content": "3 Ordering information . . . . . . . . . 2"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.219,
+            0.486,
+            0.231
+          ],
+          "content": "3.1 Ordering options . . . . . . . 2"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.234,
+            0.486,
+            0.246
+          ],
+          "content": "4 Block diagram . . . . . . . . . . 3"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.249,
+            0.486,
+            0.261
+          ],
+          "content": "5 Pinning information . . . . . ."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.264,
+            0.486,
+            0.276
+          ],
+          "content": "5.1 Pinning . . . . . . . . . 4"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.277,
+            0.486,
+            0.289
+          ],
+          "content": "5.2 Pin description . . . 5"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.292,
+            0.486,
+            0.304
+          ],
+          "content": "6 Functional description . . . . . . . . . . . ."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.306,
+            0.486,
+            0.318
+          ],
+          "content": "6.1 Device address. . . 6"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.32,
+            0.486,
+            0.332
+          ],
+          "content": "6.2 Control register . . . . 6"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.333,
+            0.486,
+            0.345
+          ],
+          "content": "6.2.1 <u>Control</u> register definition . . 7"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.346,
+            0.486,
+            0.358
+          ],
+          "content": "6.3 RESET input . . . . . . . . 7"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.36,
+            0.486,
+            0.371
+          ],
+          "content": "6.4 Power-on reset . . . 7"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.372,
+            0.486,
+            0.384
+          ],
+          "content": "6.5 Voltage translation . 8"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.387,
+            0.486,
+            0.399
+          ],
+          "content": "7 **Characteristics of the I**<strong><sup>2</sup></strong>**C-bus . . . . . . . . . . . . . 9**"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.402,
+            0.486,
+            0.413
+          ],
+          "content": "7.1 Bit transfer . . 9"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.415,
+            0.486,
+            0.426
+          ],
+          "content": "7.2 START and STOP conditions . . . . . . ."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.428,
+            0.486,
+            0.44
+          ],
+          "content": "7.3 System configuration . 9"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.442,
+            0.486,
+            0.453
+          ],
+          "content": "7.4 Acknowledge . 10"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.455,
+            0.486,
+            0.466
+          ],
+          "content": "7.5 Bus transactions . . 11"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.469,
+            0.486,
+            0.482
+          ],
+          "content": "8 **Application design-in information . . . . . . . . . 12**"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.484,
+            0.486,
+            0.497
+          ],
+          "content": "9 Limiting values. . . . . . . . . . . . . . 13"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.5,
+            0.486,
+            0.512
+          ],
+          "content": "**10** Thermal characteristics . . . . . . . . . . . . . . . 13"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.515,
+            0.486,
+            0.527
+          ],
+          "content": "**11** Static characteristics . . . . . ."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.531,
+            0.486,
+            0.543
+          ],
+          "content": "**12 Dynamic characteristics . . . . . . . . . . . . . . . . . 16**"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.546,
+            0.486,
+            0.559
+          ],
+          "content": "**13** Package outline . . . . . . . . . . 18"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.562,
+            0.486,
+            0.575
+          ],
+          "content": "**14 Soldering of SMD packages . . . . . . . . . . . . . . 21**"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.577,
+            0.486,
+            0.589
+          ],
+          "content": "14.1 Introduction to soldering . . . . 21"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.59,
+            0.486,
+            0.602
+          ],
+          "content": "14.2 Wave and reflow soldering ."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.603,
+            0.486,
+            0.615
+          ],
+          "content": "14.3 Wave soldering . . . 21"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.616,
+            0.486,
+            0.628
+          ],
+          "content": "14.4 Reflow soldering . . . . . 22"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.631,
+            0.486,
+            0.644
+          ],
+          "content": "**15 Soldering: PCB footprints . . . . . . . . . . . . . . . . 24**"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.646,
+            0.486,
+            0.658
+          ],
+          "content": "**16** Abbreviations . . . . . . . . . . . . . . 27"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.661,
+            0.486,
+            0.674
+          ],
+          "content": "**17** Revision history . . . . . . . . . . . . . 27"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.677,
+            0.486,
+            0.689
+          ],
+          "content": "**18** Legal information. . . . . . . . . . . 28"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.691,
+            0.486,
+            0.703
+          ],
+          "content": "18.1 Data sheet status . . . 28"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.705,
+            0.486,
+            0.716
+          ],
+          "content": "18.2 Definitions . . . . . . . . . . 28"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.718,
+            0.486,
+            0.729
+          ],
+          "content": "18.3 Disclaimers . . . . . . . . 28"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.731,
+            0.486,
+            0.743
+          ],
+          "content": "18.4 Trademarks. . . 29"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.746,
+            0.486,
+            0.758
+          ],
+          "content": "**19** Contact information. . . . . . . . . . . 29"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.081,
+            0.761,
+            0.486,
+            0.773
+          ],
+          "content": "**20** Contents . . . . . . . . . . . . . . . . . . . 30"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.511,
+            0.843,
+            0.917,
+            0.862
+          ],
+          "content": "Please be aware that important notices concerning this document and the product(s) described herein, have been included in section ‘Legal information’."
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.511,
+            0.875,
+            0.622,
+            0.886
+          ],
+          "content": "**© NXP B.V. 2013.**"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.511,
+            0.889,
+            0.759,
+            0.898
+          ],
+          "content": "For more information, please visit: http://www.nxp.com"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.511,
+            0.899,
+            0.87,
+            0.907
+          ],
+          "content": "For sales office addresses, please send an email to: salesaddresses@nxp.com"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.799,
+            0.875,
+            0.916,
+            0.887
+          ],
+          "content": "**All rights reserved.**"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.754,
+            0.908,
+            0.917,
+            0.917
+          ],
+          "content": "**Date of release: 15 February 2013**"
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.762,
+            0.919,
+            0.917,
+            0.928
+          ],
+          "content": "**Document identifier: PCA9548A**"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "file_suffix": "pdf",
+    "producer": {
+      "name": "mineru",
+      "version": "4.0.2"
+    },
+    "document": {
+      "title": "PCA9548A 8-channel I2C-bus switch with reset",
+      "authors": [
+        "NXP Semiconductors"
+      ],
+      "created_at": "2013-02-05T14:17:49Z",
+      "modified_at": "2013-08-12T12:18:36+08:00",
+      "creator_application": "FrameMaker 9.0",
+      "producer_application": "Acrobat Distiller 10.1.3 (Windows)",
+      "page_count": 30,
+      "page_count_kind": "physical"
+    }
+  },
+  "extensions": {
+    "mineru": {
+      "tier": "advanced",
+      "parse_mode": "txt"
+    },
+    "docvortex_layout": {
+      "version": 1,
+      "pages": [
+        {
+          "page_idx": 0,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 1,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 2,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 3,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 4,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 5,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 6,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 7,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 8,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 9,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 10,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 11,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 12,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 13,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 14,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 15,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 16,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 17,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 18,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 19,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 20,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 21,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 22,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 23,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 24,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 25,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 26,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 27,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 28,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        },
+        {
+          "page_idx": 29,
+          "width_pt": 595.219970703125,
+          "height_pt": 842.0
+        }
+      ]
+    }
+  },
+  "is_full_document": true
+}

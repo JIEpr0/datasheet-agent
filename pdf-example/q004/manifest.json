@@ -1,0 +1,63 @@
+{
+  "question_id": "q004",
+  "question": "器件代码为006030100133，请根据该器件（SPI NOR Flash）的封装引脚分配表（Pin Assignment/Pinout Diagram/Pin Configuration），确定以下封装引脚对应于哪个信号名称（signal name），并判断该信号的功能（输入/输出/双向）：引脚3、引脚15、引脚16。请给出每个引脚对应的具体信号名。\n",
+  "material_code": "006030100133",
+  "documents": [
+    {
+      "file": "5af64bd54226cfe14fb7d9ac60465851bb255a9efc8645c04f7ba02b9c53dfd5/FDS20171024082721152.pdf",
+      "attachment_path": "answer_artifacts/documents/5af64bd54226cfe14fb7d9ac60465851bb255a9efc8645c04f7ba02b9c53dfd5/FDS20171024082721152.pdf",
+      "brand_name": "MICRON",
+      "brand_style": "MT25QL512ABB8ESF-0SIT",
+      "item_name": "3.3V 512Mbit NOR SPI FLASH （带RESET pin）",
+      "item_no": "006030100133"
+    },
+    {
+      "file": "5c98715f181e20a349ba7625e141645f66cdde0499a66ec9a3daf39940534742/FDS2019031310253287.pdf",
+      "attachment_path": "answer_artifacts/documents/5c98715f181e20a349ba7625e141645f66cdde0499a66ec9a3daf39940534742/FDS2019031310253287.pdf",
+      "brand_name": "MXIC",
+      "brand_style": "MX25L51245GMI-08G",
+      "item_name": "3.3V 512Mbit NOR SPI FLASH （带RESET pin）",
+      "item_no": "006030100133"
+    },
+    {
+      "file": "30b321bd0d254673684e39822435aad67feba2c061122bd140cb17147aea9429/Spec2021022400136.pdf",
+      "attachment_path": "answer_artifacts/documents/30b321bd0d254673684e39822435aad67feba2c061122bd140cb17147aea9429/Spec2021022400136.pdf",
+      "brand_name": "GIGADEVICE",
+      "brand_style": "GD25B512MEFFRY",
+      "item_name": "3.3V 512Mbit NOR SPI FLASH （带RESET pin）",
+      "item_no": "006030100133"
+    },
+    {
+      "file": "86163fc54a92db0fbc3150bc8e78e53225ee9a170398f53615a444d525826cfc/Spec2021120200196.pdf",
+      "attachment_path": "answer_artifacts/documents/86163fc54a92db0fbc3150bc8e78e53225ee9a170398f53615a444d525826cfc/Spec2021120200196.pdf",
+      "brand_name": "WINBOND",
+      "brand_style": "W25Q512JVFIM",
+      "item_name": "3.3V 512Mbit NOR SPI FLASH （带RESET pin）",
+      "item_no": "006030100133"
+    },
+    {
+      "file": "682c51f784408d16e3ad4d999ebac6409239e5ca41e3ae6cd36fd25c58e50ff0/NewItemSSCM20120502813119.pdf",
+      "attachment_path": "answer_artifacts/documents/682c51f784408d16e3ad4d999ebac6409239e5ca41e3ae6cd36fd25c58e50ff0/NewItemSSCM20120502813119.pdf",
+      "brand_name": "INFINEON",
+      "brand_style": "S25FL512SAGMFIG10",
+      "item_name": "3.3V 512Mbit NOR SPI FLASH （带RESET pin）",
+      "item_no": "006030100133"
+    },
+    {
+      "file": "db423e9011bc0270834e70dbde4cd67c13d938ac54b140f50f3a270e7ae4299b/Spec2026010400131.pdf",
+      "attachment_path": "answer_artifacts/documents/db423e9011bc0270834e70dbde4cd67c13d938ac54b140f50f3a270e7ae4299b/Spec2026010400131.pdf",
+      "brand_name": "DOSILICON",
+      "brand_style": "DS25Q4CB-16IA2",
+      "item_name": "3.3V 512Mbit NOR SPI FLASH （带RESET pin）",
+      "item_no": "006030100133"
+    },
+    {
+      "file": "2925588884969b866b6cd337ce79251d58a3d730c0d5e66d2572f41c4634bb30/Spec2026020200201.pdf",
+      "attachment_path": "answer_artifacts/documents/2925588884969b866b6cd337ce79251d58a3d730c0d5e66d2572f41c4634bb30/Spec2026020200201.pdf",
+      "brand_name": "MXIC",
+      "brand_style": "MX25L51245GMI-10G",
+      "item_name": "3.3V 512Mbit NOR SPI FLASH （带RESET pin）",
+      "item_no": "006030100133"
+    }
+  ]
+}

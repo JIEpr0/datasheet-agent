@@ -1,0 +1,58 @@
+{
+  "document_id": "doc_7b2efeb27a89ddbb",
+  "sha256": "7b2efeb27a89ddbbc7d9590426a97ca6394b16b78004bd90d4fc47678a171d58",
+  "attachment_path": "answer_artifacts/documents/7b2efeb27a89ddbbc7d9590426a97ca6394b16b78004bd90d4fc47678a171d58/Spec2024021900091.pdf",
+  "file_type": "PDF",
+  "sources": [
+    {
+      "item_no": "005100100002",
+      "item_uuid": "4708199",
+      "item_name": "单与门",
+      "brand_no": "21565",
+      "brand_name": "SG MICRO",
+      "brand_enname": "SG MICRO",
+      "brand_style": "74LVC1G08XC5G/TR",
+      "srm_mpn": "M24030200029",
+      "supplier_no": "12110900",
+      "supplier_name": "SG Micro (HK) Limited.",
+      "supplier_record_id": "108594626",
+      "material_status": "PL",
+      "material_status_name": "批量",
+      "attachment_field": "specpdfFile",
+      "original_file_name": "74LVC1G08XC5GTR规格书.pdf",
+      "file_url": "http://scmftp.dt.zte.com.cn/STEP_FILE/Tech/Research/SpecFile/Spec2024021900091.pdf",
+      "spec_updated_at": "2024-03-02 15:55:30",
+      "param_raw": "高电平传输延迟时间:Typ5.5(ns);工作电压:Min1.65 Typ Max5.5(V);低电平传输延迟时间:Typ5.5(ns);高电平输出电流:Max0.05(A);低电平输出电流:Max0.05(A);硫化风险等级:低;",
+      "fetched_at": "2026-11-01T11:38:15.925031Z"
+    }
+  ],
+  "material_codes": [
+    "005100100002"
+  ],
+  "mineru": {
+    "base_url": "http://10.233.179.130:7000/v1",
+    "tier": "advanced",
+    "ocr_mode": "auto",
+    "task_id": "job_e34f73a693f4e2382d734793",
+    "request": {
+      "files": [
+        {
+          "source": {
+            "type": "file_id",
+            "file_id": "file-56028c7404c9e9da14dc3b41"
+          },
+          "page_range": "all"
+        }
+      ],
+      "tier": "advanced",
+      "ocr_mode": "auto",
+      "output_formats": [
+        "zip"
+      ]
+    },
+    "mime_type": "application/pdf"
+  },
+  "status": "completed",
+  "md_path": "answer_artifacts/documents/7b2efeb27a89ddbbc7d9590426a97ca6394b16b78004bd90d4fc47678a171d58/parsed/markdown.md",
+  "result_package": "answer_artifacts/documents/7b2efeb27a89ddbbc7d9590426a97ca6394b16b78004bd90d4fc47678a171d58/result.zip"
+}

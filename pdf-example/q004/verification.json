@@ -1,0 +1,276 @@
+{
+  "question_id": "q004",
+  "question": "器件代码为006030100133，请根据该器件（SPI NOR Flash）的封装引脚分配表（Pin Assignment/Pinout Diagram/Pin Configuration），确定以下封装引脚对应于哪个信号名称（signal name），并判断该信号的功能（输入/输出/双向）：引脚3、引脚15、引脚16。请给出每个引脚对应的具体信号名。\n",
+  "verified_at": "2026-11-16",
+  "merged_answer_check": {
+    "verdict": "partially_correct",
+    "summary": "逐行核对了合并答案7行表格与7份手册的16引脚封装引脚图/引脚描述表：所有信号名均与手册一致（引脚3：MICRON/MXIC/GIGADEVICE/INFINEON为RESET#，WINBOND/DOSILICON为/RESET，均为输入；引脚15：DQ0、SI/SIO0、SI(IO0)、DI(IO0)、SI/IO0，均为标准SPI下输入、Dual/Quad下双向；引脚16：C、SCLK、CLK、SCK，均为输入）。方向描述（legacy x1输入、Dual/Quad双向）与各手册信号表及功能描述段落一致。补充说明中：INFINEON通用封装图（Figure 7.1）引脚3确标RESET#/RFU，订货选项G1确使其引脚3为RESET#（p141 Valid Combinations含01/G1/R1）；但\"订货选项G1明确选择RESET#和VIO\"表述有误——p140解码表G = \"EHPLC, SO footprint with RESET#\"（不含VIO），带RESET#和VIO的是R选项。DOSILICON确按16-pin SOP封装的Table 1a回答。",
+    "errors": ["合并答案末尾称\"订货选项 G1 明确选择 RESET# 和 VIO\"——手册p140订货解码表实际为G = \"EHPLC, SO footprint with RESET#\"（仅RESET#），R才为\"EHPLC, SO footprint with RESET# and VIO\"；属G/R选项混淆，不影响\"此型号引脚3为RESET#\"的最终结论。"],
+    "conflict_handling": "各手册间不存在实质冲突，仅信号命名不同（C/SCLK/CLK/SCK、DQ0/SI/DI、RESET#与/RESET），合并答案按厂商逐一保留原名而未强行统一，处理正确。两处通用图歧义（MICRON引脚图标注RESET#/DNU、INFINEON引脚图标注RESET#/RFU）均通过订货型号配置字段解决：MICRON以器件型号中的引脚配置选项8（RESET# and HOLD# pin）确定引脚3为RESET#，INFINEON以G1型号选项确定RESET#（p140：G选项仅含RESET#，含VIO的是R选项），两种解决方式均在手册订货信息部分得到原文验证。全部答案均针对16引脚封装（SOP/SOIC 300mil）作答，未混入8脚WSON/SOIC或BGA封装的引脚映射。"
+  },
+  "document_checks": [
+    {
+      "file": "5af64bd54226cfe14fb7d9ac60465851bb255a9efc8645c04f7ba02b9c53dfd5/FDS20171024082721152.pdf",
+      "brand_name": "MICRON",
+      "brand_style": "MT25QL512ABB8ESF-0SIT",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {
+          "claim": "SF=16-pin SOP2 300mil，配置8=RESET# and HOLD# pin",
+          "verdict": "confirmed",
+          "doc_evidence": "第2页订货信息表：Package Codes含\"SF = 16-pin SOP2, 300 mil\"；Pin Configuration Option为\"1 = HOLD# pin, 3 = RESET# pin, 8 = RESET# and HOLD# pin\"。型号MT25QL512ABB8ESF-0SIT中的\"8ESF\"对应配置8+SF封装。",
+          "location": {"page": "2", "section": "Ordering Information", "table": "Pin Configuration Option / Package Codes"}
+        },
+        {
+          "claim": "引脚3为RESET#（分配图通用标记RESET#/DNU，结合配置8确定），输入",
+          "verdict": "confirmed",
+          "doc_evidence": "第10页Figure 5（SO16 300mil）引脚图左侧第3脚标\"RESET#/DNU\"，注释2原文\"Pin 3 = RESET# or DNU, depending on the part number. This signal has an internal pullup resistor and may be left unconnected if not used.\"；第11页Table 1信号描述中RESET#类型为Input（\"Hardware Reset...driven LOW, the device is reset...\"）。配置8选项下该脚为RESET#。",
+          "location": {"page": "10-11", "section": "Pin Configurations / Signal Descriptions", "table": "Figure 5 (SO16), Table 1"}
+        },
+        {
+          "claim": "引脚15为DQ0，legacy(x1) SPI下输入、dual/quad下双向",
+          "verdict": "confirmed",
+          "doc_evidence": "第10页Figure 5中第15脚标DQ0；第11页Table 1：DQ[3:0]为I/O，\"When using legacy (x1) SPI commands...DQ0 is an input\"，dual命令下\"DQ[1:0] are I/O\"，quad命令下\"DQ[3:0] are I/O\"。",
+          "location": {"page": "10-11", "section": "Pin Configurations / Signal Descriptions", "table": "Figure 5 (SO16), Table 1"}
+        },
+        {
+          "claim": "引脚16为C，输入",
+          "verdict": "confirmed",
+          "doc_evidence": "第10页Figure 5中第16脚标C；第11页Table 1：\"C | Input | Clock: Provides the timing of the serial interface...\"",
+          "location": {"page": "10-11", "section": "Pin Configurations / Signal Descriptions", "table": "Figure 5 (SO16), Table 1"}
+        }
+      ],
+      "quotes_authentic": "true",
+      "issues": []
+    },
+    {
+      "file": "5c98715f181e20a349ba7625e141645f66cdde0499a66ec9a3daf39940534742/FDS2019031310253287.pdf",
+      "brand_name": "MXIC",
+      "brand_style": "MX25L51245GMI-08G",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {
+          "claim": "16-SOP (300mil)：引脚3为RESET#，低有效硬件复位输入",
+          "verdict": "confirmed",
+          "doc_evidence": "第7页\"3. PIN CONFIGURATIONS\"16-PIN SOP (300mil)图：1=NC/SIO3，2=VCC，3=RESET#，14=NC，15=SI/SIO0，16=SCLK；\"4. PIN DESCRIPTION\"表：\"RESET# | Hardware Reset Pin Active low\"。",
+          "location": {"page": "7", "section": "3. PIN CONFIGURATIONS / 4. PIN DESCRIPTION", "table": "16-PIN SOP pin diagram; Pin Description table"}
+        },
+        {
+          "claim": "引脚15为SI/SIO0，1x I/O输入，2x/4x I/O读模式双向",
+          "verdict": "confirmed",
+          "doc_evidence": "第7页引脚图第15脚标SI/SIO0；PIN DESCRIPTION表：\"SI/SIO0 | Serial Data Input (for 1 x I/O)/ Serial Data Input & Output (for 2xI/O or 4xI/O read mode)\"。",
+          "location": {"page": "7", "section": "3. PIN CONFIGURATIONS / 4. PIN DESCRIPTION", "table": "16-PIN SOP pin diagram; Pin Description table"}
+        },
+        {
+          "claim": "引脚16为SCLK，输入",
+          "verdict": "confirmed",
+          "doc_evidence": "第7页引脚图第16脚标SCLK；PIN DESCRIPTION表：\"SCLK | Clock Input\"。",
+          "location": {"page": "7", "section": "3. PIN CONFIGURATIONS / 4. PIN DESCRIPTION", "table": "16-PIN SOP pin diagram; Pin Description table"}
+        },
+        {
+          "claim": "MX25L51245GMI-08G对应16-SOP (300mil)封装",
+          "verdict": "confirmed",
+          "doc_evidence": "第126页\"18. ORDERING INFORMATION\"表行：\"MX25L51245GMI-08G | -40°C to 85°C | 16-SOP (300mil) | Support Factory Mode\"。",
+          "location": {"page": "126", "section": "18. ORDERING INFORMATION", "table": "ordering table"}
+        }
+      ],
+      "quotes_authentic": "true",
+      "issues": ["引文2、3中\"&amp;\"为HTML转义，手册原文本为\"&\"；引文2中\"2xl/O\"系原文\"2xI/O\"的OCR式转写，内容未变。"]
+    },
+    {
+      "file": "30b321bd0d254673684e39822435aad67feba2c061122bd140cb17147aea9429/Spec2021022400136.pdf",
+      "brand_name": "GIGADEVICE",
+      "brand_style": "GD25B512MEFFRY",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {
+          "claim": "SOP16 300mil：引脚3为RESET#，输入",
+          "verdict": "confirmed",
+          "doc_evidence": "第5页Figure 1（SOP16 Connection Diagram, Top View）：1=IO3，2=VCC，3=RESET#；Table 1 Pin Description：\"3 | RESET# | I | Reset Input\"。",
+          "location": {"page": "5", "section": "Pin Configurations", "table": "Figure 1 (SOP16); Table 1"}
+        },
+        {
+          "claim": "引脚15为SI (IO0)，I/O（标准SPI为SI输入，Quad/QPI为IO0）",
+          "verdict": "confirmed",
+          "doc_evidence": "第5页Figure 1第15脚标SI(IO0)；Table 1：\"15 | SI (IO0) | I/O | Data Input (Data Input Output 0)\"；第10页4.1节Quad SPI段：\"When using the Quad SPI command the SI and SO pins become bidirectional I/O pins: IO0 and IO1.\"（逐字核对一致）。",
+          "location": {"page": "5, 10", "section": "Pin Configurations; 4.1 SPI Mode (Quad SPI)", "table": "Figure 1 (SOP16); Table 1"}
+        },
+        {
+          "claim": "引脚16为SCLK，输入",
+          "verdict": "confirmed",
+          "doc_evidence": "第5页Figure 1第16脚标SCLK；Table 1：\"16 | SCLK | I | Serial Clock Input\"。",
+          "location": {"page": "5", "section": "Pin Configurations", "table": "Figure 1 (SOP16); Table 1"}
+        },
+        {
+          "claim": "GD25B512MEFFRY对应SOP16封装且Green Code R含RESET# Pin",
+          "verdict": "confirmed",
+          "doc_evidence": "第70-71页订货信息表：Package Type\"F: SOP16 300mil\"（另有Y: WSON8 8x6mm、B: TFBGA-24ball）；Green Code\"R: Pb Free + Halogen Free Green Package + RESET# Pin\"；型号GD25B512MEFFRY中含F（SOP16）与R。",
+          "location": {"page": "70-71", "section": "Ordering Information", "table": "Component/Details ordering table"}
+        }
+      ],
+      "quotes_authentic": "true",
+      "issues": ["引文3温度范围中\"~\"与手册中排版符号的差异属格式差异，数值一致。"]
+    },
+    {
+      "file": "86163fc54a92db0fbc3150bc8e78e53225ee9a170398f53615a444d525826cfc/Spec2021120200196.pdf",
+      "brand_name": "WINBOND",
+      "brand_style": "W25Q512JVFIM",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {
+          "claim": "SOIC-16 300mil：引脚3为/RESET，输入，且为不受器件设置影响的专用复位脚",
+          "verdict": "confirmed",
+          "doc_evidence": "第7页3.3 Pin Configuration（SOIC 300-mil 16引脚图）：1=/HOLD or /RESET (IO3)，2=VCC，3=/RESET；3.4 Pin Description Table 3：\"3 | /RESET | I | Reset Input(3)\"，注释3原文\"The /RESET pin on SOIC-16 package is a dedicated hardware reset pin regardless of device settings. If the reset function is not used, this pin can be left floating in the system.\"。",
+          "location": {"page": "7", "section": "3.3 Pin Configuration / 3.4 Pin Description", "table": "Table 3 (Pin Description) + Notes"}
+        },
+        {
+          "claim": "引脚15为DI (IO0)，I/O（标准SPI为DI输入，Dual/Quad为IO0）",
+          "verdict": "confirmed",
+          "doc_evidence": "第7页Table 3：\"15 | DI (IO0) | I/O | Data Input (Data Input Output 0)(1)\"；第11页功能描述：\"Standard SPI instructions use the unidirectional DI (input) pin...Dual and Quad SPI instructions use the bidirectional IO pins...When QE=1, the /WP pin becomes IO2 and /HOLD pin becomes IO3.\"（逐字核对一致）。",
+          "location": {"page": "7, 11", "section": "3.4 Pin Description; Functional Description (6.1-6.2)", "table": "Table 3"}
+        },
+        {
+          "claim": "引脚16为CLK，输入",
+          "verdict": "confirmed",
+          "doc_evidence": "第7页Table 3：\"16 | CLK | I | Serial Clock Input\"；引脚图第16脚标CLK。",
+          "location": {"page": "7", "section": "3.3 Pin Configuration / 3.4 Pin Description", "table": "Table 3"}
+        },
+        {
+          "claim": "W25Q512JVFIM对应SOIC-16 300mil封装",
+          "verdict": "confirmed",
+          "doc_evidence": "第113页10.4 Ordering Information：F=SOIC-16 300-mil；第114页10.5 Valid Part Numbers表行：\"F SOIC-16 300mil | 512M-bit | W25Q512JVFIM | 25Q512JVFM\"。",
+          "location": {"page": "113-114", "section": "10.4 Ordering Information / 10.5 Valid Part Numbers", "table": "valid part numbers table"}
+        }
+      ],
+      "quotes_authentic": "true",
+      "issues": []
+    },
+    {
+      "file": "682c51f784408d16e3ad4d999ebac6409239e5ca41e3ae6cd36fd25c58e50ff0/NewItemSSCM20120502813119.pdf",
+      "brand_name": "INFINEON",
+      "brand_style": "S25FL512SAGMFIG10",
+      "answer_verdict": "partially_correct",
+      "based_on_document": true,
+      "claims": [
+        {
+          "claim": "SOIC 16引脚图：1=HOLD#/IO3，2=VCC，3=RESET#/RFU，14=VIO/RFU，15=SI/IO0，16=SCK",
+          "verdict": "confirmed",
+          "doc_evidence": "第47页Figure 7.1 \"16-Lead SOIC Package, Top View\"：左列1=HOLD#/IO3、2=VCC、3=RESET#/RFU（其余4=DNU、5=DNU、6=RFU、7=CS#、8=SO/IO1），右列16=SCK、15=SI/IO0、14=VIO/RFU（13=NC、12/11=DNU、10=VSS、9=WP#/IO2）。",
+          "location": {"page": "47", "section": "7.1 SOIC 16-Lead Package", "table": "Figure 7.1"}
+        },
+        {
+          "claim": "信号表中RESET#为Input、SCK为Input、SI/IO0为I/O",
+          "verdict": "confirmed",
+          "doc_evidence": "第16页Table 3.1 Signal List：\"RESET# | Input | Hardware Reset: Low = device resets and returns to standby state...internal pull-up resistor...may be left unconnected...\"；\"SCK | Input | Serial Clock.\"；\"CS# | Input | Chip Select.\"；\"SI / IO0 | I/O | Serial Input for single bit data commands or IO0 for Dual or Quad commands.\"。",
+          "location": {"page": "16", "section": "3. Signal Descriptions", "table": "Table 3.1 Signal List"}
+        },
+        {
+          "claim": "引脚3（RESET#/RFU）与引脚14（VIO/RFU）为按型号绑定的连接，部分型号绑定RESET#信号/VIO电源，部分型号在封装内接到Vcc而该脚不连接",
+          "verdict": "confirmed",
+          "doc_evidence": "第46页Table 7.1 Model Specific Connections：\"VIO / RFU | Versatile I/O or RFU - Some device models bond this connector to the device I/O power supply, other models bond the device I/O supply to Vcc within the package leaving this package connector unconnected.\"；\"RESET# / RFU | RESET# or RFU - Some device models bond this connector to the device RESET# signal, other models bond the RESET# signal to Vcc within the package leaving this package connector unconnected.\"",
+          "location": {"page": "46", "section": "7. Physical Interface", "table": "Table 7.1 Model Specific Connections"}
+        },
+        {
+          "claim": "16-pin SO对应Package Type代码M",
+          "verdict": "confirmed",
+          "doc_evidence": "第140页\"12. Ordering Information FL512S\"型号解码表Package Type字段：\"M = 16-pin SO package\"、\"B = 24-ball BGA 6 x 8 mm package, 1.00 mm pitch\"（与引文逐字一致）。",
+          "location": {"page": "140", "section": "12. Ordering Information", "table": "Ordering Part Number decode"}
+        },
+        {
+          "claim": "G1型号选项为带RESET#和VIO的SO引脚配置，故S25FL512SAGMFIG10引脚3为RESET#（输入）",
+          "verdict": "partially_correct",
+          "doc_evidence": "前半句有误：第140页Model Number解码字段实际为G = \"EHPLC, SO footprint with RESET#\"（不含VIO），R = \"EHPLC, SO footprint with RESET# and VIO\"——答案把G与R选项混淆（初版核查曾以\"图像直读\"误认G1=RESET# and VIO，复核pdftotext全文及页面图像后更正）。后半句结论成立：第141页Valid Combinations表列出S25FL512S AG速度档、MFI/MFV封装下Model Number选项为\"01, G1, R1\"，被查型号S25FL512SAGMFIG10（AG+M+F+I+G1+0）为有效组合；结合第16页Table 3.1（RESET#为Input），引脚3确定为RESET#输入。另第17页3.3节说明\"The RESET# input is not available on all package options\"，与此解释一致。",
+          "location": {"page": "140-141", "section": "12. Ordering Information", "table": "Ordering Part Number decode; Valid Combinations"}
+        },
+        {
+          "claim": "3.6节：SI在Dual/Quad命令下成为IO0（输入+输出）",
+          "verdict": "confirmed",
+          "doc_evidence": "第18页\"3.6 Serial Input (SI) / IO0\"：\"This input signal is used to transfer data serially into the device...Values are latched on the rising edge of serial SCK clock signal.\"\"SI becomes IO0 - an input and output during Dual and Quad commands...\"（与引文逐字一致）。",
+          "location": {"page": "18", "section": "3.6 Serial Input (SI) / IO0", "table": ""}
+        }
+      ],
+      "quotes_authentic": "true",
+      "issues": ["答案称\"G1型号选项为带RESET#和VIO的SO引脚配置\"有误：第140页解码表G = \"EHPLC, SO footprint with RESET#\"（仅RESET#），R才为\"EHPLC, SO footprint with RESET# and VIO\"；属G/R选项混淆，但引脚3=RESET#输入的最终结论不受影响（p141 Valid Combinations含G1）。", "初版核查两处误读一并更正：a) p46 Table 7.1 行末并不存在\"型号代码列表（G1=RESET# and VIO等）\"——经该页150dpi渲染图像复核，Table 7.1仅有VIO/RFU与RESET#/RFU两行说明句，引文3即为其完整内容；b) \"以图像直读确认G1条目为RESET# and VIO\"系误读，正确解码见上一条。"]
+    },
+    {
+      "file": "db423e9011bc0270834e70dbde4cd67c13d938ac54b140f50f3a270e7ae4299b/Spec2026010400131.pdf",
+      "brand_name": "DOSILICON",
+      "brand_style": "DS25Q4CB-16IA2",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {
+          "claim": "16-pin SOP 300-mil：引脚3为/RESET，输入",
+          "verdict": "confirmed",
+          "doc_evidence": "第7页\"3.1 16-pin SOP 300-mil\"Figure 1a引脚图：1=IO3，2=VCC，3=/RESET；Table 1a：\"3 | /RESET | I | Reset Input\"。",
+          "location": {"page": "7", "section": "3.1 16-pin SOP 300-mil", "table": "Figure 1a; Table 1a"}
+        },
+        {
+          "claim": "引脚15为DI(IO0)，标准SPI为输入、Dual/Quad SPI为双向；引脚16为CLK，输入",
+          "verdict": "confirmed",
+          "doc_evidence": "第7页Table 1a：\"15 | DI(IO0) | I/O | Data Input (Data Input Output 0)\"、\"16 | CLK | I | Serial Clock Input\"；第10页4.2节：\"Standard SPI instructions use the unidirectional DI (input) pin...Dual and Quad SPI instructions use the bidirectional IO pins...\"（与引文逐字一致，含原文\"ofCLK\"排版粘连）。",
+          "location": {"page": "7, 10", "section": "3.1 16-pin SOP 300-mil; 4.2 Serial Data Input, Output and IOs", "table": "Figure 1a; Table 1a"}
+        },
+        {
+          "claim": "/RESET仅在WSON8X6/WLCSP等封装与IO3复用，16-pin SOP中为独立复位脚",
+          "verdict": "confirmed",
+          "doc_evidence": "第10页4.2节：\"When QE=1, the /WP pin becomes IO2 and /RESET pin in WSON8X6/WLCSP package becomes IO3.\"；第7页16-pin SOP图中IO3在引脚1、/RESET在引脚3，二者独立。",
+          "location": {"page": "7, 10", "section": "3.1; 4.2", "table": "Figure 1a; Table 1a"}
+        },
+        {
+          "claim": "DS25Q4CB订货信息确认512Mb及SOIC封装存在",
+          "verdict": "confirmed",
+          "doc_evidence": "第96-97页\"11. ORDERING INFORMATION\"Component/Details表：Device Depth\"4C: 512Mb\"、Package Type\"Pin 300mil SOIC, WSON, TFBGA\"、Temperature Range与Speed行（与引文一致，仅温度范围连接符\"~\"与\"to\"的排版差异）。",
+          "location": {"page": "96-97", "section": "11. ORDERING INFORMATION", "table": "Component/Details ordering table"}
+        }
+      ],
+      "quotes_authentic": "true",
+      "issues": []
+    },
+    {
+      "file": "2925588884969b866b6cd337ce79251d58a3d730c0d5e66d2572f41c4634bb30/Spec2026020200201.pdf",
+      "brand_name": "MXIC",
+      "brand_style": "MX25L51245GMI-10G",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {
+          "claim": "16-SOP (300mil)：引脚3为RESET#，低有效硬件复位输入；引脚15为SI/SIO0，1x输入、2x/4x双向；引脚16为SCLK输入",
+          "verdict": "confirmed",
+          "doc_evidence": "第7页\"3. PIN CONFIGURATIONS\"16-PIN SOP (300mil)图（1=NC/SIO3，2=VCC，3=RESET#，14=NC，15=SI/SIO0，16=SCLK）及\"4. PIN DESCRIPTION\"表（RESET#=Hardware Reset Pin Active low；SI/SIO0=Serial Data Input (for 1 x I/O)/ Serial Data Input & Output (for 2xI/O or 4xI/O read mode)；SCLK=Clock Input），与FDS2019031310253287.pdf（-08G版）同版式。",
+          "location": {"page": "7", "section": "3. PIN CONFIGURATIONS / 4. PIN DESCRIPTION", "table": "16-PIN SOP pin diagram; Pin Description table"}
+        },
+        {
+          "claim": "16-SOP图中SIO3在引脚1，不能将其他封装RESET#/SIO3复用说明套用到本封装引脚3",
+          "verdict": "confirmed",
+          "doc_evidence": "第7页16-PIN SOP图中SIO3位于引脚1（NC/SIO3）、RESET#独立位于引脚3；RESET#/SIO3复用仅出现在该手册其他（8脚等）封装的引脚图上。",
+          "location": {"page": "7", "section": "3. PIN CONFIGURATIONS", "table": "16-PIN SOP pin diagram"}
+        },
+        {
+          "claim": "MX25L51245GMI-10G对应16-SOP (300mil)封装",
+          "verdict": "confirmed",
+          "doc_evidence": "第125页\"18. ORDERING INFORMATION\"表行：\"MX25L51245GMI-10G | -40°C to 85°C | 16-SOP (300mil) |  \"（Remark为空）。",
+          "location": {"page": "125", "section": "18. ORDERING INFORMATION", "table": "ordering table"}
+        }
+      ],
+      "quotes_authentic": "true",
+      "issues": []
+    }
+  ],
+  "conciseness_review": {
+    "document_answers": [
+      {"file": "5af64bd54226cfe14fb7d9ac60465851bb255a9efc8645c04f7ba02b9c53dfd5/FDS20171024082721152.pdf", "assessment": "concise", "suggestion": "一句话覆盖三脚并说明RESET#/DNU歧义的解决依据（配置8），长度合适，无需修改。"},
+      {"file": "5c98715f181e20a349ba7625e141645f66cdde0499a66ec9a3daf39940534742/FDS2019031310253287.pdf", "assessment": "concise", "suggestion": "无需修改。"},
+      {"file": "30b321bd0d254673684e39822435aad67feba2c061122bd140cb17147aea9429/Spec2021022400136.pdf", "assessment": "concise", "suggestion": "无需修改。"},
+      {"file": "86163fc54a92db0fbc3150bc8e78e53225ee9a170398f53615a444d525826cfc/Spec2021120200196.pdf", "assessment": "concise", "suggestion": "无需修改；SOIC-16专用复位脚的补充说明有价值，保留。"},
+      {"file": "682c51f784408d16e3ad4d999ebac6409239e5ca41e3ae6cd36fd25c58e50ff0/NewItemSSCM20120502813119.pdf", "assessment": "concise", "suggestion": "无需修改；G1型号选项与通用图RESET#/RFU歧义的说明是必要信息。"},
+      {"file": "db423e9011bc0270834e70dbde4cd67c13d938ac54b140f50f3a270e7ae4299b/Spec2026010400131.pdf", "assessment": "concise", "suggestion": "无需修改。"},
+      {"file": "2925588884969b866b6cd337ce79251d58a3d730c0d5e66d2572f41c4634bb30/Spec2026020200201.pdf", "assessment": "slightly_verbose", "suggestion": "关于SIO3在引脚1、勿套用其他封装复用说明的提醒对避免误配有价值，可保留；若需精简可压缩为半句。"}
+    ],
+    "merged_answer": {"assessment": "concise", "suggestion": "7厂商x3引脚用表格呈现并保留各厂商原信号名，另以两条短注说明INFINEON的G1选项与DOSILICON的封装依据，结构清晰、长度适当；无需修改。"}
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "question_id": "q005",
+  "question": "器件代码为044050200016，请提取当前保险丝器件的额定电流信息及材质信息（陶瓷 or 电子）。注意：1. 对于同一个代码读取规格书可能不止一个，且规格书内的电流值可能不是一个固定值，这种情况可取电流值并集回答；2. 读取额定电流时，注意不要读AGENCY APPROVALS中的信息。",
+  "verified_at": "2026-11-16",
+  "merged_answer_check": {
+    "verdict": "correct",
+    "summary": "合并答案与两份手册一致：LITTELFUSE 0324025.MXP（amp code 025 → 25 A）与 BETTER 6132250208（2250 → 25.00A）具体型号额定电流均为 25 A，材质均为陶瓷（Littelfuse p.3 Materials: Body: Ceramic；BETTER p.1/p.3 Ceramic Tube/ceramic tube）。Littelfuse 手册 Electrical Specification by Item 表的 Ampere Rating 并集经逐行核对为 {0.375、0.5、0.75、1、2、3、4、5、6、7、8、10、12、15、20、25、30、40 A}，与答案所列 18 档完全一致；BETTER 手册额定电流条目仅 25 A。两处电流取值均来自正文额定电流表，未使用 AGENCY APPROVALS 的电流范围（Littelfuse p.1 的 0.375A-40A 各档、BETTER p.3 的 12A~20A;25A 均被正确排除），符合题目注意事项。BETTER 电气特性表标题确为 Electrical Characteristics at 25℃（p.7）。唯一口径说明（非错误）：并集基于 by-item 表；Littelfuse p.1 'Electrical Characteristics for Series' 表另有系列级范围 1/8-40 A（1/8=0.125 A 为测试条件范围下限，非器件额定电流档位），未计入并集是合理口径，但合并答案中'LITTELFUSE 通用系列手册列出'的表述略宽，严格说应限定为'Electrical Specification by Item 表列出'（文档1厂商答案已正确限定）。",
+    "errors": [],
+    "conflict_handling": "正确指出并解释了厂商间差异：Littelfuse 手册为系列手册、覆盖 0.375–40 A 共 18 档电流，BETTER 本份手册仅列 25 A，合并并集等于 Littelfuse 集合；并明确澄清该并集是手册档位覆盖范围、不代表具体型号 0324025.MXP 具有多个额定电流。"
+  },
+  "document_checks": [
+    {
+      "file": "4f396137af5fdb643ce557d940d707340190cfcdba1fab36f44d330fc18961e0/20160329498797.pdf",
+      "brand_name": "LITTELFUSE",
+      "brand_style": "0324025.MXP",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {
+          "claim": "具体型号 0324025.MXP 的 025 电流代码对应额定电流 25 A",
+          "verdict": "confirmed",
+          "doc_evidence": "Electrical Specification by Item 表：'025. | 25 | 250'与'025.** | 25 | 280'；Part Numbering System：'0314 xxxx M X P / Amp Code: Refer to Amp Code column of Electrical Specification Table'；p.1 脚注 'Example: 0324020.MX280P' 佐证 0324 前缀（324 axial leaded 系列，见 p.3 '324 000P Series (axial leaded)'）",
+          "location": {"page": 1, "section": "Electrical Specification by Item", "table": "Amp Code/Ampere Rating 行 025. 与 025.**；p.3 Part Numbering System"}
+        },
+        {
+          "claim": "该系列手册 Electrical Specification by Item 表的额定电流取值并集为 {0.375、0.5、0.75、1、2、3、4、5、6、7、8、10、12、15、20、25、30、40 A}",
+          "verdict": "confirmed",
+          "doc_evidence": "by-item 表 22 个 amp code（.375/.500/.750/001./002./003./004./005./006./007./008./010./010.*/012./015./015.*/020./020.*/025./025.**/030./040.）的 Ampere Rating (A) 列经逐行核对恰为该 18 个值，无遗漏、无多余（p.2 时间电流曲线标注的档位亦为同一集合）",
+          "location": {"page": 1, "section": "Electrical Specification by Item", "table": "Ampere Rating (A) 列"}
+        },
+        {
+          "claim": "材质为陶瓷，Materials 明确 Body: Ceramic",
+          "verdict": "confirmed",
+          "doc_evidence": "Product Characteristics 表：'Materials — Body: Ceramic; Cap: Nickel–plated Brass; Leads: Tin–plated Copper'；p.1 Description：'The 3AB Fast-Acting Fuse with ceramic body construction…'",
+          "location": {"page": 3, "section": "Product Characteristics", "table": "Materials 行"}
+        },
+        {
+          "claim": "额定电流取自正文额定电流表，未使用 AGENCY APPROVALS 信息（隐含）",
+          "verdict": "confirmed",
+          "doc_evidence": "AGENCY APPROVALS 表（p.1 左上）的 Ampere Range（0.375A-15A、0.375A-20A、15A*-40A、1-3.5A、4-5A…25-30A、0.375A-30A 等）未出现在答案中，答案数值全部可回溯至 by-item 表",
+          "location": {"page": 1, "section": "Agency Approvals（被正确排除）", "table": ""}
+        }
+      ],
+      "quotes_authentic": "true",
+      "issues": [
+        "引用1（HTML 重构表）全部数值与原件一致，但两处排版转写差异：认证列第5列表头写作'PSF'，原件为 PSE 菱形图标；Interrupting Rating 多行合并在单元格内连写（如'35 A @ 250 VAC10 kA @ 125 VAC…'）。均不影响数值与结论。",
+        "引用3的 Part Numbering System 原件示例前缀为 0314（314 cartridge 系列），0324 前缀需结合同页 '324 000P Series (axial leaded)' 与 p.1 脚注示例 0324020.MX280P 推读，答案的推读合理但属跨处 inference。",
+        "（口径备注，非错误）并集基于 by-item 表；p.1 'Electrical Characteristics for Series' 表出现系列级范围 '1/8 - 40'，其中 1/8 A=0.125 A 未计入并集，该表为开断时间测试条件范围而非器件额定电流档位，口径可接受。"
+      ]
+    },
+    {
+      "file": "fa7ecb1691f9d4dd0ee894bf91d25dac985e6eb251dca94aec93c526c0beb10e/Spec2020060300015.pdf",
+      "brand_name": "BETTER",
+      "brand_style": "613  2250208",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {
+          "claim": "额定电流为 25 A（表中 25.00A），MD 完整料号 6132250208",
+          "verdict": "confirmed",
+          "doc_evidence": "p.4 §4.3 Ampere Rating Table：'AMP CODE 2250 | CURRENT RATING 25.00A | VOLTAGE RATING 125V/250V'（Part Numbering：613|2250|2|08 → 6132250208）；p.7 Electrical characteristics：'2250 | 25.00A'；p.6 Time vs Current Characteristics Table：'Rated current 25A'；p.1 规格描述'613 25A/250V AC Ceramic Tube Current Fuse'。全手册额定电流条目仅有 25 A（其余 A 值为引线直径适用范围 500mA~12.5A/15A~25A、分断能力 35A~200A 及认证范围，均非额定电流）",
+          "location": {"page": 4, "section": "4.3 Ampere Rating Table", "table": "AMP CODE 2250 行；另见 p.7 电气特性表、p.6 时间电流表、p.1 承认书料号表"}
+        },
+        {
+          "claim": "电气特性表条件为 25℃",
+          "verdict": "confirmed",
+          "doc_evidence": "p.7 标题：'Electrical characteristics / Electrical Characteristics at 25℃'",
+          "location": {"page": 7, "section": "Electrical characteristics", "table": "表标题行"}
+        },
+        {
+          "claim": "材质为陶瓷，规格描述明确 Ceramic Tube Current Fuse",
+          "verdict": "confirmed",
+          "doc_evidence": "p.1 料号表：'613 25A/250V AC Ceramic Tube Current Fuse'；p.3 §2：'This 6x30mm device is constructed of a ceramic tube with electro-plated brass end caps' 及 'Ceramic tube, encapsulated design with nickel-plated brass end caps'",
+          "location": {"page": 1, "section": "承认书 料号/规格描述表", "table": "6132250208 行；另见 p.3 §2 General Information"}
+        },
+        {
+          "claim": "未使用 AGENCY APPROVALS 中的电流信息（隐含）",
+          "verdict": "confirmed",
+          "doc_evidence": "p.3 §3 AGENCY APPROVALS：'E300003 | 125V AC/250VAC: 12A~20A; 25A'，该范围未进入答案；答案数值取自 §4.3 与 §6 表格",
+          "location": {"page": 3, "section": "3. AGENCY APPROVALS（被正确排除）", "table": ""}
+        }
+      ],
+      "quotes_authentic": "true",
+      "issues": [
+        "无实质问题。引用均与原件逐字一致，电气特性表表头 'Ratede Current' 为手册原文拼写笔误，引用如实保留反而佐证真实性。"
+      ]
+    }
+  ],
+  "conciseness_review": {
+    "document_answers": [
+      {
+        "file": "4f396137af5fdb643ce557d940d707340190cfcdba1fab36f44d330fc18961e0/20160329498797.pdf",
+        "assessment": "concise",
+        "suggestion": "保留现状即可：已含具体型号 25 A、by-item 表并集（18 档）、Body: Ceramic 及出处（文档1）。无需精简；如需更严谨可在并集处注明口径为 Electrical Specification by Item 表。"
+      },
+      {
+        "file": "fa7ecb1691f9d4dd0ee894bf91d25dac985e6eb251dca94aec93c526c0beb10e/Spec2020060300015.pdf",
+        "assessment": "concise",
+        "suggestion": "保留现状即可：25 A（表中 25.00A）+ 25℃ 条件 + Ceramic Tube + 料号 6132250208 + 出处均已覆盖，无冗余。"
+      }
+    ],
+    "merged_answer": {
+      "assessment": "slightly_verbose",
+      "suggestion": "18 个电流值被完整罗列两次（LITTELFUSE 集合与'两份手册合并后的电流并集'完全相同），第二次可改为'合并并集同 LITTELFUSE 集合（BETTER 的 25 A 已包含在内）'。其余内容应保留：共同结论（25 A/陶瓷）、并集≠具体型号多额定电流的澄清、BETTER 25℃ 条件、未使用 AGENCY APPROVALS 的说明。"
+    }
+  }
+}

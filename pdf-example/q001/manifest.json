@@ -1,0 +1,47 @@
+{
+  "question_id": "q001",
+  "question": "器件代码为003010200242，查询当前LDO芯片的最小输出电容要求(Cout)。若输出电容参数是一个范围，取最小值回答即可。",
+  "material_code": "003010200242",
+  "documents": [
+    {
+      "file": "10a2307db8c8c6eef63fd628e47737e054388240ef0cdb4712a7fd8bc0e115bf/SPT202105247875849.pdf",
+      "attachment_path": "answer_artifacts/documents/10a2307db8c8c6eef63fd628e47737e054388240ef0cdb4712a7fd8bc0e115bf/SPT202105247875849.pdf",
+      "brand_name": "TEXAS INSTRUMENTS",
+      "brand_style": "TPS7A8401ARGRR",
+      "item_name": "3A低压LDO电压调节器",
+      "item_no": "003010200242"
+    },
+    {
+      "file": "a244b0f8bd60ac0e28816cc1515c74c0fe75e73519c5e56ac26293af576294ee/SPT20210522130922.pdf",
+      "attachment_path": "answer_artifacts/documents/a244b0f8bd60ac0e28816cc1515c74c0fe75e73519c5e56ac26293af576294ee/SPT20210522130922.pdf",
+      "brand_name": "Richtek",
+      "brand_style": "RTQ2513TGQW",
+      "item_name": "3A低压LDO电压调节器",
+      "item_no": "003010200242"
+    },
+    {
+      "file": "ab9bf944773bdb181f962cc573e8a5dba9b98de8c77ab9d8671a7a2e538f1a55/SPEC2022101100179.pdf",
+      "attachment_path": "answer_artifacts/documents/ab9bf944773bdb181f962cc573e8a5dba9b98de8c77ab9d8671a7a2e538f1a55/SPEC2022101100179.pdf",
+      "brand_name": "GIGADEVICE",
+      "brand_style": "GD30LD3300FUTR",
+      "item_name": "3A低压LDO电压调节器",
+      "item_no": "003010200242"
+    },
+    {
+      "file": "c874661679282fd2392774bb3ea58d0863286fd9c2fe9fea54d029210e90753d/SPEC2026071700169.pdf",
+      "attachment_path": "answer_artifacts/documents/c874661679282fd2392774bb3ea58d0863286fd9c2fe9fea54d029210e90753d/SPEC2026071700169.pdf",
+      "brand_name": "Xinji Tech",
+      "brand_style": "XPL3233YA",
+      "item_name": "3A低压LDO电压调节器",
+      "item_no": "003010200242"
+    },
+    {
+      "file": "b26aef8b462d15a3f73b8feb7fdb528e442bade68fccd8b604b23a26201470b6/Spec2026051800018.pdf",
+      "attachment_path": "answer_artifacts/documents/b26aef8b462d15a3f73b8feb7fdb528e442bade68fccd8b604b23a26201470b6/Spec2026051800018.pdf",
+      "brand_name": "杰华特",
+      "brand_style": "JWH7823B-C200QFNAJ#TR",
+      "item_name": "3A低压LDO电压调节器",
+      "item_no": "003010200242"
+    }
+  ]
+}

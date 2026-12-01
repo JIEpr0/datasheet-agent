@@ -1,0 +1,39 @@
+{
+  "question_id": "q002",
+  "question": "器件代码为014030300030，该 MOSFET 的栅源阈值电压 Vgs(th) 的最大值 Vgs(th)max 是多少？\n",
+  "material_code": "014030300030",
+  "documents": [
+    {
+      "file": "70f97f78f6633aaf6bcadf446cb2969e95a611be5aedcb23ed52cd36027f3cf0/SPT202005217652414.pdf",
+      "attachment_path": "answer_artifacts/documents/70f97f78f6633aaf6bcadf446cb2969e95a611be5aedcb23ed52cd36027f3cf0/SPT202005217652414.pdf",
+      "brand_name": "Nexperia",
+      "brand_style": "PMGD175XNE",
+      "item_name": "20V 0.9A 双N沟道MOS管",
+      "item_no": "014030300030"
+    },
+    {
+      "file": "780fdf2e82f5b8e4df0d9ae35335413554c8f4cc79103eaee03947ceb0f218d0/SPT202005216418669.pdf",
+      "attachment_path": "answer_artifacts/documents/780fdf2e82f5b8e4df0d9ae35335413554c8f4cc79103eaee03947ceb0f218d0/SPT202005216418669.pdf",
+      "brand_name": "LRC",
+      "brand_style": "LSI1012DW1T1G",
+      "item_name": "20V 0.9A 双N沟道MOS管",
+      "item_no": "014030300030"
+    },
+    {
+      "file": "89e207f5a96131d1a3c1bca0a144d4eb7b4c64e72f528f912cdf3cadb20dbf60/SPEC2023020900232.pdf",
+      "attachment_path": "answer_artifacts/documents/89e207f5a96131d1a3c1bca0a144d4eb7b4c64e72f528f912cdf3cadb20dbf60/SPEC2023020900232.pdf",
+      "brand_name": "VISHAY",
+      "brand_style": "SI1902DL-T1-E3-Z",
+      "item_name": "20V 0.9A 双N沟道MOS管",
+      "item_no": "014030300030"
+    },
+    {
+      "file": "1e884c303a99e00f36d8e1df8f0399a773eb7ca5e74b88946f971f83291d5fa9/Spec2026083100094.pdf",
+      "attachment_path": "answer_artifacts/documents/1e884c303a99e00f36d8e1df8f0399a773eb7ca5e74b88946f971f83291d5fa9/Spec2026083100094.pdf",
+      "brand_name": "JSCJ",
+      "brand_style": "CJ3134KDW",
+      "item_name": "20V 0.9A 双N沟道MOS管",
+      "item_no": "014030300030"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "question_id": "q007",
+  "question": "器件代码为012100300046，请提供该以太网PHY芯片振荡器相关参数：1) XI引脚的寄生电容Cpin_XI（pF）；2) XO引脚的寄生电容Cpin_XO（pF）；3) 芯片振荡器最小负阻Rneg_min（Ω）。如果芯片手册中未明确给出以上参数，请明确指出哪些参数未提供以及原因的说明。",
+  "verified_at": "2026-11-16",
+  "verification_method": "pdftotext -layout 提取 101 页全文后对参数名穷举搜索（Cpin/parasitic/negative res/Rneg/负阻/寄生/load capacitance/capacitance 全部零有效匹配），并完整核对 Table 101/102 与引脚描述表；'参数不存在'的结论基于穷举式检索；未使用任何外部资料",
+  "merged_answer_check": {
+    "verdict": "correct",
+    "summary": "答案的三项'未提供'结论全部成立：手册振荡器相关仅有 Table 101 Crystal Requirements（Fref=25MHz、±50ppm、Duty 40~60%、ESR≤50Ω、DL≤0.5mW、Vih/Vil_CKXTAL）与 Table 102 Oscillator/External Clock Requirements（频率/容差/占空比/jitter/沿时间/电平/温度），均无引脚寄生电容、无振荡器负阻。晶体引脚名 XTAL_IN(45)/XTAL_OUT/EXT_CLK(46) 正确，答案同时正确指出问题中 XI/XO 的命名与手册不一致。'未说明省略原因'属实（两表及注释均无相关说明）。",
+    "errors": [],
+    "conflict_handling": "not_applicable（单文档）"
+  },
+  "document_checks": [
+    {
+      "file": "7dd6022f36d6235fb8d237aecb02521a144aa3b834158a0617f7cc9c6807f422/Spec2023082500114.pdf",
+      "brand_name": "REALTEK",
+      "brand_style": "RTL8211FSI-VS-CG",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {"claim": "手册的晶体引脚名为 XTAL_IN（45 脚）和 XTAL_OUT/EXT_CLK（46 脚）", "verdict": "confirmed",
+         "doc_evidence": "引脚描述表：'45  XTAL_IN  I  25MHz Crystal Input. Connect to GND if an external 25MHz oscillator drives XTAL_OUT/EXT_CLK'；'46  XTAL_OUT/EXT_CLK  O  25MHz Crystal Output…'；引脚分配图同为 45/46",
+         "location": {"page": 21, "section": "Pin Descriptions", "table": "Pin Descriptions 表"}},
+        {"claim": "Cpin_XI / Cpin_XO（pF）未提供数值或测试条件", "verdict": "confirmed",
+         "doc_evidence": "全文搜索 Cpin/parasitic/寄生/load capacitance/capacitance 均无振荡器引脚电容相关条目（唯一 'capacitance' 匹配为 '(Incl. TXC/RXC)'，属线缆变压上下文）；Table 101/102 亦无此项",
+         "location": {"page": 88, "section": "10.3 Crystal Requirements / 10.4 Oscillator/External Clock Requirements", "table": "Table 101 / Table 102"}},
+        {"claim": "振荡器最小负阻 Rneg_min（Ω）未提供", "verdict": "confirmed",
+         "doc_evidence": "全文搜索 negative res/Rneg/负阻 零匹配；Table 101 中的 ESR≤50Ω 是对外接晶体的等效串联电阻要求（最大值），不是芯片振荡器负阻，答案对此的辨析正确",
+         "location": {"page": 88, "section": "10.3 Crystal Requirements", "table": "Table 101"}},
+        {"claim": "Crystal Requirements 与 Oscillator/External Clock Requirements 章节未列出上述三项参数，也未说明省略原因", "verdict": "confirmed",
+         "doc_evidence": "Table 101 仅含 Fref/Fref Tolerance/Fref Duty Cycle/ESR/DL/Vih_CKXTAL/Vil_CKXTAL；Table 102 仅含 Frequency/Tolerance/Duty Cycle/Jitter/Vih/Vil/Rise/Fall/Operating Temperature；注释仅涉及老化与外接电容对公差的影响",
+         "location": {"page": 88, "section": "10.3 / 10.4", "table": "Table 101 / Table 102"}},
+        {"claim": "手册型号为 RTL8211FS(I)(-VS)-CG", "verdict": "confirmed",
+         "doc_evidence": "手册页眉/标题：'RTL8211FS(I)(-VS) Datasheet'；Table 102 区分 RTL8211FS(-VS) 与 RTL8211FSI(-VS) 温度档",
+         "location": {"page": 88, "section": "页眉", "table": null}}
+      ],
+      "quotes_authentic": "true",
+      "issues": ["（非答案错误）手册为文本型 PDF，核查基于 pdftotext 文本层穷举；图形化内容（如版图）不含参数表，不影响'未提供'结论。"]
+    }
+  ],
+  "conciseness_review": {
+    "document_answers": [
+      {"file": "7dd6022f36d6235fb8d237aecb02521a144aa3b834158a0617f7cc9c6807f422/Spec2023082500114.pdf", "assessment": "concise", "suggestion": "表格三行'未提供'+一段引脚名与辨析说明，已是最简形式；ESR 辨析一句保留有价值（防止读者把晶体 ESR 误当负阻）。"}
+    ],
+    "merged_answer": {"assessment": "concise", "suggestion": "与单文档答案一致，无冗余；如需可补一句手册实际给出的最接近参数（ESR≤50Ω、DL≤0.5mW 为晶体要求）作为上下文，但非必需。"}
+  }
+}

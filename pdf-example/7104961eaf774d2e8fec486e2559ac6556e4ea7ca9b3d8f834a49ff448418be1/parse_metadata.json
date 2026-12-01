@@ -1,0 +1,58 @@
+{
+  "document_id": "doc_7104961eaf774d2e",
+  "sha256": "7104961eaf774d2e8fec486e2559ac6556e4ea7ca9b3d8f834a49ff448418be1",
+  "attachment_path": "answer_artifacts/documents/7104961eaf774d2e8fec486e2559ac6556e4ea7ca9b3d8f834a49ff448418be1/201308127388809.pdf",
+  "file_type": "PDF",
+  "sources": [
+    {
+      "item_no": "009080100029",
+      "item_uuid": "779524",
+      "item_name": "8通道I2C总线开关",
+      "brand_no": "21433",
+      "brand_name": "NXP",
+      "brand_enname": "NXP",
+      "brand_style": "PCA9548APW",
+      "srm_mpn": "M08072300060",
+      "supplier_no": "15001800",
+      "supplier_name": "NXP Semiconductors (Shanghai) Co., Ltd",
+      "supplier_record_id": "107010736",
+      "material_status": "PL",
+      "material_status_name": "批量",
+      "attachment_field": "specpdfFile",
+      "original_file_name": "PCA9548A.pdf",
+      "file_url": "http://scmftp.dt.zte.com.cn/STEP_FILE/Tech/Research/SpecFile201501/201308127388809.pdf",
+      "spec_updated_at": "1999-01-01 00:00:00",
+      "param_raw": "工作电压：2.3V～5.5V；通讯速率：0～400KHz；接口协议：I2C标准，兼容SMBus；其他功能：1切8双向传输开关，支持热插拔硫化风险等级:低;",
+      "fetched_at": "2026-11-01T11:38:39.478207Z"
+    }
+  ],
+  "material_codes": [
+    "009080100029"
+  ],
+  "mineru": {
+    "base_url": "http://10.233.179.130:7000/v1",
+    "tier": "advanced",
+    "ocr_mode": "auto",
+    "task_id": "job_353e3f3f37d9e9017b039d9c",
+    "request": {
+      "files": [
+        {
+          "source": {
+            "type": "file_id",
+            "file_id": "file-8e0093d2999c46042e1bb3fc"
+          },
+          "page_range": "all"
+        }
+      ],
+      "tier": "advanced",
+      "ocr_mode": "auto",
+      "output_formats": [
+        "zip"
+      ]
+    },
+    "mime_type": "application/pdf"
+  },
+  "status": "completed",
+  "md_path": "answer_artifacts/documents/7104961eaf774d2e8fec486e2559ac6556e4ea7ca9b3d8f834a49ff448418be1/parsed/markdown.md",
+  "result_package": "answer_artifacts/documents/7104961eaf774d2e8fec486e2559ac6556e4ea7ca9b3d8f834a49ff448418be1/result.zip"
+}

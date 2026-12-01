@@ -1,0 +1,79 @@
+{
+  "document_id": "doc_a3485fa56d2a5084",
+  "sha256": "a3485fa56d2a5084c353e5667dd72e3ffed9387780e8c4459933220db4154488",
+  "attachment_path": "answer_artifacts/documents/a3485fa56d2a5084c353e5667dd72e3ffed9387780e8c4459933220db4154488/SPEC2010071900029.pdf",
+  "file_type": "PDF",
+  "sources": [
+    {
+      "item_no": "005100100002",
+      "item_uuid": "3450889",
+      "item_name": "单与门",
+      "brand_no": "23088",
+      "brand_name": "Nexperia",
+      "brand_enname": "NEXPERIA",
+      "brand_style": "74LVC1G08GW",
+      "srm_mpn": "M17010500050",
+      "supplier_no": "12106700",
+      "supplier_name": "WPI INTERNATIONAL （HK） LTD",
+      "supplier_record_id": "106989278",
+      "material_status": "PL",
+      "material_status_name": "批量",
+      "attachment_field": "specpdfFile",
+      "original_file_name": "74LVC1G08.pdf",
+      "file_url": "http://scmftp.dt.zte.com.cn/STEP_FILE/Tech/Research/SpecFile2010/SPEC2010071900029.pdf",
+      "spec_updated_at": "1999-01-01 00:00:00",
+      "param_raw": "高电平传输延迟时间:Typ5.5(ns);工作电压:Min1.65 Typ Max5.5(V);低电平传输延迟时间:Typ5.5(ns);高电平输出电流:Max0.05(A);低电平输出电流:Max0.05(A);硫化风险等级:低;",
+      "fetched_at": "2026-11-01T11:38:15.925031Z"
+    },
+    {
+      "item_no": "005100100002",
+      "item_uuid": "4193674",
+      "item_name": "单与门",
+      "brand_no": "23088",
+      "brand_name": "Nexperia",
+      "brand_enname": "NEXPERIA",
+      "brand_style": "PCN-74LVC1G08GW",
+      "srm_mpn": "M21033100376",
+      "supplier_no": "12106700",
+      "supplier_name": "WPI INTERNATIONAL （HK） LTD",
+      "supplier_record_id": "107871341",
+      "material_status": "XP",
+      "material_status_name": "小批量",
+      "attachment_field": "specpdfFile",
+      "original_file_name": "74LVC1G08.pdf",
+      "file_url": "http://scmftp.dt.zte.com.cn/STEP_FILE/Tech/Research/SpecFile/Spec2021032900076.pdf",
+      "spec_updated_at": "1999-01-01 00:00:00",
+      "param_raw": "高电平传输延迟时间:Typ5.5(ns);工作电压:Min1.65 Typ Max5.5(V);低电平传输延迟时间:Typ5.5(ns);高电平输出电流:Max0.05(A);低电平输出电流:Max0.05(A);硫化风险等级:低;",
+      "fetched_at": "2026-11-01T11:38:15.925031Z"
+    }
+  ],
+  "material_codes": [
+    "005100100002"
+  ],
+  "mineru": {
+    "base_url": "http://10.233.179.130:7000/v1",
+    "tier": "advanced",
+    "ocr_mode": "auto",
+    "task_id": "job_f40fb85645de9e20ee311771",
+    "request": {
+      "files": [
+        {
+          "source": {
+            "type": "file_id",
+            "file_id": "file-357522e05cd5c0db944f430c"
+          },
+          "page_range": "all"
+        }
+      ],
+      "tier": "advanced",
+      "ocr_mode": "auto",
+      "output_formats": [
+        "zip"
+      ]
+    },
+    "mime_type": "application/pdf"
+  },
+  "status": "completed",
+  "md_path": "answer_artifacts/documents/a3485fa56d2a5084c353e5667dd72e3ffed9387780e8c4459933220db4154488/parsed/markdown.md",
+  "result_package": "answer_artifacts/documents/a3485fa56d2a5084c353e5667dd72e3ffed9387780e8c4459933220db4154488/result.zip"
+}

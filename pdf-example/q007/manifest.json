@@ -1,0 +1,15 @@
+{
+  "question_id": "q007",
+  "question": "器件代码为012100300046，请提供该以太网PHY芯片振荡器相关参数：1) XI引脚的寄生电容Cpin_XI（pF）；2) XO引脚的寄生电容Cpin_XO（pF）；3) 芯片振荡器最小负阻Rneg_min（Ω）。如果芯片手册中未明确给出以上参数，请明确指出哪些参数未提供以及原因的说明。\n",
+  "material_code": "012100300046",
+  "documents": [
+    {
+      "file": "7dd6022f36d6235fb8d237aecb02521a144aa3b834158a0617f7cc9c6807f422/Spec2023082500114.pdf",
+      "attachment_path": "answer_artifacts/documents/7dd6022f36d6235fb8d237aecb02521a144aa3b834158a0617f7cc9c6807f422/Spec2023082500114.pdf",
+      "brand_name": "REALTEK",
+      "brand_style": "RTL8211FSI-VS-CG",
+      "item_name": "单口千兆以太网PHY",
+      "item_no": "012100300046"
+    }
+  ]
+}

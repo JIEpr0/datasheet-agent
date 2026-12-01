@@ -1,0 +1,39 @@
+{
+  "question_id": "q003",
+  "question": "器件代码为005100100002，该器件在 YOUT 引脚上的输出高电平电压 VOH 是多少？手册是否给出 VOH @ VDD=X 条件式输出范围？请给出具体的 VOH_min 值。\n",
+  "material_code": "005100100002",
+  "documents": [
+    {
+      "file": "471449bcb2e9f2f9d5dc3be625d53ba9145d20f3aca57b3ed96b7c8d05ba3682/SPEC2019120900075.pdf",
+      "attachment_path": "answer_artifacts/documents/471449bcb2e9f2f9d5dc3be625d53ba9145d20f3aca57b3ed96b7c8d05ba3682/SPEC2019120900075.pdf",
+      "brand_name": "TEXAS INSTRUMENTS",
+      "brand_style": "SN74LVC1G08DCKR",
+      "item_name": "单与门",
+      "item_no": "005100100002"
+    },
+    {
+      "file": "a3485fa56d2a5084c353e5667dd72e3ffed9387780e8c4459933220db4154488/SPEC2010071900029.pdf",
+      "attachment_path": "answer_artifacts/documents/a3485fa56d2a5084c353e5667dd72e3ffed9387780e8c4459933220db4154488/SPEC2010071900029.pdf",
+      "brand_name": "Nexperia",
+      "brand_style": "74LVC1G08GW",
+      "item_name": "单与门",
+      "item_no": "005100100002"
+    },
+    {
+      "file": "7b2efeb27a89ddbbc7d9590426a97ca6394b16b78004bd90d4fc47678a171d58/Spec2024021900091.pdf",
+      "attachment_path": "answer_artifacts/documents/7b2efeb27a89ddbbc7d9590426a97ca6394b16b78004bd90d4fc47678a171d58/Spec2024021900091.pdf",
+      "brand_name": "SG MICRO",
+      "brand_style": "74LVC1G08XC5G/TR",
+      "item_name": "单与门",
+      "item_no": "005100100002"
+    },
+    {
+      "file": "ced77dbabd41041bcf2fff2e51fa2e0ab19a8f73ffa9902c27b15dc50211e187/Spec2025061800332.pdf",
+      "attachment_path": "answer_artifacts/documents/ced77dbabd41041bcf2fff2e51fa2e0ab19a8f73ffa9902c27b15dc50211e187/Spec2025061800332.pdf",
+      "brand_name": "中微爱芯",
+      "brand_style": "AiP74LVC1G08GC353.TR",
+      "item_name": "单与门",
+      "item_no": "005100100002"
+    }
+  ]
+}

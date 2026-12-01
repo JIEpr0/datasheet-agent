@@ -1,0 +1,281 @@
+{
+  "question_id": "q001",
+  "question": "器件代码为003010200242，查询当前LDO芯片的最小输出电容要求(Cout)。若输出电容参数是一个范围，取最小值回答即可。",
+  "verified_at": "2026-11-16",
+  "merged_answer_check": {
+    "verdict": "correct",
+    "summary": "合并答案给出的最小标称输出电容（TI TPS7A8401ARGRR=47μF、Richtek RTQ2513TGQW=10μF 且有效容值≥4.7μF、GigaDevice GD30LD3300FUTR=47μF（OUT 引脚另允许 2×22μF）、Xinji XPL3233YA=47μF、Joulwatt JWH7823B-C200QFNAJ#TR=47μF）与五份手册推荐工况/稳定性条款的 MIN 标称值逐条一致；“标称容值 vs 有效容值”的区分正确；47μF 与两只 10μF 并联为典型推荐组合亦有原文支持。",
+    "errors": [],
+    "conflict_handling": "TI 手册内 22μF（§8.1.1.7，有效容值）与 25μF（OUT 引脚说明，有效容值）、Xinji 手册内 22μF（电容选择章节）与 25μF（OUT 引脚说明）两处手册内部数值不一致，合并答案均正确识别为“有效容值下限、两处表述不统一”，且不影响 47μF 标称最小值结论，处理得当。另核实到 Joulwatt 手册 IN 引脚行与 OUT 行均写 47μF（有效 25μF）而推荐参数表 CIN MIN=10μF，属该手册自身口径不一，与本题 Cout 无关，合并答案未涉及、无影响。"
+  },
+  "document_checks": [
+    {
+      "file": "10a2307db8c8c6eef63fd628e47737e054388240ef0cdb4712a7fd8bc0e115bf/SPT202105247875849.pdf",
+      "brand_name": "TEXAS INSTRUMENTS",
+      "brand_style": "TPS7A8401ARGRR",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {
+          "claim": "推荐工作条件表中 COUT 最小(MIN)标称输出电容为 47μF，NOM 为 47||10||10（脚注(3)说明该组合用于优化 400–700kHz PSRR）",
+          "verdict": "confirmed",
+          "doc_evidence": "“COUT Output capacitor MIN 47, NOM 47 || 10 || 10(3), μF”；脚注(3) “The recommended output capacitors are selected to optimize PSRR for the frequency range of 400 kHz to 700 kHz.”",
+          "location": { "page": "5", "section": "6.3 Recommended Operating Conditions", "table": "MIN/NOM/MAX/UNIT 表（COUT 行）" }
+        },
+        {
+          "claim": "同表 CIN 输入电容 MIN 10 / NOM 47（输入电容，不应与输出电容混淆）",
+          "verdict": "confirmed",
+          "doc_evidence": "“CIN Input capacitor MIN 10, NOM 47, μF”",
+          "location": { "page": "5", "section": "6.3 Recommended Operating Conditions", "table": "MIN/NOM/MAX/UNIT 表（CIN 行）" }
+        },
+        {
+          "claim": "OUT 引脚说明：47μF 或更大陶瓷电容（有效容值 25μF 或更大）为稳定性所必需",
+          "verdict": "confirmed",
+          "doc_evidence": "“A 47-μF or larger ceramic capacitor (25 μF of capacitance or greater) from OUT to ground is required for stability”",
+          "location": { "page": "4", "section": "5 Pin Configuration and Functions", "table": "Table 5-1 PIN FUNCTIONS（OUT 行）" }
+        },
+        {
+          "claim": "应用章节 8.1.1.7：输出需 47μF 或更大（有效容值 22μF 或更大）；47||10||10 组合确保有效容值达到或超过 25μF——手册内 22μF 与 25μF 两种有效容值表述不一致属实",
+          "verdict": "confirmed",
+          "doc_evidence": "“ceramic capacitors of 47 µF or greater (22 μF or greater of capacitance) at the output … This 47-µF || 10-µF || 10-µF combination … ensures that the capacitance is at or above 25 µF”",
+          "location": { "page": "36", "section": "8.1.1.7 Input and Output Capacitor Requirements (CIN and COUT)", "table": "-" }
+        },
+        {
+          "claim": "订货信息表含 TPS7A8401ARGRR（ACTIVE，VQFN/RGR，20 脚，3000/卷，RoHS & Green，NIPDAU，器件标记 8401A）",
+          "verdict": "confirmed",
+          "doc_evidence": "“TPS7A8401ARGRR ACTIVE VQFN RGR 20 3000 RoHS & Green NIPDAU Level-2-260C-1 YEAR -40 to 125 8401A”",
+          "location": { "page": "文末附页（机械封装图之后，Addendum-Page 1）", "section": "PACKAGING INFORMATION（Package Option Addendum）", "table": "Orderable Device 表" }
+        }
+      ],
+      "quotes_authentic": "true",
+      "issues": [
+        "复核方式受限：本环境 Read 打开 PDF 仅返回文件上传回执、不渲染页面图像，图像分析工具报错（400 格式错误 / 429 限流），故各页数值以 pdftotext -layout 版面文本逐页核对（表格列对位完整），未能完成人眼级图像确认，如实标注。",
+        "第 3 条长段引用含 OCR/公式化伪影（VIN 被转写成公式片段、LaTeX 残片），数值与措辞与原文一致，属转写格式问题而非内容失实。",
+        "手册自身在 22μF（§8.1.1.7）与 25μF（OUT 引脚说明）两处给出不同有效容值下限，该不一致为手册原文事实，答案已如实指出。"
+      ]
+    },
+    {
+      "file": "a244b0f8bd60ac0e28816cc1515c74c0fe75e73519c5e56ac26293af576294ee/SPT20210522130922.pdf",
+      "brand_name": "Richtek",
+      "brand_style": "RTQ2513TGQW",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {
+          "claim": "特性页：10μF 或更高输出陶瓷电容下稳定（即最小标称 10μF）",
+          "verdict": "confirmed",
+          "doc_evidence": "“Stable with 10μF or higher Output Ceramic Capacitor”",
+          "location": { "page": "1", "section": "Features", "table": "-" }
+        },
+        {
+          "claim": "VOUT 引脚说明：需 10μF 或更大陶瓷电容（有效容值 4.7μF 或更大）保证稳定性",
+          "verdict": "confirmed",
+          "doc_evidence": "“A 10μF or larger ceramic capacitor (4.7μF or greater of effective capacitance) is required for stability.”",
+          "location": { "page": "2", "section": "Pin Description", "table": "引脚表（VOUT 行，引脚 1/19/20）" }
+        },
+        {
+          "claim": "应用章节：建议不小于 10μF（有效容值 4.7μF 或更大）；22μF 为多数应用典型选值，不是最小值",
+          "verdict": "confirmed",
+          "doc_evidence": "“use a capacitor no less than 10μF (4.7μF or greater of effective capacitance) to ensure stability. Typically, 22μF is used in most applications.”",
+          "location": { "page": "13", "section": "CIN and COUT Selection", "table": "-" }
+        },
+        {
+          "claim": "电特性测试条件 CIN=10μF、COUT=22μF",
+          "verdict": "confirmed",
+          "doc_evidence": "“CIN = 10μF, COUT = 22μF, CNR/SS = 0nF …”（电特性表测试条件表头）",
+          "location": { "page": "5", "section": "Electrical Characteristics（测试条件表头）", "table": "-" }
+        },
+        {
+          "claim": "订货/型号编码：RTQ2513T□□(Z20)，QW: WQFN-20L 3.5x3.5 (W-Type)，G: Green (Halogen Free and Pb Free)",
+          "verdict": "confirmed",
+          "doc_evidence": "“RTQ2513T □□ (Z20) … QW: WQFN-20L 3.5x3.5 (W-Type) … G : Green (Halogen Free and Pb Free)”",
+          "location": { "page": "1", "section": "Ordering Information", "table": "-" }
+        },
+        {
+          "claim": "典型应用图中标注 COUT 22μF",
+          "verdict": "unverifiable",
+          "doc_evidence": "PDF 文本层（p12/p15/p16 等图形页）无 “COUT”“22μF” 字样，该标注仅存在于图片像素中，依据文本层无法核实——按“找不到就是找不到”如实标注",
+          "location": { "page": "12/15/16（图形页）", "section": "典型应用电路图", "table": "-" }
+        }
+      ],
+      "quotes_authentic": "partial",
+      "issues": [
+        "第 6 条引用（图内标注 COUT 22μF）无法在文本层找到，标注为 unverifiable；其余 5 条引用与手册逐字吻合。",
+        "同一复核方式限制（Read 不渲染页面、图像分析工具报错），以 pdftotext -layout 文本逐页核对。",
+        "数值口径已厘清并与答案一致：10μF 为标称最小值、4.7μF 为有效容值下限、22μF 为典型选值/测试条件。"
+      ]
+    },
+    {
+      "file": "ab9bf944773bdb181f962cc573e8a5dba9b98de8c77ab9d8671a7a2e538f1a55/SPEC2022101100179.pdf",
+      "brand_name": "GIGADEVICE",
+      "brand_style": "GD30LD3300FUTR",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {
+          "claim": "推荐工作条件表 Table 6-2：COUT Min 47，Typ 47 // 10 // 10，单位 uF",
+          "verdict": "confirmed",
+          "doc_evidence": "“COUT Output capacitor 47 47 // 10 // 10 uF”",
+          "location": { "page": "17", "section": "6.2 Recommended Operating Conditions", "table": "Table 6-2" }
+        },
+        {
+          "claim": "同表 CIN 输入电容 Min 10 / Typ 47",
+          "verdict": "confirmed",
+          "doc_evidence": "“CIN Input capacitor 10 47 uF”",
+          "location": { "page": "17", "section": "6.2 Recommended Operating Conditions", "table": "Table 6-2" }
+        },
+        {
+          "claim": "OUT 引脚说明：更大陶瓷电容（47uF 或 2 x 22uF 或更大）可稳定工作",
+          "verdict": "confirmed",
+          "doc_evidence": "“The larger ceramic capacitor (47uF or 2 x 22uF or greater) is stable. Place the output capacitor as close to the device as possible.”",
+          "location": { "page": "9", "section": "4 Pin Description", "table": "Table 4-2（OUT 行，引脚 1/19/20）" }
+        },
+        {
+          "claim": "§5.2.1 电容选择：建议 47μF 或更大输出陶瓷电容确保稳定；47μF 0805 与两只 10μF 0805 并联保证高输入/高输出电压下最小有效容值",
+          "verdict": "confirmed",
+          "doc_evidence": "“A 47μF or greater output ceramic capacitor is suggested to ensure stability … a 47μF 0805-sized ceramic capacitor in parallel with two 10μF 0805-sized ceramic capacitor ensures the minimum effective capacitance …”",
+          "location": { "page": "11", "section": "5.2.1 CIN and COUT Selection", "table": "-" }
+        },
+        {
+          "claim": "订货代码表 Table 10-1：GD30LD3300FUTR，QFN20(3.5X3.5)，Green，Tape&Reel，MOQ 3000，工业级 -40°C 至 +125°C",
+          "verdict": "confirmed",
+          "doc_evidence": "“GD30LD3300FUTR | QFN20(3.5X3.5) | Green | Tape&Reel | 3000 | Industrial -40°C to +125°C”",
+          "location": { "page": "37", "section": "10 Ordering Information", "table": "Table 10-1" }
+        }
+      ],
+      "quotes_authentic": "true",
+      "issues": [
+        "同一复核方式限制（Read 不渲染页面、图像分析工具报错），以 pdftotext -layout 文本逐页核对。",
+        "“47uF or 2 x 22uF or greater”为 OUT 引脚说明中的替代表述，与 Table 6-2 的 MIN=47μF 一致不冲突；答案将其正确归位为“另允许的替代组合”。"
+      ]
+    },
+    {
+      "file": "c874661679282fd2392774bb3ea58d0863286fd9c2fe9fea54d029210e90753d/SPEC2026071700169.pdf",
+      "brand_name": "Xinji Tech",
+      "brand_style": "XPL3233YA",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {
+          "claim": "Table 5 Operating Conditions：Output capacitor COUT Min 47，Typ 47 || 10 || 10(3)，μF；脚注(3)为 400–700kHz PSRR 优化说明（与 TI 手册同文）",
+          "verdict": "confirmed",
+          "doc_evidence": "“Output capacitor COUT 47 47 || 10 || 10(3) μF”；“(3) The recommended output capacitors are selected to optimize PSRR for the frequency range of 400 kHz to 700 kHz.”",
+          "location": { "page": "4", "section": "6 Operating Conditions（Table 5）", "table": "Table 5" }
+        },
+        {
+          "claim": "OUT 引脚说明：47μF 或更大陶瓷电容（有效容值 25μF 或更大）为稳定性所必需",
+          "verdict": "confirmed",
+          "doc_evidence": "“A 47μF or larger ceramic capacitor (25μF of capacitance or greater) from OUT to ground is required for stability”",
+          "location": { "page": "3", "section": "4 Pin Description", "table": "Table 3（OUT 行，引脚 1/19/20）" }
+        },
+        {
+          "claim": "电容选择章节：不小于 47μF（有效容值 22μF 或更大）——手册内 22μF 与 25μF 两种有效容值表述不一致属实",
+          "verdict": "confirmed",
+          "doc_evidence": "“It is recommended to use a capacitor no less than 47µF (22µF or greater of effective capacitance) to ensure stability.”",
+          "location": { "page": "13", "section": "INPUT AND OUTPUT CAPACITOR SELECTION", "table": "-" }
+        },
+        {
+          "claim": "订货信息 Table 2：XPL3233YA，-40 至 +125，L3233，QFN-20 3.5-mm x 3.5-mm，5,000",
+          "verdict": "confirmed",
+          "doc_evidence": "“XPL3233YA | -40 to +125 | L3233 | QFN-20 3.5-mm x 3.5-mm | 5,000”",
+          "location": { "page": "2", "section": "Ordering Information", "table": "Table 2" }
+        }
+      ],
+      "quotes_authentic": "true",
+      "issues": [
+        "同一复核方式限制（Read 不渲染页面、图像分析工具报错），以 pdftotext -layout 文本逐页核对。",
+        "手册自身在 22μF（电容选择章节）与 25μF（OUT 引脚说明）两处有效容值表述不一致，答案已如实指出。",
+        "另核到该手册 BIAS 引脚要求 10μF 电容（与 TI 同位的 1μF 要求不同），与本题 Cout 无关。"
+      ]
+    },
+    {
+      "file": "b26aef8b462d15a3f73b8feb7fdb528e442bade68fccd8b604b23a26201470b6/Spec2026051800018.pdf",
+      "brand_name": "杰华特（Joulwatt）",
+      "brand_style": "JWH7823B-C200QFNAJ#TR",
+      "answer_verdict": "correct",
+      "based_on_document": true,
+      "claims": [
+        {
+          "claim": "推荐工作参数表：COUT Output capacity Min 47，Nom 47//10//10，μF；CIN Min 10 / Nom 47",
+          "verdict": "confirmed",
+          "doc_evidence": "“CIN Input capacity 10 47 μF；COUT Output capacity 47 47//10//10 μF”",
+          "location": { "page": "4", "section": "RECOMMENDED OPERATING PARAMETERS", "table": "MIN./NOM./MAX. 表" }
+        },
+        {
+          "claim": "特性页：47μF 或更大陶瓷输出电容下稳定",
+          "verdict": "confirmed",
+          "doc_evidence": "“Stable with a 47μF or Larger Ceramic Output Capacitor”",
+          "location": { "page": "1", "section": "Features", "table": "-" }
+        },
+        {
+          "claim": "OUT 引脚说明：47μF 或更大陶瓷电容（有效容值 25μF 或更大）为稳定性所必需",
+          "verdict": "confirmed",
+          "doc_evidence": "“A 47μF or larger ceramic capacitor (25μF or greater of capacitance) from OUT to ground is required for stability”",
+          "location": { "page": "9", "section": "PIN DESCRIPTION", "table": "引脚表（OUT 行，引脚 1/19/20）" }
+        },
+        {
+          "claim": "IN 引脚说明同样写 47μF（有效 25μF）——与推荐参数表 CIN Min=10μF 口径不一，属手册自身问题",
+          "verdict": "confirmed",
+          "doc_evidence": "“IN … A 47μF or larger ceramic capacitor (25μF or greater of capacitance) from IN to ground is recommended …”",
+          "location": { "page": "9", "section": "PIN DESCRIPTION", "table": "引脚表（IN 行，引脚 15/16/17）" }
+        },
+        {
+          "claim": "电容选择章节：建议 47μF 或更大输出陶瓷电容（或 25μF 有效容值）确保稳定；47μF 0805 与两只 10μF 0805 并联",
+          "verdict": "confirmed",
+          "doc_evidence": "“A 47μF or greater output ceramic capacitor (or 25μF effective capacitance) is suggested to ensure stability …”",
+          "location": { "page": "17", "section": "输入输出电容选择", "table": "-" }
+        },
+        {
+          "claim": "电特性测试条件 CIN=10μF、COUT=47μF",
+          "verdict": "confirmed",
+          "doc_evidence": "“CIN=10μF, COUT=47μF, CNR/SS=10nF …”（电特性表测试条件表头）",
+          "location": { "page": "6", "section": "Electrical Characteristics（测试条件表头）", "table": "-" }
+        },
+        {
+          "claim": "订货信息：JWH7823B-C200QFNAJ#TR，VQFN3.5*3.5-20，JH7823BYW□□□□□，Green",
+          "verdict": "confirmed",
+          "doc_evidence": "“JWH7823B-C200QFNAJ#TR | VQFN3.5*3.5-20 | JH7823BYW□□□□□ | Green”",
+          "location": { "page": "3", "section": "ORDER INFORMATION", "table": "订货信息表" }
+        }
+      ],
+      "quotes_authentic": "true",
+      "issues": [
+        "同一复核方式限制（Read 不渲染页面、图像分析工具报错），以 pdftotext -layout 文本逐页核对。",
+        "IN 引脚说明（47μF/25μF）与推荐参数表 CIN Min=10μF 口径不一，为手册原文自身问题；本题仅涉及 Cout，答案不受影响。"
+      ]
+    }
+  ],
+  "conciseness_review": {
+    "document_answers": [
+      {
+        "file": "10a2307db8c8c6eef63fd628e47737e054388240ef0cdb4712a7fd8bc0e115bf/SPT202105247875849.pdf",
+        "assessment": "concise",
+        "suggestion": "回答文本简洁且结论正确；建议删去与 Cout 问题无关的订货信息表引用（第 5 条 quote），保留推荐工况表、OUT 引脚说明与 §8.1.1.7 三条核心证据即可。"
+      },
+      {
+        "file": "a244b0f8bd60ac0e28816cc1515c74c0fe75e73519c5e56ac26293af576294ee/SPT20210522130922.pdf",
+        "assessment": "slightly_verbose",
+        "suggestion": "“SRM 完整型号对应 MD 的 RTQ2513T 系列、G 电镀及 QW 封装编码”一句与本问无关，可删；第 5 条图内标注引用（COUT 22μF）无法在文本层核实，建议删除或改注“出自图中标注（文本层不可核）”；EC 测试条件（COUT=22μF）可作为“22μF 为典型值”的佐证保留。"
+      },
+      {
+        "file": "ab9bf944773bdb181f962cc573e8a5dba9b98de8c77ab9d8671a7a2e538f1a55/SPEC2022101100179.pdf",
+        "assessment": "concise",
+        "suggestion": "订货表引用与问题无关，可删；其余证据（Table 6-2、OUT 引脚说明、§5.2.1）切题且充分。"
+      },
+      {
+        "file": "c874661679282fd2392774bb3ea58d0863286fd9c2fe9fea54d029210e90753d/SPEC2026071700169.pdf",
+        "assessment": "concise",
+        "suggestion": "订货行引用可删；建议在答案中显式注明 47μF 为标称最小值、22μF/25μF 为有效容值下限（与现文口径一致）。"
+      },
+      {
+        "file": "b26aef8b462d15a3f73b8feb7fdb528e442bade68fccd8b604b23a26201470b6/Spec2026051800018.pdf",
+        "assessment": "concise",
+        "suggestion": "订货行引用可删；可选择性补一句“IN 引脚说明同样写 47μF/25μF，与推荐参数表 CIN Min=10μF 口径不一（手册自身问题）”，非必需。"
+      }
+    ],
+    "merged_answer": {
+      "assessment": "concise",
+      "suggestion": "表述准确、结构清晰，正确区分标称/有效容值并指出 TI 与 Xinji 的 22μF/25μF 有效值不一致；可选择性补充“Richtek 22μF 为典型选值”一句，其余无需修改。"
+    }
+  }
+}
