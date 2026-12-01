@@ -1,0 +1,11 @@
+# Local-only override for NewStartOS with Docker Engine 20.10.0.
+# The 2020-era default seccomp allowlist rejects clone3 with EPERM, which
+# breaks initdb's posix_spawn (postgres:17) and ES startup. Remove this file
+# after upgrading the Docker Engine.
+services:
+  postgres:
+    security_opt:
+      - seccomp=unconfined
+  elasticsearch:
+    security_opt:
+      - seccomp=unconfined
