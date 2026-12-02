@@ -58,6 +58,14 @@ EXTRACTION_SYSTEM_PROMPT = """你是一个电子元器件器件手册结构化�
 }"""
 
 
+class LLMOutputTruncatedError(RuntimeError):
+    """Raised when a chat completion ends with finish_reason=length.
+
+    The JSON payload is incomplete in this case; parsing it would silently
+    drop candidates, so callers must retry (or fail the batch loudly).
+    """
+
+
 class LLMExtractionClient(Protocol):
     async def complete_json(self, system_prompt: str, user_prompt: str) -> dict[str, Any]: ...
 
@@ -129,9 +137,40 @@ class OpenAICompatibleExtractionClient:
                     response.raise_for_status()
                 response.raise_for_status()
                 body = response.json()
-                content = str(body["choices"][0]["message"]["content"])
+                choice = (body.get("choices") or [{}])[0]
+                finish_reason = choice.get("finish_reason")
+                if finish_reason == "length":
+                    # Output budget exhausted: the JSON is almost certainly
+                    # truncated, so parsing it would silently drop candidates.
+                    # Raise and let the retry loop shrink the workload instead.
+                    raise LLMOutputTruncatedError(
+                        "chat completion hit the max_tokens budget before the "
+                        "JSON object was completed (finish_reason=length)"
+                    )
+                content = str(choice.get("message", {}).get("content") or "")
                 last_content = content
                 return extract_json_object(content)
+            except LLMOutputTruncatedError as exc:
+                last_error = exc
+                if attempt >= self._max_retries:
+                    break
+                # Retry with an explicit instruction to be terse; halve the
+                # effective budget pressure by asking the model to prioritize
+                # completeness over verbosity in notes fields.
+                messages.append(
+                    {
+                        "role": "user",
+                        "content": (
+                            "上一次回复因长度上限被截断。请重新输出完整 JSON："
+                            "保持 candidates 数组完整闭合，notes/evidence_quote 尽量精简，"
+                            "不要省略任何已识别的候选条目。"
+                        ),
+                    }
+                )
+                request_body["messages"] = messages
+                request_body["max_tokens"] = min(request_body.get("max_tokens", 4096) * 2, 16384)
+                await asyncio.sleep(min(self._retry_base_seconds * 2**attempt, 8.0))
+                continue
             except (
                 httpx.TransportError,
                 httpx.HTTPStatusError,

@@ -6,6 +6,9 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+import httpx
+import pytest
+
 from datasheet_agent.domain import BoundingBox, Chunk, Document, DocumentStatus, ElementType
 from datasheet_agent.extraction.extractor import extract_json_object
 from datasheet_agent.extraction.locator import classify_section_domain
@@ -225,3 +228,105 @@ def test_extract_json_object_strips_think_tags() -> None:
     )
     parsed = extract_json_object(raw)
     assert parsed == {"candidates": [{"parameter_key": "voh"}]}
+
+
+def _truncation_transport() -> httpx.MockTransport:
+    """Always answer with finish_reason=length (truncated JSON)."""
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200,
+            json={
+                "choices": [
+                    {
+                        "finish_reason": "length",
+                        "message": {
+                            "content": '{"candidates": [{"parameter_key": "voh", "sta',
+                        },
+                    }
+                ]
+            },
+        )
+
+    return httpx.MockTransport(handler)
+
+
+@pytest.mark.asyncio
+async def test_client_raises_truncated_error_and_retries_then_fails() -> None:
+    """finish_reason=length must not be parsed as partial JSON; retries exhaust
+    and surface LLMOutputTruncatedError instead of silently returning []."""
+    from datasheet_agent.extraction.extractor import (
+        LLMOutputTruncatedError,
+        OpenAICompatibleExtractionClient,
+    )
+
+    client = OpenAICompatibleExtractionClient(
+        base_url="http://llm.test/v1",
+        api_key="k",
+        model="m",
+        max_retries=1,
+        retry_base_seconds=0.01,
+        transport=_truncation_transport(),
+    )
+    try:
+        with pytest.raises(RuntimeError, match="LLMOutputTruncatedError") as exc_info:
+            await client.complete_json("system", "user")
+        assert isinstance(exc_info.value.__cause__, LLMOutputTruncatedError)
+    finally:
+        await client.close()
+
+
+@pytest.mark.asyncio
+async def test_client_succeeds_after_truncated_first_attempt() -> None:
+    """First attempt truncated, second attempt complete: retry path must win."""
+    from datasheet_agent.extraction.extractor import (
+        OpenAICompatibleExtractionClient,
+    )
+
+    calls: list[dict[str, object]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(json.loads(request.content.decode("utf-8")))
+        if len(calls) == 1:
+            payload = {
+                "choices": [
+                    {
+                        "finish_reason": "length",
+                        "message": {"content": '{"candidates": [{"parameter_k'},
+                    }
+                ]
+            }
+        else:
+            payload = {
+                "choices": [
+                    {
+                        "finish_reason": "stop",
+                        "message": {
+                            "content": (
+                                '{"candidates": [{"parameter_key": "vgs_th",'
+                                ' "status": "found", "value_max": "1.5"}]}'
+                            )
+                        },
+                    }
+                ]
+            }
+        return httpx.Response(200, json=payload)
+
+    client = OpenAICompatibleExtractionClient(
+        base_url="http://llm.test/v1",
+        api_key="k",
+        model="m",
+        max_retries=2,
+        retry_base_seconds=0.01,
+        transport=httpx.MockTransport(handler),
+    )
+    try:
+        result = await client.complete_json("system", "user")
+        assert result["candidates"][0]["parameter_key"] == "vgs_th"
+        # The retry must carry the truncation-correction instruction and the
+        # doubled max_tokens budget.
+        assert len(calls) == 2
+        assert calls[1]["max_tokens"] > calls[0]["max_tokens"]
+        assert any("截断" in str(m.get("content")) for m in calls[1]["messages"])
+    finally:
+        await client.close()
