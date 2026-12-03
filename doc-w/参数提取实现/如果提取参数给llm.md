@@ -10,9 +10,12 @@
 - 参数域过滤兜底：分批时每个批次只带“在这个域里合法”的参数（batch1 引脚域只带 `min_output_capacitor`，不带 `dropout_voltage`——压差不该出现在引脚表里）；
 - 还有总量护栏：章节选择上限 `max_sections_per_traversal=40`。
 
-所以准确说法是：**整表进候选池，域过滤决定哪些表进，行级选择交给 LLM**。
+所以准确说法是：**选择相关的整表进候选池，域过滤决定哪些表进，行级选择交给 LLM**。
 
-举例：
+
+
+**过程举例：**
+
 ```
 MinerU 解析完：全册 27 张表，每张表已拆成行块（每行带 heading_path、表名、列头、脚注）
 
@@ -25,6 +28,7 @@ MinerU 解析完：全册 27 张表，每张表已拆成行块（每行带 headi
         引脚表(续) 4 行 / 封装引出 13 行          ← 输出电容的应用域旁证
         Design Parameters 7 行
    → 其余 20 张表整表出局（域匹配）
+   (还有检索补盲，或者兜底都在第一部完成，之后会合并去重)
 
 第二步  域分桶：134 行按域标签分成 4 堆（electrical / recommended / pin / application）
 
@@ -33,6 +37,40 @@ MinerU 解析完：全册 27 张表，每张表已拆成行块（每行带 headi
 第四步  逐箱送 LLM：每箱一次调用，箱内参数清单按域裁剪
         （引脚箱只问 min_output_capacitor；电特性箱问全部 3 个参数）
 ```
+
+==流程解释==：
+
+整个参数抽取过程的流程大致是：候选定位-分域llm结构化抽取-多级校验-持久化与多手册聚合对比
+
+其中候选定位是决定给llm什么范围的内容的，一次调用的流程大概分为四步：
+
+​	PathA 章节遍历（上面说的按照正则域筛选章节）
+​	PathB 检索补盲（补充正文或者其他没找到的内容）
+​	Fallback兜底（前面两路全空后触发读取前12节）
+​	前面是集中得到全部候选内容块的方法。之后进入域分桶，相当于分为不同主题的区域，待抽取的参数会对应到自己区域，llm回去这些区域抽取这些参数。但是桶可能会超出上下文，所以llm执行的单位是箱。对桶内进行装箱。但是每箱如果都会携带表格的完整信息（表头，脚注）。每个块也有自己的信息。最终有几箱就调几次llm，让llm抽取对应的参数。  比如有4个桶，可能前3个桶比较小，3个箱子，而第4个桶比较大，2个箱，那一共就是4个桶，5个箱子，调5个批次llm。
+
+```
+箱携带信息：
+--- [domain=... | section=... | page=6] ---        ← 箱级注入：换表分隔条
+表名: 6.5 Electrical Characteristics: General       ← 箱级注入：表头行（每表一次）
+表头: PARAMETER | TEST CONDITIONS | MIN | TYP | MAX | UNIT
+[chunk-ec06... | p6 | ...] PARAMETER: V_UVLO1(IN) | ...   ← 块1（自己就带表名列头，但注入统一格式）
+  [脚注] (1) ...
+[chunk-next | p6 | ...] PARAMETER: V_HYS1(IN) | ...       ← 块2（同表，紧随其后）
+
+块携带信息：
+chunk_id        chunk-ec06484f...          ← 自己的 ID
+page            6                          ← 自己在哪页
+section_id      sec-13b1c6d7...            ← 所属章节 ID
+section_title   TPS7A84A... > 6.5 Electrical Characteristics: General  ← 完整标题路径
+section_domain  ELECTRICAL_CHARACTERISTICS ← 域标签
+table_title     6.5 Electrical Characteristics: General   ← 所属表名
+column_headers  (PARAMETER, PARAMETER, TEST CONDITIONS, MIN, TYP, MAX, UNIT)  ← 所属表的列头
+footnotes       ((1) V_OUT(nom)..., ...)   ← 所属表的脚注（整份继承）
+text            PARAMETER: V_UVLO1(IN) | ... | 2.7 | 6.5 | V   ← 自己这行的内容
+```
+
+
 
 ## 2. 合并去重 → 分批 → 送 LLM，逐词解释
 
