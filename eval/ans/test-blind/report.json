@@ -1,0 +1,1850 @@
+{
+ "run_name": "test-blind",
+ "split": "test",
+ "model": "RCH_SYS_YJQ_GLM_5",
+ "timestamp": "2026-12-06 10:13:26",
+ "single_results": [
+  {
+   "case_id": "EXT-S15",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "multi_mpn_filtering",
+    "symbol_anti_hijack",
+    "fuse_profile"
+   ],
+   "status": "completed",
+   "elapsed": 79.6,
+   "poll_rounds": 0,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 2,
+   "relaxed_matches": 2,
+   "gold_found_total": 0,
+   "gold_found_matched": 2,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "rated_current",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0
+      }
+     ]
+    },
+    {
+     "parameter_key": "body_material",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S16",
+   "split": "test",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "fuse_profile",
+    "bilingual_unit_and_alias"
+   ],
+   "status": "completed",
+   "elapsed": 64.4,
+   "poll_rounds": 0,
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 1,
+   "relaxed_matches": 1,
+   "gold_found_total": 0,
+   "gold_found_matched": 1,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "rated_current",
+     "expected": "found",
+     "pred_records": 7,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 3,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0
+      }
+     ]
+    },
+    {
+     "parameter_key": "rated_voltage",
+     "expected": "found",
+     "pred_records": 6,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.55
+      }
+     ]
+    },
+    {
+     "parameter_key": "body_material",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.55
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S17",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "hard_negative_zero_hallucination",
+    "cross_pdf_negative"
+   ],
+   "status": "completed",
+   "elapsed": 33.7,
+   "poll_rounds": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 0,
+   "gold_found_total": 0,
+   "gold_found_matched": 0,
+   "neg_total": 2,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "voh",
+     "expected": "not_found",
+     "pred_records": 0,
+     "pass_strict": true
+    },
+    {
+     "parameter_key": "rds_on",
+     "expected": "not_found",
+     "pred_records": 0,
+     "pass_strict": true
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S18",
+   "split": "test",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "full_profile_crystal",
+    "unit_conversion",
+    "hard_negative_zero_hallucination"
+   ],
+   "status": "completed",
+   "elapsed": 52.4,
+   "poll_rounds": 0,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 4,
+   "relaxed_matches": 4,
+   "gold_found_total": 0,
+   "gold_found_matched": 4,
+   "neg_total": 1,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "nominal_frequency",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0
+      }
+     ]
+    },
+    {
+     "parameter_key": "load_capacitance",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0
+      }
+     ]
+    },
+    {
+     "parameter_key": "esr_max",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0
+      }
+     ]
+    },
+    {
+     "parameter_key": "shunt_capacitance",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.55
+      }
+     ]
+    },
+    {
+     "parameter_key": "crystal_type",
+     "expected": "not_found",
+     "pred_records": 0,
+     "pass_strict": true
+    },
+    {
+     "parameter_key": "oscillation_mode",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0
+      }
+     ]
+    },
+    {
+     "parameter_key": "operating_temperature",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 2,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.75
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.75
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S19",
+   "split": "test",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "full_profile_crystal",
+    "bilingual_unit_and_alias",
+    "unit_conversion",
+    "hard_negative_zero_hallucination"
+   ],
+   "status": "completed",
+   "elapsed": 227.3,
+   "poll_rounds": 0,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 1,
+   "relaxed_matches": 1,
+   "gold_found_total": 0,
+   "gold_found_matched": 1,
+   "neg_total": 1,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "nominal_frequency",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.55
+      }
+     ]
+    },
+    {
+     "parameter_key": "load_capacitance",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.55
+      }
+     ]
+    },
+    {
+     "parameter_key": "esr_max",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.55
+      }
+     ]
+    },
+    {
+     "parameter_key": "shunt_capacitance",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.55
+      }
+     ]
+    },
+    {
+     "parameter_key": "crystal_type",
+     "expected": "not_found",
+     "pred_records": 0,
+     "pass_strict": true
+    },
+    {
+     "parameter_key": "oscillation_mode",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0
+      }
+     ]
+    },
+    {
+     "parameter_key": "operating_temperature",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.55
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S20",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "hard_negative_zero_hallucination",
+    "cross_pdf_negative"
+   ],
+   "status": "completed",
+   "elapsed": 28.5,
+   "poll_rounds": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 0,
+   "gold_found_total": 0,
+   "gold_found_matched": 0,
+   "neg_total": 2,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "voh",
+     "expected": "not_found",
+     "pred_records": 0,
+     "pass_strict": true
+    },
+    {
+     "parameter_key": "rds_on",
+     "expected": "not_found",
+     "pred_records": 0,
+     "pass_strict": true
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S21",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "dual_side_pin_conditions",
+    "expression_values"
+   ],
+   "status": "completed",
+   "elapsed": 38.1,
+   "poll_rounds": 0,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 2,
+   "gold_found_total": 0,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vol",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 2,
+     "strict_matches": 0,
+     "relaxed_matches": 2,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.9167
+      },
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.875
+      }
+     ]
+    },
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 3,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.75
+      },
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.3
+      },
+      {
+       "gold_index": 2,
+       "pred_index": 2,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S22",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "dual_side_pin_conditions",
+    "null_qualifier_column",
+    "expression_values"
+   ],
+   "status": "completed",
+   "elapsed": 305.5,
+   "poll_rounds": 0,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 2,
+   "gold_found_total": 0,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vol",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 3,
+     "strict_matches": 0,
+     "relaxed_matches": 2,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.875
+      },
+      {
+       "gold_index": 2,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.875
+      },
+      {
+       "gold_index": 0,
+       "pred_index": 2,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.4667
+      }
+     ]
+    },
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 2,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.3
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S23",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "dual_side_pin_conditions",
+    "expression_values"
+   ],
+   "status": "completed",
+   "elapsed": 120.1,
+   "poll_rounds": 0,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 1,
+   "gold_found_total": 0,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vol",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 2,
+     "strict_matches": 0,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.875
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.8333
+      }
+     ]
+    },
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 3,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.75
+      },
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.3
+      },
+      {
+       "gold_index": 2,
+       "pred_index": 2,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S24",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "dual_side_pin_conditions",
+    "null_qualifier_column",
+    "expression_values"
+   ],
+   "status": "completed",
+   "elapsed": 119.5,
+   "poll_rounds": 0,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 1,
+   "gold_found_total": 0,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vol",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 3,
+     "strict_matches": 0,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.875
+      },
+      {
+       "gold_index": 2,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.75
+      },
+      {
+       "gold_index": 0,
+       "pred_index": 2,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.4667
+      }
+     ]
+    },
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 2,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.3
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S25",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "dual_side_pin_conditions",
+    "null_qualifier_column",
+    "expression_values"
+   ],
+   "status": "completed",
+   "elapsed": 187.4,
+   "poll_rounds": 0,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 2,
+   "gold_found_total": 0,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vol",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 3,
+     "strict_matches": 0,
+     "relaxed_matches": 2,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.9167
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 2,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.875
+      },
+      {
+       "gold_index": 2,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.75
+      }
+     ]
+    },
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 2,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.3
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S26",
+   "split": "test",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "dual_side_pin_conditions",
+    "expression_values"
+   ],
+   "status": "completed",
+   "elapsed": 370.4,
+   "poll_rounds": 0,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 0,
+   "gold_found_total": 0,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vol",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 2,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.75
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.75
+      }
+     ]
+    },
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 2,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.75
+      },
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S27",
+   "split": "test",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "dual_side_pin_conditions",
+    "expression_values"
+   ],
+   "status": "completed",
+   "elapsed": 116.1,
+   "poll_rounds": 0,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 1,
+   "gold_found_total": 0,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vol",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 2,
+     "strict_matches": 0,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.875
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.8333
+      }
+     ]
+    },
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 2,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.75
+      },
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S28",
+   "split": "test",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "full_profile_mosfet",
+    "negative_polarity_preservation",
+    "null_qualifier_column"
+   ],
+   "status": "completed",
+   "elapsed": 84.3,
+   "poll_rounds": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 7,
+   "strict_matches": 0,
+   "relaxed_matches": 0,
+   "gold_found_total": 0,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vds_max",
+     "expected": "found",
+     "pred_records": 0,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": []
+    },
+    {
+     "parameter_key": "vgs_max",
+     "expected": "found",
+     "pred_records": 0,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": []
+    },
+    {
+     "parameter_key": "vgs_th",
+     "expected": "found",
+     "pred_records": 0,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": []
+    },
+    {
+     "parameter_key": "rds_on",
+     "expected": "found",
+     "pred_records": 0,
+     "gold_records": 2,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": []
+    },
+    {
+     "parameter_key": "id_continuous",
+     "expected": "found",
+     "pred_records": 0,
+     "gold_records": 4,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": []
+    },
+    {
+     "parameter_key": "qg_total",
+     "expected": "found",
+     "pred_records": 0,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": []
+    },
+    {
+     "parameter_key": "operating_temperature",
+     "expected": "found",
+     "pred_records": 0,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": []
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S29",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "full_profile_mosfet",
+    "negative_polarity_preservation",
+    "vendor_unit_typo_guard"
+   ],
+   "status": "failed",
+   "elapsed": 444.7,
+   "poll_rounds": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 7,
+   "strict_matches": 0,
+   "relaxed_matches": 0,
+   "gold_found_total": 0,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vds_max",
+     "expected": "found",
+     "pred_records": 0,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": []
+    },
+    {
+     "parameter_key": "vgs_max",
+     "expected": "found",
+     "pred_records": 0,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": []
+    },
+    {
+     "parameter_key": "vgs_th",
+     "expected": "found",
+     "pred_records": 0,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": []
+    },
+    {
+     "parameter_key": "rds_on",
+     "expected": "found",
+     "pred_records": 0,
+     "gold_records": 2,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": []
+    },
+    {
+     "parameter_key": "id_continuous",
+     "expected": "found",
+     "pred_records": 0,
+     "gold_records": 4,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": []
+    },
+    {
+     "parameter_key": "qg_total",
+     "expected": "found",
+     "pred_records": 0,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": []
+    },
+    {
+     "parameter_key": "operating_temperature",
+     "expected": "found",
+     "pred_records": 0,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": []
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S30",
+   "split": "test",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "full_profile_mosfet",
+    "negative_polarity_preservation",
+    "null_qualifier_column"
+   ],
+   "status": "completed",
+   "elapsed": 71.8,
+   "poll_rounds": 0,
+   "tp": 3,
+   "fp": 0,
+   "fn": 4,
+   "strict_matches": 1,
+   "relaxed_matches": 1,
+   "gold_found_total": 0,
+   "gold_found_matched": 1,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vds_max",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0
+      }
+     ]
+    },
+    {
+     "parameter_key": "vgs_max",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.55
+      }
+     ]
+    },
+    {
+     "parameter_key": "vgs_th",
+     "expected": "found",
+     "pred_records": 0,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": []
+    },
+    {
+     "parameter_key": "rds_on",
+     "expected": "found",
+     "pred_records": 0,
+     "gold_records": 2,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": []
+    },
+    {
+     "parameter_key": "id_continuous",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.75
+      }
+     ]
+    },
+    {
+     "parameter_key": "qg_total",
+     "expected": "found",
+     "pred_records": 0,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": []
+    },
+    {
+     "parameter_key": "operating_temperature",
+     "expected": "found",
+     "pred_records": 0,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": []
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S31",
+   "split": "test",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "expression_values",
+    "bilingual_unit_and_alias"
+   ],
+   "status": "completed",
+   "elapsed": 31.5,
+   "poll_rounds": 0,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 0,
+   "gold_found_total": 0,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 4,
+     "gold_records": 2,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.3
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S32",
+   "split": "test",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "expression_values",
+    "bilingual_unit_and_alias"
+   ],
+   "status": "completed",
+   "elapsed": 23.6,
+   "poll_rounds": 0,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 0,
+   "gold_found_total": 0,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.75
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S33",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "expression_values",
+    "roc_only_parameter"
+   ],
+   "status": "completed",
+   "elapsed": 20.8,
+   "poll_rounds": 0,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 0,
+   "gold_found_total": 0,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.3833
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S34",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "vendor_unit_typo_guard",
+    "expression_values"
+   ],
+   "status": "completed",
+   "elapsed": 21.3,
+   "poll_rounds": 0,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 0,
+   "gold_found_total": 0,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 6,
+     "gold_records": 2,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.8333
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 2,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.8333
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S35",
+   "split": "test",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "expression_values"
+   ],
+   "status": "completed",
+   "elapsed": 20.2,
+   "poll_rounds": 0,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 0,
+   "gold_found_total": 0,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 4,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.3833
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S36",
+   "split": "test",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "expression_values"
+   ],
+   "status": "completed",
+   "elapsed": 54.1,
+   "poll_rounds": 0,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 0,
+   "gold_found_total": 0,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 6,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.8333
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "multi_results": [
+  {
+   "case_id": "CMP-M05",
+   "split": "test",
+   "difficulty": "easy",
+   "scenario_tags": [
+    "same_component_verify",
+    "consistent_text"
+   ],
+   "status": "completed",
+   "elapsed": 50.6,
+   "alignment_total": 1,
+   "alignment_correct": 0,
+   "alignment_accuracy": 0.0,
+   "align_results": [
+    {
+     "parameter_key": "body_material",
+     "expected": "consistent",
+     "actual": "conditional_difference",
+     "pass": false
+    }
+   ]
+  },
+  {
+   "case_id": "CMP-M06",
+   "split": "test",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "same_component_verify",
+    "bilingual_unit_and_alias",
+    "unit_conversion",
+    "all_missing_check"
+   ],
+   "status": "completed",
+   "elapsed": 0.0,
+   "alignment_total": 7,
+   "alignment_correct": 2,
+   "alignment_accuracy": 0.286,
+   "align_results": [
+    {
+     "parameter_key": "nominal_frequency",
+     "expected": "consistent",
+     "actual": "conflict",
+     "pass": false
+    },
+    {
+     "parameter_key": "load_capacitance",
+     "expected": "consistent",
+     "actual": "consistent",
+     "pass": true
+    },
+    {
+     "parameter_key": "esr_max",
+     "expected": "consistent",
+     "actual": "conditional_difference",
+     "pass": false
+    },
+    {
+     "parameter_key": "shunt_capacitance",
+     "expected": "consistent",
+     "actual": "conflict",
+     "pass": false
+    },
+    {
+     "parameter_key": "crystal_type",
+     "expected": "all_missing",
+     "actual": "all_missing",
+     "pass": true
+    },
+    {
+     "parameter_key": "oscillation_mode",
+     "expected": "consistent",
+     "actual": "conditional_difference",
+     "pass": false
+    },
+    {
+     "parameter_key": "operating_temperature",
+     "expected": "consistent",
+     "actual": "conditional_difference",
+     "pass": false
+    }
+   ]
+  },
+  {
+   "case_id": "CMP-M07",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "same_component_verify",
+    "true_conflict",
+    "dual_side_pin_conditions",
+    "high_concurrency"
+   ],
+   "status": "completed",
+   "elapsed": 0.1,
+   "alignment_total": 2,
+   "alignment_correct": 0,
+   "alignment_accuracy": 0.0,
+   "align_results": [
+    {
+     "parameter_key": "vol",
+     "expected": "conflict",
+     "actual": "conditional_difference",
+     "pass": false
+    },
+    {
+     "parameter_key": "vil",
+     "expected": "conflict",
+     "actual": "conditional_difference",
+     "pass": false
+    }
+   ]
+  },
+  {
+   "case_id": "CMP-M08",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "same_component_verify",
+    "negative_polarity_preservation",
+    "vendor_unit_typo_guard"
+   ],
+   "status": "completed",
+   "elapsed": 228.5,
+   "alignment_total": 4,
+   "alignment_correct": 0,
+   "alignment_accuracy": 0.0,
+   "align_results": [
+    {
+     "parameter_key": "vds_max",
+     "expected": "consistent",
+     "actual": "partial_missing",
+     "pass": false
+    },
+    {
+     "parameter_key": "vgs_max",
+     "expected": "consistent",
+     "actual": "partial_missing",
+     "pass": false
+    },
+    {
+     "parameter_key": "vgs_th",
+     "expected": "conflict",
+     "actual": "all_missing",
+     "pass": false
+    },
+    {
+     "parameter_key": "rds_on",
+     "expected": "conflict",
+     "actual": "partial_missing",
+     "pass": false
+    }
+   ]
+  },
+  {
+   "case_id": "CMP-M09",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "same_component_verify",
+    "expression_values",
+    "bilingual_unit_and_alias",
+    "vendor_unit_typo_guard"
+   ],
+   "status": "completed",
+   "elapsed": 0.0,
+   "alignment_total": 1,
+   "alignment_correct": 0,
+   "alignment_accuracy": 0.0,
+   "align_results": [
+    {
+     "parameter_key": "vil",
+     "expected": "conditional_difference",
+     "actual": "conflict",
+     "pass": false
+    }
+   ]
+  },
+  {
+   "case_id": "CMP-M11",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "cross_device_compare",
+    "all_missing_check",
+    "hard_negative_zero_hallucination"
+   ],
+   "status": "completed",
+   "elapsed": 35.1,
+   "alignment_total": 2,
+   "alignment_correct": 2,
+   "alignment_accuracy": 1.0,
+   "align_results": [
+    {
+     "parameter_key": "voh",
+     "expected": "all_missing",
+     "actual": "all_missing",
+     "pass": true
+    },
+    {
+     "parameter_key": "rds_on",
+     "expected": "all_missing",
+     "actual": "all_missing",
+     "pass": true
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "presence_precision": 1.0,
+  "presence_recall": 0.6897,
+  "presence_f1": 0.8163,
+  "strict_matches_total": 9,
+  "gold_found_total": 0,
+  "intrinsic_hallucination_rate": 0.0,
+  "neg_total": 6,
+  "neg_fp": 0,
+  "alignment_total": 0,
+  "alignment_correct": 0,
+  "alignment_accuracy": 0.2353
+ },
+ "gates": [
+  {
+   "门槛": "内在幻觉率 ≤ 1.0%",
+   "实测": "0.0%",
+   "达标": true
+  },
+  {
+   "门槛": "Parameter Presence F1 ≥ 0.94",
+   "实测": "0.8163",
+   "达标": false
+  },
+  {
+   "门槛": "Alignment Status Accuracy ≥ 0.90",
+   "实测": "0.2353",
+   "达标": false
+  }
+ ]
+}

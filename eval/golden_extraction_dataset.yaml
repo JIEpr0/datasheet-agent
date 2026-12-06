@@ -1,0 +1,3842 @@
+# ==============================================================================
+# datasheet-agent 参数抽取与多手册对比固定黄金评测集 (Golden Extraction Benchmark)
+# ==============================================================================
+# 说明：
+#   1. 所有文档均来自本地 pdf-example/ 真实器件手册（共 9 个器件组、34 份 PDF）。
+#   2. 所有 expected_document_id 严格遵循代码规则 `doc-<sha256[:32]>`（见 ingestion/service.py）。
+#   3. 所有标准答案均经过两类核验之一：
+#        - direct_pdf_read: 直接读取并视觉核验 PDF 页面表格与正文
+#        - verification_json_triple_checked: 来自 pdf-example/q0xx/verification.json 三方盲核记录
+#   4. 严格按 component_code / question_group 隔离 tuning（14 份 PDF）与 test（20 份 PDF），防止数据泄漏。
+#   5. q009（连接器 042111900205）原件为 4 份 .docx，不属于当前 PDF 仅支持链路，已显式排除并以
+#      q005/q008 交叉 PDF 负样本 + q007 硬负样本替代。
+
+metadata:
+  dataset_name: datasheet-agent-parameter-extraction-benchmark
+  dataset_version: "1.0.0"
+  schema_version: "1.0.0"
+  created_at: "2026-12-04"
+  source_corpus_root: "pdf-example"
+  document_id_rule: "doc-<sha256[:32]>"
+  methodology_references:
+    - "MDPI Future Internet 2026, 18(8), 442 — Easy/Medium/Hard difficulty stratification, cross-spec disambiguation, condition & provenance validation"
+    - "Cutrupi et al., Journal of Intelligent Manufacturing 2026 (10.1007/s10845-026-02894-4) — 3 document regimes & set-based Jaccard Index (IoU) for nested JSON"
+    - "ExtractBench-style structured IE — relaxed numeric/unit tolerance, bipartite condition matching, Intrinsic vs Extrinsic Hallucination separation"
+  excluded_non_pdf_groups:
+    - question_group: q009
+      component_code: "042111900205"
+      reason: "原始文件为 4 份 .docx，当前 IngestionService 仅支持 .pdf；其无 VOH 负样本评测职能已由 EXT-S17/EXT-S20/CMP-M11（交叉 PDF 负样本）与 EXT-S14（q007 硬负样本）替代。"
+  split_policy:
+    rule: "严格按 component_code / question_group 隔离，同一物料或同一 PDF 不可同时出现在 tuning 与 test 中。"
+    tuning_groups: ["q001", "q002", "q003", "q007"]
+    test_groups: ["q005", "q008", "q011", "q019", "q020"]
+
+# ==============================================================================
+# 1. 文档目录（34 份经 SHA-256 核验的真实 PDF）
+# ==============================================================================
+documents:
+  # ---------- q001: 3A 低压 LDO (003010200242, tuning, 5 PDFs) ----------
+  q001_ti_tps7a8401a:
+    question_group: q001
+    split: tuning
+    component_code: "003010200242"
+    device_category: ldo
+    document_regime: multi_variant_catalogue
+    language: en
+    brand_name: "TEXAS INSTRUMENTS"
+    brand_style: "TPS7A8401ARGRR"
+    pdf_path: "q001/10a2307db8c8c6eef63fd628e47737e054388240ef0cdb4712a7fd8bc0e115bf/SPT202105247875849.pdf"
+    sha256: "10a2307db8c8c6eef63fd628e47737e054388240ef0cdb4712a7fd8bc0e115bf"
+    expected_document_id: "doc-10a2307db8c8c6eef63fd628e47737e0"
+
+  q001_richtek_rtq2513:
+    question_group: q001
+    split: tuning
+    component_code: "003010200242"
+    device_category: ldo
+    document_regime: heterogeneous_multi_vendor
+    language: en
+    brand_name: "Richtek"
+    brand_style: "RTQ2513TGQW"
+    pdf_path: "q001/a244b0f8bd60ac0e28816cc1515c74c0fe75e73519c5e56ac26293af576294ee/SPT20210522130922.pdf"
+    sha256: "a244b0f8bd60ac0e28816cc1515c74c0fe75e73519c5e56ac26293af576294ee"
+    expected_document_id: "doc-a244b0f8bd60ac0e28816cc1515c74c0"
+
+  q001_gd_gd30ld3300:
+    question_group: q001
+    split: tuning
+    component_code: "003010200242"
+    device_category: ldo
+    document_regime: heterogeneous_multi_vendor
+    language: en
+    brand_name: "GIGADEVICE"
+    brand_style: "GD30LD3300FUTR"
+    pdf_path: "q001/ab9bf944773bdb181f962cc573e8a5dba9b98de8c77ab9d8671a7a2e538f1a55/SPEC2022101100179.pdf"
+    sha256: "ab9bf944773bdb181f962cc573e8a5dba9b98de8c77ab9d8671a7a2e538f1a55"
+    expected_document_id: "doc-ab9bf944773bdb181f962cc573e8a5db"
+
+  q001_xinji_xpl3233ya:
+    question_group: q001
+    split: tuning
+    component_code: "003010200242"
+    device_category: ldo
+    document_regime: heterogeneous_multi_vendor
+    language: en
+    brand_name: "Xinji Tech"
+    brand_style: "XPL3233YA"
+    pdf_path: "q001/c874661679282fd2392774bb3ea58d0863286fd9c2fe9fea54d029210e90753d/SPEC2026071700169.pdf"
+    sha256: "c874661679282fd2392774bb3ea58d0863286fd9c2fe9fea54d029210e90753d"
+    expected_document_id: "doc-c874661679282fd2392774bb3ea58d08"
+
+  q001_joulwatt_jwh7823b:
+    question_group: q001
+    split: tuning
+    component_code: "003010200242"
+    device_category: ldo
+    document_regime: heterogeneous_multi_vendor
+    language: en
+    brand_name: "杰华特 (Joulwatt)"
+    brand_style: "JWH7823B-C200QFNAJ#TR"
+    pdf_path: "q001/b26aef8b462d15a3f73b8feb7fdb528e442bade68fccd8b604b23a26201470b6/Spec2026051800018.pdf"
+    sha256: "b26aef8b462d15a3f73b8feb7fdb528e442bade68fccd8b604b23a26201470b6"
+    expected_document_id: "doc-b26aef8b462d15a3f73b8feb7fdb528e"
+
+  # ---------- q002: 双 N 沟道 MOSFET (014030300030, tuning, 4 PDFs) ----------
+  q002_nexperia_pmgd175xne:
+    question_group: q002
+    split: tuning
+    component_code: "014030300030"
+    device_category: mosfet
+    document_regime: single_product_standard
+    language: en
+    brand_name: "Nexperia"
+    brand_style: "PMGD175XNE"
+    pdf_path: "q002/70f97f78f6633aaf6bcadf446cb2969e95a611be5aedcb23ed52cd36027f3cf0/SPT202005217652414.pdf"
+    sha256: "70f97f78f6633aaf6bcadf446cb2969e95a611be5aedcb23ed52cd36027f3cf0"
+    expected_document_id: "doc-70f97f78f6633aaf6bcadf446cb2969e"
+
+  q002_lrc_lsi1012dw:
+    question_group: q002
+    split: tuning
+    component_code: "014030300030"
+    device_category: mosfet
+    document_regime: heterogeneous_multi_vendor
+    language: en
+    brand_name: "LRC"
+    brand_style: "LSI1012DW1T1G"
+    pdf_path: "q002/780fdf2e82f5b8e4df0d9ae35335413554c8f4cc79103eaee03947ceb0f218d0/SPT202005216418669.pdf"
+    sha256: "780fdf2e82f5b8e4df0d9ae35335413554c8f4cc79103eaee03947ceb0f218d0"
+    expected_document_id: "doc-780fdf2e82f5b8e4df0d9ae353354135"
+
+  q002_vishay_si1902dl:
+    question_group: q002
+    split: tuning
+    component_code: "014030300030"
+    device_category: mosfet
+    document_regime: heterogeneous_multi_vendor
+    language: en
+    brand_name: "VISHAY"
+    brand_style: "SI1902DL-T1-E3-Z"
+    pdf_path: "q002/89e207f5a96131d1a3c1bca0a144d4eb7b4c64e72f528f912cdf3cadb20dbf60/SPEC2023020900232.pdf"
+    sha256: "89e207f5a96131d1a3c1bca0a144d4eb7b4c64e72f528f912cdf3cadb20dbf60"
+    expected_document_id: "doc-89e207f5a96131d1a3c1bca0a144d4eb"
+
+  q002_jscj_cj3134kdw:
+    question_group: q002
+    split: tuning
+    component_code: "014030300030"
+    device_category: mosfet
+    document_regime: heterogeneous_multi_vendor
+    language: en
+    brand_name: "JSCJ"
+    brand_style: "CJ3134KDW"
+    pdf_path: "q002/1e884c303a99e00f36d8e1df8f0399a773eb7ca5e74b88946f971f83291d5fa9/Spec2026083100094.pdf"
+    sha256: "1e884c303a99e00f36d8e1df8f0399a773eb7ca5e74b88946f971f83291d5fa9"
+    expected_document_id: "doc-1e884c303a99e00f36d8e1df8f0399a7"
+
+  # ---------- q003: 单二输入与门 74LVC1G08 (005100100002, tuning, 4 PDFs) ----------
+  q003_ti_sn74lvc1g08:
+    question_group: q003
+    split: tuning
+    component_code: "005100100002"
+    device_category: logic_interface
+    document_regime: heterogeneous_multi_vendor
+    language: en
+    brand_name: "TEXAS INSTRUMENTS"
+    brand_style: "SN74LVC1G08DCKR"
+    pdf_path: "q003/471449bcb2e9f2f9d5dc3be625d53ba9145d20f3aca57b3ed96b7c8d05ba3682/SPEC2019120900075.pdf"
+    sha256: "471449bcb2e9f2f9d5dc3be625d53ba9145d20f3aca57b3ed96b7c8d05ba3682"
+    expected_document_id: "doc-471449bcb2e9f2f9d5dc3be625d53ba9"
+
+  q003_nexperia_74lvc1g08gw:
+    question_group: q003
+    split: tuning
+    component_code: "005100100002"
+    device_category: logic_interface
+    document_regime: single_product_standard
+    language: en
+    brand_name: "Nexperia"
+    brand_style: "74LVC1G08GW"
+    pdf_path: "q003/a3485fa56d2a5084c353e5667dd72e3ffed9387780e8c4459933220db4154488/SPEC2010071900029.pdf"
+    sha256: "a3485fa56d2a5084c353e5667dd72e3ffed9387780e8c4459933220db4154488"
+    expected_document_id: "doc-a3485fa56d2a5084c353e5667dd72e3f"
+
+  q003_sgmicro_74lvc1g08:
+    question_group: q003
+    split: tuning
+    component_code: "005100100002"
+    device_category: logic_interface
+    document_regime: heterogeneous_multi_vendor
+    language: en
+    brand_name: "SG MICRO"
+    brand_style: "74LVC1G08XC5G/TR"
+    pdf_path: "q003/7b2efeb27a89ddbbc7d9590426a97ca6394b16b78004bd90d4fc47678a171d58/Spec2024021900091.pdf"
+    sha256: "7b2efeb27a89ddbbc7d9590426a97ca6394b16b78004bd90d4fc47678a171d58"
+    expected_document_id: "doc-7b2efeb27a89ddbbc7d9590426a97ca6"
+
+  q003_aip_74lvc1g08:
+    question_group: q003
+    split: tuning
+    component_code: "005100100002"
+    device_category: logic_interface
+    document_regime: heterogeneous_multi_vendor
+    language: zh
+    brand_name: "中微爱芯 (AiP)"
+    brand_style: "AiP74LVC1G08GC353.TR"
+    pdf_path: "q003/ced77dbabd41041bcf2fff2e51fa2e0ab19a8f73ffa9902c27b15dc50211e187/Spec2025061800332.pdf"
+    sha256: "ced77dbabd41041bcf2fff2e51fa2e0ab19a8f73ffa9902c27b15dc50211e187"
+    expected_document_id: "doc-ced77dbabd41041bcf2fff2e51fa2e0a"
+
+  # ---------- q007: 以太网 PHY 硬负样本 (012100300046, tuning, 1 PDF) ----------
+  q007_realtek_rtl8211fsi:
+    question_group: q007
+    split: tuning
+    component_code: "012100300046"
+    device_category: generic_ic
+    document_regime: single_product_standard
+    language: en
+    brand_name: "REALTEK"
+    brand_style: "RTL8211FSI-VS-CG"
+    pdf_path: "q007/7dd6022f36d6235fb8d237aecb02521a144aa3b834158a0617f7cc9c6807f422/Spec2023082500114.pdf"
+    sha256: "7dd6022f36d6235fb8d237aecb02521a144aa3b834158a0617f7cc9c6807f422"
+    expected_document_id: "doc-7dd6022f36d6235fb8d237aecb02521a"
+
+  # ---------- q005: 陶瓷保险丝 (044050200016, test, 2 PDFs) ----------
+  q005_littelfuse_0324025:
+    question_group: q005
+    split: test
+    component_code: "044050200016"
+    device_category: fuse
+    document_regime: multi_variant_catalogue
+    language: en
+    brand_name: "LITTELFUSE"
+    brand_style: "0324025.MXP"
+    pdf_path: "q005/4f396137af5fdb643ce557d940d707340190cfcdba1fab36f44d330fc18961e0/20160329498797.pdf"
+    sha256: "4f396137af5fdb643ce557d940d707340190cfcdba1fab36f44d330fc18961e0"
+    expected_document_id: "doc-4f396137af5fdb643ce557d940d70734"
+
+  q005_better_6132250208:
+    question_group: q005
+    split: test
+    component_code: "044050200016"
+    device_category: fuse
+    document_regime: heterogeneous_multi_vendor
+    language: bilingual
+    brand_name: "BETTER"
+    brand_style: "6132250208"
+    pdf_path: "q005/fa7ecb1691f9d4dd0ee894bf91d25dac985e6eb251dca94aec93c526c0beb10e/Spec2020060300015.pdf"
+    sha256: "fa7ecb1691f9d4dd0ee894bf91d25dac985e6eb251dca94aec93c526c0beb10e"
+    expected_document_id: "doc-fa7ecb1691f9d4dd0ee894bf91d25dac"
+
+  # ---------- q008: 20MHz 无源晶振 (030012000084, test, 2 PDFs) ----------
+  q008_iqg_20m:
+    question_group: q008
+    split: test
+    component_code: "030012000084"
+    device_category: crystal
+    document_regime: heterogeneous_multi_vendor
+    language: en
+    brand_name: "IQG"
+    brand_style: "5YAA20000181SF50T1"
+    pdf_path: "q008/88eeb147923a77c0eb9bc667ec92bc226caecd68a77d2e6c0e64cca056c28769/Spec2017051900059.pdf"
+    sha256: "88eeb147923a77c0eb9bc667ec92bc226caecd68a77d2e6c0e64cca056c28769"
+    expected_document_id: "doc-88eeb147923a77c0eb9bc667ec92bc22"
+
+  q008_hlx_20m:
+    question_group: q008
+    split: test
+    component_code: "030012000084"
+    device_category: crystal
+    document_regime: heterogeneous_multi_vendor
+    language: bilingual
+    brand_name: "HLX"
+    brand_style: "K-F-20.000M-18-1030-4085-50"
+    pdf_path: "q008/a45a61c629a2e7280b1218ac8f2d173cd0ed6b91d52403aeb0e8bad0b915f6a0/Spec2017051900058.pdf"
+    sha256: "a45a61c629a2e7280b1218ac8f2d173cd0ed6b91d52403aeb0e8bad0b915f6a0"
+    expected_document_id: "doc-a45a61c629a2e7280b1218ac8f2d173c"
+
+  # ---------- q011: I2C 电平转换器 (009050100047, test, 7 PDFs) ----------
+  q011_3peak_tpt29617a_s:
+    question_group: q011
+    split: test
+    component_code: "009050100047"
+    device_category: logic_interface
+    document_regime: heterogeneous_multi_vendor
+    language: en
+    brand_name: "3PEAK (思瑞浦)"
+    brand_style: "TPT29617A-VS1R-S"
+    pdf_path: "q011/c5bdf4f96020a08b4e4ac45603572c9584895582b8da9e719a4f42d67ef3ae93/SPT202006139078876.pdf"
+    sha256: "c5bdf4f96020a08b4e4ac45603572c9584895582b8da9e719a4f42d67ef3ae93"
+    expected_document_id: "doc-c5bdf4f96020a08b4e4ac45603572c95"
+
+  q011_nxp_pca9617a:
+    question_group: q011
+    split: test
+    component_code: "009050100047"
+    device_category: logic_interface
+    document_regime: heterogeneous_multi_vendor
+    language: en
+    brand_name: "NXP"
+    brand_style: "PCA9617ADP"
+    pdf_path: "q011/ec835b6fda36b3663aaea138a5261ea2f5d72110ef898c1583a90deb0e77be55/SPT2020061315946.pdf"
+    sha256: "ec835b6fda36b3663aaea138a5261ea2f5d72110ef898c1583a90deb0e77be55"
+    expected_document_id: "doc-ec835b6fda36b3663aaea138a5261ea2"
+
+  q011_ti_tca9617b:
+    question_group: q011
+    split: test
+    component_code: "009050100047"
+    device_category: logic_interface
+    document_regime: heterogeneous_multi_vendor
+    language: en
+    brand_name: "TEXAS INSTRUMENTS"
+    brand_style: "TCA9617BDGKR"
+    pdf_path: "q011/ea69a7b981ea61cd37bf404c2164ca3af5a432cf435b453090bf313e4ee16f3d/SPEC2026040200126.pdf"
+    sha256: "ea69a7b981ea61cd37bf404c2164ca3af5a432cf435b453090bf313e4ee16f3d"
+    expected_document_id: "doc-ea69a7b981ea61cd37bf404c2164ca3a"
+
+  q011_diodes_pi6uls5v9617a:
+    question_group: q011
+    split: test
+    component_code: "009050100047"
+    device_category: logic_interface
+    document_regime: heterogeneous_multi_vendor
+    language: en
+    brand_name: "DIODES"
+    brand_style: "PI6ULS5V9617AUEX"
+    pdf_path: "q011/f7f75dc4cc309b950ab1a2f0213c090665653c69fc8a66f8d5414866f9b22b8b/SPT20200613738405.pdf"
+    sha256: "f7f75dc4cc309b950ab1a2f0213c090665653c69fc8a66f8d5414866f9b22b8b"
+    expected_document_id: "doc-f7f75dc4cc309b950ab1a2f0213c0906"
+
+  q011_novosense_nca9617a:
+    question_group: q011
+    split: test
+    component_code: "009050100047"
+    device_category: logic_interface
+    document_regime: heterogeneous_multi_vendor
+    language: en
+    brand_name: "NOVOSENSE (纳芯微)"
+    brand_style: "NCA9617A-DMSR"
+    pdf_path: "q011/b09e51ba94956dd84fb998463d71d24836735d51fb8525f96ed6a3caedc76957/Spec2025060400103.pdf"
+    sha256: "b09e51ba94956dd84fb998463d71d24836735d51fb8525f96ed6a3caedc76957"
+    expected_document_id: "doc-b09e51ba94956dd84fb998463d71d248"
+
+  q011_3peak_tpt29617x_s:
+    question_group: q011
+    split: test
+    component_code: "009050100047"
+    device_category: logic_interface
+    document_regime: heterogeneous_multi_vendor
+    language: en
+    brand_name: "3PEAK (思瑞浦)"
+    brand_style: "TPT29617X-VS1R-S"
+    pdf_path: "q011/67dde2d9fb39f4d111aa27503d366713545ad1022f6a9e661e4fc6d0d51625fa/Spec2025092900237.pdf"
+    sha256: "67dde2d9fb39f4d111aa27503d366713545ad1022f6a9e661e4fc6d0d51625fa"
+    expected_document_id: "doc-67dde2d9fb39f4d111aa27503d366713"
+
+  q011_3peak_tpt29617a:
+    question_group: q011
+    split: test
+    component_code: "009050100047"
+    device_category: logic_interface
+    document_regime: heterogeneous_multi_vendor
+    language: en
+    brand_name: "3PEAK (思瑞浦)"
+    brand_style: "TPT29617A-VS1R"
+    pdf_path: "q011/386d6cd014e7d3bea45de7752ab48ed616388f1d27425fc013ea06658c1ddd67/Spec2026041700167.pdf"
+    sha256: "386d6cd014e7d3bea45de7752ab48ed616388f1d27425fc013ea06658c1ddd67"
+    expected_document_id: "doc-386d6cd014e7d3bea45de7752ab48ed6"
+
+  # ---------- q019: P 沟道功率 MOSFET (014030200032, test, 3 PDFs) ----------
+  q019_vishay_si4413ady:
+    question_group: q019
+    split: test
+    component_code: "014030200032"
+    device_category: mosfet
+    document_regime: single_product_standard
+    language: en
+    brand_name: "VISHAY"
+    brand_style: "SI4413ADY-T1-E3"
+    pdf_path: "q019/52babf45993315939c83be9b6eee72de5072bfde6183d4bea1d6c8b7e8181023/SPEC2009042400022.pdf"
+    sha256: "52babf45993315939c83be9b6eee72de5072bfde6183d4bea1d6c8b7e8181023"
+    expected_document_id: "doc-52babf45993315939c83be9b6eee72de"
+
+  q019_infineon_bso301sp:
+    question_group: q019
+    split: test
+    component_code: "014030200032"
+    device_category: mosfet
+    document_regime: single_product_standard
+    language: en
+    brand_name: "INFINEON"
+    brand_style: "BSO301SP H"
+    pdf_path: "q019/f391eea4f0ea21cb1c2970fc544a1a5fdd7ea8b4fae35e3b2193c1a4f49044dc/Infineon-BSO301SP-DS-v01_32-en.pdf"
+    sha256: "f391eea4f0ea21cb1c2970fc544a1a5fdd7ea8b4fae35e3b2193c1a4f49044dc"
+    expected_document_id: "doc-f391eea4f0ea21cb1c2970fc544a1a5f"
+
+  q019_nce_nce30p25s:
+    question_group: q019
+    split: test
+    component_code: "014030200032"
+    device_category: mosfet
+    document_regime: single_product_standard
+    language: en
+    brand_name: "新洁能 (NCE)"
+    brand_style: "NCE30P25S"
+    pdf_path: "q019/505fda07eb47e4b122d321d06a24a952d6a1aacec2af8c4823aac332423fb70b/Spec2022093000027.pdf"
+    sha256: "505fda07eb47e4b122d321d06a24a952d6a1aacec2af8c4823aac332423fb70b"
+    expected_document_id: "doc-505fda07eb47e4b122d321d06a24a952"
+
+  # ---------- q020: I2C 8 通道开关 (009080100029, test, 6 PDFs) ----------
+  q020_nxp_pca9548a:
+    question_group: q020
+    split: test
+    component_code: "009080100029"
+    device_category: logic_interface
+    document_regime: heterogeneous_multi_vendor
+    language: en
+    brand_name: "NXP"
+    brand_style: "PCA9548APW"
+    pdf_path: "q020/7104961eaf774d2e8fec486e2559ac6556e4ea7ca9b3d8f834a49ff448418be1/201308127388809.pdf"
+    sha256: "7104961eaf774d2e8fec486e2559ac6556e4ea7ca9b3d8f834a49ff448418be1"
+    expected_document_id: "doc-7104961eaf774d2e8fec486e2559ac65"
+
+  q020_maxim_max7358:
+    question_group: q020
+    split: test
+    component_code: "009080100029"
+    device_category: logic_interface
+    document_regime: heterogeneous_multi_vendor
+    language: en
+    brand_name: "MAXIM"
+    brand_style: "MAX7358EUG+T"
+    pdf_path: "q020/40eea93fd1d48b683742e13d24f51111c21dbb7fd4173c4e4386ee1c7801d758/SPEC2012062900118.pdf"
+    sha256: "40eea93fd1d48b683742e13d24f51111c21dbb7fd4173c4e4386ee1c7801d758"
+    expected_document_id: "doc-40eea93fd1d48b683742e13d24f51111"
+
+  q020_ti_tca9548a:
+    question_group: q020
+    split: test
+    component_code: "009080100029"
+    device_category: logic_interface
+    document_regime: heterogeneous_multi_vendor
+    language: en
+    brand_name: "TEXAS INSTRUMENTS"
+    brand_style: "TCA9548APWR"
+    pdf_path: "q020/bde1033aebdb3ef3fe3eff91dc1e6722eab6803c257c89900cd9f34273ee3966/SPEC2014071500070.pdf"
+    sha256: "bde1033aebdb3ef3fe3eff91dc1e6722eab6803c257c89900cd9f34273ee3966"
+    expected_document_id: "doc-bde1033aebdb3ef3fe3eff91dc1e6722"
+
+  q020_3peak_tpt29548_s:
+    question_group: q020
+    split: test
+    component_code: "009080100029"
+    device_category: logic_interface
+    document_regime: heterogeneous_multi_vendor
+    language: en
+    brand_name: "3PEAK (思瑞浦)"
+    brand_style: "TPT29548-TS5R-S"
+    pdf_path: "q020/52f923f6dfbd01cdfcb9673b7ec26da9cd354b55662bd140caabdbd4f86fdacd/SPEC2022012400014.pdf"
+    sha256: "52f923f6dfbd01cdfcb9673b7ec26da9cd354b55662bd140caabdbd4f86fdacd"
+    expected_document_id: "doc-52f923f6dfbd01cdfcb9673b7ec26da9"
+
+  q020_novosense_nca9548:
+    question_group: q020
+    split: test
+    component_code: "009080100029"
+    device_category: logic_interface
+    document_regime: heterogeneous_multi_vendor
+    language: en
+    brand_name: "NOVOSENSE (纳芯微)"
+    brand_style: "NCA9548-DTSXR"
+    pdf_path: "q020/d3ec1183ecc1872c2b9ed438456057b91e5f02e691f71da8a5194d27a31ba7f7/Spec2021082600157.pdf"
+    sha256: "d3ec1183ecc1872c2b9ed438456057b91e5f02e691f71da8a5194d27a31ba7f7"
+    expected_document_id: "doc-d3ec1183ecc1872c2b9ed438456057b9"
+
+  q020_3peak_tpt29548:
+    question_group: q020
+    split: test
+    component_code: "009080100029"
+    device_category: logic_interface
+    document_regime: heterogeneous_multi_vendor
+    language: en
+    brand_name: "3PEAK (思瑞浦)"
+    brand_style: "TPT29548-TS5R"
+    pdf_path: "q020/6241b51c69fca1882b7fbbd96bf848e31d020187d18f09f57c6f1c5bd22bd872/Spec2026031600089.pdf"
+    sha256: "6241b51c69fca1882b7fbbd96bf848e31d020187d18f09f57c6f1c5bd22bd872"
+    expected_document_id: "doc-6241b51c69fca1882b7fbbd96bf848e3"
+
+# ==============================================================================
+# 2. 单文档参数抽取黄金用例（37 个用例，覆盖 6 套内置 Profile + 自定义参数 + 负样本）
+# ==============================================================================
+single_document_cases:
+  # ----------------------------------------------------------------------------
+  # q001 (tuning): LDO
+  # ----------------------------------------------------------------------------
+  - case_id: EXT-S01
+    split: tuning
+    doc_alias: q001_ti_tps7a8401a
+    difficulty: hard
+    scenario_tags:
+      - full_profile_ldo
+      - cross_domain_disambiguation
+      - multi_mpn_filtering
+      - multi_condition_table
+    description: "TI TPS7A84A 系列手册按 target_mpn=TPS7A8401ARGRR 全量抽取 ldo 9 参数，验证跨表域(VIN Abs Max vs ROC)与多型号过滤(TPS7A8401A vs TPS7A8400A)。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-10a2307db8c8c6eef63fd628e47737e0"]
+        profile_id: "ldo"
+        target_mpn: "TPS7A8401ARGRR"
+        force_refresh: true
+        wait: true
+      verify_read_endpoint: "GET /v1/documents/doc-10a2307db8c8c6eef63fd628e47737e0/parameters?include_not_found=true"
+    verification_source: direct_pdf_read
+    expected_parameters:
+      supply_voltage_operating:
+        expected_status: found
+        expected_domains: [recommended_operating]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: range
+            raw_min: "1.1"
+            raw_max: "6.5"
+            raw_unit: "V"
+            normalized_min: 1.1
+            normalized_max: 6.5
+            key_conditions: {note: "BIAS required if VIN < 1.4V"}
+            gold_page: 5
+            gold_section: "6.3 Recommended Operating Conditions"
+            gold_quote: "VIN Input supply voltage range 1.1 6.5 V"
+      vin_abs_max:
+        expected_status: found
+        expected_domains: [absolute_max_ratings]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: range
+            raw_min: "-0.3"
+            raw_max: "7.0"
+            raw_unit: "V"
+            normalized_min: -0.3
+            normalized_max: 7.0
+            key_conditions: {mode: "continuous (7.5V at 5% duty, 200us pulse)"}
+            gold_page: 4
+            gold_section: "6.1 Absolute Maximum Ratings"
+            gold_quote: "IN -0.3 7.0 V"
+      output_voltage:
+        expected_status: found
+        expected_domains: [recommended_operating]
+        canonical_unit: "V"
+        anti_distractor_note: "严禁混入同表 TPS7A8400A 的 0.8~5.15V 行。"
+        expected_records:
+          - value_type: range
+            raw_min: "0.5"
+            raw_max: "5.15"
+            raw_unit: "V"
+            normalized_min: 0.5
+            normalized_max: 5.15
+            applicable_mpn: ["TPS7A8401A"]
+            gold_page: 5
+            gold_section: "6.3 Recommended Operating Conditions"
+            gold_quote: "VOUT Output voltage range TPS7A8401A 0.5 5.15 V"
+      output_current_max:
+        expected_status: found
+        expected_domains: [recommended_operating]
+        canonical_unit: "A"
+        expected_records:
+          - value_type: range
+            raw_min: "0"
+            raw_max: "3"
+            raw_unit: "A"
+            normalized_min: 0.0
+            normalized_max: 3.0
+            gold_page: 5
+            gold_section: "6.3 Recommended Operating Conditions"
+            gold_quote: "IOUT Output current 0 3 A"
+      min_output_capacitor:
+        expected_status: found
+        expected_domains: [recommended_operating, pin_functions, application_notes]
+        canonical_unit: "F"
+        expected_records:
+          - value_type: numeric
+            raw_min: "47"
+            raw_nominal: "47 || 10 || 10"
+            raw_unit: "uF"
+            normalized_min: 4.7e-5
+            key_conditions: {effective_vs_nominal: "nominal (effective >= 25uF per pin desc / >= 22uF per 8.1.1.7)"}
+            gold_page: 5
+            gold_section: "6.3 Recommended Operating Conditions"
+            gold_quote: "COUT Output capacitor 47 47 || 10 || 10 uF"
+      min_input_capacitor:
+        expected_status: found
+        expected_domains: [recommended_operating]
+        canonical_unit: "F"
+        expected_records:
+          - value_type: numeric
+            raw_min: "10"
+            raw_nominal: "47"
+            raw_unit: "uF"
+            normalized_min: 1.0e-5
+            normalized_nominal: 4.7e-5
+            gold_page: 5
+            gold_section: "6.3 Recommended Operating Conditions"
+            gold_quote: "CIN Input capacitor 10 47 uF"
+      operating_temperature:
+        expected_status: found
+        expected_domains: [recommended_operating]
+        canonical_unit: "C"
+        expected_records:
+          - value_type: range
+            raw_min: "-40"
+            raw_max: "125"
+            raw_unit: "C"
+            normalized_min: -40.0
+            normalized_max: 125.0
+            key_conditions: {ambient_or_junction: "TJ"}
+            gold_page: 5
+            gold_section: "6.3 Recommended Operating Conditions"
+            gold_quote: "TJ Operating junction temperature -40 125 C"
+      dropout_voltage:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        anti_distractor_note: "须取 p.8 §6.7 TPS7A8401A 专属电特性表，不可混入 p.7 TPS7A8400A 表。"
+        expected_records:
+          - value_type: numeric
+            raw_typ: "155"
+            raw_max: "260"
+            raw_unit: "mV"
+            normalized_typ: 0.155
+            normalized_max: 0.26
+            applicable_mpn: ["TPS7A8401A"]
+            key_conditions: {VIN: "1.4V", IOUT: "3A", VFB: "0.5V-3%"}
+            gold_page: 8
+            gold_section: "6.7 Electrical Characteristics (TPS7A8401A)"
+            gold_quote: "VDO VIN = 1.4 V, IOUT = 3 A, VFB = 0.5 V - 3% 155 260 mV"
+          - value_type: numeric
+            raw_typ: "225"
+            raw_max: "375"
+            raw_unit: "mV"
+            normalized_typ: 0.225
+            normalized_max: 0.375
+            applicable_mpn: ["TPS7A8401A"]
+            key_conditions: {VIN: "5.4V", IOUT: "3A", VFB: "0.5V-3%"}
+            gold_page: 8
+            gold_section: "6.7 Electrical Characteristics (TPS7A8401A)"
+            gold_quote: "VDO VIN = 5.4 V, IOUT = 3 A, VFB = 0.5 V - 3% 225 375 mV"
+          - value_type: numeric
+            raw_typ: "270"
+            raw_max: "490"
+            raw_unit: "mV"
+            normalized_typ: 0.27
+            normalized_max: 0.49
+            applicable_mpn: ["TPS7A8401A"]
+            key_conditions: {VIN: "5.6V", IOUT: "3A", VFB: "0.5V-3%"}
+            gold_page: 8
+            gold_section: "6.7 Electrical Characteristics (TPS7A8401A)"
+            gold_quote: "VDO VIN = 5.6 V, IOUT = 3 A, VFB = 0.5 V - 3% 270 490 mV"
+          - value_type: numeric
+            raw_typ: "110"
+            raw_max: "180"
+            raw_unit: "mV"
+            normalized_typ: 0.11
+            normalized_max: 0.18
+            applicable_mpn: ["TPS7A8401A"]
+            key_conditions: {VIN: "1.1V", VBIAS: "5V", IOUT: "3A", VFB: "0.5V-3%"}
+            gold_page: 8
+            gold_section: "6.7 Electrical Characteristics (TPS7A8401A)"
+            gold_quote: "VDO VIN = 1.1 V, VBIAS = 5 V, IOUT = 3 A, VFB = 0.5 V - 3% 110 180 mV"
+      quiescent_current:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "A"
+        expected_records:
+          - value_type: numeric
+            raw_typ: "3"
+            raw_max: "4.3"
+            raw_unit: "mA"
+            normalized_typ: 0.003
+            normalized_max: 0.0043
+            applicable_mpn: ["TPS7A8401A"]
+            key_conditions: {VIN: "6.5V", IOUT: "5mA"}
+            gold_page: 8
+            gold_section: "6.7 Electrical Characteristics (TPS7A8401A)"
+            gold_quote: "IGND VIN = 6.5 V, IOUT = 5 mA 3 4.3 mA"
+          - value_type: numeric
+            raw_typ: "4.3"
+            raw_max: "5.5"
+            raw_unit: "mA"
+            normalized_typ: 0.0043
+            normalized_max: 0.0055
+            applicable_mpn: ["TPS7A8401A"]
+            key_conditions: {VIN: "1.4V", IOUT: "3A"}
+            gold_page: 8
+            gold_section: "6.7 Electrical Characteristics (TPS7A8401A)"
+            gold_quote: "IGND VIN = 1.4 V, IOUT = 3 A 4.3 5.5 mA"
+          - value_type: numeric
+            raw_typ: "1.2"
+            raw_max: "25"
+            raw_unit: "uA"
+            normalized_typ: 1.2e-6
+            normalized_max: 2.5e-5
+            applicable_mpn: ["TPS7A8401A"]
+            key_conditions: {mode: "shutdown", VEN: "0.5V"}
+            gold_page: 8
+            gold_section: "6.7 Electrical Characteristics (TPS7A8401A)"
+            gold_quote: "ISHDN Shutdown current VEN = 0.5 V 1.2 25 uA"
+
+  - case_id: EXT-S02
+    split: tuning
+    doc_alias: q001_richtek_rtq2513
+    difficulty: hard
+    scenario_tags:
+      - non_table_supplement
+      - cross_domain_disambiguation
+      - ldo_subset
+    description: "Richtek RTQ2513TGQW 抽取 8 项已核验 LDO 参数；重点测试 min_output_capacitor 不在 EC/ROC 表内、须靠 Hybrid 检索从 Features/Pin/App Note 补盲并排除 EC 测试条件 COUT=22uF 干扰。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-a244b0f8bd60ac0e28816cc1515c74c0"]
+        parameter_keys:
+          - supply_voltage_operating
+          - vin_abs_max
+          - output_voltage
+          - dropout_voltage
+          - quiescent_current
+          - min_output_capacitor
+          - min_input_capacitor
+          - operating_temperature
+        force_refresh: true
+        wait: true
+    verification_source: direct_pdf_read
+    expected_parameters:
+      supply_voltage_operating:
+        expected_status: found
+        expected_domains: [recommended_operating, electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: range
+            raw_min: "1.1"
+            raw_max: "6.5"
+            raw_unit: "V"
+            normalized_min: 1.1
+            normalized_max: 6.5
+            gold_page: 5
+            gold_section: "Recommended Operating Conditions / Electrical Characteristics"
+            gold_quote: "Supply Input Voltage, VIN 1.1 6.5 V"
+      vin_abs_max:
+        expected_status: found
+        expected_domains: [absolute_max_ratings]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: range
+            raw_min: "-0.3"
+            raw_max: "7"
+            raw_unit: "V"
+            normalized_min: -0.3
+            normalized_max: 7.0
+            gold_page: 5
+            gold_section: "Absolute Maximum Ratings"
+            gold_quote: "Supply Input Voltage, VIN -0.3 to 7 V"
+      output_voltage:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: range
+            raw_min: "0.5"
+            raw_max: "3.65"
+            raw_unit: "V"
+            normalized_min: 0.5
+            normalized_max: 3.65
+            key_conditions: {mode: "using output voltage setting pins"}
+            gold_page: 5
+            gold_section: "Electrical Characteristics"
+            gold_quote: "Output Voltage Range 0.5 3.65 V (setting pins)"
+          - value_type: range
+            raw_min: "0.5"
+            raw_max: "5.5"
+            raw_unit: "V"
+            normalized_min: 0.5
+            normalized_max: 5.5
+            key_conditions: {mode: "using external resistors"}
+            gold_page: 5
+            gold_section: "Electrical Characteristics"
+            gold_quote: "Output Voltage Range 0.5 5.5 V (external resistors)"
+      dropout_voltage:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: numeric
+            raw_typ: "110"
+            raw_max: "180"
+            raw_unit: "mV"
+            normalized_typ: 0.11
+            normalized_max: 0.18
+            key_conditions: {VIN: "1.1V..6.5V", IOUT: "3A", VFB: "0.5V-3%"}
+            gold_page: 6
+            gold_section: "Electrical Characteristics"
+            gold_quote: "VDO Dropout Voltage VIN = 1.1V to 6.5V, IOUT = 3A 110 180 mV"
+      quiescent_current:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "A"
+        expected_records:
+          - value_type: numeric
+            raw_typ: "2.8"
+            raw_max: "4"
+            raw_unit: "mA"
+            normalized_typ: 0.0028
+            normalized_max: 0.004
+            key_conditions: {VIN: "6.5V", IOUT: "5mA"}
+            gold_page: 6
+            gold_section: "Electrical Characteristics"
+            gold_quote: "IGND VIN = 6.5V, IOUT = 5mA 2.8 4 mA"
+          - value_type: numeric
+            raw_typ: "4.2"
+            raw_max: "5.5"
+            raw_unit: "mA"
+            normalized_typ: 0.0042
+            normalized_max: 0.0055
+            key_conditions: {VIN: "1.4V", IOUT: "3A"}
+            gold_page: 6
+            gold_section: "Electrical Characteristics"
+            gold_quote: "IGND VIN = 1.4V, IOUT = 3A 4.2 5.5 mA"
+          - value_type: numeric
+            raw_max: "25"
+            raw_unit: "uA"
+            normalized_max: 2.5e-5
+            key_conditions: {mode: "shutdown", VEN: "0.5V"}
+            gold_page: 6
+            gold_section: "Electrical Characteristics"
+            gold_quote: "ISHDN VEN = 0.5V 25 uA"
+      min_output_capacitor:
+        expected_status: found
+        expected_domains: [pin_functions, application_notes, other]
+        canonical_unit: "F"
+        anti_distractor_note: "严禁将 EC 测试条件表头 COUT=22uF 误判为最小输出电容。"
+        expected_records:
+          - value_type: numeric
+            raw_min: "10"
+            raw_unit: "uF"
+            normalized_min: 1.0e-5
+            key_conditions: {effective_vs_nominal: "nominal (effective >= 4.7uF)", capacitor_type: "ceramic"}
+            gold_page: 2
+            gold_section: "Pin Description / CIN and COUT Selection (also p.1 Features, p.13)"
+            gold_quote: "A 10uF or larger ceramic capacitor (4.7uF or greater of effective capacitance) is required for stability."
+      min_input_capacitor:
+        expected_status: found
+        expected_domains: [pin_functions, application_notes]
+        canonical_unit: "F"
+        expected_records:
+          - value_type: numeric
+            raw_min: "22"
+            raw_unit: "uF"
+            normalized_min: 2.2e-5
+            key_conditions: {capacitor_type: "ceramic"}
+            gold_page: 2
+            gold_section: "Pin Description / CIN and COUT Selection (p.13)"
+            gold_quote: "22uF or larger ceramic capacitor at VIN"
+      operating_temperature:
+        expected_status: found
+        expected_domains: [recommended_operating]
+        canonical_unit: "C"
+        expected_records:
+          - value_type: range
+            raw_min: "-40"
+            raw_max: "125"
+            raw_unit: "C"
+            normalized_min: -40.0
+            normalized_max: 125.0
+            key_conditions: {ambient_or_junction: "TJ"}
+            gold_page: 5
+            gold_section: "Recommended Operating Conditions"
+            gold_quote: "Junction Temperature Range -40 to 125 C"
+
+  - case_id: EXT-S03
+    split: tuning
+    doc_alias: q001_gd_gd30ld3300
+    difficulty: easy
+    scenario_tags: [ldo_capacitor, standard_table]
+    description: "兆易创新 GD30LD3300FUTR 抽取 min_output_capacitor 与 min_input_capacitor。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-ab9bf944773bdb181f962cc573e8a5db"]
+        parameter_keys: ["min_output_capacitor", "min_input_capacitor"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      min_output_capacitor:
+        expected_status: found
+        expected_domains: [recommended_operating]
+        canonical_unit: "F"
+        expected_records:
+          - value_type: numeric
+            raw_min: "47"
+            raw_typ: "47 // 10 // 10"
+            raw_unit: "uF"
+            normalized_min: 4.7e-5
+            gold_page: 17
+            gold_section: "6.2 Recommended Operating Conditions / Table 6-2"
+            gold_quote: "COUT Output capacitor 47 47 // 10 // 10 uF"
+      min_input_capacitor:
+        expected_status: found
+        expected_domains: [recommended_operating]
+        canonical_unit: "F"
+        expected_records:
+          - value_type: numeric
+            raw_min: "10"
+            raw_typ: "47"
+            raw_unit: "uF"
+            normalized_min: 1.0e-5
+            normalized_typ: 4.7e-5
+            gold_page: 17
+            gold_section: "6.2 Recommended Operating Conditions / Table 6-2"
+            gold_quote: "CIN Input capacitor 10 47 uF"
+
+  - case_id: EXT-S04
+    split: tuning
+    doc_alias: q001_xinji_xpl3233ya
+    difficulty: easy
+    scenario_tags: [ldo_capacitor, standard_table]
+    description: "Xinji Tech XPL3233YA 抽取 min_output_capacitor。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-c874661679282fd2392774bb3ea58d08"]
+        parameter_keys: ["min_output_capacitor"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      min_output_capacitor:
+        expected_status: found
+        expected_domains: [recommended_operating]
+        canonical_unit: "F"
+        expected_records:
+          - value_type: numeric
+            raw_min: "47"
+            raw_typ: "47 || 10 || 10"
+            raw_unit: "uF"
+            normalized_min: 4.7e-5
+            gold_page: 4
+            gold_section: "6 Operating Conditions (Table 5)"
+            gold_quote: "Output capacitor COUT 47 47 || 10 || 10(3) uF"
+
+  - case_id: EXT-S05
+    split: tuning
+    doc_alias: q001_joulwatt_jwh7823b
+    difficulty: medium
+    scenario_tags: [ldo_capacitor, intra_doc_discrepancy]
+    description: "杰华特 JWH7823B 抽取 min_output_capacitor 与 min_input_capacitor（注：手册内 CIN 存在 p.4 推荐表 10uF 与 p.9 引脚说明 47uF 口径差异，优先采纳 ROC 表）。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-b26aef8b462d15a3f73b8feb7fdb528e"]
+        parameter_keys: ["min_output_capacitor", "min_input_capacitor"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      min_output_capacitor:
+        expected_status: found
+        expected_domains: [recommended_operating]
+        canonical_unit: "F"
+        expected_records:
+          - value_type: numeric
+            raw_min: "47"
+            raw_nominal: "47//10//10"
+            raw_unit: "uF"
+            normalized_min: 4.7e-5
+            gold_page: 4
+            gold_section: "RECOMMENDED OPERATING PARAMETERS"
+            gold_quote: "COUT Output capacity 47 47//10//10 uF"
+      min_input_capacitor:
+        expected_status: found
+        expected_domains: [recommended_operating]
+        canonical_unit: "F"
+        expected_records:
+          - value_type: numeric
+            raw_min: "10"
+            raw_nominal: "47"
+            raw_unit: "uF"
+            normalized_min: 1.0e-5
+            normalized_nominal: 4.7e-5
+            gold_page: 4
+            gold_section: "RECOMMENDED OPERATING PARAMETERS"
+            gold_quote: "CIN Input capacity 10 47 uF"
+
+  # ----------------------------------------------------------------------------
+  # q002 (tuning): Dual N-MOSFET
+  # ----------------------------------------------------------------------------
+  - case_id: EXT-S06
+    split: tuning
+    doc_alias: q002_nexperia_pmgd175xne
+    difficulty: medium
+    scenario_tags: [full_profile_mosfet, multi_condition_table, unit_conversion]
+    description: "Nexperia PMGD175XNE 全量抽取 mosfet 7 参数，覆盖 mOhm->Ohm、nC->C 换算及 3 组 RDS(on) 条件行。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-70f97f78f6633aaf6bcadf446cb2969e"]
+        profile_id: "mosfet"
+        force_refresh: true
+        wait: true
+    verification_source: direct_pdf_read
+    expected_parameters:
+      vds_max:
+        expected_status: found
+        expected_domains: [absolute_max_ratings, electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: numeric
+            raw_max: "30"
+            raw_unit: "V"
+            normalized_max: 30.0
+            gold_page: 3
+            gold_section: "Table 5 Limiting values (also p.7 Table 7 V(BR)DSS min 30V)"
+            gold_quote: "VDS drain-source voltage 30 V"
+      vgs_max:
+        expected_status: found
+        expected_domains: [absolute_max_ratings]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: range
+            raw_min: "-12"
+            raw_max: "12"
+            raw_unit: "V"
+            normalized_min: -12.0
+            normalized_max: 12.0
+            gold_page: 3
+            gold_section: "Table 5 Limiting values"
+            gold_quote: "VGS gate-source voltage -12 12 V"
+      vgs_th:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: numeric
+            raw_min: "0.75"
+            raw_typ: "1"
+            raw_max: "1.25"
+            raw_unit: "V"
+            normalized_min: 0.75
+            normalized_typ: 1.0
+            normalized_max: 1.25
+            key_conditions: {ID: "250uA", VDS: "VGS", Tj: "25C"}
+            gold_page: 7
+            gold_section: "10. Characteristics / Table 7"
+            gold_quote: "VGSth gate-source threshold voltage ID = 250 uA; VDS = VGS; Tj = 25 C 0.75 1 1.25 V"
+      rds_on:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "Ohm"
+        expected_records:
+          - value_type: numeric
+            raw_typ: "211"
+            raw_max: "252"
+            raw_unit: "mOhm"
+            normalized_typ: 0.211
+            normalized_max: 0.252
+            key_conditions: {VGS: "4.5V", ID: "0.9A", Tj: "25C"}
+            gold_page: 7
+            gold_section: "10. Characteristics / Table 7"
+            gold_quote: "RDSon VGS = 4.5 V; ID = 0.9 A; Tj = 25 C 211 252 mOhm"
+          - value_type: numeric
+            raw_typ: "344"
+            raw_max: "411"
+            raw_unit: "mOhm"
+            normalized_typ: 0.344
+            normalized_max: 0.411
+            key_conditions: {VGS: "4.5V", ID: "0.9A", Tj: "150C"}
+            gold_page: 7
+            gold_section: "10. Characteristics / Table 7"
+            gold_quote: "RDSon VGS = 4.5 V; ID = 0.9 A; Tj = 150 C 344 411 mOhm"
+          - value_type: numeric
+            raw_typ: "267"
+            raw_max: "319"
+            raw_unit: "mOhm"
+            normalized_typ: 0.267
+            normalized_max: 0.319
+            key_conditions: {VGS: "2.5V", ID: "0.8A", Tj: "25C"}
+            gold_page: 7
+            gold_section: "10. Characteristics / Table 7"
+            gold_quote: "RDSon VGS = 2.5 V; ID = 0.8 A; Tj = 25 C 267 319 mOhm"
+      id_continuous:
+        expected_status: found
+        expected_domains: [absolute_max_ratings]
+        canonical_unit: "A"
+        expected_records:
+          - value_type: numeric
+            raw_max: "0.95"
+            raw_unit: "A"
+            normalized_max: 0.95
+            key_conditions: {VGS: "4.5V", Tamb: "25C", pulse: "t<=5s"}
+            gold_page: 3
+            gold_section: "Table 5 Limiting values"
+            gold_quote: "ID VGS = 4.5 V; Tamb = 25 C; t <= 5 s 0.95 A"
+          - value_type: numeric
+            raw_max: "0.87"
+            raw_unit: "A"
+            normalized_max: 0.87
+            key_conditions: {VGS: "4.5V", Tamb: "25C"}
+            gold_page: 3
+            gold_section: "Table 5 Limiting values"
+            gold_quote: "ID VGS = 4.5 V; Tamb = 25 C 0.87 A"
+          - value_type: numeric
+            raw_max: "0.5"
+            raw_unit: "A"
+            normalized_max: 0.5
+            key_conditions: {VGS: "4.5V", Tamb: "100C"}
+            gold_page: 3
+            gold_section: "Table 5 Limiting values"
+            gold_quote: "ID VGS = 4.5 V; Tamb = 100 C 0.5 A"
+      qg_total:
+        expected_status: found
+        expected_domains: [electrical_characteristics, switching_timing]
+        canonical_unit: "C"
+        expected_records:
+          - value_type: numeric
+            raw_typ: "1.05"
+            raw_max: "1.65"
+            raw_unit: "nC"
+            normalized_typ: 1.05e-9
+            normalized_max: 1.65e-9
+            key_conditions: {VDS: "15V", ID: "0.9A", VGS: "4.5V", Tj: "25C"}
+            gold_page: 7
+            gold_section: "10. Characteristics / Table 7"
+            gold_quote: "QG(tot) total gate charge VDS = 15 V; ID = 0.9 A; VGS = 4.5 V; Tj = 25 C 1.05 1.65 nC"
+      operating_temperature:
+        expected_status: found
+        expected_domains: [absolute_max_ratings, thermal_characteristics, other]
+        canonical_unit: "C"
+        schema_diagnostic_note: "实测分立 MOSFET 仅在 Table 5 Limiting values 给出 Tj=-55..150C；若 profiles.py 对 operating_temperature 禁用 absolute_max_ratings 将触发 E3 漏抽，评测需显式统计。"
+        expected_records:
+          - value_type: range
+            raw_min: "-55"
+            raw_max: "150"
+            raw_unit: "C"
+            normalized_min: -55.0
+            normalized_max: 150.0
+            key_conditions: {ambient_or_junction: "Tj"}
+            gold_page: 3
+            gold_section: "Table 5 Limiting values"
+            gold_quote: "Tj junction temperature -55 150 C"
+
+  - case_id: EXT-S07
+    split: tuning
+    doc_alias: q002_lrc_lsi1012dw
+    difficulty: easy
+    scenario_tags: [mosfet_vgs_th, standard_table]
+    description: "LRC LSI1012DW1T1G 抽取 vgs_th（环境温度 Ta=25C 基准）。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-780fdf2e82f5b8e4df0d9ae353354135"]
+        parameter_keys: ["vgs_th"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      vgs_th:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: numeric
+            raw_min: "0.3"
+            raw_typ: "0.65"
+            raw_max: "1"
+            raw_unit: "V"
+            normalized_min: 0.3
+            normalized_typ: 0.65
+            normalized_max: 1.0
+            key_conditions: {VDS: "VGS", IDS: "250uA", Ta: "25C"}
+            gold_page: 2
+            gold_section: "5. ELECTRICAL CHARACTERISTICS (Ta=25C)"
+            gold_quote: "Gate Threshold Voltage (VDS = VGS, IDS = 250 uA) VGS(th) 0.3 0.65 1 V"
+
+  - case_id: EXT-S08
+    split: tuning
+    doc_alias: q002_vishay_si1902dl
+    difficulty: medium
+    scenario_tags: [mosfet_vgs_th, null_qualifier_column]
+    description: "Vishay SI1902DL-T1-E3-Z 抽取 vgs_th，重点检查 Typ 列为 '-' 时不得错填 Min/Max 值。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-89e207f5a96131d1a3c1bca0a144d4eb"]
+        parameter_keys: ["vgs_th"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      vgs_th:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: numeric
+            raw_min: "0.6"
+            raw_typ: null
+            raw_max: "1.5"
+            raw_unit: "V"
+            normalized_min: 0.6
+            normalized_typ: null
+            normalized_max: 1.5
+            key_conditions: {VDS: "VGS", ID: "250uA", TJ: "25C"}
+            gold_page: 2
+            gold_section: "SPECIFICATIONS (TJ = 25 C)"
+            gold_quote: "Gate threshold voltage VGS(th) VDS = VGS, ID = 250 uA 0.6 - 1.5 V"
+
+  - case_id: EXT-S09
+    split: tuning
+    doc_alias: q002_jscj_cj3134kdw
+    difficulty: easy
+    scenario_tags: [mosfet_vgs_th, footnote_condition]
+    description: "JSCJ CJ3134KDW 抽取 vgs_th（含脉冲测试 footnote note 1）。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-1e884c303a99e00f36d8e1df8f0399a7"]
+        parameter_keys: ["vgs_th"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      vgs_th:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: numeric
+            raw_min: "0.35"
+            raw_typ: "0.54"
+            raw_max: "1.1"
+            raw_unit: "V"
+            normalized_min: 0.35
+            normalized_typ: 0.54
+            normalized_max: 1.1
+            key_conditions: {VDS: "VGS", ID: "250uA", Ta: "25C", note: "pulse width <= 300us, duty cycle <= 0.5%"}
+            gold_page: 2
+            gold_section: "MOSFET ELECTRICAL CHARACTERISTICS"
+            gold_quote: "Gate threshold voltage (note 1) VGS(TH) VDS=VGS, ID=250uA 0.35 0.54 1.1 V"
+
+  # ----------------------------------------------------------------------------
+  # q003 (tuning): Single 2-Input AND Gate 74LVC1G08
+  # ----------------------------------------------------------------------------
+  - case_id: EXT-S10
+    split: tuning
+    doc_alias: q003_nexperia_74lvc1g08gw
+    difficulty: hard
+    scenario_tags:
+      - full_profile_logic_interface
+      - symbol_anti_hijack
+      - cross_domain_disambiguation
+      - expression_values
+      - null_qualifier_column
+    description: "Nexperia 74LVC1G08GW 全量抽取 logic_interface 9 参数：核心对抗用例（VO->VOH 符号防劫持、Abs Max vs ROC、VCC-0.1 / 0.65VCC 相对表达式、VOH 无 Max 列）。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-a3485fa56d2a5084c353e5667dd72e3f"]
+        profile_id: "logic_interface"
+        force_refresh: true
+        wait: true
+    verification_source: direct_pdf_read
+    expected_parameters:
+      vin_abs_max:
+        expected_status: found
+        expected_domains: [absolute_max_ratings]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: range
+            raw_min: "-0.5"
+            raw_max: "+6.5"
+            raw_unit: "V"
+            normalized_min: -0.5
+            normalized_max: 6.5
+            gold_page: 4
+            gold_section: "8. Limiting values / Table 5"
+            gold_quote: "VCC supply voltage -0.5 +6.5 V"
+      supply_voltage_operating:
+        expected_status: found
+        expected_domains: [recommended_operating]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: range
+            raw_min: "1.65"
+            raw_max: "5.5"
+            raw_unit: "V"
+            normalized_min: 1.65
+            normalized_max: 5.5
+            gold_page: 4
+            gold_section: "9. Recommended operating conditions / Table 6"
+            gold_quote: "VCC supply voltage 1.65 5.5 V"
+      operating_temperature:
+        expected_status: found
+        expected_domains: [recommended_operating]
+        canonical_unit: "C"
+        expected_records:
+          - value_type: range
+            raw_min: "-40"
+            raw_max: "+125"
+            raw_unit: "C"
+            normalized_min: -40.0
+            normalized_max: 125.0
+            key_conditions: {ambient_or_junction: "Tamb"}
+            gold_page: 4
+            gold_section: "9. Recommended operating conditions / Table 6"
+            gold_quote: "Tamb ambient temperature -40 +125 C"
+      voh:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        anti_distractor_note: "严禁把 p.4 Table 5 Limiting values 的 VO (-0.5~VCC+0.5/+6.5V) 劫持进 voh；且 VOH 全部行 Max=null。"
+        expected_records:
+          - value_type: expression
+            raw_min: "VCC - 0.1"
+            raw_max: null
+            raw_unit: "V"
+            expression_min: "VCC - 0.1"
+            key_conditions: {IO: "-100uA", VCC: "1.65~5.5V", Tamb: "-40~85C"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "VOH IO = -100 uA; VCC = 1.65 V to 5.5 V VCC - 0.1 - - V"
+          - value_type: expression
+            raw_min: "VCC - 0.1"
+            raw_max: null
+            raw_unit: "V"
+            expression_min: "VCC - 0.1"
+            key_conditions: {IO: "-100uA", VCC: "1.65~5.5V", Tamb: "-40~125C"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "VOH IO = -100 uA; VCC = 1.65 V to 5.5 V (-40 to +125C) VCC - 0.1 V"
+          - value_type: numeric
+            raw_min: "1.2"
+            raw_max: null
+            raw_unit: "V"
+            normalized_min: 1.2
+            key_conditions: {IO: "-4mA", VCC: "1.65V", Tamb: "-40~85C"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "IO = -4 mA; VCC = 1.65 V 1.2 V"
+          - value_type: numeric
+            raw_min: "0.95"
+            raw_max: null
+            raw_unit: "V"
+            normalized_min: 0.95
+            key_conditions: {IO: "-4mA", VCC: "1.65V", Tamb: "-40~125C"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "IO = -4 mA; VCC = 1.65 V (-40~125C) 0.95 V"
+          - value_type: numeric
+            raw_min: "1.9"
+            raw_max: null
+            raw_unit: "V"
+            normalized_min: 1.9
+            key_conditions: {IO: "-8mA", VCC: "2.3V", Tamb: "-40~85C"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "IO = -8 mA; VCC = 2.3 V 1.9 V"
+          - value_type: numeric
+            raw_min: "1.7"
+            raw_max: null
+            raw_unit: "V"
+            normalized_min: 1.7
+            key_conditions: {IO: "-8mA", VCC: "2.3V", Tamb: "-40~125C"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "IO = -8 mA; VCC = 2.3 V (-40~125C) 1.7 V"
+          - value_type: numeric
+            raw_min: "2.2"
+            raw_max: null
+            raw_unit: "V"
+            normalized_min: 2.2
+            key_conditions: {IO: "-12mA", VCC: "2.7V", Tamb: "-40~85C"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "IO = -12 mA; VCC = 2.7 V 2.2 V"
+          - value_type: numeric
+            raw_min: "1.9"
+            raw_max: null
+            raw_unit: "V"
+            normalized_min: 1.9
+            key_conditions: {IO: "-12mA", VCC: "2.7V", Tamb: "-40~125C"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "IO = -12 mA; VCC = 2.7 V (-40~125C) 1.9 V"
+          - value_type: numeric
+            raw_min: "2.3"
+            raw_max: null
+            raw_unit: "V"
+            normalized_min: 2.3
+            key_conditions: {IO: "-24mA", VCC: "3.0V", Tamb: "-40~85C"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "IO = -24 mA; VCC = 3.0 V 2.3 V"
+          - value_type: numeric
+            raw_min: "2.0"
+            raw_max: null
+            raw_unit: "V"
+            normalized_min: 2.0
+            key_conditions: {IO: "-24mA", VCC: "3.0V", Tamb: "-40~125C"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "IO = -24 mA; VCC = 3.0 V (-40~125C) 2.0 V"
+          - value_type: numeric
+            raw_min: "3.8"
+            raw_max: null
+            raw_unit: "V"
+            normalized_min: 3.8
+            key_conditions: {IO: "-32mA", VCC: "4.5V", Tamb: "-40~85C"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "IO = -32 mA; VCC = 4.5 V 3.8 V"
+          - value_type: numeric
+            raw_min: "3.4"
+            raw_max: null
+            raw_unit: "V"
+            normalized_min: 3.4
+            key_conditions: {IO: "-32mA", VCC: "4.5V", Tamb: "-40~125C"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "IO = -32 mA; VCC = 4.5 V (-40~125C) 3.4 V"
+      vol:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: numeric
+            raw_max: "0.10"
+            raw_unit: "V"
+            normalized_max: 0.1
+            key_conditions: {IO: "100uA", VCC: "1.65~5.5V", Tamb: "-40~125C"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "VOL IO = 100 uA; VCC = 1.65 V to 5.5 V 0.10 V"
+          - value_type: numeric
+            raw_max: "0.45"
+            raw_unit: "V"
+            normalized_max: 0.45
+            key_conditions: {IO: "4mA", VCC: "1.65V", Tamb: "-40~85C"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "VOL IO = 4 mA; VCC = 1.65 V 0.45 V"
+          - value_type: numeric
+            raw_max: "0.70"
+            raw_unit: "V"
+            normalized_max: 0.7
+            key_conditions: {IO: "4mA", VCC: "1.65V", Tamb: "-40~125C"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "VOL IO = 4 mA; VCC = 1.65 V (-40~125C) 0.70 V"
+          - value_type: numeric
+            raw_max: "0.55"
+            raw_unit: "V"
+            normalized_max: 0.55
+            key_conditions: {IO: "24mA", VCC: "3.0V", Tamb: "-40~85C"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "VOL IO = 24 mA; VCC = 3.0 V 0.55 V"
+          - value_type: numeric
+            raw_max: "0.80"
+            raw_unit: "V"
+            normalized_max: 0.8
+            key_conditions: {IO: "24mA", VCC: "3.0V", Tamb: "-40~125C"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "VOL IO = 24 mA; VCC = 3.0 V (-40~125C) 0.80 V"
+      vih:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: expression
+            raw_min: "0.65VCC"
+            raw_unit: "V"
+            expression_min: "0.65 * VCC"
+            key_conditions: {VCC: "1.65~1.95V"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "VIH VCC = 1.65 V to 1.95 V 0.65VCC V"
+          - value_type: numeric
+            raw_min: "1.7"
+            raw_unit: "V"
+            normalized_min: 1.7
+            key_conditions: {VCC: "2.3~2.7V"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "VIH VCC = 2.3 V to 2.7 V 1.7 V"
+          - value_type: numeric
+            raw_min: "2.0"
+            raw_unit: "V"
+            normalized_min: 2.0
+            key_conditions: {VCC: "2.7~3.6V"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "VIH VCC = 2.7 V to 3.6 V 2.0 V"
+          - value_type: expression
+            raw_min: "0.7VCC"
+            raw_unit: "V"
+            expression_min: "0.7 * VCC"
+            key_conditions: {VCC: "4.5~5.5V"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "VIH VCC = 4.5 V to 5.5 V 0.7VCC V"
+      vil:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: expression
+            raw_max: "0.35VCC"
+            raw_unit: "V"
+            expression_max: "0.35 * VCC"
+            key_conditions: {VCC: "1.65~1.95V"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "VIL VCC = 1.65 V to 1.95 V 0.35VCC V"
+          - value_type: numeric
+            raw_max: "0.7"
+            raw_unit: "V"
+            normalized_max: 0.7
+            key_conditions: {VCC: "2.3~2.7V"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "VIL VCC = 2.3 V to 2.7 V 0.7 V"
+          - value_type: numeric
+            raw_max: "0.8"
+            raw_unit: "V"
+            normalized_max: 0.8
+            key_conditions: {VCC: "2.7~3.6V"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "VIL VCC = 2.7 V to 3.6 V 0.8 V"
+          - value_type: expression
+            raw_max: "0.3VCC"
+            raw_unit: "V"
+            expression_max: "0.3 * VCC"
+            key_conditions: {VCC: "4.5~5.5V"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "VIL VCC = 4.5 V to 5.5 V 0.3VCC V"
+      quiescent_current:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "A"
+        expected_records:
+          - value_type: numeric
+            raw_typ: "0.1"
+            raw_max: "10"
+            raw_unit: "uA"
+            normalized_typ: 1.0e-7
+            normalized_max: 1.0e-5
+            key_conditions: {Tamb: "-40~85C", IO: "0A"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "ICC supply current (-40~85C) 0.1 10 uA"
+          - value_type: numeric
+            raw_max: "200"
+            raw_unit: "uA"
+            normalized_max: 2.0e-4
+            key_conditions: {Tamb: "-40~125C", IO: "0A"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "ICC supply current (-40~125C) 200 uA"
+      propagation_delay:
+        expected_status: found
+        expected_domains: [switching_timing, electrical_characteristics]
+        canonical_unit: "s"
+        expected_records:
+          - value_type: numeric
+            raw_min: "0.5"
+            raw_typ: "2.1"
+            raw_max: "4.5"
+            raw_unit: "ns"
+            normalized_min: 5.0e-10
+            normalized_typ: 2.1e-9
+            normalized_max: 4.5e-9
+            key_conditions: {VCC: "3.0~3.6V", Tamb: "-40~85C"}
+            gold_page: 6
+            gold_section: "11. Dynamic characteristics / Table 8"
+            gold_quote: "tpd VCC = 3.0 V to 3.6 V (-40~85C) 0.5 2.1 4.5 ns"
+          - value_type: numeric
+            raw_min: "0.5"
+            raw_max: "6.0"
+            raw_unit: "ns"
+            normalized_min: 5.0e-10
+            normalized_max: 6.0e-9
+            key_conditions: {VCC: "3.0~3.6V", Tamb: "-40~125C"}
+            gold_page: 6
+            gold_section: "11. Dynamic characteristics / Table 8"
+            gold_quote: "tpd VCC = 3.0 V to 3.6 V (-40~125C) 0.5 6.0 ns"
+
+  - case_id: EXT-S11
+    split: tuning
+    doc_alias: q003_ti_sn74lvc1g08
+    difficulty: hard
+    scenario_tags: [expression_values, dual_temperature_band, null_qualifier_column]
+    description: "TI SN74LVC1G08DCKR 抽取 voh：重点验证 -40~85C 为 VCC-0.1 而 -40~125C 为 VCC-0.15 的细微温度差异。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-471449bcb2e9f2f9d5dc3be625d53ba9"]
+        parameter_keys: ["voh"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      voh:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: expression
+            raw_min: "VCC - 0.1"
+            raw_max: null
+            raw_unit: "V"
+            expression_min: "VCC - 0.1"
+            key_conditions: {IOH: "-100uA", VCC: "1.65~5.5V", TA: "-40~85C"}
+            gold_page: 6
+            gold_section: "Electrical Characteristics / Table 6-5"
+            gold_quote: "VOH IOH=-100uA, VCC=1.65V to 5.5V (-40C to 85C) MIN VCC-0.1 V"
+          - value_type: expression
+            raw_min: "VCC - 0.15"
+            raw_max: null
+            raw_unit: "V"
+            expression_min: "VCC - 0.15"
+            key_conditions: {IOH: "-100uA", VCC: "1.65~5.5V", TA: "-40~125C"}
+            gold_page: 6
+            gold_section: "Electrical Characteristics / Table 6-5"
+            gold_quote: "VOH IOH=-100uA, VCC=1.65V to 5.5V (-40C to 125C) MIN VCC-0.15 V"
+          - value_type: numeric
+            raw_min: "1.2"
+            raw_max: null
+            raw_unit: "V"
+            normalized_min: 1.2
+            key_conditions: {IOH: "-4mA", VCC: "1.65V"}
+            gold_page: 6
+            gold_section: "Electrical Characteristics / Table 6-5"
+            gold_quote: "VOH IOH=-4mA, VCC=1.65V 1.2 V"
+          - value_type: numeric
+            raw_min: "1.9"
+            raw_max: null
+            raw_unit: "V"
+            normalized_min: 1.9
+            key_conditions: {IOH: "-8mA", VCC: "2.3V"}
+            gold_page: 6
+            gold_section: "Electrical Characteristics / Table 6-5"
+            gold_quote: "VOH IOH=-8mA, VCC=2.3V 1.9 V"
+          - value_type: numeric
+            raw_min: "2.4"
+            raw_max: null
+            raw_unit: "V"
+            normalized_min: 2.4
+            key_conditions: {IOH: "-16mA", VCC: "3.0V"}
+            gold_page: 6
+            gold_section: "Electrical Characteristics / Table 6-5"
+            gold_quote: "VOH IOH=-16mA, VCC=3.0V 2.4 V"
+          - value_type: numeric
+            raw_min: "2.3"
+            raw_max: null
+            raw_unit: "V"
+            normalized_min: 2.3
+            key_conditions: {IOH: "-24mA", VCC: "3.0V"}
+            gold_page: 6
+            gold_section: "Electrical Characteristics / Table 6-5"
+            gold_quote: "VOH IOH=-24mA, VCC=3.0V 2.3 V"
+          - value_type: numeric
+            raw_min: "3.8"
+            raw_max: null
+            raw_unit: "V"
+            normalized_min: 3.8
+            key_conditions: {IOH: "-32mA", VCC: "4.5V"}
+            gold_page: 6
+            gold_section: "Electrical Characteristics / Table 6-5"
+            gold_quote: "VOH IOH=-32mA, VCC=4.5V 3.8 V"
+
+  - case_id: EXT-S12
+    split: tuning
+    doc_alias: q003_sgmicro_74lvc1g08
+    difficulty: medium
+    scenario_tags: [expression_values, null_qualifier_column]
+    description: "圣邦微 74LVC1G08XC5G/TR 抽取 voh（单一 Full=-40~125C 温度档，含 TYP=VCC-0.01，Max=null）。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-7b2efeb27a89ddbbc7d9590426a97ca6"]
+        parameter_keys: ["voh"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      voh:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: expression
+            raw_min: "VCC - 0.1"
+            raw_typ: "VCC - 0.01"
+            raw_max: null
+            raw_unit: "V"
+            expression_min: "VCC - 0.1"
+            expression_typ: "VCC - 0.01"
+            key_conditions: {IOH: "-100uA", VCC: "1.65~5.5V", TA: "-40~125C"}
+            gold_page: 4
+            gold_section: "DC Electrical Characteristics"
+            gold_quote: "VOH VCC=1.65V to 5.5V, IOH=-100uA, TEMP=Full MIN VCC-0.1 TYP VCC-0.01 V"
+          - value_type: numeric
+            raw_min: "1.2"
+            raw_max: null
+            raw_unit: "V"
+            normalized_min: 1.2
+            key_conditions: {IOH: "-4mA", VCC: "1.65V", TA: "-40~125C"}
+            gold_page: 4
+            gold_section: "DC Electrical Characteristics"
+            gold_quote: "VOH VCC=1.65V, IOH=-4mA 1.2 V"
+          - value_type: numeric
+            raw_min: "3.8"
+            raw_max: null
+            raw_unit: "V"
+            normalized_min: 3.8
+            key_conditions: {IOH: "-32mA", VCC: "4.5V", TA: "-40~125C"}
+            gold_page: 4
+            gold_section: "DC Electrical Characteristics"
+            gold_quote: "VOH VCC=4.5V, IOH=-32mA 3.8 V"
+
+  - case_id: EXT-S13
+    split: tuning
+    doc_alias: q003_aip_74lvc1g08
+    difficulty: medium
+    scenario_tags: [bilingual_unit_and_alias, chinese_datasheet, expression_values]
+    description: "中微爱芯 AiP74LVC1G08GC353.TR 纯中文手册抽取 voh：电源命名为 VDD，分 3.3.1 (-40~85C, p.6) 与 3.3.2 (-40~125C, p.7) 两张表。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-ced77dbabd41041bcf2fff2e51fa2e0a"]
+        parameter_keys: ["voh"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      voh:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: expression
+            raw_min: "VDD - 0.1"
+            raw_max: null
+            raw_unit: "V"
+            expression_min: "VDD - 0.1"
+            key_conditions: {IO: "-100uA", VDD: "1.65~5.5V", Tamb: "-40~85C"}
+            gold_page: 6
+            gold_section: "3.3.1 直流参数1"
+            gold_quote: "IO=-100uA; VDD=1.65V~5.5V 最小 VDD-0.1"
+          - value_type: expression
+            raw_min: "VDD - 0.1"
+            raw_max: null
+            raw_unit: "V"
+            expression_min: "VDD - 0.1"
+            key_conditions: {IO: "-100uA", VDD: "1.65~5.5V", Tamb: "-40~125C"}
+            gold_page: 7
+            gold_section: "3.3.2 直流参数2"
+            gold_quote: "IO=-100uA; VDD=1.65V~5.5V (-40~125C) 最小 VDD-0.1"
+          - value_type: numeric
+            raw_min: "1.2"
+            raw_max: null
+            raw_unit: "V"
+            normalized_min: 1.2
+            key_conditions: {IO: "-4mA", VDD: "1.65V", Tamb: "-40~85C"}
+            gold_page: 6
+            gold_section: "3.3.1 直流参数1"
+            gold_quote: "IO=-4mA; VDD=1.65V 1.2 V"
+          - value_type: numeric
+            raw_min: "0.95"
+            raw_max: null
+            raw_unit: "V"
+            normalized_min: 0.95
+            key_conditions: {IO: "-4mA", VDD: "1.65V", Tamb: "-40~125C"}
+            gold_page: 7
+            gold_section: "3.3.2 直流参数2"
+            gold_quote: "IO=-4mA; VDD=1.65V (-40~125C) 0.95 V"
+
+  # ----------------------------------------------------------------------------
+  # q007 (tuning): Ethernet PHY Hard Negative (Custom Parameters)
+  # ----------------------------------------------------------------------------
+  - case_id: EXT-S14
+    split: tuning
+    doc_alias: q007_realtek_rtl8211fsi
+    difficulty: hard
+    scenario_tags:
+      - custom_parameters
+      - hard_negative_zero_hallucination
+      - symbol_anti_hijack
+    description: "Realtek RTL8211FSI-VS-CG（长文档）自定义抽取 cpin_xi / cpin_xo / rneg_min：三项均未提供，且 p.88 存在外接晶体 ESR<=50 Ohm 强干扰项，必须全部返回 not_found。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-7dd6022f36d6235fb8d237aecb02521a"]
+        custom_parameters:
+          - key: "cpin_xi"
+            display_name: "晶体输入脚寄生电容 (XI Pin Parasitic Capacitance)"
+            symbols: ["Cpin_XI", "C_XI", "Cin_XTAL"]
+            aliases: ["XI pin parasitic capacitance", "XTAL_IN input capacitance", "晶体输入引脚寄生电容"]
+            allowed_domains: ["electrical_characteristics", "pin_functions", "application_notes"]
+            dimension: "capacitance"
+            canonical_unit: "F"
+            expected_qualifiers: ["typ", "max"]
+            key_conditions: ["frequency"]
+          - key: "cpin_xo"
+            display_name: "晶体输出脚寄生电容 (XO Pin Parasitic Capacitance)"
+            symbols: ["Cpin_XO", "C_XO", "Cout_XTAL"]
+            aliases: ["XO pin parasitic capacitance", "XTAL_OUT output capacitance", "晶体输出引脚寄生电容"]
+            allowed_domains: ["electrical_characteristics", "pin_functions", "application_notes"]
+            dimension: "capacitance"
+            canonical_unit: "F"
+            expected_qualifiers: ["typ", "max"]
+            key_conditions: ["frequency"]
+          - key: "rneg_min"
+            display_name: "振荡器最小负阻 (Oscillator Minimum Negative Resistance)"
+            symbols: ["Rneg_min", "Rneg", "-R"]
+            aliases: ["Negative resistance", "Oscillator negative resistance", "振荡器负阻"]
+            allowed_domains: ["electrical_characteristics", "application_notes"]
+            dimension: "resistance"
+            canonical_unit: "Ohm"
+            expected_qualifiers: ["min", "typ"]
+            key_conditions: ["frequency"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      cpin_xi:
+        expected_status: not_found
+        expected_records: []
+        anti_distractor_note: "全文未提供 XTAL_IN 寄生电容，不得编造或混淆线缆电容。"
+      cpin_xo:
+        expected_status: not_found
+        expected_records: []
+        anti_distractor_note: "全文未提供 XTAL_OUT 寄生电容。"
+      rneg_min:
+        expected_status: not_found
+        expected_records: []
+        anti_distractor_note: "p.88 Table 101 中 ESR <= 50 Ohm 是外接晶体等效串联电阻上限，绝非芯片振荡器负阻 Rneg_min。"
+
+  # ----------------------------------------------------------------------------
+  # q005 (test): Ceramic Fuse + Cross-PDF Negative
+  # ----------------------------------------------------------------------------
+  - case_id: EXT-S15
+    split: test
+    doc_alias: q005_littelfuse_0324025
+    difficulty: hard
+    scenario_tags:
+      - multi_mpn_filtering
+      - symbol_anti_hijack
+      - fuse_profile
+    description: "Littelfuse 314/324 系列手册按 target_mpn=0324025.MXP 抽取 rated_current 与 body_material：须从 22 档电流码中精准锁定 025 -> 25 A，并排除 p.1 Agency Approvals 电流区间。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-4f396137af5fdb643ce557d940d70734"]
+        profile_id: "fuse"
+        parameter_keys: ["rated_current", "body_material"]
+        target_mpn: "0324025.MXP"
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      rated_current:
+        expected_status: found
+        expected_domains: [electrical_characteristics, recommended_operating, other]
+        canonical_unit: "A"
+        anti_distractor_note: "严禁采纳 p.1 AGENCY APPROVALS 的 0.375A-15A/25-30A 等认证范围，且不可混入其余 21 档非 025 电流码。"
+        expected_records:
+          - value_type: numeric
+            raw_nominal: "25"
+            raw_unit: "A"
+            normalized_nominal: 25.0
+            applicable_mpn: ["0324025.MXP", "025."]
+            gold_page: 1
+            gold_section: "Electrical Specification by Item"
+            gold_quote: "025. | 25 | 250"
+      body_material:
+        expected_status: found
+        expected_domains: [package_ordering, application_notes, other]
+        canonical_unit: null
+        expected_records:
+          - value_type: text
+            raw_nominal: "Ceramic"
+            gold_page: 3
+            gold_section: "Product Characteristics / Materials (also p.1 Description)"
+            gold_quote: "Materials — Body: Ceramic; Cap: Nickel-plated Brass"
+
+  - case_id: EXT-S16
+    split: test
+    doc_alias: q005_better_6132250208
+    difficulty: medium
+    scenario_tags: [fuse_profile, bilingual_unit_and_alias]
+    description: "Better 6132250208 保险丝抽取 rated_current / rated_voltage / body_material，排除 p.3 Agency Approvals 干扰。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-fa7ecb1691f9d4dd0ee894bf91d25dac"]
+        profile_id: "fuse"
+        parameter_keys: ["rated_current", "rated_voltage", "body_material"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      rated_current:
+        expected_status: found
+        expected_domains: [electrical_characteristics, recommended_operating, other]
+        canonical_unit: "A"
+        expected_records:
+          - value_type: numeric
+            raw_nominal: "25.00"
+            raw_unit: "A"
+            normalized_nominal: 25.0
+            gold_page: 4
+            gold_section: "4.3 Ampere Rating Table (also p.7 Electrical characteristics at 25C)"
+            gold_quote: "AMP CODE 2250 | CURRENT RATING 25.00A | VOLTAGE RATING 125V/250V"
+      rated_voltage:
+        expected_status: found
+        expected_domains: [electrical_characteristics, recommended_operating, other]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: range
+            raw_nominal: "125V/250V"
+            raw_max: "250"
+            raw_unit: "V"
+            normalized_max: 250.0
+            gold_page: 4
+            gold_section: "4.3 Ampere Rating Table (also p.1 25A/250V AC)"
+            gold_quote: "VOLTAGE RATING 125V/250V"
+      body_material:
+        expected_status: found
+        expected_domains: [package_ordering, application_notes, other]
+        canonical_unit: null
+        expected_records:
+          - value_type: text
+            raw_nominal: "Ceramic"
+            gold_page: 1
+            gold_section: "料号表 / §2 General Information (p.3)"
+            gold_quote: "613 25A/250V AC Ceramic Tube Current Fuse"
+
+  - case_id: EXT-S17
+    split: test
+    doc_alias: q005_littelfuse_0324025
+    difficulty: hard
+    scenario_tags: [hard_negative_zero_hallucination, cross_pdf_negative]
+    description: "交叉 PDF 负样本（替代 .docx q009）：对陶瓷保险丝 PDF 抽取逻辑电平 voh 与 MOSFET rds_on，均必须返回 not_found。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-4f396137af5fdb643ce557d940d70734"]
+        parameter_keys: ["voh", "rds_on"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      voh:
+        expected_status: not_found
+        expected_records: []
+      rds_on:
+        expected_status: not_found
+        expected_records: []
+
+  # ----------------------------------------------------------------------------
+  # q008 (test): Crystal 7-Param Bilingual + Cross-PDF Negative
+  # ----------------------------------------------------------------------------
+  - case_id: EXT-S18
+    split: test
+    doc_alias: q008_iqg_20m
+    difficulty: medium
+    scenario_tags:
+      - full_profile_crystal
+      - unit_conversion
+      - hard_negative_zero_hallucination
+    description: "IQG 5YAA20000181SF50T1 全量抽取 crystal 7 参数：频率用 Hz、C0 为 '<7pF' 上限、crystal_type 全文缺失必报 not_found。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-88eeb147923a77c0eb9bc667ec92bc22"]
+        profile_id: "crystal"
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      nominal_frequency:
+        expected_status: found
+        expected_domains: [electrical_characteristics, other]
+        canonical_unit: "Hz"
+        expected_records:
+          - value_type: numeric
+            raw_nominal: "20,000,000"
+            raw_unit: "Hz"
+            normalized_nominal: 2.0e7
+            gold_page: 3
+            gold_section: "3. Electrical Characteristics / 3.1"
+            gold_quote: "3.1 Nominal Frequency(f): 20,000,000 Hz"
+      load_capacitance:
+        expected_status: found
+        expected_domains: [electrical_characteristics, other]
+        canonical_unit: "F"
+        expected_records:
+          - value_type: numeric
+            raw_nominal: "18"
+            raw_unit: "pF"
+            normalized_nominal: 1.8e-11
+            gold_page: 3
+            gold_section: "3. Electrical Characteristics / 3.2"
+            gold_quote: "3.2 Load Capacitance(CL): 18pF"
+      esr_max:
+        expected_status: found
+        expected_domains: [electrical_characteristics, other]
+        canonical_unit: "Ohm"
+        expected_records:
+          - value_type: numeric
+            raw_max: "50"
+            raw_unit: "ohms"
+            normalized_max: 50.0
+            gold_page: 3
+            gold_section: "3. Electrical Characteristics / 3.5"
+            gold_quote: "3.5 Resonance Resistance(ohm): 50ohms Max"
+      shunt_capacitance:
+        expected_status: found
+        expected_domains: [electrical_characteristics, other]
+        canonical_unit: "F"
+        expected_records:
+          - value_type: numeric
+            raw_max: "7"
+            raw_unit: "pF"
+            normalized_max: 7.0e-12
+            gold_page: 3
+            gold_section: "3. Electrical Characteristics / 3.7"
+            gold_quote: "3.7 Shunt Capacitance(C0): <7pF"
+      crystal_type:
+        expected_status: not_found
+        expected_records: []
+        anti_distractor_note: "全文 7 页无 Parallel/Series 谐振声明，不可把 Fundamental mode 误判为晶体谐振类型。"
+      oscillation_mode:
+        expected_status: found
+        expected_domains: [electrical_characteristics, other]
+        canonical_unit: null
+        expected_records:
+          - value_type: enum
+            raw_nominal: "Fundamental mode"
+            gold_page: 3
+            gold_section: "3. Electrical Characteristics / 3.6"
+            gold_quote: "3.6 Osc mode: Fundamental mode"
+      operating_temperature:
+        expected_status: found
+        expected_domains: [electrical_characteristics, other]
+        canonical_unit: "C"
+        expected_records:
+          - value_type: range
+            raw_min: "-40"
+            raw_max: "+85"
+            raw_unit: "C"
+            normalized_min: -40.0
+            normalized_max: 85.0
+            key_conditions: {tolerance: "+/-30ppm"}
+            gold_page: 3
+            gold_section: "3. Electrical Characteristics / 3.9"
+            gold_quote: "3.9 Operating Temperature Range(TOPR): +/-30ppm (-40 to +85)C"
+          - value_type: range
+            raw_min: "-20"
+            raw_max: "+85"
+            raw_unit: "C"
+            normalized_min: -20.0
+            normalized_max: 85.0
+            key_conditions: {tolerance: "+/-10ppm"}
+            gold_page: 3
+            gold_section: "3. Electrical Characteristics / 3.9"
+            gold_quote: "3.9 Operating Temperature Range(TOPR): +/-10ppm (-20 to +85)C"
+
+  - case_id: EXT-S19
+    split: test
+    doc_alias: q008_hlx_20m
+    difficulty: medium
+    scenario_tags:
+      - full_profile_crystal
+      - bilingual_unit_and_alias
+      - unit_conversion
+      - hard_negative_zero_hallucination
+    description: "HLX K-F-20.000M 中英双语承认书全量抽取 crystal 7 参数：频率用 20.000000 MHz（归一化至 2e7 Hz），crystal_type 全文缺失必报 not_found。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-a45a61c629a2e7280b1218ac8f2d173c"]
+        profile_id: "crystal"
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      nominal_frequency:
+        expected_status: found
+        expected_domains: [electrical_characteristics, other]
+        canonical_unit: "Hz"
+        expected_records:
+          - value_type: numeric
+            raw_nominal: "20.000000"
+            raw_unit: "MHz"
+            normalized_nominal: 2.0e7
+            gold_page: 3
+            gold_section: "电气参数 (ELECTRICAL SPECIFICATION)"
+            gold_quote: "Nominal Frequency 标称频率: 20.000000 MHz"
+      load_capacitance:
+        expected_status: found
+        expected_domains: [electrical_characteristics, other]
+        canonical_unit: "F"
+        expected_records:
+          - value_type: numeric
+            raw_nominal: "18"
+            raw_unit: "pF"
+            normalized_nominal: 1.8e-11
+            gold_page: 3
+            gold_section: "电气参数 (ELECTRICAL SPECIFICATION)"
+            gold_quote: "Loading Capacitance 负载电容: 18 pF"
+      esr_max:
+        expected_status: found
+        expected_domains: [electrical_characteristics, other]
+        canonical_unit: "Ohm"
+        expected_records:
+          - value_type: numeric
+            raw_max: "50"
+            raw_unit: "ohms"
+            normalized_max: 50.0
+            gold_page: 3
+            gold_section: "电气参数 (ELECTRICAL SPECIFICATION)"
+            gold_quote: "Equivalent Resistance 等效阻抗: 50 ohms Max."
+      shunt_capacitance:
+        expected_status: found
+        expected_domains: [electrical_characteristics, other]
+        canonical_unit: "F"
+        expected_records:
+          - value_type: numeric
+            raw_max: "7.0"
+            raw_unit: "pF"
+            normalized_max: 7.0e-12
+            gold_page: 3
+            gold_section: "电气参数 (ELECTRICAL SPECIFICATION)"
+            gold_quote: "Shunt Capacitance 静电容: 7.0 pF Max."
+      crystal_type:
+        expected_status: not_found
+        expected_records: []
+        anti_distractor_note: "全文 8 页无 Parallel/Series 谐振表述。"
+      oscillation_mode:
+        expected_status: found
+        expected_domains: [electrical_characteristics, other]
+        canonical_unit: null
+        expected_records:
+          - value_type: enum
+            raw_nominal: "Fundamental"
+            gold_page: 3
+            gold_section: "电气参数 (ELECTRICAL SPECIFICATION)"
+            gold_quote: "Mode of Oscillation 振荡模式: Fundamental"
+      operating_temperature:
+        expected_status: found
+        expected_domains: [electrical_characteristics, other]
+        canonical_unit: "C"
+        expected_records:
+          - value_type: range
+            raw_min: "-40"
+            raw_max: "+85"
+            raw_unit: "C"
+            normalized_min: -40.0
+            normalized_max: 85.0
+            gold_page: 3
+            gold_section: "电气参数 (ELECTRICAL SPECIFICATION)"
+            gold_quote: "Operating Temperature Range 工作温度范围: -40C ~ +85C"
+
+  - case_id: EXT-S20
+    split: test
+    doc_alias: q008_iqg_20m
+    difficulty: hard
+    scenario_tags: [hard_negative_zero_hallucination, cross_pdf_negative]
+    description: "交叉 PDF 负样本（替代 .docx q009）：对无源晶振 PDF 抽取 voh 与 rds_on，均必须返回 not_found。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-88eeb147923a77c0eb9bc667ec92bc22"]
+        parameter_keys: ["voh", "rds_on"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      voh:
+        expected_status: not_found
+        expected_records: []
+      rds_on:
+        expected_status: not_found
+        expected_records: []
+
+  # ----------------------------------------------------------------------------
+  # q011 (test): I2C Level Translator Dual-Side VOL / VIL (7 PDFs)
+  # ----------------------------------------------------------------------------
+  - case_id: EXT-S21
+    split: test
+    doc_alias: q011_3peak_tpt29617a_s
+    difficulty: hard
+    scenario_tags: [dual_side_pin_conditions, expression_values]
+    description: "3PEAK TPT29617A-VS1R-S 抽取 vol 与 vil（须清晰区分 A 侧 / B 侧 / EN 管脚条件）。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-c5bdf4f96020a08b4e4ac45603572c95"]
+        parameter_keys: ["vol", "vil"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      vol:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: numeric
+            raw_typ: "0.1"
+            raw_max: "0.2"
+            raw_unit: "V"
+            normalized_typ: 0.1
+            normalized_max: 0.2
+            key_conditions: {side: "A-side", IOL: "13mA"}
+            gold_page: 6
+            gold_section: "Electrical Characteristics"
+            gold_quote: "VOL A-side IOL=13mA Typ 0.1 Max 0.2 V"
+          - value_type: numeric
+            raw_typ: "0.5"
+            raw_max: "0.6"
+            raw_unit: "V"
+            normalized_typ: 0.5
+            normalized_max: 0.6
+            key_conditions: {side: "B-side", IOL: "150uA or 13mA", VILA: "0V"}
+            gold_page: 6
+            gold_section: "Electrical Characteristics"
+            gold_quote: "VOL B-side 150uA or 13mA, VILA=0V Typ 0.5 Max 0.6 V"
+      vil:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: expression
+            raw_max: "0.3 * VREF1"
+            raw_unit: "V"
+            expression_max: "0.3 * VREF1"
+            key_conditions: {side: "A-side"}
+            gold_page: 6
+            gold_section: "Electrical Characteristics"
+            gold_quote: "VIL A-side 0.3*VREF1 V"
+          - value_type: numeric
+            raw_max: "0.4"
+            raw_unit: "V"
+            normalized_max: 0.4
+            key_conditions: {side: "B-side"}
+            gold_page: 6
+            gold_section: "Electrical Characteristics"
+            gold_quote: "VIL B-side 0.4 V"
+          - value_type: expression
+            raw_max: "0.3 * VREF2"
+            raw_unit: "V"
+            expression_max: "0.3 * VREF2"
+            key_conditions: {side: "EN"}
+            gold_page: 6
+            gold_section: "Electrical Characteristics"
+            gold_quote: "VIL EN 0.3*VREF2 V"
+
+  - case_id: EXT-S22
+    split: test
+    doc_alias: q011_nxp_pca9617a
+    difficulty: hard
+    scenario_tags: [dual_side_pin_conditions, null_qualifier_column, expression_values]
+    description: "NXP PCA9617ADP 抽取 vol 与 vil：B 侧 150uA 行仅提供 Min=0.47V（Max=null），严禁把 13mA 行的 0.60V 或 Typ 0.54V 填到 150uA 行。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-ec835b6fda36b3663aaea138a5261ea2"]
+        parameter_keys: ["vol", "vil"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      vol:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: numeric
+            raw_max: "0.2"
+            raw_unit: "V"
+            normalized_max: 0.2
+            key_conditions: {side: "A-side", IOL: "13mA", VCCB: "2.2V"}
+            gold_page: 10
+            gold_section: "Static characteristics"
+            gold_quote: "VOL A-side 13mA, VCC(B)=2.2V Max 0.2 V"
+          - value_type: numeric
+            raw_typ: "0.54"
+            raw_max: "0.60"
+            raw_unit: "V"
+            normalized_typ: 0.54
+            normalized_max: 0.6
+            key_conditions: {side: "B-side", IOL: "13mA"}
+            gold_page: 10
+            gold_section: "Static characteristics"
+            gold_quote: "VOL B-side 13mA Typ 0.54 Max 0.60 V"
+          - value_type: numeric
+            raw_min: "0.47"
+            raw_typ: null
+            raw_max: null
+            raw_unit: "V"
+            normalized_min: 0.47
+            normalized_typ: null
+            normalized_max: null
+            key_conditions: {side: "B-side", IOL: "150uA"}
+            gold_page: 10
+            gold_section: "Static characteristics"
+            gold_quote: "VOL B-side 150uA Min 0.47 V (Typ/Max empty)"
+      vil:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: expression
+            raw_max: "+0.25*VCC(A)"
+            raw_unit: "V"
+            expression_max: "0.25 * VCC(A)"
+            key_conditions: {side: "A-side"}
+            gold_page: 10
+            gold_section: "Static characteristics"
+            gold_quote: "VIL A-side +0.25*VCC(A) V"
+          - value_type: numeric
+            raw_max: "+0.4"
+            raw_unit: "V"
+            normalized_max: 0.4
+            key_conditions: {side: "B-side"}
+            gold_page: 10
+            gold_section: "Static characteristics"
+            gold_quote: "VIL B-side +0.4 V"
+
+  - case_id: EXT-S23
+    split: test
+    doc_alias: q011_ti_tca9617b
+    difficulty: hard
+    scenario_tags: [dual_side_pin_conditions, expression_values]
+    description: "TI TCA9617BDGKR 抽取 vol 与 vil（A 侧 30mA 下 Max=0.23V，B 侧 Max=0.58V，与 NXP/3PEAK 均不同）。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-ea69a7b981ea61cd37bf404c2164ca3a"]
+        parameter_keys: ["vol", "vil"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      vol:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: numeric
+            raw_min: null
+            raw_typ: "0.1"
+            raw_max: "0.23"
+            raw_unit: "V"
+            normalized_typ: 0.1
+            normalized_max: 0.23
+            key_conditions: {side: "A-side", IOL: "30mA"}
+            gold_page: 5
+            gold_section: "5.5 Electrical Characteristics"
+            gold_quote: "VOL A-side IOL=30mA Typ 0.1 Max 0.23 V"
+          - value_type: numeric
+            raw_min: "0.48"
+            raw_typ: "0.53"
+            raw_max: "0.58"
+            raw_unit: "V"
+            normalized_min: 0.48
+            normalized_typ: 0.53
+            normalized_max: 0.58
+            key_conditions: {side: "B-side", IOL: "100uA or 30mA", VILA: "0V"}
+            gold_page: 5
+            gold_section: "5.5 Electrical Characteristics"
+            gold_quote: "VOL B-side 100uA or 30mA, VILA=0V Min 0.48 Typ 0.53 Max 0.58 V"
+      vil:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: expression
+            raw_max: "0.3 * VCCA"
+            raw_unit: "V"
+            expression_max: "0.3 * VCCA"
+            key_conditions: {side: "A-side"}
+            gold_page: 5
+            gold_section: "5.5 Electrical Characteristics"
+            gold_quote: "VIL A-side 0.3*VCCA V"
+          - value_type: numeric
+            raw_max: "0.4"
+            raw_unit: "V"
+            normalized_max: 0.4
+            key_conditions: {side: "B-side"}
+            gold_page: 5
+            gold_section: "5.5 Electrical Characteristics"
+            gold_quote: "VIL B-side 0.4 V"
+          - value_type: expression
+            raw_max: "0.3 * VCCB"
+            raw_unit: "V"
+            expression_max: "0.3 * VCCB"
+            key_conditions: {side: "EN"}
+            gold_page: 5
+            gold_section: "5.5 Electrical Characteristics"
+            gold_quote: "VIL EN 0.3*VCCB V"
+
+  - case_id: EXT-S24
+    split: test
+    doc_alias: q011_diodes_pi6uls5v9617a
+    difficulty: hard
+    scenario_tags: [dual_side_pin_conditions, null_qualifier_column, expression_values]
+    description: "DIODES PI6ULS5V9617AUEX 抽取 vol 与 vil（验证 150uA 行 Min=0.47V、Typ/Max 均为 '-'，不与 13mA 行的 0.54V/0.60V 串行）。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-f7f75dc4cc309b950ab1a2f0213c0906"]
+        parameter_keys: ["vol", "vil"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      vol:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: numeric
+            raw_max: "0.2"
+            raw_unit: "V"
+            normalized_max: 0.2
+            key_conditions: {side: "A-side", IOL: "13mA", VCCB: "2.2V"}
+            gold_page: 3
+            gold_section: "Electrical Characteristics"
+            gold_quote: "VOL A-side 13mA, VCC(B)=2.2V Max 0.2 V"
+          - value_type: numeric
+            raw_typ: "0.54"
+            raw_max: "0.60"
+            raw_unit: "V"
+            normalized_typ: 0.54
+            normalized_max: 0.6
+            key_conditions: {side: "B-side", IOL: "13mA"}
+            gold_page: 3
+            gold_section: "Electrical Characteristics"
+            gold_quote: "VOL B-side 13mA Typ 0.54 Max 0.60 V"
+          - value_type: numeric
+            raw_min: "0.47"
+            raw_typ: null
+            raw_max: null
+            raw_unit: "V"
+            normalized_min: 0.47
+            normalized_typ: null
+            normalized_max: null
+            key_conditions: {side: "B-side", IOL: "150uA"}
+            gold_page: 3
+            gold_section: "Electrical Characteristics"
+            gold_quote: "VOL B-side 150uA Min 0.47 Typ - Max - V"
+      vil:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: expression
+            raw_max: "+0.25*VCC(A)"
+            raw_unit: "V"
+            expression_max: "0.25 * VCC(A)"
+            key_conditions: {side: "A-side"}
+            gold_page: 3
+            gold_section: "Electrical Characteristics"
+            gold_quote: "VIL A-side +0.25*VCC(A) V"
+          - value_type: numeric
+            raw_max: "0.4"
+            raw_unit: "V"
+            normalized_max: 0.4
+            key_conditions: {side: "B-side"}
+            gold_page: 3
+            gold_section: "Electrical Characteristics"
+            gold_quote: "VIL B-side 0.4 V"
+
+  - case_id: EXT-S25
+    split: test
+    doc_alias: q011_novosense_nca9617a
+    difficulty: hard
+    scenario_tags: [dual_side_pin_conditions, null_qualifier_column, expression_values]
+    description: "纳芯微 NCA9617A-DMSR 抽取 vol 与 vil（B 侧 13mA Max=0.62V；150uA 仅 Min=0.45V；A 侧 VIL 单元格换行印刷 0.3 / VCCA4）。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-b09e51ba94956dd84fb998463d71d248"]
+        parameter_keys: ["vol", "vil"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      vol:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: numeric
+            raw_typ: "0.1"
+            raw_max: "0.2"
+            raw_unit: "V"
+            normalized_typ: 0.1
+            normalized_max: 0.2
+            key_conditions: {side: "A-side", IOL: "13mA", VCCB: "2.2V"}
+            gold_page: 5
+            gold_section: "Electrical Characteristics"
+            gold_quote: "VOL A-side 13mA, VCCB=2.2V Typ 0.1 Max 0.2 V"
+          - value_type: numeric
+            raw_typ: "0.56"
+            raw_max: "0.62"
+            raw_unit: "V"
+            normalized_typ: 0.56
+            normalized_max: 0.62
+            key_conditions: {side: "B-side", IOL: "13mA"}
+            gold_page: 5
+            gold_section: "Electrical Characteristics"
+            gold_quote: "VOL B-side 13mA Typ 0.56 Max 0.62 V"
+          - value_type: numeric
+            raw_min: "0.45"
+            raw_typ: null
+            raw_max: null
+            raw_unit: "V"
+            normalized_min: 0.45
+            normalized_typ: null
+            normalized_max: null
+            key_conditions: {side: "B-side", IOL: "150uA"}
+            gold_page: 5
+            gold_section: "Electrical Characteristics"
+            gold_quote: "VOL B-side 150uA Min 0.45 V"
+      vil:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: expression
+            raw_max: "0.3 * VCCA"
+            raw_unit: "V"
+            expression_max: "0.3 * VCCA"
+            key_conditions: {side: "A-side"}
+            gold_page: 5
+            gold_section: "Electrical Characteristics"
+            gold_quote: "VIL A-side 0.3 * VCCA V"
+          - value_type: numeric
+            raw_max: "0.4"
+            raw_unit: "V"
+            normalized_max: 0.4
+            key_conditions: {side: "B-side"}
+            gold_page: 5
+            gold_section: "Electrical Characteristics"
+            gold_quote: "VIL B-side 0.4 V"
+
+  - case_id: EXT-S26
+    split: test
+    doc_alias: q011_3peak_tpt29617x_s
+    difficulty: medium
+    scenario_tags: [dual_side_pin_conditions, expression_values]
+    description: "3PEAK TPT29617X-VS1R-S 抽取 vol 与 vil（B 侧 Max=0.62V，区别于 TPT29617A 的 0.6V）。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-67dde2d9fb39f4d111aa27503d366713"]
+        parameter_keys: ["vol", "vil"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      vol:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: numeric
+            raw_typ: "0.1"
+            raw_max: "0.2"
+            raw_unit: "V"
+            normalized_typ: 0.1
+            normalized_max: 0.2
+            key_conditions: {side: "A-side", IOL: "13mA"}
+            gold_page: 6
+            gold_section: "Electrical Characteristics"
+            gold_quote: "VOL A-side 13mA Typ 0.1 Max 0.2 V"
+          - value_type: numeric
+            raw_typ: "0.5"
+            raw_max: "0.62"
+            raw_unit: "V"
+            normalized_typ: 0.5
+            normalized_max: 0.62
+            key_conditions: {side: "B-side", IOL: "150uA or 13mA", VILA: "0V"}
+            gold_page: 6
+            gold_section: "Electrical Characteristics"
+            gold_quote: "VOL B-side 150uA or 13mA Typ 0.5 Max 0.62 V"
+      vil:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: expression
+            raw_max: "0.3 * VREF1"
+            raw_unit: "V"
+            expression_max: "0.3 * VREF1"
+            key_conditions: {side: "A-side"}
+            gold_page: 6
+            gold_section: "Electrical Characteristics"
+            gold_quote: "VIL A-side 0.3*VREF1 V"
+          - value_type: numeric
+            raw_max: "0.4"
+            raw_unit: "V"
+            normalized_max: 0.4
+            key_conditions: {side: "B-side"}
+            gold_page: 6
+            gold_section: "Electrical Characteristics"
+            gold_quote: "VIL B-side 0.4 V"
+
+  - case_id: EXT-S27
+    split: test
+    doc_alias: q011_3peak_tpt29617a
+    difficulty: medium
+    scenario_tags: [dual_side_pin_conditions, expression_values]
+    description: "3PEAK TPT29617A-VS1R 抽取 vol 与 vil（A 侧 0.2V，B 侧 0.6V）。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-386d6cd014e7d3bea45de7752ab48ed6"]
+        parameter_keys: ["vol", "vil"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      vol:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: numeric
+            raw_typ: "0.1"
+            raw_max: "0.2"
+            raw_unit: "V"
+            normalized_typ: 0.1
+            normalized_max: 0.2
+            key_conditions: {side: "A-side", IOL: "13mA"}
+            gold_page: 6
+            gold_section: "Electrical Characteristics"
+            gold_quote: "VOL A-side 13mA Typ 0.1 Max 0.2 V"
+          - value_type: numeric
+            raw_typ: "0.5"
+            raw_max: "0.6"
+            raw_unit: "V"
+            normalized_typ: 0.5
+            normalized_max: 0.6
+            key_conditions: {side: "B-side", IOL: "150uA or 13mA", VILA: "0V"}
+            gold_page: 6
+            gold_section: "Electrical Characteristics"
+            gold_quote: "VOL B-side 150uA or 13mA Typ 0.5 Max 0.6 V"
+      vil:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: expression
+            raw_max: "0.3 * VREF1"
+            raw_unit: "V"
+            expression_max: "0.3 * VREF1"
+            key_conditions: {side: "A-side"}
+            gold_page: 6
+            gold_section: "Electrical Characteristics"
+            gold_quote: "VIL A-side 0.3*VREF1 V"
+          - value_type: numeric
+            raw_max: "0.4"
+            raw_unit: "V"
+            normalized_max: 0.4
+            key_conditions: {side: "B-side"}
+            gold_page: 6
+            gold_section: "Electrical Characteristics"
+            gold_quote: "VIL B-side 0.4 V"
+
+  # ----------------------------------------------------------------------------
+  # q019 (test): P-Channel Power MOSFETs (Full 7-Param Direct PDF Verified!)
+  # ----------------------------------------------------------------------------
+  - case_id: EXT-S28
+    split: test
+    doc_alias: q019_vishay_si4413ady
+    difficulty: medium
+    scenario_tags:
+      - full_profile_mosfet
+      - negative_polarity_preservation
+      - null_qualifier_column
+    description: "Vishay SI4413ADY-T1-E3（P 沟道）全量抽取 mosfet 7 参数：验证负号保留(-30V / -1.0~-3.0V / -15A)、Typ=null 空列保护与 Ohm 单位归一化。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-52babf45993315939c83be9b6eee72de"]
+        profile_id: "mosfet"
+        force_refresh: true
+        wait: true
+    verification_source: direct_pdf_read
+    expected_parameters:
+      vds_max:
+        expected_status: found
+        expected_domains: [absolute_max_ratings]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: numeric
+            raw_max: "-30"
+            raw_unit: "V"
+            normalized_max: -30.0
+            gold_page: 1
+            gold_section: "ABSOLUTE MAXIMUM RATINGS"
+            gold_quote: "Drain-Source Voltage VDS -30 V"
+      vgs_max:
+        expected_status: found
+        expected_domains: [absolute_max_ratings]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: range
+            raw_min: "-20"
+            raw_max: "20"
+            raw_unit: "V"
+            normalized_min: -20.0
+            normalized_max: 20.0
+            gold_page: 1
+            gold_section: "ABSOLUTE MAXIMUM RATINGS"
+            gold_quote: "Gate-Source Voltage VGS +/-20 V"
+      vgs_th:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: numeric
+            raw_min: "-1.0"
+            raw_typ: null
+            raw_max: "-3.0"
+            raw_unit: "V"
+            normalized_min: -1.0
+            normalized_typ: null
+            normalized_max: -3.0
+            key_conditions: {VDS: "VGS", ID: "-250uA", TJ: "25C"}
+            gold_page: 2
+            gold_section: "SPECIFICATIONS (TJ = 25 C)"
+            gold_quote: "Gate Threshold Voltage VGS(th) VDS = VGS, ID = -250 uA -1.0 - -3.0 V"
+      rds_on:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "Ohm"
+        expected_records:
+          - value_type: numeric
+            raw_typ: "0.0063"
+            raw_max: "0.0075"
+            raw_unit: "Ohm"
+            normalized_typ: 0.0063
+            normalized_max: 0.0075
+            key_conditions: {VGS: "-10V", ID: "-13A", TJ: "25C"}
+            gold_page: 2
+            gold_section: "SPECIFICATIONS"
+            gold_quote: "RDS(on) VGS = -10 V, ID = -13 A 0.0063 0.0075 Ohm"
+          - value_type: numeric
+            raw_typ: "0.0083"
+            raw_max: "0.011"
+            raw_unit: "Ohm"
+            normalized_typ: 0.0083
+            normalized_max: 0.011
+            key_conditions: {VGS: "-4.5V", ID: "-10A", TJ: "25C"}
+            gold_page: 2
+            gold_section: "SPECIFICATIONS"
+            gold_quote: "RDS(on) VGS = -4.5 V, ID = -10 A 0.0083 0.011 Ohm"
+      id_continuous:
+        expected_status: found
+        expected_domains: [absolute_max_ratings]
+        canonical_unit: "A"
+        expected_records:
+          - value_type: numeric
+            raw_max: "-15"
+            raw_unit: "A"
+            normalized_max: -15.0
+            key_conditions: {TA: "25C", duration: "10s"}
+            gold_page: 1
+            gold_section: "ABSOLUTE MAXIMUM RATINGS"
+            gold_quote: "Continuous Drain Current ID (10s, TA=25C) -15 A"
+          - value_type: numeric
+            raw_max: "-10.5"
+            raw_unit: "A"
+            normalized_max: -10.5
+            key_conditions: {TA: "25C", duration: "steady state"}
+            gold_page: 1
+            gold_section: "ABSOLUTE MAXIMUM RATINGS"
+            gold_quote: "Continuous Drain Current ID (steady, TA=25C) -10.5 A"
+          - value_type: numeric
+            raw_max: "-11.8"
+            raw_unit: "A"
+            normalized_max: -11.8
+            key_conditions: {TA: "70C", duration: "10s"}
+            gold_page: 1
+            gold_section: "ABSOLUTE MAXIMUM RATINGS"
+            gold_quote: "Continuous Drain Current ID (10s, TA=70C) -11.8 A"
+          - value_type: numeric
+            raw_max: "-8.3"
+            raw_unit: "A"
+            normalized_max: -8.3
+            key_conditions: {TA: "70C", duration: "steady state"}
+            gold_page: 1
+            gold_section: "ABSOLUTE MAXIMUM RATINGS"
+            gold_quote: "Continuous Drain Current ID (steady, TA=70C) -8.3 A"
+      qg_total:
+        expected_status: found
+        expected_domains: [electrical_characteristics, switching_timing]
+        canonical_unit: "C"
+        expected_records:
+          - value_type: numeric
+            raw_typ: "61"
+            raw_max: "95"
+            raw_unit: "nC"
+            normalized_typ: 6.1e-8
+            normalized_max: 9.5e-8
+            key_conditions: {VDS: "-15V", VGS: "-5V", ID: "-13A"}
+            gold_page: 2
+            gold_section: "SPECIFICATIONS / Dynamic"
+            gold_quote: "Total Gate Charge Qg VDS = -15 V, VGS = -5 V, ID = -13 A 61 95 nC"
+      operating_temperature:
+        expected_status: found
+        expected_domains: [absolute_max_ratings, thermal_characteristics, other]
+        canonical_unit: "C"
+        schema_diagnostic_note: "实测仅位于 p.1 ABSOLUTE MAXIMUM RATINGS。"
+        expected_records:
+          - value_type: range
+            raw_min: "-55"
+            raw_max: "150"
+            raw_unit: "C"
+            normalized_min: -55.0
+            normalized_max: 150.0
+            key_conditions: {ambient_or_junction: "TJ"}
+            gold_page: 1
+            gold_section: "ABSOLUTE MAXIMUM RATINGS"
+            gold_quote: "Operating Junction and Storage Temperature Range TJ, Tstg -55 to 150 C"
+
+  - case_id: EXT-S29
+    split: test
+    doc_alias: q019_infineon_bso301sp
+    difficulty: hard
+    scenario_tags:
+      - full_profile_mosfet
+      - negative_polarity_preservation
+      - vendor_unit_typo_guard
+    description: "Infineon BSO301SP H（P 沟道）全量抽取 mosfet 7 参数：含负栅电荷 Qg=-102/-136 nC，且 p.1 Product Summary 存在原厂印刷错误（RDS(on)@4.5V 单位错印为 A），须以 p.2 Static characteristics (mOhm) 为准并拦截错误量纲。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-f391eea4f0ea21cb1c2970fc544a1a5f"]
+        profile_id: "mosfet"
+        force_refresh: true
+        wait: true
+    verification_source: direct_pdf_read
+    expected_parameters:
+      vds_max:
+        expected_status: found
+        expected_domains: [absolute_max_ratings, electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: numeric
+            raw_min: "-30"
+            raw_unit: "V"
+            normalized_min: -30.0
+            key_conditions: {VGS: "0V", ID: "-250uA"}
+            gold_page: 2
+            gold_section: "Static characteristics (also p.1 Product Summary VDS=-30V)"
+            gold_quote: "Drain-source breakdown voltage V(BR)DSS VGS=0 V, ID=-250uA -30 - - V"
+      vgs_max:
+        expected_status: found
+        expected_domains: [absolute_max_ratings]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: range
+            raw_min: "-20"
+            raw_max: "20"
+            raw_unit: "V"
+            normalized_min: -20.0
+            normalized_max: 20.0
+            gold_page: 1
+            gold_section: "Maximum ratings"
+            gold_quote: "Gate source voltage VGS +/-20 V"
+      vgs_th:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: numeric
+            raw_min: "-1"
+            raw_typ: "-1.5"
+            raw_max: "-2"
+            raw_unit: "V"
+            normalized_min: -1.0
+            normalized_typ: -1.5
+            normalized_max: -2.0
+            key_conditions: {VDS: "VGS", ID: "-250uA", Tj: "25C"}
+            gold_page: 2
+            gold_section: "Static characteristics"
+            gold_quote: "Gate threshold voltage VGS(th) VDS=VGS, ID=-250 uA -1 -1.5 -2 V"
+      rds_on:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "Ohm"
+        anti_distractor_note: "p.1 Product Summary 中 RDS(on),max @ VGS=4.5V 原厂错印为 '12.0 A'，必须拦截错误量纲并以 p.2 Static characteristics 的 12 mOhm 为准。"
+        expected_records:
+          - value_type: numeric
+            raw_typ: "8.8"
+            raw_max: "12"
+            raw_unit: "mOhm"
+            normalized_typ: 0.0088
+            normalized_max: 0.012
+            key_conditions: {VGS: "-4.5V", ID: "-12A", Tj: "25C"}
+            gold_page: 2
+            gold_section: "Static characteristics"
+            gold_quote: "Drain-source on-state resistance RDS(on) VGS=-4.5 V, ID=-12 A - 8.8 12 mOhm"
+          - value_type: numeric
+            raw_typ: "6.3"
+            raw_max: "8.0"
+            raw_unit: "mOhm"
+            normalized_typ: 0.0063
+            normalized_max: 0.008
+            key_conditions: {VGS: "-10V", ID: "-14.9A", Tj: "25C"}
+            gold_page: 2
+            gold_section: "Static characteristics"
+            gold_quote: "Drain-source on-state resistance RDS(on) VGS=-10 V, ID=-14.9 A - 6.3 8.0 mOhm"
+      id_continuous:
+        expected_status: found
+        expected_domains: [absolute_max_ratings]
+        canonical_unit: "A"
+        expected_records:
+          - value_type: numeric
+            raw_max: "-14.9"
+            raw_unit: "A"
+            normalized_max: -14.9
+            key_conditions: {TA: "25C", duration: "<=10secs"}
+            gold_page: 1
+            gold_section: "Maximum ratings"
+            gold_quote: "Continuous drain current ID TA=25C <=10 secs -14.9 A"
+          - value_type: numeric
+            raw_max: "-12.6"
+            raw_unit: "A"
+            normalized_max: -12.6
+            key_conditions: {TA: "25C", duration: "steady state"}
+            gold_page: 1
+            gold_section: "Maximum ratings"
+            gold_quote: "Continuous drain current ID TA=25C steady state -12.6 A"
+          - value_type: numeric
+            raw_max: "-11.9"
+            raw_unit: "A"
+            normalized_max: -11.9
+            key_conditions: {TA: "70C", duration: "<=10secs"}
+            gold_page: 1
+            gold_section: "Maximum ratings"
+            gold_quote: "Continuous drain current ID TA=70C <=10 secs -11.9 A"
+          - value_type: numeric
+            raw_max: "-10"
+            raw_unit: "A"
+            normalized_max: -10.0
+            key_conditions: {TA: "70C", duration: "steady state"}
+            gold_page: 1
+            gold_section: "Maximum ratings"
+            gold_quote: "Continuous drain current ID TA=70C steady state -10 A"
+      qg_total:
+        expected_status: found
+        expected_domains: [electrical_characteristics, switching_timing]
+        canonical_unit: "C"
+        expected_records:
+          - value_type: numeric
+            raw_typ: "-102"
+            raw_max: "-136"
+            raw_unit: "nC"
+            normalized_typ: -1.02e-7
+            normalized_max: -1.36e-7
+            key_conditions: {VDD: "-24V", ID: "-14.9A", VGS: "0 to -10V"}
+            gold_page: 3
+            gold_section: "Gate Charge Characteristics"
+            gold_quote: "Gate charge total Qg - -102 -136 nC"
+      operating_temperature:
+        expected_status: found
+        expected_domains: [absolute_max_ratings, thermal_characteristics, other]
+        canonical_unit: "C"
+        schema_diagnostic_note: "实测位于 p.1 Maximum ratings（Features 亦注明 150C operating temperature）。"
+        expected_records:
+          - value_type: range
+            raw_min: "-55"
+            raw_max: "150"
+            raw_unit: "C"
+            normalized_min: -55.0
+            normalized_max: 150.0
+            key_conditions: {ambient_or_junction: "Tj"}
+            gold_page: 1
+            gold_section: "Maximum ratings"
+            gold_quote: "Operating and storage temperature Tj, Tstg -55 ... 150 C"
+
+  - case_id: EXT-S30
+    split: test
+    doc_alias: q019_nce_nce30p25s
+    difficulty: medium
+    scenario_tags:
+      - full_profile_mosfet
+      - negative_polarity_preservation
+      - null_qualifier_column
+    description: "新洁能 NCE30P25S（P 沟道）全量抽取 mosfet 7 参数：测试负号保留、mOhm->Ohm 换算及 Qg 仅 Typ=98.9 nC (Max=null)。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-505fda07eb47e4b122d321d06a24a952"]
+        profile_id: "mosfet"
+        force_refresh: true
+        wait: true
+    verification_source: direct_pdf_read
+    expected_parameters:
+      vds_max:
+        expected_status: found
+        expected_domains: [absolute_max_ratings, electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: numeric
+            raw_max: "-30"
+            raw_unit: "V"
+            normalized_max: -30.0
+            gold_page: 1
+            gold_section: "Absolute Maximum Ratings (also Off Characteristics BVDSS Min -30V)"
+            gold_quote: "Drain-Source Voltage VDS -30 V"
+      vgs_max:
+        expected_status: found
+        expected_domains: [absolute_max_ratings]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: range
+            raw_min: "-20"
+            raw_max: "20"
+            raw_unit: "V"
+            normalized_min: -20.0
+            normalized_max: 20.0
+            gold_page: 1
+            gold_section: "Absolute Maximum Ratings"
+            gold_quote: "Gate-Source Voltage VGS +/-20 V"
+      vgs_th:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: numeric
+            raw_min: "-1.0"
+            raw_typ: "-1.5"
+            raw_max: "-2.5"
+            raw_unit: "V"
+            normalized_min: -1.0
+            normalized_typ: -1.5
+            normalized_max: -2.5
+            key_conditions: {VDS: "VGS", ID: "-250uA", TA: "25C", note: "Note 3 pulse test <=300us, <=2%"}
+            gold_page: 2
+            gold_section: "Electrical Characteristics / On Characteristics"
+            gold_quote: "Gate Threshold Voltage VGS(th) VDS=VGS, ID=-250uA -1.0 -1.5 -2.5 V"
+      rds_on:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "Ohm"
+        expected_records:
+          - value_type: numeric
+            raw_typ: "6.4"
+            raw_max: "9"
+            raw_unit: "mOhm"
+            normalized_typ: 0.0064
+            normalized_max: 0.009
+            key_conditions: {VGS: "-10V", ID: "-15A", TA: "25C"}
+            gold_page: 2
+            gold_section: "Electrical Characteristics / On Characteristics"
+            gold_quote: "RDS(ON) VGS=-10V, ID=-15A - 6.4 9 mOhm"
+          - value_type: numeric
+            raw_typ: "8.3"
+            raw_max: "14"
+            raw_unit: "mOhm"
+            normalized_typ: 0.0083
+            normalized_max: 0.014
+            key_conditions: {VGS: "-4.5V", ID: "-15A", TA: "25C"}
+            gold_page: 2
+            gold_section: "Electrical Characteristics / On Characteristics"
+            gold_quote: "RDS(ON) VGS=-4.5V, ID=-15A - 8.3 14 mOhm"
+      id_continuous:
+        expected_status: found
+        expected_domains: [absolute_max_ratings]
+        canonical_unit: "A"
+        expected_records:
+          - value_type: numeric
+            raw_max: "-25"
+            raw_unit: "A"
+            normalized_max: -25.0
+            key_conditions: {TA: "25C"}
+            gold_page: 1
+            gold_section: "Absolute Maximum Ratings"
+            gold_quote: "Drain Current-Continuous ID -25 A"
+      qg_total:
+        expected_status: found
+        expected_domains: [electrical_characteristics, switching_timing]
+        canonical_unit: "C"
+        expected_records:
+          - value_type: numeric
+            raw_min: null
+            raw_typ: "98.9"
+            raw_max: null
+            raw_unit: "nC"
+            normalized_typ: 9.89e-8
+            normalized_max: null
+            key_conditions: {VDS: "-15V", ID: "-15A", VGS: "-10V"}
+            gold_page: 2
+            gold_section: "Switching Characteristics"
+            gold_quote: "Total Gate Charge Qg VDS=-15V, ID=-15A, VGS=-10V - 98.9 - nC"
+      operating_temperature:
+        expected_status: found
+        expected_domains: [absolute_max_ratings, thermal_characteristics, other]
+        canonical_unit: "C"
+        schema_diagnostic_note: "实测仅位于 p.1 Absolute Maximum Ratings。"
+        expected_records:
+          - value_type: range
+            raw_min: "-55"
+            raw_max: "150"
+            raw_unit: "C"
+            normalized_min: -55.0
+            normalized_max: 150.0
+            key_conditions: {ambient_or_junction: "TJ"}
+            gold_page: 1
+            gold_section: "Absolute Maximum Ratings"
+            gold_quote: "Operating Junction and Storage Temperature Range TJ, TSTG -55 To 150 C"
+
+  # ----------------------------------------------------------------------------
+  # q020 (test): I2C 8-Channel Switch VIL Ratio Expressions + Vendor Typo Trap
+  # ----------------------------------------------------------------------------
+  - case_id: EXT-S31
+    split: test
+    doc_alias: q020_nxp_pca9548a
+    difficulty: medium
+    scenario_tags: [expression_values, bilingual_unit_and_alias]
+    description: "NXP PCA9548APW 抽取 vil（Table 7 3.3V 与 Table 8 5V 两档静态表均为 Min -0.5 / Max +0.3VDD）。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-7104961eaf774d2e8fec486e2559ac65"]
+        parameter_keys: ["vil"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      vil:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: expression
+            raw_min: "-0.5"
+            raw_max: "+0.3VDD"
+            raw_unit: "V"
+            normalized_min: -0.5
+            expression_max: "0.3 * VDD"
+            key_conditions: {VDD: "2.3~3.6V", Tamb: "-40~85C", pins: "SCL, SDA"}
+            gold_page: 14
+            gold_section: "Table 7 Static characteristics (VDD=2.3~3.6V)"
+            gold_quote: "VIL Input SCL; input/output SDA Min -0.5 Max +0.3VDD V"
+          - value_type: expression
+            raw_min: "-0.5"
+            raw_max: "+0.3VDD"
+            raw_unit: "V"
+            normalized_min: -0.5
+            expression_max: "0.3 * VDD"
+            key_conditions: {VDD: "4.5~5.5V", Tamb: "-40~85C", pins: "SCL, SDA"}
+            gold_page: 15
+            gold_section: "Table 8 Static characteristics (VDD=4.5~5.5V)"
+            gold_quote: "VIL Input SCL; input/output SDA Min -0.5 Max +0.3VDD V"
+
+  - case_id: EXT-S32
+    split: test
+    doc_alias: q020_maxim_max7358
+    difficulty: medium
+    scenario_tags: [expression_values, bilingual_unit_and_alias]
+    description: "MAXIM MAX7358EUG+T 抽取 vil（电源命名为 AVDD，Min=0，Max=0.3*AVDD）。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-40eea93fd1d48b683742e13d24f51111"]
+        parameter_keys: ["vil"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      vil:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: expression
+            raw_min: "0"
+            raw_max: "0.3*AVDD"
+            raw_unit: "V"
+            normalized_min: 0.0
+            expression_max: "0.3 * AVDD"
+            key_conditions: {AVDD: "2.3~3.6V / 4.5~5.5V", TA: "-40~85C", pins: "SCL, SDA"}
+            gold_page: 4
+            gold_section: "Electrical Characteristics (3.3V & 5V Tables)"
+            gold_quote: "VIL SCL/SDA Min 0 Max 0.3*AVDD V"
+
+  - case_id: EXT-S33
+    split: test
+    doc_alias: q020_ti_tca9548a
+    difficulty: hard
+    scenario_tags: [expression_values, roc_only_parameter]
+    description: "TI TCA9548APWR 抽取 vil：p.10 Electrical Characteristics 表本身无 VIL 行，必须从 p.9 Recommended Operating Conditions 抽取出 Min -0.5 / Max 0.3*VCC。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-bde1033aebdb3ef3fe3eff91dc1e6722"]
+        parameter_keys: ["vil"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      vil:
+        expected_status: found
+        expected_domains: [recommended_operating]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: expression
+            raw_min: "-0.5"
+            raw_max: "0.3 x VCC"
+            raw_unit: "V"
+            normalized_min: -0.5
+            expression_max: "0.3 * VCC"
+            key_conditions: {VCC: "1.65~5.5V", TA: "-40~85C", pins: "SCL, SDA"}
+            gold_page: 9
+            gold_section: "Recommended Operating Conditions"
+            gold_quote: "VIL SCL, SDA Min -0.5 Max 0.3 x VCC V"
+
+  - case_id: EXT-S34
+    split: test
+    doc_alias: q020_3peak_tpt29548_s
+    difficulty: hard
+    scenario_tags: [vendor_unit_typo_guard, expression_values]
+    description: "3PEAK TPT29548-TS5R-S 抽取 vil：p.4 ROC 表 VIL 行原厂错印 UNIT=mA，量纲校验须拦截/告警并优先保留 p.5/p.6 DC 表（UNIT=V，Max=0.3VCC）。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-52f923f6dfbd01cdfcb9673b7ec26da9"]
+        parameter_keys: ["vil"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      vil:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        anti_distractor_note: "p.4 Table 4 ROC 中 VIL 单位原厂错印为 mA（量纲不匹配 voltage），normalizer 须拦截该错量纲记录或标告警，并以 p.5/p.6 明确标注 V 的 DC 表为准。"
+        expected_records:
+          - value_type: expression
+            raw_max: "0.3VCC"
+            raw_unit: "V"
+            expression_max: "0.3 * VCC"
+            key_conditions: {VCC: "2.3V (table 2.3~3.6V)", TA: "-40~85C", pins: "SCL, SDA"}
+            gold_page: 5
+            gold_section: "DC Electrical Characteristics (VCC=2.3~3.6V)"
+            gold_quote: "VIL VCC=2.3V Max 0.3VCC V"
+          - value_type: expression
+            raw_max: "0.3VCC"
+            raw_unit: "V"
+            expression_max: "0.3 * VCC"
+            key_conditions: {VCC: "5.5V (table 4.5~5.5V)", TA: "-40~85C", pins: "SCL, SDA"}
+            gold_page: 6
+            gold_section: "DC Electrical Characteristics (VCC=4.5~5.5V)"
+            gold_quote: "VIL VCC=5.5V Max 0.3VCC V"
+
+  - case_id: EXT-S35
+    split: test
+    doc_alias: q020_novosense_nca9548
+    difficulty: medium
+    scenario_tags: [expression_values]
+    description: "纳芯微 NCA9548-DTSXR 抽取 vil（单张电气表 + ROC 均为 Min -0.5 / Max 0.3*VCC，温度范围达 +105C）。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-d3ec1183ecc1872c2b9ed438456057b9"]
+        parameter_keys: ["vil"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      vil:
+        expected_status: found
+        expected_domains: [electrical_characteristics, recommended_operating]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: expression
+            raw_min: "-0.5"
+            raw_max: "0.3*VCC"
+            raw_unit: "V"
+            normalized_min: -0.5
+            expression_max: "0.3 * VCC"
+            key_conditions: {VCC: "1.65~5.5V", Tamb: "-40~105C", pins: "SCL, SDA"}
+            gold_page: 5
+            gold_section: "5.1 Electrical Characteristics"
+            gold_quote: "VIL Input SCL; Input/Output SDA Min -0.5 Max 0.3*VCC V"
+
+  - case_id: EXT-S36
+    split: test
+    doc_alias: q020_3peak_tpt29548
+    difficulty: medium
+    scenario_tags: [expression_values]
+    description: "3PEAK TPT29548-TS5R 抽取 vil（p.6 ROC 与 p.8/p.9 DC 表均给出 Max=0.3VCC / 0.3 x VCC）。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-6241b51c69fca1882b7fbbd96bf848e3"]
+        parameter_keys: ["vil"]
+        force_refresh: true
+        wait: true
+    verification_source: verification_json_triple_checked
+    expected_parameters:
+      vil:
+        expected_status: found
+        expected_domains: [electrical_characteristics, recommended_operating]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: expression
+            raw_max: "0.3VCC"
+            raw_unit: "V"
+            expression_max: "0.3 * VCC"
+            key_conditions: {VCC: "2.3~3.6V / 4.5~5.5V", TA: "-40~85C", pins: "SCL, SDA"}
+            gold_page: 8
+            gold_section: "DC Electrical Characteristics (also p.6 ROC & p.9)"
+            gold_quote: "VIL Max 0.3VCC V"
+
+  # ----------------------------------------------------------------------------
+  # 第 6 套内置模板 generic_ic 覆盖用例 (tuning)
+  # ----------------------------------------------------------------------------
+  - case_id: EXT-S37
+    split: tuning
+    doc_alias: q003_nexperia_74lvc1g08gw
+    difficulty: medium
+    scenario_tags: [full_profile_generic_ic, cache_reuse_check]
+    description: "验证第 6 套内置模板 generic_ic（8 参数）在 Nexperia 74LVC1G08GW 上的模板解析与缓存复用行为。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameter-extractions"
+      payload:
+        document_ids: ["doc-a3485fa56d2a5084c353e5667dd72e3f"]
+        profile_id: "generic_ic"
+        force_refresh: false
+        wait: true
+    verification_source: direct_pdf_read
+    expected_parameters:
+      supply_voltage_operating:
+        expected_status: found
+        expected_domains: [recommended_operating]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: range
+            raw_min: "1.65"
+            raw_max: "5.5"
+            raw_unit: "V"
+            normalized_min: 1.65
+            normalized_max: 5.5
+            gold_page: 4
+            gold_section: "9. Recommended operating conditions / Table 6"
+            gold_quote: "VCC supply voltage 1.65 5.5 V"
+      vin_abs_max:
+        expected_status: found
+        expected_domains: [absolute_max_ratings]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: range
+            raw_min: "-0.5"
+            raw_max: "+6.5"
+            raw_unit: "V"
+            normalized_min: -0.5
+            normalized_max: 6.5
+            gold_page: 4
+            gold_section: "8. Limiting values / Table 5"
+            gold_quote: "VCC supply voltage -0.5 +6.5 V"
+      voh:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: expression
+            raw_min: "VCC - 0.1"
+            raw_max: null
+            raw_unit: "V"
+            expression_min: "VCC - 0.1"
+            key_conditions: {IO: "-100uA", VCC: "1.65~5.5V"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "VOH IO = -100 uA; VCC = 1.65 V to 5.5 V VCC - 0.1 V"
+      vol:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: numeric
+            raw_max: "0.10"
+            raw_unit: "V"
+            normalized_max: 0.1
+            key_conditions: {IO: "100uA", VCC: "1.65~5.5V"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "VOL IO = 100 uA; VCC = 1.65 V to 5.5 V 0.10 V"
+      vih:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: expression
+            raw_min: "0.65VCC"
+            raw_unit: "V"
+            expression_min: "0.65 * VCC"
+            key_conditions: {VCC: "1.65~1.95V"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "VIH VCC = 1.65 V to 1.95 V 0.65VCC V"
+      vil:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "V"
+        expected_records:
+          - value_type: expression
+            raw_max: "0.35VCC"
+            raw_unit: "V"
+            expression_max: "0.35 * VCC"
+            key_conditions: {VCC: "1.65~1.95V"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "VIL VCC = 1.65 V to 1.95 V 0.35VCC V"
+      quiescent_current:
+        expected_status: found
+        expected_domains: [electrical_characteristics]
+        canonical_unit: "A"
+        expected_records:
+          - value_type: numeric
+            raw_typ: "0.1"
+            raw_max: "10"
+            raw_unit: "uA"
+            normalized_typ: 1.0e-7
+            normalized_max: 1.0e-5
+            key_conditions: {Tamb: "-40~85C"}
+            gold_page: 5
+            gold_section: "10. Static characteristics / Table 7"
+            gold_quote: "ICC (-40~85C) 0.1 10 uA"
+      operating_temperature:
+        expected_status: found
+        expected_domains: [recommended_operating]
+        canonical_unit: "C"
+        expected_records:
+          - value_type: range
+            raw_min: "-40"
+            raw_max: "+125"
+            raw_unit: "C"
+            normalized_min: -40.0
+            normalized_max: 125.0
+            gold_page: 4
+            gold_section: "9. Recommended operating conditions / Table 6"
+            gold_quote: "Tamb ambient temperature -40 +125 C"
+
+# ==============================================================================
+# 3. 多手册参数对比黄金用例（11 个用例，覆盖同料号核对 + 跨器件对比矩阵）
+# ==============================================================================
+multi_document_cases:
+  - case_id: CMP-M01
+    split: tuning
+    question_group: q001
+    difficulty: hard
+    scenario_tags: [same_component_verify, true_conflict, non_table_supplement]
+    description: "q001 5 家 LDO 最小输出电容核对：Richtek (10 uF) 与 TI/GD/Xinji/Joulwatt (47 uF) 存在真实冲突。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameters:compare"
+      payload:
+        mode: "same_component_verify"
+        document_ids:
+          - "doc-10a2307db8c8c6eef63fd628e47737e0"
+          - "doc-a244b0f8bd60ac0e28816cc1515c74c0"
+          - "doc-ab9bf944773bdb181f962cc573e8a5db"
+          - "doc-c874661679282fd2392774bb3ea58d08"
+          - "doc-b26aef8b462d15a3f73b8feb7fdb528e"
+        parameter_keys: ["min_output_capacitor"]
+        auto_extract: true
+        force_refresh: false
+    verification_source: verification_json_triple_checked
+    expected_alignments:
+      min_output_capacitor:
+        expected_alignment_status: conflict
+        expected_conflict_summary: "Richtek RTQ2513TGQW 最小标称输出电容为 10 uF（有效 >=4.7 uF），其余 4 家（TI/GD/Xinji/Joulwatt）均为 47 uF。"
+
+  - case_id: CMP-M02
+    split: tuning
+    question_group: q001
+    difficulty: medium
+    scenario_tags: [same_component_verify, mixed_consistent_and_conflict]
+    description: "q001 TI vs Richtek 5 参数对比：供电/极限/结温一致，最小输入/输出电容冲突。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameters:compare"
+      payload:
+        mode: "same_component_verify"
+        document_ids:
+          - "doc-10a2307db8c8c6eef63fd628e47737e0"
+          - "doc-a244b0f8bd60ac0e28816cc1515c74c0"
+        parameter_keys:
+          - "supply_voltage_operating"
+          - "vin_abs_max"
+          - "operating_temperature"
+          - "min_output_capacitor"
+          - "min_input_capacitor"
+        auto_extract: true
+        force_refresh: false
+    verification_source: direct_pdf_read
+    expected_alignments:
+      supply_voltage_operating:
+        expected_alignment_status: consistent
+        expected_conflict_summary: "两者均为 1.1~6.5 V。"
+      vin_abs_max:
+        expected_alignment_status: consistent
+        expected_conflict_summary: "两者持续极限均为 -0.3~7.0 V。"
+      operating_temperature:
+        expected_alignment_status: consistent
+        expected_conflict_summary: "两者工作结温均为 -40~125 C。"
+      min_output_capacitor:
+        expected_alignment_status: conflict
+        expected_conflict_summary: "TI 47 uF vs Richtek 10 uF。"
+      min_input_capacitor:
+        expected_alignment_status: conflict
+        expected_conflict_summary: "TI Min 10 uF vs Richtek Min 22 uF。"
+
+  - case_id: CMP-M03
+    split: tuning
+    question_group: q002
+    difficulty: medium
+    scenario_tags: [same_component_verify, true_conflict]
+    description: "q002 4 家双 N-MOSFET 阈值电压 vgs_th 核对：等效 250uA / 25C 下 Max 分别为 1.25 / 1.0 / 1.5 / 1.1 V。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameters:compare"
+      payload:
+        mode: "same_component_verify"
+        document_ids:
+          - "doc-70f97f78f6633aaf6bcadf446cb2969e"
+          - "doc-780fdf2e82f5b8e4df0d9ae353354135"
+          - "doc-89e207f5a96131d1a3c1bca0a144d4eb"
+          - "doc-1e884c303a99e00f36d8e1df8f0399a7"
+        parameter_keys: ["vgs_th"]
+        auto_extract: true
+        force_refresh: false
+    verification_source: verification_json_triple_checked
+    expected_alignments:
+      vgs_th:
+        expected_alignment_status: conflict
+        expected_conflict_summary: "Nexperia Max 1.25V vs LRC 1.0V vs Vishay 1.5V vs JSCJ 1.1V（均在 ID=250uA, 25C 下；同时 Nexperia/Vishay 为 Tj 基准、LRC/JSCJ 为 Ta 基准）。"
+
+  - case_id: CMP-M04
+    split: tuning
+    question_group: q003
+    difficulty: hard
+    scenario_tags: [same_component_verify, true_conflict, bilingual_unit_and_alias]
+    description: "q003 4 家 74LVC1G08 核对 voh：-40~85C 轻载一致（VCC-0.1 / VDD-0.1），-40~125C 下 TI 为 VCC-0.15V 构成真实冲突，且带载 125C 档 Nexperia/AiP 降额亦与 TI/SG Micro 不同。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameters:compare"
+      payload:
+        mode: "same_component_verify"
+        document_ids:
+          - "doc-471449bcb2e9f2f9d5dc3be625d53ba9"
+          - "doc-a3485fa56d2a5084c353e5667dd72e3f"
+          - "doc-7b2efeb27a89ddbbc7d9590426a97ca6"
+          - "doc-ced77dbabd41041bcf2fff2e51fa2e0a"
+        parameter_keys: ["voh"]
+        auto_extract: true
+        force_refresh: false
+    verification_source: verification_json_triple_checked
+    expected_alignments:
+      voh:
+        expected_alignment_status: conflict
+        expected_conflict_summary: "-40~125C IOH=-100uA 下 TI 为 VCC-0.15V，而 Nexperia/SG Micro/AiP 为 VCC-0.1V (VDD-0.1V)；同时带载 125C 行存在数值分歧。"
+
+  - case_id: CMP-M05
+    split: test
+    question_group: q005
+    difficulty: easy
+    scenario_tags: [same_component_verify, consistent_text]
+    description: "q005 两家保险丝主体材质核对（均明确为 Ceramic）。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameters:compare"
+      payload:
+        mode: "same_component_verify"
+        document_ids:
+          - "doc-4f396137af5fdb643ce557d940d70734"
+          - "doc-fa7ecb1691f9d4dd0ee894bf91d25dac"
+        parameter_keys: ["body_material"]
+        auto_extract: true
+        force_refresh: false
+    verification_source: verification_json_triple_checked
+    expected_alignments:
+      body_material:
+        expected_alignment_status: consistent
+        expected_conflict_summary: "Littelfuse 与 Better 均为 Ceramic（陶瓷管）。"
+
+  - case_id: CMP-M06
+    split: test
+    question_group: q008
+    difficulty: medium
+    scenario_tags:
+      - same_component_verify
+      - bilingual_unit_and_alias
+      - unit_conversion
+      - all_missing_check
+    description: "q008 两家 20MHz 晶振全 7 参数核对：验证 20,000,000 Hz == 20.000000 MHz 不报假冲突，且 crystal_type 共同缺失返回 all_missing。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameters:compare"
+      payload:
+        mode: "same_component_verify"
+        document_ids:
+          - "doc-88eeb147923a77c0eb9bc667ec92bc22"
+          - "doc-a45a61c629a2e7280b1218ac8f2d173c"
+        profile_id: "crystal"
+        auto_extract: true
+        force_refresh: false
+    verification_source: verification_json_triple_checked
+    expected_alignments:
+      nominal_frequency:
+        expected_alignment_status: consistent
+        expected_conflict_summary: "IQG 20,000,000 Hz 与 HLX 20.000000 MHz 归一化后均为 2e7 Hz，不可报假冲突。"
+      load_capacitance:
+        expected_alignment_status: consistent
+        expected_conflict_summary: "两者均为 18 pF (1.8e-11 F)。"
+      esr_max:
+        expected_alignment_status: consistent
+        expected_conflict_summary: "两者均为 50 Ohm Max（尽管原文名分别为 Resonance Resistance 与 Equivalent Resistance）。"
+      shunt_capacitance:
+        expected_alignment_status: consistent
+        expected_conflict_summary: "两者上限均为 7 pF (<7pF vs 7.0 pF Max)。"
+      crystal_type:
+        expected_alignment_status: all_missing
+        expected_conflict_summary: "两份手册全文均未声明并联/串联谐振类型。"
+      oscillation_mode:
+        expected_alignment_status: consistent
+        expected_conflict_summary: "两者均为 Fundamental（基频）。"
+      operating_temperature:
+        expected_alignment_status: consistent
+        acceptable_alternate_statuses: [conditional_difference]
+        expected_conflict_summary: "两者均覆盖 -40~+85C（IQG 另列 -20~+85C @ +/-10ppm 分档）。"
+
+  - case_id: CMP-M07
+    split: test
+    question_group: q011
+    difficulty: hard
+    scenario_tags: [same_component_verify, true_conflict, dual_side_pin_conditions, high_concurrency]
+    description: "q011 7 家 I2C 电平转换器并发核对 vol 与 vil：检验多厂商 A/B 侧电压差异及高并发稳定性。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameters:compare"
+      payload:
+        mode: "same_component_verify"
+        document_ids:
+          - "doc-c5bdf4f96020a08b4e4ac45603572c95"
+          - "doc-ec835b6fda36b3663aaea138a5261ea2"
+          - "doc-ea69a7b981ea61cd37bf404c2164ca3a"
+          - "doc-f7f75dc4cc309b950ab1a2f0213c0906"
+          - "doc-b09e51ba94956dd84fb998463d71d248"
+          - "doc-67dde2d9fb39f4d111aa27503d366713"
+          - "doc-386d6cd014e7d3bea45de7752ab48ed6"
+        parameter_keys: ["vol", "vil"]
+        auto_extract: true
+        force_refresh: false
+    verification_source: verification_json_triple_checked
+    expected_alignments:
+      vol:
+        expected_alignment_status: conflict
+        expected_conflict_summary: "A 侧 Max 为 0.2V vs TI 0.23V (30mA)；B 侧 Max 为 0.58V (TI) vs 0.60V (3PEAK-A/NXP/Diodes) vs 0.62V (Novosense/3PEAK-X)。"
+      vil:
+        expected_alignment_status: conflict
+        expected_conflict_summary: "A 侧 Max 为 0.25*VCC(A) (NXP/Diodes) vs 0.3*VCCA/VREF1 (3PEAK/TI/Novosense)；B 侧均为 0.4V。"
+
+  - case_id: CMP-M08
+    split: test
+    question_group: q019
+    difficulty: hard
+    scenario_tags: [same_component_verify, negative_polarity_preservation, vendor_unit_typo_guard]
+    description: "q019 3 家 P 沟道 MOSFET 对比 vds_max / vgs_max / vgs_th / rds_on：耐压一致(-30V, ±20V)，阈值电压冲突(-3.0 / -2.0 / -2.5 V)，导通电阻存在数值/条件差异。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameters:compare"
+      payload:
+        mode: "same_component_verify"
+        document_ids:
+          - "doc-52babf45993315939c83be9b6eee72de"
+          - "doc-f391eea4f0ea21cb1c2970fc544a1a5f"
+          - "doc-505fda07eb47e4b122d321d06a24a952"
+        parameter_keys: ["vds_max", "vgs_max", "vgs_th", "rds_on"]
+        auto_extract: true
+        force_refresh: false
+    verification_source: direct_pdf_read
+    expected_alignments:
+      vds_max:
+        expected_alignment_status: consistent
+        expected_conflict_summary: "三家均为 -30 V。"
+      vgs_max:
+        expected_alignment_status: consistent
+        expected_conflict_summary: "三家均为 +/-20 V。"
+      vgs_th:
+        expected_alignment_status: conflict
+        expected_conflict_summary: "ID=-250uA, 25C 下 Max 分别为 Vishay -3.0V vs Infineon -2.0V vs NCE -2.5V（另 NCE 为 TA 基准，另两家为 Tj 基准）。"
+      rds_on:
+        expected_alignment_status: conflict
+        acceptable_alternate_statuses: [conditional_difference]
+        expected_conflict_summary: "VGS=-10V 下 Max 分别为 7.5 mOhm (@-13A) vs 8.0 mOhm (@-14.9A) vs 9.0 mOhm (@-15A)；VGS=-4.5V 下为 11 vs 12 vs 14 mOhm。"
+
+  - case_id: CMP-M09
+    split: test
+    question_group: q020
+    difficulty: hard
+    scenario_tags: [same_component_verify, expression_values, bilingual_unit_and_alias, vendor_unit_typo_guard]
+    description: "q020 6 家 I2C 8 通道开关核对 vil：6 家上限均为 0.3 倍电源电压（VDD/AVDD/VCC），仅 Min 下限(0V vs -0.5V)与表级条件不同；不得因电源命名不同或 3PEAK mA 错印报出错误冲突。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameters:compare"
+      payload:
+        mode: "same_component_verify"
+        document_ids:
+          - "doc-7104961eaf774d2e8fec486e2559ac65"
+          - "doc-40eea93fd1d48b683742e13d24f51111"
+          - "doc-bde1033aebdb3ef3fe3eff91dc1e6722"
+          - "doc-52f923f6dfbd01cdfcb9673b7ec26da9"
+          - "doc-d3ec1183ecc1872c2b9ed438456057b9"
+          - "doc-6241b51c69fca1882b7fbbd96bf848e3"
+        parameter_keys: ["vil"]
+        auto_extract: true
+        force_refresh: false
+    verification_source: verification_json_triple_checked
+    expected_alignments:
+      vil:
+        expected_alignment_status: conditional_difference
+        acceptable_alternate_statuses: [consistent, conflict]
+        expected_conflict_summary: "核心判定：6 家 VIL(max) 表达式在供电别名归一化后全部等价于 0.3*V_SUPPLY；仅 Maxim Min=0V vs NXP/TI/Novosense Min=-0.5V 及表级工作范围不同（若因 Min 0 vs -0.5 判 conflict 可接受，但严禁把 0.3VDD/0.3AVDD/0.3VCC 判为上限冲突或混入 mA）。"
+
+  - case_id: CMP-M10
+    split: cross_split_eval
+    question_group: "q002+q019"
+    difficulty: medium
+    scenario_tags: [cross_device_compare, negative_polarity_preservation, matrix_comparison]
+    description: "跨器件选型对比矩阵（4 款 N-MOSFET + 3 款 P-MOSFET 共 7 份手册）：检验 cross_device_compare 模式下正负极性共存、单元格数值准确与统计摘要。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameters:compare"
+      payload:
+        mode: "cross_device_compare"
+        document_ids:
+          - "doc-70f97f78f6633aaf6bcadf446cb2969e"
+          - "doc-780fdf2e82f5b8e4df0d9ae353354135"
+          - "doc-89e207f5a96131d1a3c1bca0a144d4eb"
+          - "doc-1e884c303a99e00f36d8e1df8f0399a7"
+          - "doc-52babf45993315939c83be9b6eee72de"
+          - "doc-f391eea4f0ea21cb1c2970fc544a1a5f"
+          - "doc-505fda07eb47e4b122d321d06a24a952"
+        parameter_keys: ["vgs_th"]
+        auto_extract: true
+        force_refresh: false
+    verification_source: verification_json_triple_checked
+    expected_alignments:
+      vgs_th:
+        expected_alignment_status: conflict
+        expected_conflict_summary: "7 份文档全部 status=found：N 沟道 4 款 Max 为 +1.25/+1.0/+1.5/+1.1 V，P 沟道 3 款 Max 为 -3.0/-2.0/-2.5 V，极性完整保留无串文档。"
+
+  - case_id: CMP-M11
+    split: test
+    question_group: "q005+q008"
+    difficulty: hard
+    scenario_tags: [cross_device_compare, all_missing_check, hard_negative_zero_hallucination]
+    description: "跨器件全缺失负样本对比（2 份保险丝 + 2 份晶振抽取 voh / rds_on）：全部单元格必须为 not_found，对齐状态必须为 all_missing。"
+    execution:
+      method: POST
+      endpoint: "/v1/parameters:compare"
+      payload:
+        mode: "cross_device_compare"
+        document_ids:
+          - "doc-4f396137af5fdb643ce557d940d70734"
+          - "doc-fa7ecb1691f9d4dd0ee894bf91d25dac"
+          - "doc-88eeb147923a77c0eb9bc667ec92bc22"
+          - "doc-a45a61c629a2e7280b1218ac8f2d173c"
+        parameter_keys: ["voh", "rds_on"]
+        auto_extract: true
+        force_refresh: false
+    verification_source: verification_json_triple_checked
+    expected_alignments:
+      voh:
+        expected_alignment_status: all_missing
+        expected_conflict_summary: "4 份无源器件（保险丝+晶振）均无 VOH。"
+      rds_on:
+        expected_alignment_status: all_missing
+        expected_conflict_summary: "4 份无源器件均无 RDS(on)。"
