@@ -19,7 +19,15 @@ from datasheet_agent.extraction.models import (
     ParameterComparisonResult,
     ParameterSpec,
 )
-from datasheet_agent.extraction.normalizer import _values_equivalent, canonical_condition_key
+from datasheet_agent.extraction.normalizer import (
+    _values_equivalent,
+    comparison_condition_key,
+    comparison_condition_map,
+)
+
+# Primary electrical / pin-side condition keys used for compatible-scope fallback alignment
+# when secondary keys (e.g. TA vs TJ or omitted temperature) differ slightly across vendors.
+_PRIMARY_SCOPE_KEYS = frozenset({"SIDE", "ID", "VGS", "IOUT", "IOH", "IOL", "V_SUPPLY", "VIN"})
 
 
 def _format_fact_summary(fact: ExtractedParameterFact) -> str:
@@ -51,6 +59,44 @@ def _format_fact_summary(fact: ExtractedParameterFact) -> str:
     if fact.raw_condition_text:
         return f"{value_str} ({fact.raw_condition_text})"
     return value_str
+
+
+def _facts_differ_in_bucket(doc_map: dict[str, list[ExtractedParameterFact]]) -> bool:
+    doc_ids = list(doc_map)
+    baseline_facts = doc_map[doc_ids[0]]
+    for other_doc in doc_ids[1:]:
+        other_facts = doc_map[other_doc]
+        if not any(
+            _values_equivalent(
+                base.normalized_values, candidate.normalized_values, alias_power_rails=True
+            )
+            for base in baseline_facts
+            for candidate in other_facts
+        ):
+            return True
+    return False
+
+
+def _make_conflict_detail(
+    *,
+    spec: ParameterSpec,
+    cond_key: str,
+    doc_map: dict[str, list[ExtractedParameterFact]],
+) -> ConflictDetail:
+    doc_values = {
+        did: " ; ".join(_format_fact_summary(f) for f in fs) for did, fs in doc_map.items()
+    }
+    ev_chunks = {
+        did: list(dict.fromkeys(ev.chunk_id for f in fs for ev in f.evidence))
+        for did, fs in doc_map.items()
+    }
+    return ConflictDetail(
+        parameter_key=spec.key,
+        condition_key=cond_key,
+        description=f"参数 {spec.key} 在等价条件 ({cond_key}) 下多份手册数值不一致",
+        document_values=doc_values,
+        evidence_chunk_ids=ev_chunks,
+    )
 
 
 class ComparisonService:
@@ -176,12 +222,17 @@ class ComparisonService:
         if not found_by_doc:
             return AlignmentStatus.ALL_MISSING, [], "所有对比手册均未找到该参数。"
 
-        # Bucket found facts by canonical condition key across documents.
+        # Pass 1: Bucket found facts by canonical key-condition map (ignoring irrelevant noise).
         by_condition: dict[str, dict[str, list[ExtractedParameterFact]]] = {}
+        cond_maps: dict[str, list[tuple[ExtractedParameterFact, dict[str, str]]]] = {}
         for doc_id, facts in found_by_doc.items():
+            pairs: list[tuple[ExtractedParameterFact, dict[str, str]]] = []
             for fact in facts:
-                cond_key = canonical_condition_key(fact.conditions, fact.raw_condition_text)
+                cmap = comparison_condition_map(spec, fact.conditions, fact.raw_condition_text)
+                cond_key = comparison_condition_key(spec, fact.conditions, fact.raw_condition_text)
                 by_condition.setdefault(cond_key, {}).setdefault(doc_id, []).append(fact)
+                pairs.append((fact, cmap))
+            cond_maps[doc_id] = pairs
 
         conflicts: list[ConflictDetail] = []
         shared_condition_matched = False
@@ -190,37 +241,47 @@ class ComparisonService:
             if len(doc_map) < 2:
                 continue
             shared_condition_matched = True
-            doc_ids = list(doc_map)
-            baseline = doc_map[doc_ids[0]][0]
-            differing = False
-            for other_doc in doc_ids[1:]:
-                other_facts = doc_map[other_doc]
-                if not any(
-                    _values_equivalent(baseline.normalized_values, candidate.normalized_values)
-                    for candidate in other_facts
-                ):
-                    differing = True
-                    break
-            if differing:
-                doc_values = {
-                    did: " ; ".join(_format_fact_summary(f) for f in fs)
-                    for did, fs in doc_map.items()
-                }
-                ev_chunks = {
-                    did: list(dict.fromkeys(ev.chunk_id for f in fs for ev in f.evidence))
-                    for did, fs in doc_map.items()
-                }
+            if _facts_differ_in_bucket(doc_map):
                 conflicts.append(
-                    ConflictDetail(
-                        parameter_key=spec.key,
-                        condition_key=cond_key,
-                        description=(
-                            f"参数 {spec.key} 在等价条件 ({cond_key}) 下多份手册数值不一致"
-                        ),
-                        document_values=doc_values,
-                        evidence_chunk_ids=ev_chunks,
-                    )
+                    _make_conflict_detail(spec=spec, cond_key=cond_key, doc_map=doc_map)
                 )
+
+        # Pass 2: When exact key-condition buckets did not overlap (e.g. one vendor omits TA or
+        # uses TJ=25C vs TA=25C under the same ID=250uA / SIDE=A), try primary-scope alignment
+        # while NEVER merging facts whose overlapping condition keys disagree (e.g. 100mA vs 500mA).
+        if not conflicts and len(found_by_doc) >= 2 and not shared_condition_matched:
+            primary_buckets: dict[str, dict[str, list[ExtractedParameterFact]]] = {}
+            for doc_id, pairs in cond_maps.items():
+                for fact, cmap in pairs:
+                    primary_items = [
+                        (k, cmap[k]) for k in sorted(cmap) if k in _PRIMARY_SCOPE_KEYS
+                    ]
+                    if primary_items:
+                        pkey = ";".join(f"{k}={v}" for k, v in primary_items)
+                        primary_buckets.setdefault(pkey, {}).setdefault(doc_id, []).append(fact)
+
+            for pkey, doc_map in primary_buckets.items():
+                if len(doc_map) < 2:
+                    continue
+                shared_condition_matched = True
+                if _facts_differ_in_bucket(doc_map):
+                    conflicts.append(
+                        _make_conflict_detail(spec=spec, cond_key=pkey, doc_map=doc_map)
+                    )
+
+        # Pass 3: Subset fallback when at least one doc has no key-conditions ("default") and
+        # no conflicting overlapping key exists (e.g. crystal ESR where one vendor notes TA=25C).
+        if not conflicts and len(found_by_doc) >= 2 and not shared_condition_matched:
+            has_unscoped_doc = any(
+                any(not cmap for _, cmap in pairs) for pairs in cond_maps.values()
+            )
+            if has_unscoped_doc:
+                all_map = {doc_id: facts for doc_id, facts in found_by_doc.items()}
+                shared_condition_matched = True
+                if _facts_differ_in_bucket(all_map):
+                    conflicts.append(
+                        _make_conflict_detail(spec=spec, cond_key="default", doc_map=all_map)
+                    )
 
         if conflicts:
             summary = (

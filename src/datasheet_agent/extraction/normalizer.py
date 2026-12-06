@@ -26,6 +26,7 @@ from datasheet_agent.reading.service import section_title_for
 
 _NUM_RE = re.compile(r"^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?$")
 _LEADING_NUM_RE = re.compile(r"([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?)")
+_THOUSANDS_RE = re.compile(r"(?<=\d),(?=\d{3}\b)")
 _RANGE_RE = re.compile(
     r"^\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?)\s*"
     r"(?:to|~|–|—|\.\.)\s*"
@@ -36,6 +37,11 @@ _TOLERANCE_RE = re.compile(
     r"^\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+))\s*(?:±|\+/-)\s*"
     r"([+-]?(?:\d+(?:\.\d+)?|\.\d+))\s*(%?)\s*$"
 )
+_SYMMETRIC_TOL_RE = re.compile(
+    r"^\s*(?:±|\+/-)\s*(\d+(?:\.\d+)?|\.\d+)\s*([a-zA-Z°℃µμΩω%]*)\s*$"
+)
+_INEQ_UPPER_RE = re.compile(r"^\s*(?:<=|≤|<)\s*(.+?)\s*$")
+_INEQ_LOWER_RE = re.compile(r"^\s*(?:>=|≥|>)\s*(.+?)\s*$")
 _MISSING_SENTINELS = {"", "-", "--", "—", "–", "n/a", "na", "none", "null", "tbd"}
 
 # Unit conversion factors to canonical SI/engineering units per dimension.
@@ -122,6 +128,46 @@ _UNIT_FACTORS: dict[ParameterDimension, dict[str, tuple[float, str]]] = {
 
 _TEMPERATURE_UNITS = {"c", "°c", "℃", "degc", "deg c", "k"}
 
+_POWER_RAIL_ALIASES: dict[str, str] = {
+    "VCC": "V_SUPPLY",
+    "VDD": "V_SUPPLY",
+    "AVDD": "V_SUPPLY",
+    "VCCA": "V_SUPPLY_A",
+    "VCC(A)": "V_SUPPLY_A",
+    "VREF1": "V_SUPPLY_A",
+    "VCCB": "V_SUPPLY_B",
+    "VCC(B)": "V_SUPPLY_B",
+    "VREF2": "V_SUPPLY_B",
+}
+
+_ENUM_TEXT_SYNONYMS: dict[str, str] = {
+    "fundamental mode": "fundamental",
+    "基频": "fundamental",
+    "陶瓷": "ceramic",
+    "ceramic tube": "ceramic",
+    "ceramic tube current fuse": "ceramic",
+}
+
+_COND_KEY_ALIASES: dict[str, str] = {
+    "TAMB": "TA",
+    "T_AMB": "TA",
+    "T_A": "TA",
+    "T_J": "TJ",
+    "T_C": "TC",
+    "IDS": "ID",
+    "I_D": "ID",
+    "I_DS": "ID",
+    "I_OH": "IOH",
+    "I_OL": "IOL",
+    "I_O": "IO",
+    "V_CC": "VCC",
+    "V_DD": "VDD",
+    "V_GS": "VGS",
+    "V_DS": "VDS",
+    "V_IN": "VIN",
+    "V_OUT": "VOUT",
+}
+
 
 @dataclass(frozen=True)
 class RawCandidateFact:
@@ -156,6 +202,12 @@ def clean_optional_text(value: str | None) -> str | None:
     return stripped
 
 
+def _strip_numeric_formatting(text: str) -> str:
+    """Normalize unicode minus signs and strip thousands-separator commas."""
+    normalized = text.strip().replace("−", "-").replace("–", "-").replace("—", "-")
+    return _THOUSANDS_RE.sub("", normalized)
+
+
 def normalize_unit(
     unit: str | None, dimension: ParameterDimension
 ) -> tuple[float | None, str | None]:
@@ -181,6 +233,30 @@ def normalize_unit(
     return None, None
 
 
+def _unit_belongs_to_other_dimension(
+    unit: str | None, expected_dimension: ParameterDimension
+) -> ParameterDimension | None:
+    """Return the conflicting dimension if ``unit`` clearly belongs to another physical unit."""
+    if expected_dimension in {ParameterDimension.ENUM, ParameterDimension.TEXT}:
+        return None
+    cleaned = clean_optional_text(unit)
+    if cleaned is None:
+        return None
+    if normalize_unit(cleaned, expected_dimension)[0] is not None:
+        return None
+    for other_dim in _UNIT_FACTORS:
+        if other_dim is expected_dimension:
+            continue
+        if normalize_unit(cleaned, other_dim)[0] is not None:
+            return other_dim
+    if (
+        expected_dimension is not ParameterDimension.TEMPERATURE
+        and normalize_unit(cleaned, ParameterDimension.TEMPERATURE)[0] is not None
+    ):
+        return ParameterDimension.TEMPERATURE
+    return None
+
+
 def _convert_numeric(
     raw_value: float, raw_unit: str | None, dimension: ParameterDimension
 ) -> tuple[float | None, str | None]:
@@ -203,23 +279,78 @@ def _convert_numeric(
 
 
 def normalize_expression(expr: str) -> str:
-    """Canonicalize whitespace, multiplication signs, and supply symbol casing."""
+    """Canonicalize whitespace, multiplication signs, implicit products, and supply casing."""
     text = expr.strip()
-    text = text.replace("×", "*").replace("−", "-").replace("–", "-").replace("—", "-")
-    text = re.sub(r"\bV_([A-Za-z0-9]+)\b", lambda m: f"V{m.group(1).upper()}", text)
-    text = re.sub(r"\bI_([A-Za-z0-9]+)\b", lambda m: f"I{m.group(1).upper()}", text)
-    text = re.sub(r"\s*([+\-*/])\s*", r" \1 ", text)
-    text = re.sub(r"\s+", " ", text).strip()
+    text = text.replace("×", "*").replace("·", "*").replace("−", "-").replace("–", "-")
+    text = text.replace("—", "-").replace("\\", "").replace("{", "").replace("}", "")
+    text = re.sub(r"\bV_([A-Za-z0-9()]+)", lambda m: f"V{m.group(1).upper()}", text)
+    text = re.sub(r"\bI_([A-Za-z0-9()]+)", lambda m: f"I{m.group(1).upper()}", text)
     # Strip trailing standalone unit word like "V" if duplicated at the end of an expression.
     text = re.sub(r"\s+(?:V|mV|A|mA|uA|µA|Ohm|Ω|Hz|s)$", "", text)
+    # Convert '0.3 x VCC' -> '0.3 * VCC' and implicit '0.3VCC' -> '0.3 * VCC'.
+    text = re.sub(r"(?<=[\d.])\s*[xX]\s*(?=[A-Za-z])", " * ", text)
+    text = re.sub(r"(?<=\d)(?=[A-Za-z])", " * ", text)
+    text = re.sub(r"^\+\s*", "", text)
+    text = re.sub(r"\s*([+\-*/])\s*", r" \1 ", text)
+    text = re.sub(r"\s+", " ", text).strip()
     return text
+
+
+def _affine_expression(expr: str) -> tuple[str | None, float, float] | None:
+    """Parse a linear rail expression into (variable, slope, intercept)."""
+    compact = re.sub(r"\s+", "", normalize_expression(expr)).upper()
+    var_pat = r"[A-Z][A-Z0-9_()]*"
+    if m := re.match(rf"^({var_pat})$", compact):
+        return (m.group(1), 1.0, 0.0)
+    if m := re.match(rf"^([+-]?(?:\d+(?:\.\d+)?|\.\d+))\*({var_pat})$", compact):
+        return (m.group(2), float(m.group(1)), 0.0)
+    if m := re.match(rf"^({var_pat})\*([+-]?(?:\d+(?:\.\d+)?|\.\d+))$", compact):
+        return (m.group(1), float(m.group(2)), 0.0)
+    if m := re.match(r"^([+-]?(?:\d+(?:\.\d+)?|\.\d+))$", compact):
+        return (None, 0.0, float(m.group(1)))
+    if m := re.match(
+        rf"^([+-]?(?:\d+(?:\.\d+)?|\.\d+))\*({var_pat})([+-](?:\d+(?:\.\d+)?|\.\d+))$", compact
+    ):
+        return (m.group(2), float(m.group(1)), float(m.group(3)))
+    if m := re.match(rf"^({var_pat})([+-](?:\d+(?:\.\d+)?|\.\d+))$", compact):
+        return (m.group(1), 1.0, float(m.group(2)))
+    return None
+
+
+def _normalize_enum_text(text: str) -> str:
+    cleaned = re.sub(r"\s+", " ", text.strip()).lower()
+    return _ENUM_TEXT_SYNONYMS.get(cleaned, cleaned)
+
+
+def expressions_equivalent(
+    a: str | None, b: str | None, *, alias_power_rails: bool = False
+) -> bool:
+    """Compare normalized expressions algebraically (and enum/text synonyms)."""
+    if not a and not b:
+        return True
+    if not a or not b:
+        return False
+    if _normalize_enum_text(a) == _normalize_enum_text(b):
+        return True
+    fa, fb = _affine_expression(a), _affine_expression(b)
+    if fa is None or fb is None:
+        return normalize_expression(a).lower() == normalize_expression(b).lower()
+    va, vb = fa[0], fb[0]
+    if alias_power_rails:
+        va = _POWER_RAIL_ALIASES.get(va, va) if va else None
+        vb = _POWER_RAIL_ALIASES.get(vb, vb) if vb else None
+    if va != vb:
+        return False
+    return math.isclose(fa[1], fb[1], rel_tol=1e-4, abs_tol=1e-12) and math.isclose(
+        fa[2], fb[2], rel_tol=1e-4, abs_tol=1e-12
+    )
 
 
 def _split_value_and_inline_unit(
     text: str, default_unit: str | None, dimension: ParameterDimension
 ) -> tuple[str, str | None]:
     """Extract an inline unit suffix such as '3300 mV' or '47 uF' when present."""
-    stripped = text.strip()
+    stripped = _strip_numeric_formatting(text)
     match = re.match(
         r"^([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?)\s*"
         r"([a-zA-Z°℃µμΩω%]+)$",
@@ -261,17 +392,53 @@ def parse_and_normalize_values(
             warnings,
         )
 
-    # Expand range written inside nominal (e.g. "2.7 to 5.5") into min/max.
+    # Expand inequalities written inside nominal (e.g. "<7pF" -> max="7pF", ">=10uF" -> min="10uF").
+    if slots["nominal"]:
+        upper_m = _INEQ_UPPER_RE.match(slots["nominal"])
+        lower_m = _INEQ_LOWER_RE.match(slots["nominal"])
+        if upper_m and slots["max"] is None:
+            slots["max"] = upper_m.group(1)
+            slots["nominal"] = None
+        elif lower_m and slots["min"] is None:
+            slots["min"] = lower_m.group(1)
+            slots["nominal"] = None
+
+    # Strip redundant inequality prefixes from explicit min/max slots (e.g. max="<7pF" -> "7pF").
+    if slots["max"] and (upper_m := _INEQ_UPPER_RE.match(slots["max"])):
+        slots["max"] = upper_m.group(1)
+    if slots["min"] and (lower_m := _INEQ_LOWER_RE.match(slots["min"])):
+        slots["min"] = lower_m.group(1)
+
+    # Expand range written inside nominal (e.g. "2.7 to 5.5" or "-40℃ ~ +85℃") into min/max.
     if slots["nominal"] and slots["min"] is None and slots["max"] is None:
-        range_match = _RANGE_RE.match(slots["nominal"])
+        nom_clean = _strip_numeric_formatting(slots["nominal"])
+        # Strip inline temperature/unit markers around range endpoints before matching.
+        nom_for_range = re.sub(r"\s*(?:°C|℃|C|V|mV|A|mA)\b", "", nom_clean, flags=re.IGNORECASE)
+        range_match = _RANGE_RE.match(nom_for_range)
         if range_match:
             slots["min"] = range_match.group(1)
             slots["max"] = range_match.group(2)
             slots["nominal"] = None
 
+    # Expand symmetric plus/minus in nominal (e.g. "±20" or "±20 V" -> min=-20, max=+20).
+    if slots["nominal"] and slots["min"] is None and slots["max"] is None:
+        sym_match = _SYMMETRIC_TOL_RE.match(_strip_numeric_formatting(slots["nominal"]))
+        if sym_match:
+            mag = float(sym_match.group(1))
+            inline_u = sym_match.group(2)
+            if (
+                inline_u
+                and unit is None
+                and normalize_unit(inline_u, spec.dimension)[0] is not None
+            ):
+                unit = inline_u
+            slots["min"] = f"{-abs(mag):g}"
+            slots["max"] = f"{abs(mag):g}"
+            slots["nominal"] = None
+
     # Expand tolerance written inside nominal (e.g. "3.3 ± 2%") into min/nom/max.
     if slots["nominal"]:
-        tol_match = _TOLERANCE_RE.match(slots["nominal"])
+        tol_match = _TOLERANCE_RE.match(_strip_numeric_formatting(slots["nominal"]))
         if tol_match:
             base = float(tol_match.group(1))
             delta = float(tol_match.group(2))
@@ -319,14 +486,24 @@ def parse_and_normalize_values(
             f"raw unit '{unit}' could not be matched to dimension '{spec.dimension.value}'"
         )
 
-    # Ordering check: min <= typ <= max when numeric values exist.
+    # Ordering check: min <= typ <= max, allowing P-channel magnitude-ordered negative specs
+    # (e.g. VGS(th) min=-1.0 V, typ=-1.5 V, max=-2.5 V where all present bounds are <= 0).
     n_min, n_typ, n_max = norm_nums["min"], norm_nums["typ"], norm_nums["max"]
-    if n_min is not None and n_max is not None and n_min > n_max:
-        warnings.append(f"ordering_violation: min ({n_min}) > max ({n_max})")
-    if n_min is not None and n_typ is not None and n_min > n_typ:
-        warnings.append(f"ordering_violation: min ({n_min}) > typ ({n_typ})")
-    if n_typ is not None and n_max is not None and n_typ > n_max:
-        warnings.append(f"ordering_violation: typ ({n_typ}) > max ({n_max})")
+    present_bounds = [v for v in (n_min, n_typ, n_max) if v is not None]
+    is_negative_magnitude_ordered = (
+        len(present_bounds) >= 2
+        and all(v <= 0 for v in present_bounds)
+        and (n_min is None or n_typ is None or n_min >= n_typ)
+        and (n_typ is None or n_max is None or n_typ >= n_max)
+        and (n_min is None or n_max is None or n_min >= n_max)
+    )
+    if not is_negative_magnitude_ordered:
+        if n_min is not None and n_max is not None and n_min > n_max:
+            warnings.append(f"ordering_violation: min ({n_min}) > max ({n_max})")
+        if n_min is not None and n_typ is not None and n_min > n_typ:
+            warnings.append(f"ordering_violation: min ({n_min}) > typ ({n_typ})")
+        if n_typ is not None and n_max is not None and n_typ > n_max:
+            warnings.append(f"ordering_violation: typ ({n_typ}) > max ({n_max})")
 
     if has_expression and not has_numeric:
         value_type = ValueType.EXPRESSION
@@ -383,11 +560,12 @@ def _normalize_symbol_token(symbol: str) -> str:
 def _evidence_grounding_ok(raw_values: RawParameterValues, chunks: Sequence[Chunk]) -> bool:
     """Verify at least one primary numeric/expression token appears in cited chunk text."""
     combined = " ".join(f"{chunk.text} {chunk.row_text or ''}" for chunk in chunks).lower()
+    combined_no_commas = _THOUSANDS_RE.sub("", combined)
     tokens: list[str] = []
     for raw_text in (raw_values.min, raw_values.typ, raw_values.max, raw_values.nominal):
         if not raw_text:
             continue
-        cleaned = raw_text.strip().lower()
+        cleaned = _strip_numeric_formatting(raw_text).lower()
         if cleaned in _MISSING_SENTINELS:
             continue
         num_match = _LEADING_NUM_RE.search(cleaned)
@@ -397,32 +575,109 @@ def _evidence_grounding_ok(raw_values: RawParameterValues, chunks: Sequence[Chun
             tokens.append(cleaned)
     if not tokens:
         return True
-    return any(token in combined for token in tokens)
+    return any(token in combined or token in combined_no_commas for token in tokens)
 
 
 def normalize_condition_text(text: str) -> str:
     """Normalize a single condition string for deterministic deduplication/comparison."""
     cleaned = re.sub(r"\s+", " ", text.strip())
     cleaned = cleaned.replace("℃", "°C").replace("μ", "u").replace("µ", "u").replace("Ω", "Ohm")
+    cleaned = cleaned.replace("−", "-").replace("–", "-")
     return cleaned.lower()
+
+
+def normalize_condition_key_name(key: str) -> str:
+    """Normalize condition key aliases without merging physically distinct bases (TA != TJ)."""
+    compact = re.sub(r"\s+", "", key).upper()
+    return _COND_KEY_ALIASES.get(compact, compact)
 
 
 def canonical_condition_key(conditions: dict[str, str], raw_condition_text: str) -> str:
     """Stable canonical key representing the condition scope of a fact."""
     if conditions:
         parts: list[str] = []
-        for key in sorted(conditions, key=lambda item: item.lower()):
-            val = _normalize_condition_value(key, conditions[key])
-            parts.append(f"{key.strip().upper()}={val}")
+        norm_map: dict[str, str] = {}
+        for raw_key, raw_val in conditions.items():
+            key = normalize_condition_key_name(raw_key)
+            val = _normalize_condition_value(key, raw_val)
+            norm_map[key] = val
+        for key in sorted(norm_map):
+            parts.append(f"{key}={norm_map[key]}")
         return ";".join(parts)
     if raw_condition_text.strip():
         return normalize_condition_text(raw_condition_text)
     return "default"
 
 
+def _detect_side_scope(conditions: dict[str, str], raw_condition_text: str) -> str | None:
+    text = " ".join(
+        [raw_condition_text, *(f"{k} {v}" for k, v in conditions.items())]
+    ).upper()
+    has_a = any(
+        tok in text
+        for tok in ("A-SIDE", "A SIDE", "SIDE A", "SDA_A", "SCL_A", "SDAA", "SCLA", "VCCA", "VREF1")
+    )
+    has_b = any(
+        tok in text
+        for tok in ("B-SIDE", "B SIDE", "SIDE B", "SDA_B", "SCL_B", "SDAB", "SCLB", "VCCB", "VREF2")
+    )
+    if has_a and not has_b:
+        return "A"
+    if has_b and not has_a:
+        return "B"
+    if re.search(r"\bEN\b", text) and not has_a and not has_b:
+        return "EN"
+    return None
+
+
+def comparison_condition_map(
+    spec: ParameterSpec,
+    conditions: dict[str, str],
+    raw_condition_text: str,
+) -> dict[str, str]:
+    """Extract normalized key-condition map scoped strictly to ``spec.key_conditions``."""
+    if not spec.key_conditions:
+        return {}
+    allowed_keys = {normalize_condition_key_name(k) for k in spec.key_conditions}
+    # Normalize single-rail supply aliases (VCC/VDD/AVDD -> V_SUPPLY) when spec lists VCC or VDD.
+    unify_single_rail = bool(allowed_keys & {"VCC", "VDD"})
+
+    result: dict[str, str] = {}
+    side = _detect_side_scope(conditions, raw_condition_text)
+    if side is not None:
+        result["SIDE"] = side
+
+    for raw_key, raw_val in conditions.items():
+        norm_key = normalize_condition_key_name(raw_key)
+        # Map IO -> IOH / IOL when the spec expects directional output current.
+        if norm_key == "IO":
+            if "IOH" in allowed_keys:
+                norm_key = "IOH"
+            elif "IOL" in allowed_keys:
+                norm_key = "IOL"
+        if unify_single_rail and norm_key in {"VCC", "VDD", "AVDD"}:
+            result["V_SUPPLY"] = _normalize_condition_value("VCC", raw_val)
+            continue
+        if norm_key in allowed_keys:
+            result[norm_key] = _normalize_condition_value(norm_key, raw_val)
+    return result
+
+
+def comparison_condition_key(
+    spec: ParameterSpec,
+    conditions: dict[str, str],
+    raw_condition_text: str,
+) -> str:
+    """Canonical condition bucket key for cross-document comparison."""
+    cond_map = comparison_condition_map(spec, conditions, raw_condition_text)
+    if not cond_map:
+        return "default"
+    return ";".join(f"{k}={cond_map[k]}" for k in sorted(cond_map))
+
+
 def _normalize_condition_value(key: str, value: str) -> str:
-    text = value.strip()
-    key_up = key.strip().upper()
+    text = _strip_numeric_formatting(value)
+    key_up = normalize_condition_key_name(key)
     dimension: ParameterDimension | None = None
     if key_up in {"TA", "TJ", "TC", "TEMP", "TEMPERATURE"}:
         dimension = ParameterDimension.TEMPERATURE
@@ -458,7 +713,12 @@ def _mpn_matches(applicable_mpn: Sequence[str], target_mpn: str | None) -> bool:
     return False
 
 
-def _values_equivalent(a: NormalizedParameterValues, b: NormalizedParameterValues) -> bool:
+def _values_equivalent(
+    a: NormalizedParameterValues,
+    b: NormalizedParameterValues,
+    *,
+    alias_power_rails: bool = False,
+) -> bool:
     if (a.unit or "").lower() != (b.unit or "").lower():
         return False
     for slot in ("min", "typ", "max", "nominal"):
@@ -468,12 +728,14 @@ def _values_equivalent(a: NormalizedParameterValues, b: NormalizedParameterValue
             continue
         if va is None or vb is None:
             return False
-        if not math.isclose(va, vb, rel_tol=1e-4, abs_tol=1e-9):
+        if (va < 0) != (vb < 0):
+            return False
+        if not math.isclose(va, vb, rel_tol=1e-4, abs_tol=1e-15):
             return False
     for slot in ("expression_min", "expression_typ", "expression_max", "expression_nominal"):
         ea = getattr(a, slot)
         eb = getattr(b, slot)
-        if (ea or "").lower() != (eb or "").lower():
+        if not expressions_equivalent(ea, eb, alias_power_rails=alias_power_rails):
             return False
     return True
 
@@ -483,8 +745,14 @@ def _candidate_rank(
     spec: ParameterSpec,
     target_mpn: str | None,
 ) -> tuple[int, int, int, int]:
-    in_allowed = not spec.allowed_domains or fact.section_domain in spec.allowed_domains
-    domain_score = 2 if in_allowed else 0
+    if not spec.allowed_domains:
+        domain_score = 2
+    elif fact.section_domain in spec.allowed_domains:
+        # Earlier entries in allowed_domains carry higher priority (e.g. ROC > Abs Max > OTHER).
+        idx = spec.allowed_domains.index(fact.section_domain)
+        domain_score = len(spec.allowed_domains) - idx + 1
+    else:
+        domain_score = 0
     symbol_score = 0
     if fact.raw_symbol and spec.symbols:
         targets = {_normalize_symbol_token(s) for s in spec.symbols}
@@ -600,6 +868,21 @@ def validate_and_merge_candidates(
         )
         if not any((raw_values.min, raw_values.typ, raw_values.max, raw_values.nominal)):
             continue
+
+        # 5. Dimension mismatch guard: reject obvious vendor unit typos (e.g. 'mA' on voltage,
+        # 'A' on resistance) unless inline units inside the slots override it with a valid unit.
+        conflicting_dim = _unit_belongs_to_other_dimension(raw_values.unit, spec.dimension)
+        if conflicting_dim is not None:
+            has_valid_inline = False
+            for raw_slot in (raw_values.min, raw_values.typ, raw_values.max, raw_values.nominal):
+                if raw_slot is None:
+                    continue
+                _, inline_u = _split_value_and_inline_unit(raw_slot, None, spec.dimension)
+                if inline_u is not None and normalize_unit(inline_u, spec.dimension)[0] is not None:
+                    has_valid_inline = True
+                    break
+            if not has_valid_inline:
+                continue
 
         if not _evidence_grounding_ok(raw_values, resolved_chunks):
             warnings.append("value_not_verbatim_in_cited_chunk")

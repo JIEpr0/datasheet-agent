@@ -117,7 +117,7 @@ class Settings(BaseSettings):
 
     # Parameter extraction configuration
     extraction_max_concurrency: int = Field(default=3, ge=1, le=16)
-    extraction_batch_max_chars: int = Field(default=12_000, ge=2_000, le=100_000)
+    extraction_batch_max_chars: int = Field(default=8_000, ge=2_000, le=100_000)
     extraction_max_retries: int = Field(default=2, ge=0, le=5)
     extraction_default_wait_seconds: float = Field(default=60.0, gt=0, le=600)
     extraction_schema_version: str = "1.0.0"

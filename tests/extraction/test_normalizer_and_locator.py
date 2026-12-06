@@ -330,3 +330,195 @@ async def test_client_succeeds_after_truncated_first_attempt() -> None:
         assert any("截断" in str(m.get("content")) for m in calls[1]["messages"])
     finally:
         await client.close()
+
+
+def test_classify_section_domain_handles_dotted_headers_and_cross_page_tables() -> None:
+    assert (
+        classify_section_domain(
+            ["P-Channel 30-V MOSFET"],
+            column_headers=[
+                "PARAMETER",
+                "SYMBOL",
+                "TEST CONDITIONS",
+                "MIN.",
+                "TYP.",
+                "MAX.",
+                "UNIT",
+            ],
+        )
+        is SectionDomain.ELECTRICAL_CHARACTERISTICS
+    )
+    assert (
+        classify_section_domain(["On Characteristics (Note 3)"])
+        is SectionDomain.ELECTRICAL_CHARACTERISTICS
+    )
+    assert (
+        classify_section_domain(
+            ["Absolute Maximum Ratings"],
+            column_headers=["Parameter", "Symbol", "Condition", "Min", "Typ", "Max", "Unit"],
+        )
+        is SectionDomain.ELECTRICAL_CHARACTERISTICS
+    )
+
+
+def test_normalizer_handles_commas_inequalities_plus_minus_and_negative_mosfet() -> None:
+    registry = ProfileRegistry()
+    f_spec = registry.get_spec("nominal_frequency")
+    c0_spec = registry.get_spec("shunt_capacitance")
+    vgs_spec = registry.get_spec("vgs_max")
+    vth_spec = registry.get_spec("vgs_th")
+    assert f_spec and c0_spec and vgs_spec and vth_spec
+
+    _, f_norm, f_warn = parse_and_normalize_values(
+        RawParameterValues(nominal="20,000,000", unit="Hz"), f_spec
+    )
+    assert f_norm.nominal == 2.0e7
+    assert f_warn == []
+
+    _, c0_norm, c0_warn = parse_and_normalize_values(
+        RawParameterValues(nominal="<7pF"), c0_spec
+    )
+    assert c0_norm.max == 7e-12
+    assert c0_norm.nominal is None
+    assert c0_warn == []
+
+    _, vgs_norm, vgs_warn = parse_and_normalize_values(
+        RawParameterValues(nominal="±20", unit="V"), vgs_spec
+    )
+    assert vgs_norm.min == -20.0
+    assert vgs_norm.max == 20.0
+    assert vgs_warn == []
+
+    _, vth_norm, vth_warn = parse_and_normalize_values(
+        RawParameterValues(min="-1.0", typ="-1.5", max="-2.5", unit="V"), vth_spec
+    )
+    assert (vth_norm.min, vth_norm.typ, vth_norm.max) == (-1.0, -1.5, -2.5)
+    assert vth_warn == []
+
+
+def test_normalizer_rejects_vendor_unit_typo_dimension_mismatch(tmp_path: Path) -> None:
+    registry = ProfileRegistry()
+    vil_spec = registry.get_spec("vil")
+    assert vil_spec is not None
+    c1 = Chunk(
+        chunk_id="doc-test-1-c101",
+        document_id="doc-test-1",
+        element_type=ElementType.TABLE_ROW,
+        heading_path=["Recommended Operating Conditions"],
+        row_text="VIL | -0.5 | 0.3*VCC | mA",
+        text="VIL | -0.5 | 0.3*VCC | mA",
+        retrieval_text="VIL -0.5 0.3*VCC mA",
+        page=4,
+    )
+    c2 = Chunk(
+        chunk_id="doc-test-1-c102",
+        document_id="doc-test-1",
+        element_type=ElementType.TABLE_ROW,
+        heading_path=["DC Electrical Characteristics"],
+        row_text="VIL | 0.3VCC | V",
+        text="VIL | 0.3VCC | V",
+        retrieval_text="VIL 0.3VCC V",
+        page=5,
+    )
+    doc, catalog = _build_catalog(tmp_path, [c1, c2])
+    facts = validate_and_merge_candidates(
+        document=doc,
+        catalog=catalog,
+        specs=[vil_spec],
+        known_symbols=registry.all_known_symbols(),
+        candidates=[
+            RawCandidateFact(
+                parameter_key="vil",
+                raw_symbol="VIL",
+                section_domain=SectionDomain.RECOMMENDED_OPERATING,
+                status=ExtractionStatus.FOUND,
+                value_max="0.3 * VCC",
+                raw_unit="mA",
+                evidence_chunk_ids=["doc-test-1-c101"],
+            ),
+            RawCandidateFact(
+                parameter_key="vil",
+                raw_symbol="VIL",
+                section_domain=SectionDomain.ELECTRICAL_CHARACTERISTICS,
+                status=ExtractionStatus.FOUND,
+                value_max="0.3VCC",
+                raw_unit="V",
+                evidence_chunk_ids=["doc-test-1-c102"],
+            ),
+        ],
+    )
+    assert len(facts) == 1
+    assert facts[0].normalized_values.expression_max == "0.3 * VCC"
+    assert facts[0].evidence[0].chunk_id == "doc-test-1-c102"
+
+
+@pytest.mark.asyncio
+async def test_extractor_splits_truncated_batch_and_recovers() -> None:
+    from datasheet_agent.extraction.extractor import (
+        LLMOutputTruncatedError,
+        LLMParameterExtractor,
+    )
+    from datasheet_agent.extraction.locator import CandidateBatch, CandidateBlock
+
+    class _SplittingClient:
+        def __init__(self) -> None:
+            self.calls = 0
+
+        async def complete_json(self, _system: str, user_prompt: str) -> dict[str, object]:
+            self.calls += 1
+            if "chunk-1" in user_prompt and "chunk-2" in user_prompt:
+                raise RuntimeError("truncated") from LLMOutputTruncatedError("length")
+            if "chunk-1" in user_prompt:
+                return {
+                    "candidates": [
+                        {
+                            "parameter_key": "vgs_th",
+                            "status": "found",
+                            "value_max": "-2.0",
+                            "raw_unit": "V",
+                            "evidence_chunk_ids": ["chunk-1"],
+                        }
+                    ]
+                }
+            return {"candidates": []}
+
+        async def close(self) -> None:
+            return None
+
+    registry = ProfileRegistry()
+    spec = registry.get_spec("vgs_th")
+    assert spec is not None
+    batch = CandidateBatch(
+        section_domain=SectionDomain.ELECTRICAL_CHARACTERISTICS,
+        blocks=(
+            CandidateBlock(
+                chunk_id="chunk-1",
+                page=2,
+                section_id="s1",
+                section_title="Static",
+                section_domain=SectionDomain.ELECTRICAL_CHARACTERISTICS,
+                element_type="table_row",
+                text="VGS(th) | -1 | -1.5 | -2 | V",
+            ),
+            CandidateBlock(
+                chunk_id="chunk-2",
+                page=2,
+                section_id="s1",
+                section_title="Static",
+                section_domain=SectionDomain.ELECTRICAL_CHARACTERISTICS,
+                element_type="table_row",
+                text="IDSS | -0.1 | -1 | uA",
+            ),
+        ),
+        target_parameter_keys=("vgs_th",),
+    )
+    client = _SplittingClient()
+    extractor = LLMParameterExtractor(client)
+    candidates = await extractor.extract_batches(
+        document_name="bso301sp.pdf",
+        batches=[batch],
+        specs=[spec],
+    )
+    assert client.calls == 3
+    assert len(candidates) == 1
+    assert candidates[0].value_max == "-2.0"

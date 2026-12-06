@@ -28,11 +28,15 @@ class ElasticsearchChunkStore:
         username: str | None = None,
         password: str | None = None,
         timeout_seconds: float = 30.0,
+        bulk_max_chunks: int = 200,
+        bulk_max_bytes: int = 4 * 1024 * 1024,
         transport: httpx.AsyncBaseTransport | None = None,
     ) -> None:
         auth = httpx.BasicAuth(username, password) if username and password else None
         self.index_name = index_name
         self.alias = alias
+        self._bulk_max_chunks = max(1, bulk_max_chunks)
+        self._bulk_max_bytes = max(64 * 1024, bulk_max_bytes)
         self._client = httpx.AsyncClient(
             base_url=base_url.rstrip("/"),
             auth=auth,
@@ -128,23 +132,47 @@ class ElasticsearchChunkStore:
             self._raise(deleted, "delete old document chunks")
         if not chunks:
             return
-        lines: list[str] = []
+        batches: list[list[str]] = []
+        current_lines: list[str] = []
+        current_bytes = 0
+        current_count = 0
         for chunk in chunks:
             if chunk.text_vector is None or len(chunk.text_vector) != self.dimension:
                 raise ElasticsearchError(f"chunk {chunk.chunk_id} has invalid embedding dimension")
-            lines.append(json.dumps({"index": {"_index": self.index_name, "_id": chunk.chunk_id}}))
-            lines.append(json.dumps(self._source(chunk), ensure_ascii=False))
-        response = await self._client.post(
-            "/_bulk?refresh=wait_for",
-            content="\n".join(lines) + "\n",
-            headers={"Content-Type": "application/x-ndjson"},
-        )
-        payload = self._json(response, "bulk index")
-        if payload.get("errors"):
-            failures = [
-                item for item in payload.get("items", []) if item.get("index", {}).get("error")
-            ]
-            raise ElasticsearchError(f"bulk index failed for {len(failures)} chunks")
+            meta_line = json.dumps({"index": {"_index": self.index_name, "_id": chunk.chunk_id}})
+            src_line = json.dumps(self._source(chunk), ensure_ascii=False)
+            entry_bytes = len(meta_line.encode("utf-8")) + len(src_line.encode("utf-8")) + 2
+            if current_lines and (
+                current_count >= self._bulk_max_chunks
+                or current_bytes + entry_bytes > self._bulk_max_bytes
+            ):
+                batches.append(current_lines)
+                current_lines = []
+                current_bytes = 0
+                current_count = 0
+            current_lines.append(meta_line)
+            current_lines.append(src_line)
+            current_bytes += entry_bytes
+            current_count += 1
+        if current_lines:
+            batches.append(current_lines)
+
+        for idx, batch_lines in enumerate(batches):
+            is_last = idx == len(batches) - 1
+            endpoint = "/_bulk?refresh=wait_for" if is_last else "/_bulk"
+            response = await self._client.post(
+                endpoint,
+                content="\n".join(batch_lines) + "\n",
+                headers={"Content-Type": "application/x-ndjson"},
+            )
+            payload = self._json(response, "bulk index")
+            if payload.get("errors"):
+                failures = [
+                    item
+                    for item in payload.get("items", [])
+                    if item.get("index", {}).get("error")
+                ]
+                raise ElasticsearchError(f"bulk index failed for {len(failures)} chunks")
 
     async def bm25_search(self, document_id: str, query: str, size: int) -> list[dict[str, Any]]:
         normalized = normalize_query(query)

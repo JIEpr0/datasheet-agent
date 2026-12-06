@@ -352,3 +352,107 @@ async def test_rest_and_mcp_parameter_endpoints_round_trip() -> None:
         )
         assert res_cmp.is_error is False
         assert res_cmp.structured_content["rows"][0]["alignment_status"] == "consistent"  # type: ignore[index]
+
+
+def test_comparator_aligns_keyless_text_power_rail_expressions_and_dual_sides() -> None:
+    registry = ProfileRegistry()
+    specs = registry.resolve_parameters(parameter_keys=["body_material", "vil", "vol"])
+    docs = [_doc("doc-a", "vendor_a.pdf"), _doc("doc-b", "vendor_b.pdf")]
+    now = datetime.now(timezone.utc)
+
+    def _expr_fact(
+        doc_id: str,
+        key: str,
+        *,
+        expr_max: str | None = None,
+        expr_nom: str | None = None,
+        unit: str | None = "V",
+        conditions: dict[str, str] | None = None,
+    ) -> ExtractedParameterFact:
+        return ExtractedParameterFact(
+            fact_id=f"fact-{doc_id}-{key}",
+            document_id=doc_id,
+            artifact_version="v1",
+            component_code="009050100047",
+            parameter_key=key,
+            parameter_name=key,
+            section_domain=SectionDomain.ELECTRICAL_CHARACTERISTICS,
+            status=ExtractionStatus.FOUND,
+            value_type=ValueType.EXPRESSION if unit else ValueType.TEXT,
+            raw_values=RawParameterValues(max=expr_max, nominal=expr_nom, unit=unit),
+            normalized_values=NormalizedParameterValues(
+                expression_max=expr_max, expression_nominal=expr_nom, unit=unit
+            ),
+            conditions=conditions or {},
+            evidence=[FactEvidence(chunk_id=f"{doc_id}-c1", page=5, quote="sample")],
+            created_at=now,
+            updated_at=now,
+        )
+
+    results = [
+        DocumentExtractionResult(
+            document_id="doc-a",
+            source_name="vendor_a.pdf",
+            artifact_version="aaa",
+            status=JobStatus.COMPLETED,
+            facts=[
+                _expr_fact(
+                    "doc-a",
+                    "body_material",
+                    expr_nom="Ceramic",
+                    unit=None,
+                    conditions={"part_number": "0324025"},
+                ),
+                _expr_fact("doc-a", "vil", expr_max="0.3 * VDD", unit="V"),
+                _fact(
+                    doc_id="doc-a",
+                    key="vol",
+                    name="VOL",
+                    raw_max="0.60",
+                    raw_unit="V",
+                    norm_max=0.60,
+                    norm_unit="V",
+                    conditions={"side": "B-side", "IOL": "13 mA", "VCCB": "2.2 V"},
+                    chunk_id="a-vol",
+                ),
+            ],
+        ),
+        DocumentExtractionResult(
+            document_id="doc-b",
+            source_name="vendor_b.pdf",
+            artifact_version="bbb",
+            status=JobStatus.COMPLETED,
+            facts=[
+                _expr_fact(
+                    "doc-b",
+                    "body_material",
+                    expr_nom="Ceramic Tube Current Fuse",
+                    unit=None,
+                    conditions={},
+                ),
+                _expr_fact("doc-b", "vil", expr_max="0.3VCC", unit="V"),
+                _fact(
+                    doc_id="doc-b",
+                    key="vol",
+                    name="VOL",
+                    raw_max="0.62",
+                    raw_unit="V",
+                    norm_max=0.62,
+                    norm_unit="V",
+                    conditions={"pin": "SDA_B", "IOL": "13mA", "VREF2": "2.25V"},
+                    chunk_id="b-vol",
+                ),
+            ],
+        ),
+    ]
+
+    comparison = ComparisonService().compare(
+        mode=ComparisonMode.SAME_COMPONENT_VERIFY,
+        specs=specs,
+        documents=docs,
+        extraction_results=results,
+    )
+    by_key = {row.parameter_key: row for row in comparison.rows}
+    assert by_key["body_material"].alignment_status is AlignmentStatus.CONSISTENT
+    assert by_key["vil"].alignment_status is AlignmentStatus.CONSISTENT
+    assert by_key["vol"].alignment_status is AlignmentStatus.CONFLICT

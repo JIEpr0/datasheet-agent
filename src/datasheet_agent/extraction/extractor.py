@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import re
 from collections.abc import Sequence
 from typing import Any, Protocol
@@ -16,6 +17,7 @@ from datasheet_agent.extraction.locator import CandidateBatch
 from datasheet_agent.extraction.models import ExtractionStatus, ParameterSpec, SectionDomain
 from datasheet_agent.extraction.normalizer import RawCandidateFact
 
+logger = logging.getLogger(__name__)
 _THINK_TAG_RE = re.compile(r"<think>.*?</think>", re.DOTALL)
 
 EXTRACTION_SYSTEM_PROMPT = """你是一个电子元器件器件手册结构化参数抽取引擎。
@@ -30,6 +32,8 @@ EXTRACTION_SYSTEM_PROMPT = """你是一个电子元器件器件手册结构化�
 6. 保留原文表达：相对表达式（如 "VCC - 0.1"、"0.7 * VDD"）或范围（如 "2.7 to 5.5"）请如实放在对应槽位字符串中，不要自行估算替换成常数。
 7. 每条 status="found" 的记录必须提供至少一个来自本次输入证据块的真实 chunk_id（evidence_chunk_ids）和简短原文摘录（evidence_quote）。
 8. 如果系列手册包含多个型号且无法确认目标型号适用性，标记 status="ambiguous" 并在 notes 说明原因。
+9. 若表格中某列（如 Typ 或 Max）为空白或短横线 "-" / "—"，对应槽位必须填 null，严禁把相邻列的数值复制过去。
+10. P 沟道 MOSFET 等器件的负号数值（如 -30 V、-1.0 V 到 -3.0 V、-102 nC）必须完整保留负号并按手册原列放置，严禁取绝对值或调换 Min/Max 列。
 
 输出 JSON 格式（仅返回 JSON，不要附加 Markdown 解释）：
 {
@@ -300,9 +304,17 @@ class LLMParameterExtractor:
         client: LLMExtractionClient,
         *,
         max_batch_concurrency: int = 3,
+        max_split_depth: int = 3,
     ) -> None:
         self.client = client
         self._semaphore = asyncio.Semaphore(max_batch_concurrency)
+        self._max_split_depth = max_split_depth
+
+    @staticmethod
+    def _is_truncation_error(exc: BaseException) -> bool:
+        return isinstance(exc, LLMOutputTruncatedError) or isinstance(
+            exc.__cause__, LLMOutputTruncatedError
+        )
 
     async def extract_batches(
         self,
@@ -314,26 +326,95 @@ class LLMParameterExtractor:
     ) -> list[RawCandidateFact]:
         spec_by_key = {spec.key: spec for spec in specs}
 
-        async def run_one(batch: CandidateBatch) -> list[RawCandidateFact]:
-            batch_specs = [
-                spec_by_key[key] for key in batch.target_parameter_keys if key in spec_by_key
-            ]
-            if not batch_specs:
-                return []
+        async def run_one(
+            batch: CandidateBatch,
+            batch_specs: list[ParameterSpec],
+            *,
+            split_depth: int = 0,
+        ) -> list[RawCandidateFact]:
             prompt = format_extraction_prompt(
                 document_name=document_name,
                 batch=batch,
                 specs=batch_specs,
                 target_mpn=target_mpn,
             )
-            async with self._semaphore:
-                payload = await self.client.complete_json(EXTRACTION_SYSTEM_PROMPT, prompt)
-            return _parse_candidates(payload, default_domain=batch.section_domain)
+            try:
+                async with self._semaphore:
+                    payload = await self.client.complete_json(EXTRACTION_SYSTEM_PROMPT, prompt)
+                return _parse_candidates(payload, default_domain=batch.section_domain)
+            except Exception as exc:
+                if (
+                    self._is_truncation_error(exc)
+                    and len(batch.blocks) > 1
+                    and split_depth < self._max_split_depth
+                ):
+                    mid = len(batch.blocks) // 2
+                    left = CandidateBatch(
+                        section_domain=batch.section_domain,
+                        blocks=batch.blocks[:mid],
+                        target_parameter_keys=batch.target_parameter_keys,
+                    )
+                    right = CandidateBatch(
+                        section_domain=batch.section_domain,
+                        blocks=batch.blocks[mid:],
+                        target_parameter_keys=batch.target_parameter_keys,
+                    )
+                    logger.warning(
+                        "splitting truncated extraction batch (%d blocks -> %d + %d)",
+                        len(batch.blocks),
+                        len(left.blocks),
+                        len(right.blocks),
+                        extra={"document_name": document_name, "depth": split_depth + 1},
+                    )
+                    sub_results = await asyncio.gather(
+                        run_one(left, batch_specs, split_depth=split_depth + 1),
+                        run_one(right, batch_specs, split_depth=split_depth + 1),
+                        return_exceptions=True,
+                    )
+                    recovered: list[RawCandidateFact] = []
+                    sub_errors: list[BaseException] = []
+                    for sub in sub_results:
+                        if isinstance(sub, BaseException):
+                            sub_errors.append(sub)
+                        else:
+                            recovered.extend(sub)
+                    if len(sub_errors) < len(sub_results):
+                        return recovered
+                    raise sub_errors[0] from exc
+                raise
 
-        results = await asyncio.gather(*(run_one(batch) for batch in batches))
+        runnable: list[tuple[CandidateBatch, list[ParameterSpec]]] = []
+        for batch in batches:
+            batch_specs = [
+                spec_by_key[key] for key in batch.target_parameter_keys if key in spec_by_key
+            ]
+            if batch_specs:
+                runnable.append((batch, batch_specs))
+
+        if not runnable:
+            return []
+
+        results = await asyncio.gather(
+            *(run_one(batch, batch_specs) for batch, batch_specs in runnable),
+            return_exceptions=True,
+        )
         merged: list[RawCandidateFact] = []
-        for items in results:
-            merged.extend(items)
+        errors: list[BaseException] = []
+        for (batch, _), item in zip(runnable, results, strict=True):
+            if isinstance(item, BaseException):
+                errors.append(item)
+                logger.warning(
+                    "extraction batch failed (domain=%s, blocks=%d): %s",
+                    batch.section_domain.value,
+                    len(batch.blocks),
+                    item,
+                    extra={"document_name": document_name},
+                )
+            else:
+                merged.extend(item)
+
+        if errors and len(errors) == len(runnable):
+            raise errors[0]
         return merged
 
 

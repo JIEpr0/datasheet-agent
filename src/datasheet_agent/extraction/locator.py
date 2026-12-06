@@ -41,15 +41,19 @@ _DOMAIN_RULES: list[tuple[SectionDomain, re.Pattern[str]]] = [
         SectionDomain.SWITCHING_TIMING,
         re.compile(
             r"switching\s+characteristics?|timing\s+requirements?|timing\s+characteristics?|"
-            r"ac\s+electrical|dynamic\s+characteristics?|时序特性|开关特性|动态特性",
+            r"ac\s+electrical|dynamic\s+characteristics?|gate\s+charge|"
+            r"时序特性|开关特性|动态特性",
             re.IGNORECASE,
         ),
     ),
     (
         SectionDomain.ELECTRICAL_CHARACTERISTICS,
         re.compile(
-            r"electrical\s+characteristics?|dc\s+characteristics?|static\s+characteristics?|"
-            r"specifications?|electrical\s+parameters?|电气特性|电性能|规格参数|技术指标",
+            r"electrical\s+characteristics?|dc\s+characteristics?|dc\s+electrical|"
+            r"static\s+characteristics?|static\s+parameters?|on\s+characteristics?|"
+            r"off\s+characteristics?|electrical\s+specifications?|specifications?|"
+            r"electrical\s+parameters?|drain-source\s+diode|"
+            r"电气特性|电性能|电气参数|规格参数|技术指标|直流参数",
             re.IGNORECASE,
         ),
     ),
@@ -89,7 +93,21 @@ _DOMAIN_RULES: list[tuple[SectionDomain, re.Pattern[str]]] = [
     ),
 ]
 
-_ELEC_HEADER_HINTS = {"min", "typ", "max", "unit", "units", "test conditions", "conditions"}
+_ELEC_HEADER_HINTS = {
+    "min",
+    "typ",
+    "max",
+    "unit",
+    "units",
+    "test conditions",
+    "conditions",
+    "condition",
+    "parameter",
+    "symbol",
+}
+_ELEC_VALUE_HINTS = {"min", "typ", "max", "unit", "units"}
+_ABS_MAX_HEADER_HINTS = {"limit", "limits", "rating", "ratings", "max rating"}
+_HEADER_PUNCT_RE = re.compile(r"^[\s.,:;*()\[\]°℃]+|[\s.,:;*()\[\]°℃0-9]+$")
 
 
 class RetrievalGateway(Protocol):
@@ -130,30 +148,98 @@ class CandidateBatch:
     target_parameter_keys: tuple[str, ...] = field(default_factory=tuple)
 
 
+def _normalize_header_token(header: str) -> str:
+    """Strip whitespace and trailing punctuation/footnote digits (e.g. 'MIN.' -> 'min')."""
+    cleaned = _HEADER_PUNCT_RE.sub("", header.strip().lower())
+    return re.sub(r"\s+", " ", cleaned)
+
+
+def _match_domain_text(text: str) -> SectionDomain | None:
+    if not text.strip():
+        return None
+    for domain, pattern in _DOMAIN_RULES:
+        if pattern.search(text):
+            return domain
+    return None
+
+
 def classify_section_domain(
     heading_path: Sequence[str],
     table_title: str | None = None,
     column_headers: Sequence[str] = (),
 ) -> SectionDomain:
     """Classify a section or table into a canonical datasheet semantic domain."""
-    # Check most specific title first (table_title, then leaf heading, then full heading path).
-    candidates = [
-        table_title or "",
-        heading_path[-1] if heading_path else "",
-        " > ".join(heading_path),
-    ]
-    for text in candidates:
-        if not text.strip():
-            continue
-        for domain, pattern in _DOMAIN_RULES:
-            if pattern.search(text):
-                return domain
+    lower_headers = {
+        token for header in column_headers if (token := _normalize_header_token(header))
+    }
 
-    # Secondary heuristic: column headers with Min/Typ/Max/Unit strongly indicate specs table.
-    lower_headers = {header.strip().lower() for header in column_headers if header.strip()}
-    if len(lower_headers & _ELEC_HEADER_HINTS) >= 2:
+    # 1. Explicit table title always has highest authority.
+    title_domain = _match_domain_text(table_title or "")
+    if title_domain is not None:
+        return title_domain
+
+    # 2. Heading path rules (leaf heading first, then full path).
+    heading_domain = _match_domain_text(heading_path[-1] if heading_path else "") or (
+        _match_domain_text(" > ".join(heading_path))
+    )
+
+    # Rescue cross-page Electrical Characteristics tables mistakenly nested under an earlier
+    # Absolute Maximum Ratings heading: Abs Max tables rarely have a 'Typ' column.
+    if (
+        heading_domain is SectionDomain.ABSOLUTE_MAX_RATINGS
+        and "typ" in lower_headers
+        and bool(lower_headers & {"min", "max"})
+    ):
         return SectionDomain.ELECTRICAL_CHARACTERISTICS
+
+    if heading_domain is not None:
+        return heading_domain
+
+    # 3. Secondary heuristic from normalized table column headers (handles 'MIN.'/'TYP.'/'MAX.').
+    if len(lower_headers & _ELEC_HEADER_HINTS) >= 2 and bool(lower_headers & _ELEC_VALUE_HINTS):
+        return SectionDomain.ELECTRICAL_CHARACTERISTICS
+    if bool(lower_headers & _ABS_MAX_HEADER_HINTS) and bool(
+        lower_headers & {"symbol", "parameter", "unit", "units"}
+    ):
+        return SectionDomain.ABSOLUTE_MAX_RATINGS
     return SectionDomain.OTHER
+
+
+def _spec_search_terms(specs: Sequence[ParameterSpec]) -> tuple[str, ...]:
+    terms: list[str] = []
+    for spec in specs:
+        for symbol in spec.symbols:
+            cleaned = symbol.strip().lower()
+            if len(cleaned) >= 2:
+                terms.append(cleaned)
+        for alias in spec.aliases:
+            cleaned = alias.strip().lower()
+            if len(cleaned) >= 2:
+                terms.append(cleaned)
+    return tuple(dict.fromkeys(terms))
+
+
+def _block_matches_terms(block: CandidateBlock, terms: Sequence[str]) -> bool:
+    if not terms:
+        return True
+    haystack = " ".join(
+        part
+        for part in (
+            block.text,
+            block.table_title or "",
+            block.section_title or "",
+            " ".join(block.column_headers),
+        )
+        if part
+    ).lower()
+    compact = re.sub(r"[\s_()-]+", "", haystack)
+    for term in terms:
+        if term in haystack:
+            return True
+        compact_term = re.sub(r"[\s_()-]+", "", term)
+        if len(compact_term) >= 3 and compact_term in compact:
+            return True
+    return False
 
 
 class CandidateLocator:
@@ -164,7 +250,7 @@ class CandidateLocator:
         reading: ReadingService,
         retrieval: RetrievalGateway | None = None,
         *,
-        batch_max_chars: int = 12_000,
+        batch_max_chars: int = 8_000,
         retrieval_limit_per_query: int = 8,
         max_sections_per_traversal: int = 40,
     ) -> None:
@@ -232,40 +318,56 @@ class CandidateLocator:
             else:
                 any_unrestricted = True
 
-        selected: list[tuple[SectionRecord, SectionDomain]] = []
+        # Prioritize explicit domain matches and table-bearing OTHER sections before prose-only
+        # OTHER sections so max_sections_per_traversal never starves unheaded spec tables.
+        primary: list[tuple[SectionRecord, SectionDomain, list[str]]] = []
+        secondary_other_tables: list[tuple[SectionRecord, SectionDomain, list[str]]] = []
+        tertiary_other_prose: list[tuple[SectionRecord, SectionDomain, list[str]]] = []
+
+        other_wanted = SectionDomain.OTHER in wanted_domains
         for section in sections:
             domain = classify_section_domain(section.heading_path or (section.title,))
             has_tables = section.element_counts.get("table", 0) > 0
-            if (
-                any_unrestricted
-                and has_tables
-                or domain in wanted_domains
-                or (
-                    domain is SectionDomain.OTHER
-                    and has_tables
-                    and SectionDomain.OTHER in wanted_domains
-                )
-            ):
-                selected.append((section, domain))
+            text_count = section.element_counts.get("text", 0)
 
-        selected = selected[: self.max_sections_per_traversal]
+            if domain is not SectionDomain.OTHER and (
+                domain in wanted_domains or (any_unrestricted and has_tables)
+            ):
+                if domain in {
+                    SectionDomain.APPLICATION_NOTES,
+                    SectionDomain.PIN_FUNCTIONS,
+                    SectionDomain.PACKAGE_ORDERING,
+                }:
+                    el_types = ["table", "text"]
+                else:
+                    el_types = ["table", "text"] if text_count <= 20 else ["table"]
+                primary.append((section, domain, el_types))
+            elif domain is SectionDomain.OTHER and has_tables:
+                # Always inspect table-bearing OTHER sections so tables under non-standard headings
+                # (e.g. 'P-Channel 30-V MOSFET', 'Notes') can be re-classified by headers/symbols.
+                el_types = ["table", "text"] if (other_wanted and text_count <= 20) else ["table"]
+                secondary_other_tables.append((section, domain, el_types))
+            elif domain is SectionDomain.OTHER and other_wanted and text_count <= 15:
+                tertiary_other_prose.append((section, domain, ["text"]))
+
+        selected = (primary + secondary_other_tables + tertiary_other_prose)[
+            : self.max_sections_per_traversal
+        ]
+        terms = _spec_search_terms(specs)
         blocks: list[CandidateBlock] = []
-        for section, sec_domain in selected:
-            # Prefer tables for tabular spec sections; include text for notes/pins/ordering.
-            if sec_domain in {
-                SectionDomain.APPLICATION_NOTES,
-                SectionDomain.PIN_FUNCTIONS,
-                SectionDomain.PACKAGE_ORDERING,
-                SectionDomain.OTHER,
-            }:
-                element_types: list[str] | None = ["table", "text"]
-            else:
-                element_types = (
-                    ["table", "text"] if section.element_counts.get("text", 0) <= 20 else ["table"]
-                )
-            blocks.extend(
-                self._read_section_blocks(document_id, section, sec_domain, element_types)
-            )
+        for section, sec_domain, element_types in selected:
+            raw_blocks = self._read_section_blocks(document_id, section, sec_domain, element_types)
+            for block in raw_blocks:
+                # Keep blocks that were re-classified into a wanted non-OTHER domain; for blocks
+                # that remain in OTHER, filter by target symbols/aliases to drop package/revision
+                # noise tables unless the table belongs to a small OTHER-allowed spec section.
+                if block.section_domain is SectionDomain.OTHER:
+                    if other_wanted and len(raw_blocks) <= 30:
+                        blocks.append(block)
+                    elif _block_matches_terms(block, terms):
+                        blocks.append(block)
+                else:
+                    blocks.append(block)
         return blocks
 
     def _read_fallback_sections(
@@ -420,6 +522,30 @@ class CandidateLocator:
             )
         return blocks
 
+    def _prune_oversized_domain_blocks(
+        self,
+        domain_blocks: Sequence[CandidateBlock],
+        eligible_specs: Sequence[ParameterSpec],
+    ) -> list[CandidateBlock]:
+        """When a domain exceeds one batch budget, keep symbol/alias hits plus +/-2 row context."""
+        total_chars = sum(
+            len(b.text) + sum(len(h) for h in b.column_headers) + 120 for b in domain_blocks
+        )
+        if total_chars <= self.batch_max_chars:
+            return list(domain_blocks)
+        terms = _spec_search_terms(eligible_specs)
+        if not terms:
+            return list(domain_blocks)
+        keep_indices: set[int] = set()
+        for idx, block in enumerate(domain_blocks):
+            if block.source_path == "hybrid_retrieval" or _block_matches_terms(block, terms):
+                for neighbor in range(max(0, idx - 2), min(len(domain_blocks), idx + 3)):
+                    if domain_blocks[neighbor].section_id == block.section_id:
+                        keep_indices.add(neighbor)
+        if not keep_indices:
+            return list(domain_blocks)
+        return [domain_blocks[idx] for idx in sorted(keep_indices)]
+
     def _build_batches(
         self,
         blocks: Sequence[CandidateBlock],
@@ -432,8 +558,8 @@ class CandidateLocator:
         batches: list[CandidateBatch] = []
         for domain, domain_blocks in by_domain.items():
             # Select only parameters permitted in this semantic domain.
-            eligible_keys = tuple(
-                spec.key
+            eligible_specs = [
+                spec
                 for spec in specs
                 if domain not in spec.excluded_domains
                 and (
@@ -441,13 +567,15 @@ class CandidateLocator:
                     or domain in spec.allowed_domains
                     or domain is SectionDomain.OTHER
                 )
-            )
-            if not eligible_keys:
+            ]
+            if not eligible_specs:
                 continue
+            eligible_keys = tuple(spec.key for spec in eligible_specs)
+            filtered_blocks = self._prune_oversized_domain_blocks(domain_blocks, eligible_specs)
 
             current: list[CandidateBlock] = []
             current_chars = 0
-            for block in domain_blocks:
+            for block in filtered_blocks:
                 block_chars = len(block.text) + sum(len(h) for h in block.column_headers) + 120
                 if current and current_chars + block_chars > self.batch_max_chars:
                     batches.append(

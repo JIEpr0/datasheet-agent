@@ -495,14 +495,17 @@ _COMMON_SPECS: dict[str, ParameterSpec] = {
             SectionDomain.RECOMMENDED_OPERATING,
             SectionDomain.ELECTRICAL_CHARACTERISTICS,
             SectionDomain.THERMAL_CHARACTERISTICS,
+            SectionDomain.ABSOLUTE_MAX_RATINGS,
             SectionDomain.OTHER,
         ],
-        excluded_domains=[SectionDomain.ABSOLUTE_MAX_RATINGS],
         dimension=ParameterDimension.TEMPERATURE,
         canonical_unit="C",
         expected_qualifiers=["min", "max"],
         key_conditions=["ambient_or_junction"],
-        description="器件推荐正常工作环境温度 TA 或结温 TJ 范围（不含存储温度）。",
+        description=(
+            "器件正常工作环境温度 TA 或工作结温 TJ 范围（不含单纯的存储温度 Tstg；"
+            "优先取推荐工作条件表，分立器件如 MOSFET 可取极限表中的工作结温 TJ）。"
+        ),
     ),
 }
 
