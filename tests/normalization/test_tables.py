@@ -155,3 +155,22 @@ def test_span_covering_typ_and_max_lands_in_typ() -> None:
     )
     rows = expand_html_table(html)
     assert rows[1] == ["IQ", "", "450", "", "uA"]
+
+
+def test_structured_row_text_omits_empty_min() -> None:
+    """结构化分支同样走 expand_html_table + 行渲染：空 MIN 不能出现在行文本里。"""
+    from pathlib import Path
+
+    from datasheet_agent.normalization.service import DatasheetNormalizer
+    from datasheet_agent.normalization.tables import expand_html_table
+
+    html = (
+        Path(__file__).parent / "fixtures" / "opa188_noise_table.html"
+    ).read_text(encoding="utf-8")
+    rows = expand_html_table(html)
+    header, data = rows[0], rows[1:]
+    rendered = [DatasheetNormalizer._row_text(header, row) for row in data]
+    noise = next(text for text in rendered if "noise density" in text)
+    assert "TYP: 8.8" in noise
+    assert "MIN: 8.8" not in noise
+    assert "MIN:" not in noise

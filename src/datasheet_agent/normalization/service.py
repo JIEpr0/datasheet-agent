@@ -314,12 +314,7 @@ class DatasheetNormalizer:
         parent_id = self._section_id(document.document_id, headings, page)
         for row_index, row in enumerate(data_rows):
             row_text = clip_head_tail(
-                " | ".join(
-                    f"{headers[index] if index < len(headers) else f'column_{index + 1}'}: {value}"
-                    for index, value in enumerate(row)
-                    if value
-                ),
-                self.max_table_row_chars,
+                self._row_text(headers, row), self.max_table_row_chars
             )
             if not row_text:
                 continue
@@ -432,6 +427,15 @@ class DatasheetNormalizer:
         if raw_type in {"page_footnote", "footnote", "table_footnote"}:
             return ElementType.FOOTNOTE
         return ElementType.PARAGRAPH
+
+    @staticmethod
+    def _row_text(headers: list[str], row: list[str]) -> str:
+        """按表头渲染一行，空单元格不输出（MIN 为空时不能写成 MIN: 8.8）。"""
+        return " | ".join(
+            f"{headers[index] if index < len(headers) else f'column_{index + 1}'}: {value}"
+            for index, value in enumerate(row)
+            if value
+        )
 
     @staticmethod
     def _parse_table(html: str) -> list[list[str]]:

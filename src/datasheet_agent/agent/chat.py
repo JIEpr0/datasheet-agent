@@ -24,7 +24,8 @@ SYSTEM_PROMPT = (
     "无法完成工具查询时如实说明失败，不得编造查询结果。"
 )
 
-# 实验开关：默认关闭，保持与冻结基线同一提示词；开启后才收紧回答范围。
+# 严格回答后缀：2026-12-07 起默认启用（citation 3.500→3.844，90/90 不掉分）；
+# 需要复现旧口径时设置 DATASHEET_STRICT_ANSWER=0。
 STRICT_ANSWER_SUFFIX = (
     "只回答被直接问到的参数；不要主动扩展无关参数，也不要给没有工具证据支撑的推论。"
     "确实需要补充上下文时，补充内容必须逐条给出 chunk_id 或章节号，否则宁可不写。"
@@ -32,9 +33,10 @@ STRICT_ANSWER_SUFFIX = (
 
 
 def system_prompt() -> str:
-    if os.getenv("DATASHEET_STRICT_ANSWER") == "1":
-        return SYSTEM_PROMPT + STRICT_ANSWER_SUFFIX
-    return SYSTEM_PROMPT
+    """默认启用严格后缀；显式设置 DATASHEET_STRICT_ANSWER=0 可回到旧口径。"""
+    if os.getenv("DATASHEET_STRICT_ANSWER", "1") == "0":
+        return SYSTEM_PROMPT
+    return SYSTEM_PROMPT + STRICT_ANSWER_SUFFIX
 
 
 async def create_graph() -> Any:

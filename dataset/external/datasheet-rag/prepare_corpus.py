@@ -257,6 +257,11 @@ async def parse_with_mineru(pdf: Path, out_parse: Path, chunk_pages: int = 100) 
             )
             return True
 
+        # 分段只合并 markdown/图片，无法合并 middle_json/structured_content；
+        # 先清掉上一轮整篇解析留下的产物，避免页码/bbox 与正文错配。
+        for stale in ("middle_json.json", "structured_content.json"):
+            (out_parse / stale).unlink(missing_ok=True)
+
         pieces: list[Path] = []
         for index, (begin, end) in enumerate(ranges, start=1):
             task = await client.submit(pdf, page_range=f"{begin}-{end}")
@@ -292,6 +297,7 @@ def _write_meta(out_parse: Path, part: str, parser: str, chunk_pages: int) -> No
         "tier": "advanced" if parser == "mineru" else None,
         "chunk_pages": chunk_pages,
         "markdown_sha256": sha256_of(markdown)[:16],
+        "structured": (out_parse / "middle_json.json").is_file(),
         "parsed_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
     }
     (out_parse / f"{part}.meta.json").write_text(
