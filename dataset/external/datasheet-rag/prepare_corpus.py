@@ -412,8 +412,8 @@ def main() -> int:
     parser.add_argument(
         "--chunk-pages",
         type=int,
-        default=100,
-        help="超过该页数按页段分段解析；0 表示整篇提交",
+        default=0,
+        help="超过该页数按页段分段解析；0（默认）表示整篇提交，v4 单文件上限 1000 页",
     )
     parser.add_argument(
         "--force-reparse",
@@ -428,7 +428,7 @@ def main() -> int:
     )
     parser.add_argument("--small-pages", type=int, default=35, help="分界页数")
     parser.add_argument("--small-concurrency", type=int, default=3, help="小文档并发")
-    parser.add_argument("--large-concurrency", type=int, default=2, help="大文档并发")
+    parser.add_argument("--large-concurrency", type=int, default=1, help="大文档并发")
     args = parser.parse_args()
 
     expected = load_expected()
