@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-# LEGACY: 本脚本只适配 MinerU 3.4.0 的 /tasks 协议（宿主机 8000，已下线）。
-# 当前部署是 4.0.2 的 /v1 协议（宿主机 7000），请使用同目录的 parse_pdf_v4.py。
 # -*- coding: utf-8 -*-
 
 """Submit PDFs to MinerU and persist Markdown, images, and result packages."""
