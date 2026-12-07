@@ -23,13 +23,14 @@
 | `external-datasheet-rag-mineru-v2.json` | rerun_agent | 2026-12-04-corrected | 2528557 | 选证+表格修复后全量：87 pass / 3 partial / 0 fail；citation 3.578 |
 | `external-structured-2026-12-07.json` | rerun_agent | 2026-12-04-corrected | bc0c97a | 结构化索引迁移 A 轮：90 pass / 0 partial；citation 3.533；元数据不全（`started_at` 为合并脚本默认值） |
 | `external-structured-2026-12-07-b.json` | rerun_agent | 2026-12-04-corrected | bc0c97a | 结构化索引迁移 B 轮（独立重复）：90 pass / 0 partial；citation 3.500；同答案重判仍 90/90 |
+| `external-structured-2026-12-07-strict.json` | rerun_agent | 2026-12-04-corrected | ff27458 | 严格提示词（同索引单变量）：90 pass / 0 partial；citation 3.844（+0.344）；篇幅 −13%；已设为默认 |
 
 ## 对比时必须固定的变量
 
 同一组对比里，以下必须一致，否则只能并列展示、不能作差：
 
 1. `gold_version`；
-2. Agent 提示词（`DATASHEET_STRICT_ANSWER` 默认关闭）；
+2. Agent 提示词（2026-12-07 起默认严格；`DATASHEET_STRICT_ANSWER=0` 回放旧基线）；
 3. 解析器与档位（见 `dataset/external/datasheet-rag/parse_manifest.json`）；
 4. 归一化代码（报告里的 `normalizer_sha`）；
 5. 裁判模型与代码（`judge_model` / `judge_code_sha`）；
@@ -51,3 +52,4 @@
 - 裁判偶发 JSON/Schema 失败，重试后通过；失败类型与原始输出已记录在 `judge_error`。
 - 裁判对同一答案的 citation 有 ±1 波动（同答案重判 18/90 题差 1 分），
   两组实验的 citation 均值差 <0.1 时不应下"变好/变差"的结论。
+- 报告里的 `system_prompt`/`prompt_sha256` 记录**生效**提示词；2026-12-07 之前的报告只记基础提示词。
