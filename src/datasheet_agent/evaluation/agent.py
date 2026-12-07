@@ -6,6 +6,7 @@ import argparse
 import asyncio
 import hashlib
 import json
+import os
 import re
 import subprocess
 import time
@@ -374,7 +375,7 @@ async def run_evaluation(args: argparse.Namespace) -> None:
             ]
         ),
         "code_fingerprint": _code_fingerprint(),
-        "strict_answer": chat.strict_answer_enabled(),
+        "strict_answer": os.getenv("DATASHEET_STRICT_ANSWER") == "1",
         "judge_code_sha": _sha256_file(Path("src/datasheet_agent/evaluation/judge.py")),
         "split": args.split,
         "model": settings.llm_model,
@@ -395,8 +396,8 @@ async def run_evaluation(args: argparse.Namespace) -> None:
             )
             and "key" not in name
         },
-        "system_prompt": chat.system_prompt(),
-        "prompt_sha256": hashlib.sha256(chat.system_prompt().encode()).hexdigest(),
+        "system_prompt": chat.SYSTEM_PROMPT,
+        "prompt_sha256": hashlib.sha256(chat.SYSTEM_PROMPT.encode()).hexdigest(),
         "golden_sha256": hashlib.sha256(args.golden.read_bytes()).hexdigest(),
         "mcp_url": str(settings.agent_mcp_url) if settings.agent_mcp_url else "local-stdio",
         "timeout": args.timeout,
