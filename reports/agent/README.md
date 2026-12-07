@@ -20,7 +20,9 @@
 | `frozen-2026-12-04/` | original_eval | 2026-11-30（上游原样） | 9615505 | 90 题冻结基线：80 pass / 10 partial / 0 fail（含 g061 修标后复判） |
 | `rejudge-evidence-fix.json` | rejudge_only | 2026-12-04-corrected | 0da9390 前后 | 11 道非通过题只换证据选择：11/11 转 pass；**不作正式分** |
 | `external-targeted-validation.md` | rerun_agent | 2026-12-04-corrected | 454827a 前后 | 选证 + 表格修复后定向重跑 11 题：11/11 pass |
-| `external-datasheet-rag-mineru-v2.json`（待生成） | rerun_agent | 2026-12-04-corrected | df60548+ | 全量 90 题回归，等模型配额恢复 |
+| `external-datasheet-rag-mineru-v2.json` | rerun_agent | 2026-12-04-corrected | 2528557 | 选证+表格修复后全量：87 pass / 3 partial / 0 fail；citation 3.578 |
+| `external-structured-2026-12-07.json` | rerun_agent | 2026-12-04-corrected | bc0c97a | 结构化索引迁移 A 轮：90 pass / 0 partial；citation 3.533；元数据不全（`started_at` 为合并脚本默认值） |
+| `external-structured-2026-12-07-b.json` | rerun_agent | 2026-12-04-corrected | bc0c97a | 结构化索引迁移 B 轮（独立重复）：90 pass / 0 partial；citation 3.500；同答案重判仍 90/90 |
 
 ## 对比时必须固定的变量
 
@@ -47,3 +49,5 @@
 - 裁判窗口最多 20 条证据、每条 3000 字符，引用多的题会被截断（报告中 `judge_evidence_dropped`）。
 - 拒答题正确但通常没有可引用证据，citation 低分属预期。
 - 裁判偶发 JSON/Schema 失败，重试后通过；失败类型与原始输出已记录在 `judge_error`。
+- 裁判对同一答案的 citation 有 ±1 波动（同答案重判 18/90 题差 1 分），
+  两组实验的 citation 均值差 <0.1 时不应下"变好/变差"的结论。
