@@ -423,9 +423,12 @@ def main() -> int:
     parser.add_argument(
         "--concurrency",
         type=int,
-        default=3,
-        help="同时解析的手册数；MinerU vLLM 部署实测 3 路吞吐最高",
+        default=0,
+        help="统一并发数；0 表示按页数分流（小文档并发、大文档保守）",
     )
+    parser.add_argument("--small-pages", type=int, default=35, help="分界页数")
+    parser.add_argument("--small-concurrency", type=int, default=3, help="小文档并发")
+    parser.add_argument("--large-concurrency", type=int, default=2, help="大文档并发")
     args = parser.parse_args()
 
     expected = load_expected()
@@ -436,32 +439,55 @@ def main() -> int:
     missing_pdf: list[str] = []
     missing_parse: list[str] = []
     drift: list[str] = []
-    futures = {}
-    with ThreadPoolExecutor(max_workers=max(1, args.concurrency)) as pool:
-        for part, entry in sorted(expected.items()):
-            futures[pool.submit(
-                process_part,
-                part,
-                entry,
-                skip_parse=args.skip_parse,
-                require_mineru=args.require_mineru,
-                chunk_pages=args.chunk_pages,
-                force_reparse=args.force_reparse,
-            )] = part
-        for future in as_completed(futures):
-            part = futures[future]
-            try:
-                status, drifted = future.result()
-            except Exception as exc:  # noqa: BLE001
-                print(f"  FAIL {part}: {type(exc).__name__}: {exc}", flush=True)
-                missing_parse.append(part)
-                continue
-            if drifted:
-                drift.append(part)
-            if status == "missing_pdf":
-                missing_pdf.append(part)
-            elif status == "missing_parse":
-                missing_parse.append(part)
+    def run_group(items: list[tuple[str, dict]], workers: int, label: str) -> None:
+        if not items:
+            return
+        started = time.monotonic()
+        print(f"== {label}: {len(items)} 份, 并发 {workers} ==", flush=True)
+        futures = {}
+        with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+            for part, entry in items:
+                futures[pool.submit(
+                    process_part,
+                    part,
+                    entry,
+                    skip_parse=args.skip_parse,
+                    require_mineru=args.require_mineru,
+                    chunk_pages=args.chunk_pages,
+                    force_reparse=args.force_reparse,
+                )] = part
+            for future in as_completed(futures):
+                part = futures[future]
+                try:
+                    status, drifted = future.result()
+                except Exception as exc:  # noqa: BLE001
+                    print(f"  FAIL {part}: {type(exc).__name__}: {exc}", flush=True)
+                    missing_parse.append(part)
+                    continue
+                if drifted:
+                    drift.append(part)
+                if status == "missing_pdf":
+                    missing_pdf.append(part)
+                elif status == "missing_parse":
+                    missing_parse.append(part)
+        print(f"== {label} 完成: {round(time.monotonic() - started, 1)}s ==", flush=True)
+
+    ordered = sorted(expected.items())
+    if args.concurrency > 0:
+        run_group(ordered, args.concurrency, "统一并发")
+    else:
+        small = [
+            (part, entry)
+            for part, entry in ordered
+            if (entry.get("pages") or 0) <= args.small_pages
+        ]
+        large = [
+            (part, entry)
+            for part, entry in ordered
+            if (entry.get("pages") or 0) > args.small_pages
+        ]
+        run_group(small, args.small_concurrency, f"小文档 ≤{args.small_pages} 页")
+        run_group(large, args.large_concurrency, f"大文档 >{args.small_pages} 页")
 
     if drift:
         print(f"sha drift (kept): {len(drift)} -> {', '.join(sorted(drift))}", flush=True)
