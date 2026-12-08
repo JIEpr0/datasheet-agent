@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 from collections.abc import Sequence
 from typing import Any, Protocol
 
@@ -223,6 +224,18 @@ def aggregate_judgments(
     )
 
 
+def _evidence_limit() -> int:
+    """法官可见证据条数上限，默认 24；可用 DATASHEET_JUDGE_EVIDENCE_LIMIT 调整。
+
+    20 条窗口会截掉引用较多的题（实测 90 题里 2 题超窗），提到 24 后
+    case 76 的 citation 从 3 升到 4，其余题目 payload 不变。
+    """
+    try:
+        return max(1, int(os.environ.get("DATASHEET_JUDGE_EVIDENCE_LIMIT", "24")))
+    except ValueError:
+        return 24
+
+
 def _judge_payload(
     case: GoldenCase, answer: Answer | AnswerPrediction, judge_model: str
 ) -> dict[str, Any]:
@@ -255,7 +268,7 @@ def _judge_payload(
                     "section": item.section_title,
                     "text": item.text[:3000],
                 }
-                for item in answer.evidence[:20]
+                for item in answer.evidence[: _evidence_limit()]
             ],
         }
     else:

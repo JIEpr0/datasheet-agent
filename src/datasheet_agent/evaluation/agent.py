@@ -19,7 +19,11 @@ from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from datasheet_agent.agent import chat
 from datasheet_agent.config import get_settings
 from datasheet_agent.domain import Answer, AnswerConfidence, Evidence
-from datasheet_agent.evaluation.judge import OpenAICompatibleJudge, aggregate_judgments
+from datasheet_agent.evaluation.judge import (
+    OpenAICompatibleJudge,
+    _evidence_limit,
+    aggregate_judgments,
+)
 from datasheet_agent.evaluation.loader import load_golden_dataset
 from datasheet_agent.evaluation.models import GoldenCase, JudgeResult
 
@@ -405,6 +409,7 @@ async def run_evaluation(args: argparse.Namespace) -> None:
         ),
         "code_fingerprint": _code_fingerprint(),
         "strict_answer": os.getenv("DATASHEET_STRICT_ANSWER", "1") != "0",
+        "judge_evidence_limit": _evidence_limit(),
         "judge_code_sha": _sha256_file(Path("src/datasheet_agent/evaluation/judge.py")),
         "split": args.split,
         "model": settings.llm_model,

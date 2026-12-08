@@ -42,6 +42,18 @@
 2. 严格提示词没有掉分，四类全过；拒答 9/9。
 3. 报告已记录生效提示词及其 sha，后续可以直接按 `prompt_sha256` 比对是否同一口径。
 
+## 补充：法官证据窗口 20 → 24
+
+90 题里只有 2 题引用数超过 20（case 9 共 29 条、case 76 共 25 条）。同答案复判：
+
+| case | 窗口 20 | 窗口 24 |
+|---|---|---|
+| 9 | pass / citation 4 | pass / citation 4 |
+| 76 | pass / citation 3 | pass / **citation 4** |
+
+窗口对引用数 ≤20 的题目 payload 完全不变，因此把默认上限从 20 提到 24（`DATASHEET_JUDGE_EVIDENCE_LIMIT` 可覆盖），
+并在报告里记录 `judge_evidence_limit`。本基线是在 20 下跑的；按 24 重算，整体 citation 约 3.811 → 3.822。
+
 ## 限制
 
 - 单轮；g090 首次因超时/限流失败，重试后 pass。
