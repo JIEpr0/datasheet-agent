@@ -1,0 +1,290 @@
+[
+ {
+  "case": "case_001",
+  "doc_id": "doc-0c3c732403c19714f7519b125daa3e43",
+  "status": "ready",
+  "elapsed": 0.0
+ },
+ {
+  "case": "case_002",
+  "doc_id": "doc-a6796e1681c5a0f53a95200a910dc0e8",
+  "status": "ready",
+  "elapsed": 0.0
+ },
+ {
+  "case": "case_004",
+  "doc_id": "doc-ba3832c16a33523d612e1bdf2dfcceb0",
+  "status": "ready",
+  "elapsed": 40.1
+ },
+ {
+  "case": "case_006",
+  "doc_id": "doc-5b8d3d231d605d6ce01ab48c9f6c9cf1",
+  "status": "ready",
+  "elapsed": 110.2
+ },
+ {
+  "case": "case_007",
+  "doc_id": "doc-1d1963e97ed0c0b365a0f690a2c41f10",
+  "status": "ready",
+  "elapsed": 90.1
+ },
+ {
+  "case": "case_008",
+  "doc_id": "doc-13aee548c882c0e5522f0cc3cd6d03ad",
+  "status": "ready",
+  "elapsed": 70.1
+ },
+ {
+  "case": "case_009",
+  "doc_id": "doc-13aee548c882c0e5522f0cc3cd6d03ad",
+  "status": "ready",
+  "elapsed": 0.0
+ },
+ {
+  "case": "case_010",
+  "doc_id": "doc-6cd43c70321072717a6fadbe35d331fc",
+  "status": "ready",
+  "elapsed": 60.1
+ },
+ {
+  "case": "case_012",
+  "doc_id": "doc-77c362846ace32576dffd56941a085d7",
+  "status": "ready",
+  "elapsed": 100.1
+ },
+ {
+  "case": "case_014",
+  "doc_id": "doc-81af3f69b0bff95fd1097949a1005431",
+  "status": "ready",
+  "elapsed": 110.1
+ },
+ {
+  "case": "case_016",
+  "doc_id": "doc-2dbf573ff640cee14ff173c82aace2d1",
+  "status": "ready",
+  "elapsed": 20.0
+ },
+ {
+  "case": "case_019",
+  "doc_id": "doc-12a6b35aed70c6be5c42d2ed529ac7ab",
+  "status": "ready",
+  "elapsed": 130.2
+ },
+ {
+  "case": "case_020",
+  "doc_id": "doc-12a6b35aed70c6be5c42d2ed529ac7ab",
+  "status": "ready",
+  "elapsed": 0.0
+ },
+ {
+  "case": "case_021",
+  "doc_id": "doc-0cdfafe64574c7e83fc24bbed6454f16",
+  "status": "ready",
+  "elapsed": 80.1
+ },
+ {
+  "case": "case_023",
+  "doc_id": "doc-0dc1d6c362ccc88c0220b7a560fd1d87",
+  "status": "ready",
+  "elapsed": 100.1
+ },
+ {
+  "case": "case_026",
+  "doc_id": "doc-051c4f71215bd59bb2f937e0945c33d8",
+  "status": "ready",
+  "elapsed": 180.2
+ },
+ {
+  "case": "case_028",
+  "doc_id": "doc-f380bae2de758952fa93dc89c5c449ee",
+  "status": "ready",
+  "elapsed": 90.1
+ },
+ {
+  "case": "case_031",
+  "doc_id": "doc-c12b8d11c317b82c2bbeeec9afb0dfbc",
+  "status": "ready",
+  "elapsed": 110.1
+ },
+ {
+  "case": "case_033",
+  "doc_id": "doc-3fccdf6ae0f29a08720076df7059e759",
+  "status": "ready",
+  "elapsed": 30.1
+ },
+ {
+  "case": "case_034",
+  "doc_id": "doc-812874bf8161fc49d2b4e087339dba09",
+  "status": "ready",
+  "elapsed": 20.0
+ },
+ {
+  "case": "case_051",
+  "doc_id": "doc-3fe24930e298288b0edc7d86d5ea9759",
+  "status": "ready",
+  "elapsed": 20.0
+ },
+ {
+  "case": "case_053",
+  "doc_id": "doc-01d84730c7a4633f9d9d79af13859aa5",
+  "status": "ready",
+  "elapsed": 50.1
+ },
+ {
+  "case": "case_055",
+  "doc_id": "doc-657cf6a156b351dec5c7cb18002c08df",
+  "status": "ready",
+  "elapsed": 50.1
+ },
+ {
+  "case": "case_056",
+  "doc_id": "doc-657cf6a156b351dec5c7cb18002c08df",
+  "status": "ready",
+  "elapsed": 0.0
+ },
+ {
+  "case": "case_057",
+  "doc_id": "doc-ff9007ea47220acc58420ccad7634fa2",
+  "status": "ready",
+  "elapsed": 50.1
+ },
+ {
+  "case": "case_059",
+  "doc_id": "doc-01d84730c7a4633f9d9d79af13859aa5",
+  "status": "ready",
+  "elapsed": 0.0
+ },
+ {
+  "case": "case_060",
+  "doc_id": "doc-a80c8055e527d77ddd16e22dfca0a95b",
+  "status": "ready",
+  "elapsed": 80.3
+ },
+ {
+  "case": "case_061",
+  "doc_id": "doc-a80c8055e527d77ddd16e22dfca0a95b",
+  "status": "ready",
+  "elapsed": 0.0
+ },
+ {
+  "case": "case_062",
+  "doc_id": "doc-eed0914a10c46ff3fd0f5c653bd2152b",
+  "status": "ready",
+  "elapsed": 20.0
+ },
+ {
+  "case": "case_063",
+  "doc_id": "doc-da73620e17616f9cd305d7e65e34f1b3",
+  "status": "ready",
+  "elapsed": 40.0
+ },
+ {
+  "case": "case_064",
+  "doc_id": "doc-23aa5767dd84023b75a47ab06eb69a38",
+  "status": "ready",
+  "elapsed": 30.0
+ },
+ {
+  "case": "case_065",
+  "doc_id": "doc-23aa5767dd84023b75a47ab06eb69a38",
+  "status": "ready",
+  "elapsed": 0.0
+ },
+ {
+  "case": "case_067",
+  "doc_id": "doc-4ef5c6466120819a093d97da3faf92d3",
+  "status": "ready",
+  "elapsed": 40.0
+ },
+ {
+  "case": "case_068",
+  "doc_id": "doc-4ef5c6466120819a093d97da3faf92d3",
+  "status": "ready",
+  "elapsed": 0.0
+ },
+ {
+  "case": "case_070",
+  "doc_id": "doc-79a1dfb0afad039502dc1cade2fc7a9d",
+  "status": "ready",
+  "elapsed": 50.1
+ },
+ {
+  "case": "case_071",
+  "doc_id": "doc-52c1631cb78410b0c145141b7473d500",
+  "status": "ready",
+  "elapsed": 30.0
+ },
+ {
+  "case": "case_072",
+  "doc_id": "doc-78bd07e87797014f589b209098c8a4c5",
+  "status": "ready",
+  "elapsed": 80.1
+ },
+ {
+  "case": "case_073",
+  "doc_id": "doc-826deea355071927f2ae4f71a2a5d302",
+  "status": "ready",
+  "elapsed": 30.0
+ },
+ {
+  "case": "case_074",
+  "doc_id": "doc-a403071560a0d63a8f90b0b0719e21e1",
+  "status": "ready",
+  "elapsed": 30.0
+ },
+ {
+  "case": "case_077",
+  "doc_id": "doc-ff9007ea47220acc58420ccad7634fa2",
+  "status": "ready",
+  "elapsed": 0.0
+ },
+ {
+  "case": "case_078",
+  "doc_id": "doc-85abc5744c4e0b25c5f4ef39be7addc7",
+  "status": "ready",
+  "elapsed": 30.1
+ },
+ {
+  "case": "case_079",
+  "doc_id": "doc-2e5b0a19dc8da9d084449244ff12516f",
+  "status": "ready",
+  "elapsed": 70.1
+ },
+ {
+  "case": "case_080",
+  "doc_id": "doc-db36e728af25b0cc0327f696cfe318a5",
+  "status": "ready",
+  "elapsed": 50.1
+ },
+ {
+  "case": "case_081",
+  "doc_id": "doc-acdc2550d6f9f74b3798ca8880160f9e",
+  "status": "ready",
+  "elapsed": 40.1
+ },
+ {
+  "case": "case_082",
+  "doc_id": "doc-9cffc9d5345958f0ddfc9d58a756a507",
+  "status": "ready",
+  "elapsed": 50.3
+ },
+ {
+  "case": "case_083",
+  "doc_id": "doc-89a2df2ddcb0ea2c6e5465cee79a8ae3",
+  "status": "ready",
+  "elapsed": 30.1
+ },
+ {
+  "case": "case_084",
+  "doc_id": "doc-e4438c96292d5eccef44c1c982423e29",
+  "status": "ready",
+  "elapsed": 30.1
+ },
+ {
+  "case": "case_085",
+  "doc_id": "doc-90c2a02156880f6449193830d3b9ff27",
+  "status": "ready",
+  "elapsed": 50.1
+ }
+]

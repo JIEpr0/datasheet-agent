@@ -1,0 +1,173 @@
+[
+ {
+  "case": "case_001",
+  "brand": "GigaDevice Semiconductor",
+  "mpn": "GD25B128EYIGY",
+  "gold_attrs": 11,
+  "gold_measurements": 11,
+  "matched": 8,
+  "value_wrong": 2,
+  "missed": 1,
+  "elapsed": 460.8,
+  "status": "completed",
+  "detail": [
+   {
+    "attr": "page_program_time_typ",
+    "gold": {
+     "value": 0.5,
+     "unit": "ms",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": 0.0005,
+     "max": 0.0024,
+     "unit": "s",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "sector_erase_time_typ",
+    "gold": {
+     "value": 45,
+     "unit": "ms",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": 0.045,
+     "max": 0.3,
+     "unit": "s",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "block_erase_time_min",
+    "gold": {
+     "value": 0.15,
+     "unit": "s",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "block_erase_time_max",
+    "gold": {
+     "value": 0.25,
+     "unit": "s",
+     "conditions": null
+    },
+    "matched": false,
+    "pred_count": 2
+   },
+   {
+    "attr": "chip_erase_time_typ",
+    "gold": {
+     "value": 50,
+     "unit": "s",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": 50.0,
+     "max": null,
+     "unit": "s",
+     "domain": "application_notes"
+    }
+   },
+   {
+    "attr": "clock_frequency",
+    "gold": {
+     "value": 133,
+     "unit": "MHz",
+     "conditions": "30PF load"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 133000000.0,
+     "unit": "Hz",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "standby_current_typ",
+    "gold": {
+     "value": 14,
+     "unit": "µA",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": 1.4e-05,
+     "max": 5e-05,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "deep_power_down_current_typ",
+    "gold": {
+     "value": 1,
+     "unit": "µA",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": 1e-06,
+     "max": 8e-06,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "program_erase_cycles_min",
+    "gold": {
+     "value": 100000,
+     "unit": null,
+     "conditions": null
+    },
+    "matched": false,
+    "pred_count": 1
+   },
+   {
+    "attr": "voltage_range_min",
+    "gold": {
+     "value": 2.7,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": 2.7,
+     "typ": null,
+     "max": null,
+     "unit": "V",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "voltage_range_max",
+    "gold": {
+     "value": 3.6,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 3.6,
+     "unit": "V",
+     "domain": "electrical_characteristics"
+    }
+   }
+  ]
+ }
+]
