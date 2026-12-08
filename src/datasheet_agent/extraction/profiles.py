@@ -509,6 +509,24 @@ _COMMON_SPECS: dict[str, ParameterSpec] = {
     ),
 }
 
+# Targeted fallback coverage: only for parameters whose values are known to
+# also appear in application-note / non-standard sections of real datasheets
+# (e.g. domestic MOSFET sheets putting spec tables under "Application"/"Notes").
+_TARGETED_FALLBACK_KEYS = {
+    "vgs_th",
+    "rds_on",
+    "voh",
+    "vol",
+}
+for _key in _TARGETED_FALLBACK_KEYS:
+    _spec = _COMMON_SPECS.get(_key)
+    if _spec is None:
+        continue
+    _already = {d for d in _spec.allowed_domains}
+    for _d in (SectionDomain.APPLICATION_NOTES, SectionDomain.OTHER):
+        if _d not in _already and _d not in _spec.excluded_domains:
+            _spec.allowed_domains.append(_d)
+
 
 def _build_builtin_profiles() -> dict[str, ParameterProfile]:
     definitions = [
