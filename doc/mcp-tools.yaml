@@ -1075,7 +1075,7 @@ tools:
     openWorldHint: false
 - name: extract_datasheet_parameters
   title: 抽取器件手册参数
-  description: 对指定一份或多份已就绪手册抽取结构化参数，支持按模板、标准参数 key 或自定义参数定义抽取，优先复用同版本缓存。传入 job_id 时改为查询已有任务状态与结果。
+  description: 对指定一份或多份已就绪手册抽取结构化参数，支持按模板、标准参数 key、自由参数名或自定义参数定义抽取，优先复用同版本缓存。传入 job_id 时改为查询已有任务状态与结果。
   inputSchema:
     additionalProperties: false
     properties:
@@ -1103,6 +1103,16 @@ tools:
         minLength: 1
         type: string
       parameter_keys:
+        default: null
+        items:
+          maxLength: 128
+          minLength: 1
+          type: string
+        maxItems: 50
+        minItems: 1
+        type: array
+        uniqueItems: true
+      parameter_names:
         default: null
         items:
           maxLength: 128

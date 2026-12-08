@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+import re
 from collections.abc import Sequence
 
 from datasheet_agent.errors import AppError, ErrorCode
@@ -509,23 +511,41 @@ _COMMON_SPECS: dict[str, ParameterSpec] = {
     ),
 }
 
-# Targeted fallback coverage: only for parameters whose values are known to
-# also appear in application-note / non-standard sections of real datasheets
-# (e.g. domestic MOSFET sheets putting spec tables under "Application"/"Notes").
-_TARGETED_FALLBACK_KEYS = {
-    "vgs_th",
-    "rds_on",
-    "voh",
-    "vol",
-}
-for _key in _TARGETED_FALLBACK_KEYS:
-    _spec = _COMMON_SPECS.get(_key)
-    if _spec is None:
-        continue
-    _already = {d for d in _spec.allowed_domains}
-    for _d in (SectionDomain.APPLICATION_NOTES, SectionDomain.OTHER):
-        if _d not in _already and _d not in _spec.excluded_domains:
-            _spec.allowed_domains.append(_d)
+
+_LOOKUP_STRIP_RE = re.compile(r"[\s_()（）\-{}~`$\\/,.:;]+")
+_PAREN_SEGMENT_RE = re.compile(r"[（(]([^()（）]+)[)）]")
+_NON_ALNUM_ASCII_RE = re.compile(r"[^a-z0-9]+")
+
+
+def _normalize_lookup_token(text: str) -> str:
+    return _LOOKUP_STRIP_RE.sub("", text.strip().lower())
+
+
+def _split_name_parts(name: str) -> tuple[str, list[str]]:
+    """Split '关断电流 (ISD)' into base name '关断电流' and parenthetical tokens ['ISD']."""
+    parens = [m.group(1).strip() for m in _PAREN_SEGMENT_RE.finditer(name) if m.group(1).strip()]
+    base = _PAREN_SEGMENT_RE.sub(" ", name)
+    base = re.sub(r"\s+", " ", base).strip()
+    return base, parens
+
+
+def _make_free_form_key(name: str, existing_keys: set[str]) -> str:
+    cleaned = re.sub(r"\s+", " ", name.strip())
+    is_pure_ascii = all(ord(ch) < 128 for ch in cleaned)
+    ascii_slug = _NON_ALNUM_ASCII_RE.sub("_", cleaned.lower()).strip("_")
+    if is_pure_ascii and ascii_slug:
+        candidate = ascii_slug if ascii_slug[0].isalpha() else f"p_{ascii_slug}"
+        candidate = candidate[:110]
+        if candidate in existing_keys:
+            candidate = f"{candidate}_custom"
+        return candidate
+    digest = hashlib.sha256(cleaned.lower().encode("utf-8")).hexdigest()[:8]
+    if ascii_slug:
+        hint = ascii_slug[:40]
+        candidate = f"custom_{hint}_{digest}"
+    else:
+        candidate = f"custom_{digest}"
+    return candidate
 
 
 def _build_builtin_profiles() -> dict[str, ParameterProfile]:
@@ -668,6 +688,64 @@ class ProfileRegistry:
         for profile in self._profiles.values():
             for spec in profile.parameters:
                 self._specs.setdefault(spec.key, spec)
+        self._name_lookup = self._build_name_lookup()
+
+    def _build_name_lookup(self) -> dict[str, ParameterSpec]:
+        """Build an unambiguous normalized-token index for free-form name resolution."""
+        buckets: dict[str, list[ParameterSpec]] = {}
+        for spec in self._specs.values():
+            tokens: list[str] = [spec.key, spec.display_name, *spec.symbols, *spec.aliases]
+            base, parens = _split_name_parts(spec.display_name)
+            if base:
+                tokens.append(base)
+            tokens.extend(parens)
+            seen_for_spec: set[str] = set()
+            for raw in tokens:
+                norm = _normalize_lookup_token(raw)
+                if len(norm) >= 2 and norm not in seen_for_spec:
+                    seen_for_spec.add(norm)
+                    buckets.setdefault(norm, []).append(spec)
+        return {tok: specs[0] for tok, specs in buckets.items() if len(specs) == 1}
+
+    def resolve_parameter_name(self, name: str) -> ParameterSpec:
+        """Resolve a free-form parameter name/symbol to a built-in or permissive custom spec."""
+        cleaned = re.sub(r"\s+", " ", name.strip())
+        if not cleaned:
+            raise AppError(
+                code=ErrorCode.INVALID_REQUEST,
+                message="parameter_names entries must not be blank",
+                status_code=422,
+            )
+        exact = self.get_spec(cleaned.lower())
+        if exact is not None:
+            return exact
+
+        base, parens = _split_name_parts(cleaned)
+        for candidate in (cleaned, base, *parens):
+            if not candidate:
+                continue
+            matched = self._name_lookup.get(_normalize_lookup_token(candidate))
+            if matched is not None:
+                return matched
+
+        aliases = list(dict.fromkeys(part for part in (cleaned, base, *parens) if part))
+        key = _make_free_form_key(cleaned, set(self._specs))
+        return ParameterSpec(
+            key=key,
+            display_name=cleaned,
+            symbols=[],
+            aliases=aliases,
+            allowed_domains=[],
+            excluded_domains=[],
+            dimension=ParameterDimension.TEXT,
+            canonical_unit=None,
+            expected_qualifiers=["min", "typ", "max", "nominal"],
+            key_conditions=[],
+            description=(
+                f"用户自由指定的目标参数：{cleaned}。"
+                "请仅从手册真实证据中抽取该参数的原文数值、单位与测试条件。"
+            ),
+        )
 
     def list_profiles(self, *, device_type: str | None = None) -> list[ParameterProfile]:
         profiles = list(self._profiles.values())
@@ -699,6 +777,7 @@ class ProfileRegistry:
         *,
         profile_id: str | None = None,
         parameter_keys: Sequence[str] | None = None,
+        parameter_names: Sequence[str] | None = None,
         custom_parameters: Sequence[ParameterSpec] | None = None,
     ) -> list[ParameterSpec]:
         """Resolve an ordered, deduplicated list of target ParameterSpecs."""
@@ -753,6 +832,11 @@ class ProfileRegistry:
                         details={"unknown_parameter_keys": unknown},
                     )
 
+        if parameter_names:
+            for name in parameter_names:
+                spec = self.resolve_parameter_name(name)
+                resolved[spec.key] = spec
+
         if custom_parameters:
             for spec in custom_parameters:
                 resolved[spec.key] = spec
@@ -761,7 +845,8 @@ class ProfileRegistry:
             raise AppError(
                 code=ErrorCode.INVALID_REQUEST,
                 message=(
-                    "at least one of profile_id, parameter_keys, or custom_parameters is required"
+                    "at least one of profile_id, parameter_keys, parameter_names, "
+                    "or custom_parameters is required"
                 ),
                 status_code=422,
             )

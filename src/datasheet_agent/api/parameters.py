@@ -61,6 +61,7 @@ class ParameterExtractionRequest(BaseModel):
     component_code: str | None = Field(default=None, pattern=r"^[0-9]{12}$")
     profile_id: str | None = Field(default=None, min_length=1, max_length=64)
     parameter_keys: list[str] | None = Field(default=None, min_length=1, max_length=50)
+    parameter_names: list[str] | None = Field(default=None, min_length=1, max_length=50)
     custom_parameters: list[ParameterSpec] | None = Field(default=None, min_length=1, max_length=30)
     target_mpn: str | None = Field(default=None, min_length=1, max_length=128)
     force_refresh: bool = False
@@ -71,9 +72,15 @@ class ParameterExtractionRequest(BaseModel):
     def validate_targets(self) -> ParameterExtractionRequest:
         if not self.document_ids and not self.component_code:
             raise ValueError("either document_ids or component_code must be provided")
-        if not self.profile_id and not self.parameter_keys and not self.custom_parameters:
+        if (
+            not self.profile_id
+            and not self.parameter_keys
+            and not self.parameter_names
+            and not self.custom_parameters
+        ):
             raise ValueError(
-                "at least one of profile_id, parameter_keys, or custom_parameters is required"
+                "at least one of profile_id, parameter_keys, parameter_names, "
+                "or custom_parameters is required"
             )
         return self
 
@@ -86,6 +93,7 @@ class ParameterCompareRequest(BaseModel):
     component_code: str | None = Field(default=None, pattern=r"^[0-9]{12}$")
     profile_id: str | None = Field(default=None, min_length=1, max_length=64)
     parameter_keys: list[str] | None = Field(default=None, min_length=1, max_length=50)
+    parameter_names: list[str] | None = Field(default=None, min_length=1, max_length=50)
     custom_parameters: list[ParameterSpec] | None = Field(default=None, min_length=1, max_length=30)
     target_mpn: str | None = Field(default=None, min_length=1, max_length=128)
     auto_extract: bool = True
@@ -95,9 +103,15 @@ class ParameterCompareRequest(BaseModel):
     def validate_targets(self) -> ParameterCompareRequest:
         if not self.document_ids and not self.component_code:
             raise ValueError("either document_ids or component_code must be provided")
-        if not self.profile_id and not self.parameter_keys and not self.custom_parameters:
+        if (
+            not self.profile_id
+            and not self.parameter_keys
+            and not self.parameter_names
+            and not self.custom_parameters
+        ):
             raise ValueError(
-                "at least one of profile_id, parameter_keys, or custom_parameters is required"
+                "at least one of profile_id, parameter_keys, parameter_names, "
+                "or custom_parameters is required"
             )
         return self
 
@@ -125,6 +139,7 @@ async def create_parameter_extraction(
             component_code=body.component_code,
             profile_id=body.profile_id,
             parameter_keys=body.parameter_keys,
+            parameter_names=body.parameter_names,
             custom_parameters=body.custom_parameters,
             target_mpn=body.target_mpn,
             force_refresh=body.force_refresh,
@@ -196,6 +211,7 @@ async def compare_parameters(
             component_code=body.component_code,
             profile_id=body.profile_id,
             parameter_keys=body.parameter_keys,
+            parameter_names=body.parameter_names,
             custom_parameters=body.custom_parameters,
             target_mpn=body.target_mpn,
             auto_extract=body.auto_extract,

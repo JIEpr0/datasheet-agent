@@ -184,9 +184,11 @@ def classify_section_domain(
     )
 
     # Rescue cross-page Electrical Characteristics tables mistakenly nested under an earlier
-    # Absolute Maximum Ratings heading: Abs Max tables rarely have a 'Typ' column.
+    # Absolute Maximum Ratings or Recommended Operating Conditions heading (e.g. when MinerU
+    # drops a main heading): Abs Max / ROC tables rarely have a 'Typ' column alongside Min/Max.
     if (
-        heading_domain is SectionDomain.ABSOLUTE_MAX_RATINGS
+        heading_domain
+        in {SectionDomain.ABSOLUTE_MAX_RATINGS, SectionDomain.RECOMMENDED_OPERATING}
         and "typ" in lower_headers
         and bool(lower_headers & {"min", "max"})
     ):
@@ -205,6 +207,19 @@ def classify_section_domain(
     return SectionDomain.OTHER
 
 
+_LATEX_CMD_RE = re.compile(r"\\(?:mathrm|text|mathbf|mathit|operatorname|rm)\b", re.IGNORECASE)
+_LATEX_DECOR_RE = re.compile(r"[{}$\\`~]")
+_COMPACT_STRIP_RE = re.compile(r"[\s_()\-{}~`$\\]+")
+_SUBSCRIPT_UNDERSCORE_RE = re.compile(r"(?<=[a-z0-9])_(?=[a-z0-9(])")
+
+
+def _clean_latex_for_matching(text: str) -> str:
+    """Strip LaTeX formatting commands and braces while preserving word boundaries."""
+    cleaned = _LATEX_CMD_RE.sub("", text.lower())
+    cleaned = _LATEX_DECOR_RE.sub("", cleaned)
+    return _SUBSCRIPT_UNDERSCORE_RE.sub("", cleaned)
+
+
 def _spec_search_terms(specs: Sequence[ParameterSpec]) -> tuple[str, ...]:
     terms: list[str] = []
     for spec in specs:
@@ -216,6 +231,9 @@ def _spec_search_terms(specs: Sequence[ParameterSpec]) -> tuple[str, ...]:
             cleaned = alias.strip().lower()
             if len(cleaned) >= 2:
                 terms.append(cleaned)
+        display = spec.display_name.strip().lower()
+        if len(display) >= 2:
+            terms.append(display)
     return tuple(dict.fromkeys(terms))
 
 
@@ -231,13 +249,21 @@ def _block_matches_terms(block: CandidateBlock, terms: Sequence[str]) -> bool:
             " ".join(block.column_headers),
         )
         if part
-    ).lower()
-    compact = re.sub(r"[\s_()-]+", "", haystack)
+    )
+    cleaned_haystack = _clean_latex_for_matching(haystack)
+    compact = _COMPACT_STRIP_RE.sub("", cleaned_haystack)
     for term in terms:
-        if term in haystack:
+        cleaned_term = _clean_latex_for_matching(term)
+        if not cleaned_term:
+            continue
+        if len(cleaned_term) >= 3 and cleaned_term in cleaned_haystack:
             return True
-        compact_term = re.sub(r"[\s_()-]+", "", term)
+        compact_term = _COMPACT_STRIP_RE.sub("", cleaned_term)
         if len(compact_term) >= 3 and compact_term in compact:
+            return True
+        if len(compact_term) == 2 and re.search(
+            rf"(?<![a-z0-9]){re.escape(compact_term)}(?![a-z0-9])", cleaned_haystack
+        ):
             return True
     return False
 
@@ -318,11 +344,13 @@ class CandidateLocator:
             else:
                 any_unrestricted = True
 
-        # Prioritize explicit domain matches and table-bearing OTHER sections before prose-only
-        # OTHER sections so max_sections_per_traversal never starves unheaded spec tables.
-        primary: list[tuple[SectionRecord, SectionDomain, list[str]]] = []
-        secondary_other_tables: list[tuple[SectionRecord, SectionDomain, list[str]]] = []
-        tertiary_other_prose: list[tuple[SectionRecord, SectionDomain, list[str]]] = []
+        # Prioritize explicit domain matches and table-bearing OTHER sections before soft-table
+        # rescue and prose-only OTHER sections so max_sections_per_traversal never starves spec
+        # tables.
+        primary: list[tuple[SectionRecord, SectionDomain, list[str], bool]] = []
+        secondary_other_tables: list[tuple[SectionRecord, SectionDomain, list[str], bool]] = []
+        secondary_soft_tables: list[tuple[SectionRecord, SectionDomain, list[str], bool]] = []
+        tertiary_other_prose: list[tuple[SectionRecord, SectionDomain, list[str], bool]] = []
 
         other_wanted = SectionDomain.OTHER in wanted_domains
         for section in sections:
@@ -341,22 +369,48 @@ class CandidateLocator:
                     el_types = ["table", "text"]
                 else:
                     el_types = ["table", "text"] if text_count <= 20 else ["table"]
-                primary.append((section, domain, el_types))
+                primary.append((section, domain, el_types, False))
             elif domain is SectionDomain.OTHER and has_tables:
                 # Always inspect table-bearing OTHER sections so tables under non-standard headings
                 # (e.g. 'P-Channel 30-V MOSFET', 'Notes') can be re-classified by headers/symbols.
                 el_types = ["table", "text"] if (other_wanted and text_count <= 20) else ["table"]
-                secondary_other_tables.append((section, domain, el_types))
+                secondary_other_tables.append((section, domain, el_types, False))
+            elif (
+                has_tables
+                and domain is not SectionDomain.APPLICATION_NOTES
+                and any(domain not in spec.excluded_domains for spec in specs)
+            ):
+                # Soft preference for table-bearing sections outside wanted_domains (e.g. MinerU
+                # dropped an Electrical Characteristics heading under Recommended Operating).
+                secondary_soft_tables.append((section, domain, ["table"], True))
             elif domain is SectionDomain.OTHER and other_wanted and text_count <= 15:
-                tertiary_other_prose.append((section, domain, ["text"]))
+                tertiary_other_prose.append((section, domain, ["text"], False))
 
-        selected = (primary + secondary_other_tables + tertiary_other_prose)[
-            : self.max_sections_per_traversal
-        ]
+        selected = (
+            primary + secondary_other_tables + secondary_soft_tables + tertiary_other_prose
+        )[: self.max_sections_per_traversal]
         terms = _spec_search_terms(specs)
         blocks: list[CandidateBlock] = []
-        for section, sec_domain, element_types in selected:
+        for section, sec_domain, element_types, soft_table_only in selected:
             raw_blocks = self._read_section_blocks(document_id, section, sec_domain, element_types)
+            if soft_table_only:
+                # Keep blocks re-classified into a wanted domain, plus symbol-matched table rows
+                # with +/-2 same-section neighbor context for multi-condition continuations.
+                keep_indices: set[int] = set()
+                for idx, block in enumerate(raw_blocks):
+                    if block.section_domain in wanted_domains:
+                        keep_indices.add(idx)
+                    elif (
+                        block.element_type == ElementType.TABLE_ROW.value
+                        and block.section_domain is not SectionDomain.ABSOLUTE_MAX_RATINGS
+                        and _block_matches_terms(block, terms)
+                    ):
+                        for neighbor in range(max(0, idx - 2), min(len(raw_blocks), idx + 3)):
+                            if raw_blocks[neighbor].section_id == block.section_id:
+                                keep_indices.add(neighbor)
+                for idx in sorted(keep_indices):
+                    blocks.append(raw_blocks[idx])
+                continue
             for block in raw_blocks:
                 # Keep blocks that were re-classified into a wanted non-OTHER domain; for blocks
                 # that remain in OTHER, filter by target symbols/aliases to drop package/revision
@@ -368,6 +422,83 @@ class CandidateLocator:
                         blocks.append(block)
                 else:
                     blocks.append(block)
+        return blocks
+
+    async def locate_fallback(
+        self,
+        document_id: str,
+        specs: Sequence[ParameterSpec],
+        *,
+        exclude_chunk_ids: set[str] | None = None,
+    ) -> list[CandidateBatch]:
+        """Stage-2 on-demand fallback scanning APPLICATION_NOTES / OTHER for unresolved specs."""
+        if not specs:
+            return []
+        excluded = exclude_chunk_ids or set()
+        sections = await asyncio.to_thread(self._load_all_sections, document_id)
+        blocks_by_id: dict[str, CandidateBlock] = {}
+
+        fallback_blocks = await asyncio.to_thread(
+            self._traverse_fallback_sections, document_id, sections, specs, excluded
+        )
+        for block in fallback_blocks:
+            blocks_by_id[block.chunk_id] = block
+
+        if self.retrieval is not None:
+            retrieved = await self._retrieve_supplement(document_id, specs)
+            for block in retrieved:
+                if block.chunk_id not in excluded and block.chunk_id not in blocks_by_id:
+                    blocks_by_id[block.chunk_id] = block
+
+        if not blocks_by_id:
+            return []
+        ordered = sorted(blocks_by_id.values(), key=lambda item: (item.page or 0, item.sequence))
+        return self._build_batches(ordered, specs, allow_fallback_domains=True)
+
+    def _traverse_fallback_sections(
+        self,
+        document_id: str,
+        sections: Sequence[SectionRecord],
+        specs: Sequence[ParameterSpec],
+        exclude_chunk_ids: set[str],
+    ) -> list[CandidateBlock]:
+        """Scan APPLICATION_NOTES / OTHER / unvisited tables strictly around symbol/alias hits."""
+        terms = _spec_search_terms(specs)
+        fallback_sections: list[tuple[SectionRecord, SectionDomain]] = []
+        for section in sections:
+            domain = classify_section_domain(section.heading_path or (section.title,))
+            if domain is SectionDomain.ABSOLUTE_MAX_RATINGS and not any(
+                domain in spec.allowed_domains for spec in specs
+            ):
+                continue
+            if all(domain in spec.excluded_domains for spec in specs):
+                continue
+            if domain in {
+                SectionDomain.APPLICATION_NOTES,
+                SectionDomain.OTHER,
+                SectionDomain.PACKAGE_ORDERING,
+                SectionDomain.RECOMMENDED_OPERATING,
+            } or section.element_counts.get("table", 0) > 0:
+                fallback_sections.append((section, domain))
+
+        blocks: list[CandidateBlock] = []
+        for section, sec_domain in fallback_sections[: self.max_sections_per_traversal]:
+            raw_blocks = self._read_section_blocks(
+                document_id, section, sec_domain, ["table", "text"]
+            )
+            keep_indices: set[int] = set()
+            for idx, block in enumerate(raw_blocks):
+                if block.chunk_id in exclude_chunk_ids:
+                    continue
+                if _block_matches_terms(block, terms):
+                    for neighbor in range(max(0, idx - 2), min(len(raw_blocks), idx + 3)):
+                        if (
+                            raw_blocks[neighbor].section_id == block.section_id
+                            and raw_blocks[neighbor].chunk_id not in exclude_chunk_ids
+                        ):
+                            keep_indices.add(neighbor)
+            for idx in sorted(keep_indices):
+                blocks.append(raw_blocks[idx])
         return blocks
 
     def _read_fallback_sections(
@@ -550,6 +681,8 @@ class CandidateLocator:
         self,
         blocks: Sequence[CandidateBlock],
         specs: Sequence[ParameterSpec],
+        *,
+        allow_fallback_domains: bool = False,
     ) -> list[CandidateBatch]:
         by_domain: dict[SectionDomain, list[CandidateBlock]] = {}
         for block in blocks:
@@ -557,8 +690,8 @@ class CandidateLocator:
 
         batches: list[CandidateBatch] = []
         for domain, domain_blocks in by_domain.items():
-            # Select only parameters permitted in this semantic domain.
-            eligible_specs = [
+            # Directly eligible parameters permitted in this semantic domain.
+            direct_specs = [
                 spec
                 for spec in specs
                 if domain not in spec.excluded_domains
@@ -566,12 +699,51 @@ class CandidateLocator:
                     not spec.allowed_domains
                     or domain in spec.allowed_domains
                     or domain is SectionDomain.OTHER
+                    or (
+                        allow_fallback_domains
+                        and domain is not SectionDomain.ABSOLUTE_MAX_RATINGS
+                    )
                 )
             ]
+            direct_keys = {spec.key for spec in direct_specs}
+
+            # Table-block soft preference: if a non-excluded, non-AbsMax table row matches a
+            # parameter's symbols/aliases (e.g. MinerU missed an Electrical heading under ROC),
+            # include that parameter as a soft candidate instead of hard-dropping the table.
+            soft_specs: list[ParameterSpec] = []
+            if domain is not SectionDomain.ABSOLUTE_MAX_RATINGS and not allow_fallback_domains:
+                table_blocks = [
+                    b for b in domain_blocks if b.element_type == ElementType.TABLE_ROW.value
+                ]
+                if table_blocks:
+                    for spec in specs:
+                        if spec.key in direct_keys or domain in spec.excluded_domains:
+                            continue
+                        spec_terms = _spec_search_terms([spec])
+                        if any(_block_matches_terms(b, spec_terms) for b in table_blocks):
+                            soft_specs.append(spec)
+
+            eligible_specs = [*direct_specs, *soft_specs]
             if not eligible_specs:
                 continue
+
+            working_blocks: Sequence[CandidateBlock] = domain_blocks
+            if not direct_specs and soft_specs:
+                soft_terms = _spec_search_terms(soft_specs)
+                keep_indices: set[int] = set()
+                for idx, block in enumerate(domain_blocks):
+                    if block.element_type == ElementType.TABLE_ROW.value and _block_matches_terms(
+                        block, soft_terms
+                    ):
+                        for neighbor in range(max(0, idx - 2), min(len(domain_blocks), idx + 3)):
+                            if domain_blocks[neighbor].section_id == block.section_id:
+                                keep_indices.add(neighbor)
+                if not keep_indices:
+                    continue
+                working_blocks = [domain_blocks[idx] for idx in sorted(keep_indices)]
+
             eligible_keys = tuple(spec.key for spec in eligible_specs)
-            filtered_blocks = self._prune_oversized_domain_blocks(domain_blocks, eligible_specs)
+            filtered_blocks = self._prune_oversized_domain_blocks(working_blocks, eligible_specs)
 
             current: list[CandidateBlock] = []
             current_chars = 0

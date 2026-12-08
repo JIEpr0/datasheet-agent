@@ -306,6 +306,16 @@ async def test_rest_and_mcp_parameter_endpoints_round_trip() -> None:
         assert extracted.status_code == 200
         assert extracted.json()["job_id"] == fake_service.sample_job.job_id
 
+        extracted_by_name = await client.post(
+            "/v1/parameter-extractions",
+            json={
+                "document_ids": ["doc-a"],
+                "parameter_names": ["VOH", "关断电流 (ISD)"],
+                "wait": True,
+            },
+        )
+        assert extracted_by_name.status_code == 200
+
         fetched = await client.get("/v1/documents/doc-a/parameters")
         assert fetched.status_code == 200
         assert len(fetched.json()["facts"]) == 1
@@ -337,6 +347,13 @@ async def test_rest_and_mcp_parameter_endpoints_round_trip() -> None:
         )
         assert res_extract.is_error is False
         assert res_extract.structured_content["status"] == "completed"  # type: ignore[index]
+
+        res_extract_name = await session.call_tool_mcp(
+            "extract_datasheet_parameters",
+            {"document_ids": ["doc-a"], "parameter_names": ["VOH", "关断电流 (ISD)"]},
+        )
+        assert res_extract_name.is_error is False
+        assert res_extract_name.structured_content["status"] == "completed"  # type: ignore[index]
 
 
 def test_comparator_aligns_keyless_text_power_rail_expressions_and_dual_sides() -> None:

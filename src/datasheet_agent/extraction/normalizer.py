@@ -287,9 +287,10 @@ def normalize_expression(expr: str) -> str:
     text = re.sub(r"\bI_([A-Za-z0-9()]+)", lambda m: f"I{m.group(1).upper()}", text)
     # Strip trailing standalone unit word like "V" if duplicated at the end of an expression.
     text = re.sub(r"\s+(?:V|mV|A|mA|uA|µA|Ohm|Ω|Hz|s)$", "", text)
-    # Convert '0.3 x VCC' -> '0.3 * VCC' and implicit '0.3VCC' -> '0.3 * VCC'.
+    # Convert '0.3 x VCC' -> '0.3 * VCC', '0.3VDD' -> '0.3 * VDD', and '0.3 VDD' -> '0.3 * VDD'.
     text = re.sub(r"(?<=[\d.])\s*[xX]\s*(?=[A-Za-z])", " * ", text)
     text = re.sub(r"(?<=\d)(?=[A-Za-z])", " * ", text)
+    text = re.sub(r"(?<=[\d.])\s+(?=(?:V|I)[A-Za-z0-9_]*\b)", " * ", text)
     text = re.sub(r"^\+\s*", "", text)
     text = re.sub(r"\s*([+\-*/])\s*", r" \1 ", text)
     text = re.sub(r"\s+", " ", text).strip()
@@ -364,6 +365,69 @@ def _split_value_and_inline_unit(
     return stripped, default_unit
 
 
+def _infer_dimension_from_unit(unit: str | None) -> ParameterDimension | None:
+    """Best-effort physical dimension inference for unit-bearing free-form TEXT parameters."""
+    cleaned = clean_optional_text(unit)
+    if cleaned is None:
+        return None
+    compact = cleaned.replace(" ", "")
+    low = compact.lower()
+    if low in _TEMPERATURE_UNITS:
+        return ParameterDimension.TEMPERATURE
+    if compact in {"MΩ", "Mω", "MOhm", "MOhms"}:
+        return ParameterDimension.RESISTANCE
+    for dim, table in _UNIT_FACTORS.items():
+        if dim is ParameterDimension.CHARGE and low == "c":
+            continue
+        if low in table:
+            return dim
+    return None
+
+
+def _looks_numeric_slot(text: str | None) -> bool:
+    if not text:
+        return False
+    stripped = _strip_numeric_formatting(text)
+    if (
+        _NUM_RE.match(stripped)
+        or _SYMMETRIC_TOL_RE.match(stripped)
+        or _TOLERANCE_RE.match(stripped)
+    ):
+        return True
+    if _INEQ_UPPER_RE.match(stripped) or _INEQ_LOWER_RE.match(stripped):
+        return True
+    # Inline numeric with unit suffix (e.g. "1.5 uA", "2000 V") or simple numeric range.
+    if re.match(
+        r"^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?\s*[a-zA-Z°℃µμΩω%]+$", stripped
+    ):
+        return True
+    stripped_units = re.sub(r"\s*(?:°C|℃|C|V|mV|A|mA|uA|µA|Ω|Ohm)\b", "", stripped, flags=re.I)
+    return bool(_RANGE_RE.match(stripped_units))
+
+
+def _expand_symmetric_slot(
+    slots: dict[str, str | None],
+    slot_name: str,
+    unit: str | None,
+    dimension: ParameterDimension,
+) -> str | None:
+    raw_val = slots.get(slot_name)
+    if not raw_val:
+        return unit
+    sym_match = _SYMMETRIC_TOL_RE.match(_strip_numeric_formatting(raw_val))
+    if not sym_match:
+        return unit
+    mag = float(sym_match.group(1))
+    inline_u = sym_match.group(2)
+    if inline_u and unit is None and normalize_unit(inline_u, dimension)[0] is not None:
+        unit = inline_u
+    slots["min"] = f"{-abs(mag):g}"
+    slots["max"] = f"{abs(mag):g}"
+    if slot_name == "nominal":
+        slots["nominal"] = None
+    return unit
+
+
 def parse_and_normalize_values(
     raw: RawParameterValues,
     spec: ParameterSpec,
@@ -378,8 +442,28 @@ def parse_and_normalize_values(
         "nominal": clean_optional_text(raw.nominal),
     }
 
-    if spec.dimension in {ParameterDimension.ENUM, ParameterDimension.TEXT}:
-        value_type = ValueType.ENUM if spec.dimension is ParameterDimension.ENUM else ValueType.TEXT
+    effective_dimension = spec.dimension
+    effective_canonical_unit = spec.canonical_unit
+    if spec.dimension is ParameterDimension.TEXT and spec.canonical_unit is None:
+        inferred_dim = _infer_dimension_from_unit(unit)
+        if inferred_dim is None:
+            for slot_val in slots.values():
+                if not slot_val:
+                    continue
+                m = re.search(r"([a-zA-Z°℃µμΩω%]+)\s*$", slot_val.strip())
+                if m:
+                    candidate_dim = _infer_dimension_from_unit(m.group(1))
+                    if candidate_dim is not None:
+                        inferred_dim = candidate_dim
+                        break
+        if inferred_dim is not None and any(_looks_numeric_slot(v) for v in slots.values()):
+            effective_dimension = inferred_dim
+            _, effective_canonical_unit = normalize_unit(unit, inferred_dim)
+
+    if effective_dimension in {ParameterDimension.ENUM, ParameterDimension.TEXT}:
+        value_type = (
+            ValueType.ENUM if effective_dimension is ParameterDimension.ENUM else ValueType.TEXT
+        )
         return (
             value_type,
             NormalizedParameterValues(
@@ -420,21 +504,13 @@ def parse_and_normalize_values(
             slots["max"] = range_match.group(2)
             slots["nominal"] = None
 
-    # Expand symmetric plus/minus in nominal (e.g. "±20" or "±20 V" -> min=-20, max=+20).
+    # Expand symmetric plus/minus in nominal, max, or min (e.g. "±20" -> min=-20, max=+20).
     if slots["nominal"] and slots["min"] is None and slots["max"] is None:
-        sym_match = _SYMMETRIC_TOL_RE.match(_strip_numeric_formatting(slots["nominal"]))
-        if sym_match:
-            mag = float(sym_match.group(1))
-            inline_u = sym_match.group(2)
-            if (
-                inline_u
-                and unit is None
-                and normalize_unit(inline_u, spec.dimension)[0] is not None
-            ):
-                unit = inline_u
-            slots["min"] = f"{-abs(mag):g}"
-            slots["max"] = f"{abs(mag):g}"
-            slots["nominal"] = None
+        unit = _expand_symmetric_slot(slots, "nominal", unit, effective_dimension)
+    elif slots["max"] and slots["min"] is None:
+        unit = _expand_symmetric_slot(slots, "max", unit, effective_dimension)
+    elif slots["min"] and slots["max"] is None:
+        unit = _expand_symmetric_slot(slots, "min", unit, effective_dimension)
 
     # Expand tolerance written inside nominal (e.g. "3.3 ± 2%") into min/nom/max.
     if slots["nominal"]:
@@ -450,22 +526,24 @@ def parse_and_normalize_values(
 
     norm_nums: dict[str, float | None] = {"min": None, "typ": None, "max": None, "nominal": None}
     norm_exprs: dict[str, str | None] = {"min": None, "typ": None, "max": None, "nominal": None}
-    resolved_unit: str | None = spec.canonical_unit
+    resolved_unit: str | None = effective_canonical_unit
     has_numeric = False
     has_expression = False
 
     for slot, raw_text in slots.items():
         if raw_text is None:
             continue
-        cleaned_text, slot_unit = _split_value_and_inline_unit(raw_text, unit, spec.dimension)
-        effective_unit = slot_unit or spec.canonical_unit
+        cleaned_text, slot_unit = _split_value_and_inline_unit(raw_text, unit, effective_dimension)
+        effective_unit = slot_unit or effective_canonical_unit
         if _NUM_RE.match(cleaned_text):
             numeric_val = float(cleaned_text)
-            converted, canonical = _convert_numeric(numeric_val, effective_unit, spec.dimension)
+            converted, canonical = _convert_numeric(
+                numeric_val, effective_unit, effective_dimension
+            )
             if converted is None:
                 warnings.append(
                     f"unit '{effective_unit}' is incompatible with "
-                    f"dimension '{spec.dimension.value}'"
+                    f"dimension '{effective_dimension.value}'"
                 )
                 norm_exprs[slot] = raw_text
                 has_expression = True
@@ -479,11 +557,11 @@ def parse_and_normalize_values(
 
     if (
         unit is not None
-        and spec.dimension not in {ParameterDimension.ENUM, ParameterDimension.TEXT}
-        and normalize_unit(unit, spec.dimension)[0] is None
+        and effective_dimension not in {ParameterDimension.ENUM, ParameterDimension.TEXT}
+        and normalize_unit(unit, effective_dimension)[0] is None
     ):
         warnings.append(
-            f"raw unit '{unit}' could not be matched to dimension '{spec.dimension.value}'"
+            f"raw unit '{unit}' could not be matched to dimension '{effective_dimension.value}'"
         )
 
     # Ordering check: min <= typ <= max, allowing P-channel magnitude-ordered negative specs
@@ -678,6 +756,12 @@ def comparison_condition_key(
 def _normalize_condition_value(key: str, value: str) -> str:
     text = _strip_numeric_formatting(value)
     key_up = normalize_condition_key_name(key)
+    if key_up == "AMBIENT_OR_JUNCTION":
+        low = text.lower()
+        if "junction" in low or re.search(r"\bt_?j\b", low):
+            return "junction"
+        if "ambient" in low or "free-air" in low or re.search(r"\bt_?a\b", low):
+            return "ambient"
     dimension: ParameterDimension | None = None
     if key_up in {"TA", "TJ", "TC", "TEMP", "TEMPERATURE"}:
         dimension = ParameterDimension.TEMPERATURE
@@ -764,6 +848,94 @@ def _candidate_rank(
     mpn_score = 1 if has_mpn_match else 0
     warning_penalty = -len(fact.warnings)
     return (domain_score, symbol_score, mpn_score, warning_penalty)
+
+
+_FALLBACK_DOMAINS = frozenset(
+    {
+        SectionDomain.APPLICATION_NOTES,
+        SectionDomain.OTHER,
+        SectionDomain.PACKAGE_ORDERING,
+    }
+)
+
+
+def _merge_fact_evidence(
+    primary: ExtractedParameterFact, secondary: ExtractedParameterFact
+) -> ExtractedParameterFact:
+    seen_chunks = {ev.chunk_id for ev in primary.evidence}
+    extra_ev = [ev for ev in secondary.evidence if ev.chunk_id not in seen_chunks]
+    merged_footnotes = list(dict.fromkeys([*primary.footnotes, *secondary.footnotes]))
+    return primary.model_copy(
+        update={
+            "evidence": [*primary.evidence, *extra_ev],
+            "footnotes": merged_footnotes,
+        }
+    )
+
+
+def _prune_fallback_and_duplicate_facts(
+    found_items: list[ExtractedParameterFact],
+    spec: ParameterSpec,
+) -> list[ExtractedParameterFact]:
+    """Keep authoritative primary-table facts over fallback prose/notes and collapse duplicates."""
+    items = list(found_items)
+    core_allowed = [d for d in spec.allowed_domains if d not in _FALLBACK_DOMAINS]
+    if core_allowed:
+        core_items = [item for item in items if item.section_domain in core_allowed]
+        if core_items:
+            items = core_items
+
+    # When ROC is explicitly preferred before Absolute Maximum Ratings (e.g. operating_temperature),
+    # drop Abs Max entries once valid ROC operating limits are present (while preserving Abs Max Tj
+    # on discrete MOSFETs that lack a Recommended Operating table).
+    if (
+        SectionDomain.RECOMMENDED_OPERATING in spec.allowed_domains
+        and SectionDomain.ABSOLUTE_MAX_RATINGS in spec.allowed_domains
+        and spec.allowed_domains.index(SectionDomain.RECOMMENDED_OPERATING)
+        < spec.allowed_domains.index(SectionDomain.ABSOLUTE_MAX_RATINGS)
+    ):
+        roc_items = [
+            item for item in items if item.section_domain is SectionDomain.RECOMMENDED_OPERATING
+        ]
+        if roc_items:
+            items = [
+                item
+                for item in items
+                if item.section_domain is not SectionDomain.ABSOLUTE_MAX_RATINGS
+            ]
+
+    # Collapse equivalent-value duplicates within the same document whose key-condition scope
+    # (or unscoped prose copy) matches, without merging distinct values.
+    collapsed: list[ExtractedParameterFact] = []
+    for item in items:
+        item_mpn = tuple(sorted(m.upper() for m in item.applicable_mpn))
+        item_cmp_key = comparison_condition_key(spec, item.conditions, item.raw_condition_text)
+        item_is_unscoped = not item.conditions and not item.raw_condition_text.strip()
+        merged = False
+        for idx, existing in enumerate(collapsed):
+            existing_mpn = tuple(sorted(m.upper() for m in existing.applicable_mpn))
+            if item_mpn != existing_mpn:
+                continue
+            if not _values_equivalent(existing.normalized_values, item.normalized_values):
+                continue
+            existing_cmp_key = comparison_condition_key(
+                spec, existing.conditions, existing.raw_condition_text
+            )
+            existing_is_unscoped = (
+                not existing.conditions and not existing.raw_condition_text.strip()
+            )
+            same_key_scope = bool(spec.key_conditions) and item_cmp_key == existing_cmp_key
+            if same_key_scope or item_is_unscoped or existing_is_unscoped:
+                # Prefer keeping whichever entry carries richer condition metadata.
+                if existing_is_unscoped and not item_is_unscoped:
+                    collapsed[idx] = _merge_fact_evidence(item, existing)
+                else:
+                    collapsed[idx] = _merge_fact_evidence(existing, item)
+                merged = True
+                break
+        if not merged:
+            collapsed.append(item)
+    return collapsed
 
 
 def _make_fact_id(
@@ -990,9 +1162,11 @@ def validate_and_merge_candidates(
             )
             continue
 
-        # Sort by quality rank; then group by (condition_key, applicable_mpn) to deduplicate
-        # or mark conflicts without first-match-wins silencing.
+        # Sort by quality rank; apply primary-domain-first pruning so fallback/prose duplicates
+        # do not pollute authoritative specification table results.
         found_items.sort(key=lambda item: _candidate_rank(item, spec, target_mpn), reverse=True)
+        found_items = _prune_fallback_and_duplicate_facts(found_items, spec)
+
         by_scope: dict[tuple[str, tuple[str, ...]], list[ExtractedParameterFact]] = {}
         for item in found_items:
             scope = (

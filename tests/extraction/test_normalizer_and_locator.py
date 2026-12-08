@@ -522,3 +522,259 @@ async def test_extractor_splits_truncated_batch_and_recovers() -> None:
     assert client.calls == 3
     assert len(candidates) == 1
     assert candidates[0].value_max == "-2.0"
+
+
+def test_locator_latex_braces_roc_rescue_and_table_soft_preference() -> None:
+    from datasheet_agent.extraction.locator import (
+        CandidateBlock,
+        CandidateLocator,
+        _block_matches_terms,
+        _spec_search_terms,
+    )
+
+    registry = ProfileRegistry()
+    # 1. ROC heading with Min/Typ/Max columns rescues cross-page Electrical tables.
+    assert (
+        classify_section_domain(
+            ["6.3 Recommended Operating Conditions"],
+            column_headers=["Parameter", "Test Conditions", "Min", "Typ", "Max", "Unit"],
+        )
+        is SectionDomain.ELECTRICAL_CHARACTERISTICS
+    )
+    # Real ROC table (Min/Nom/Max without Typ) stays RECOMMENDED_OPERATING.
+    assert (
+        classify_section_domain(
+            ["6.3 Recommended Operating Conditions"],
+            column_headers=["Parameter", "Min", "Nom", "Max", "Unit"],
+        )
+        is SectionDomain.RECOMMENDED_OPERATING
+    )
+
+    # 2. LaTeX braces/commands in MOSFET and logic symbols must match without 2-char false hits.
+    mos_specs = registry.resolve_parameters(
+        parameter_keys=["vds_max", "vgs_max", "id_continuous", "qg_total", "vil"]
+    )
+    for key, text in [
+        ("vds_max", r"Symbol: V_{DS}; Max: -30 V"),
+        ("vgs_max", r"Symbol: \mathrm{V}_{GS}; Max: ±20 V"),
+        ("id_continuous", r"Symbol: I_{D}; Continuous drain current: -5 A"),
+        ("qg_total", r"Symbol: Q_{g}; Total gate charge: 12 nC"),
+        ("vil", r"Symbol: $V_{IL}$; Max: 0.3 VDD"),
+    ]:
+        spec = next(s for s in mos_specs if s.key == key)
+        block = CandidateBlock(
+            chunk_id=f"c-{key}",
+            page=2,
+            section_id="s1",
+            section_title="Characteristics",
+            section_domain=SectionDomain.ELECTRICAL_CHARACTERISTICS,
+            element_type="table_row",
+            text=text,
+        )
+        assert _block_matches_terms(block, _spec_search_terms([spec])), key
+
+    # 2-char symbol 'ID' must NOT falsely match English words like 'provided'.
+    id_spec = registry.get_spec("id_continuous")
+    assert id_spec is not None
+    noise_block = CandidateBlock(
+        chunk_id="c-noise",
+        page=10,
+        section_id="s2",
+        section_title="Application",
+        section_domain=SectionDomain.APPLICATION_NOTES,
+        element_type="paragraph",
+        text="This device is provided in a small package with wide flexibility.",
+    )
+    assert not _block_matches_terms(noise_block, _spec_search_terms([id_spec]))
+
+    # 3. Table-block soft preference rescues VOH table rows misfiled under ROC (never Abs Max).
+    voh_spec = registry.get_spec("voh")
+    assert voh_spec is not None
+    locator = CandidateLocator(reading=object(), retrieval=None)  # type: ignore[arg-type]
+    misfiled_roc = CandidateBlock(
+        chunk_id="c-roc-voh",
+        page=5,
+        section_id="s-roc",
+        section_title="Recommended Operating Conditions",
+        section_domain=SectionDomain.RECOMMENDED_OPERATING,
+        element_type="table_row",
+        text=r"Parameter: High-level output voltage; Symbol: V_{OH}; Min: VCC - 0.1; Unit: V",
+    )
+    abs_max_row = CandidateBlock(
+        chunk_id="c-abs-voh",
+        page=4,
+        section_id="s-abs",
+        section_title="Absolute Maximum Ratings",
+        section_domain=SectionDomain.ABSOLUTE_MAX_RATINGS,
+        element_type="table_row",
+        text="Symbol: VOH; Max: 6.5 V",
+    )
+    batches = locator._build_batches([misfiled_roc, abs_max_row], [voh_spec])
+    assert len(batches) == 1
+    assert batches[0].section_domain is SectionDomain.RECOMMENDED_OPERATING
+    assert batches[0].target_parameter_keys == ("voh",)
+
+
+def test_normalizer_plus_minus_max_slot_space_expr_and_primary_domain_dedup(
+    tmp_path: Path,
+) -> None:
+    registry = ProfileRegistry()
+    vgs_spec = registry.get_spec("vgs_max")
+    vil_spec = registry.get_spec("vil")
+    temp_spec = registry.get_spec("operating_temperature")
+    assert vgs_spec and vil_spec and temp_spec
+
+    # ±20 placed inside value_max slot expands cleanly to min=-20, max=20.
+    _, vgs_norm, vgs_warn = parse_and_normalize_values(
+        RawParameterValues(max="±20", unit="V"), vgs_spec
+    )
+    assert (vgs_norm.min, vgs_norm.max) == (-20.0, 20.0)
+    assert vgs_warn == []
+
+    # Space-as-multiply before rail token ("0.3 VDD" -> "0.3 * VDD").
+    _, vil_norm, _ = parse_and_normalize_values(
+        RawParameterValues(max="0.3 VDD", unit="V"), vil_spec
+    )
+    assert vil_norm.expression_max == "0.3 * VDD"
+
+    # Primary-domain-first dedup: ROC operating_temperature drops AbsMax/AppNotes/Package noise
+    # and collapses wording duplicates (junction TJ vs junction T_J) into a single fact.
+    chunks = [
+        Chunk(
+            chunk_id="doc-test-1-roc1",
+            document_id="doc-test-1",
+            element_type=ElementType.TABLE_ROW,
+            heading_path=["Recommended Operating Conditions"],
+            row_text="TJ | Operating junction temperature | -40 | 125 | C",
+            text="TJ | Operating junction temperature | -40 | 125 | C",
+            retrieval_text="TJ Operating junction temperature -40 125 C",
+            page=4,
+        ),
+        Chunk(
+            chunk_id="doc-test-1-roc2",
+            document_id="doc-test-1",
+            element_type=ElementType.TABLE_ROW,
+            heading_path=["Recommended Operating Conditions"],
+            row_text="T_J | Operating junction temperature | -40 | 125 | C",
+            text="T_J | Operating junction temperature | -40 | 125 | C",
+            retrieval_text="T_J Operating junction temperature -40 125 C",
+            page=5,
+        ),
+        Chunk(
+            chunk_id="doc-test-1-abs",
+            document_id="doc-test-1",
+            element_type=ElementType.TABLE_ROW,
+            heading_path=["Absolute Maximum Ratings"],
+            row_text="TJ | Junction temperature | -55 | 150 | C",
+            text="TJ | Junction temperature | -55 | 150 | C",
+            retrieval_text="TJ Junction temperature -55 150 C",
+            page=3,
+        ),
+        Chunk(
+            chunk_id="doc-test-1-app",
+            document_id="doc-test-1",
+            element_type=ElementType.PARAGRAPH,
+            heading_path=["Application Notes"],
+            text="For reliable operation keep TJ <= 125 C.",
+            retrieval_text="For reliable operation keep TJ <= 125 C.",
+            page=18,
+        ),
+    ]
+    doc, catalog = _build_catalog(tmp_path, chunks)
+    facts = validate_and_merge_candidates(
+        document=doc,
+        catalog=catalog,
+        specs=[temp_spec],
+        known_symbols=registry.all_known_symbols(),
+        candidates=[
+            RawCandidateFact(
+                parameter_key="operating_temperature",
+                raw_symbol="TJ",
+                section_domain=SectionDomain.RECOMMENDED_OPERATING,
+                status=ExtractionStatus.FOUND,
+                value_min="-40",
+                value_max="125",
+                raw_unit="C",
+                conditions={"ambient_or_junction": "junction (TJ)"},
+                evidence_chunk_ids=["doc-test-1-roc1"],
+            ),
+            RawCandidateFact(
+                parameter_key="operating_temperature",
+                raw_symbol="TJ",
+                section_domain=SectionDomain.RECOMMENDED_OPERATING,
+                status=ExtractionStatus.FOUND,
+                value_min="-40",
+                value_max="125",
+                raw_unit="C",
+                conditions={"ambient_or_junction": "junction (T_J)"},
+                evidence_chunk_ids=["doc-test-1-roc2"],
+            ),
+            RawCandidateFact(
+                parameter_key="operating_temperature",
+                raw_symbol="TJ",
+                section_domain=SectionDomain.ABSOLUTE_MAX_RATINGS,
+                status=ExtractionStatus.FOUND,
+                value_min="-55",
+                value_max="150",
+                raw_unit="C",
+                conditions={"ambient_or_junction": "junction"},
+                evidence_chunk_ids=["doc-test-1-abs"],
+            ),
+            RawCandidateFact(
+                parameter_key="operating_temperature",
+                raw_symbol="TJ",
+                section_domain=SectionDomain.APPLICATION_NOTES,
+                status=ExtractionStatus.FOUND,
+                value_max="125",
+                raw_unit="C",
+                conditions={"ambient_or_junction": "junction"},
+                evidence_chunk_ids=["doc-test-1-app"],
+            ),
+        ],
+    )
+    assert len(facts) == 1
+    assert facts[0].section_domain is SectionDomain.RECOMMENDED_OPERATING
+    assert (facts[0].normalized_values.min, facts[0].normalized_values.max) == (-40.0, 125.0)
+    assert {ev.chunk_id for ev in facts[0].evidence} == {"doc-test-1-roc1", "doc-test-1-roc2"}
+
+
+def test_simplified_parameter_names_resolution_and_auto_unit_normalization() -> None:
+    registry = ProfileRegistry()
+    specs = registry.resolve_parameters(
+        parameter_names=["VOH", "导通电阻", "关断电流 (ISD)", "ESD HBM"]
+    )
+    assert [s.key for s in specs[:2]] == ["voh", "rds_on"]
+
+    isd_spec = specs[2]
+    assert isd_spec.key.startswith("custom_isd_")
+    assert isd_spec.allowed_domains == []
+    assert "ISD" in isd_spec.aliases
+    assert "关断电流" in isd_spec.aliases
+
+    esd_spec = specs[3]
+    assert esd_spec.key == "esd_hbm"
+    assert esd_spec.allowed_domains == []
+
+    # Free-form TEXT specs automatically normalize numeric values with recognized physical units.
+    v_type, isd_norm, isd_warn = parse_and_normalize_values(
+        RawParameterValues(max="1.5", unit="uA"), isd_spec
+    )
+    assert v_type is ValueType.NUMERIC
+    assert isd_norm.max == 1.5e-6
+    assert isd_norm.unit == "A"
+    assert isd_warn == []
+
+    esd_type, esd_norm, esd_warn = parse_and_normalize_values(
+        RawParameterValues(nominal="±2", unit="kV"), esd_spec
+    )
+    assert esd_type is ValueType.RANGE
+    assert (esd_norm.min, esd_norm.max, esd_norm.unit) == (-2000.0, 2000.0, "V")
+    assert esd_warn == []
+
+    # Pure text values stay ValueType.TEXT without warnings.
+    text_type, text_norm, text_warn = parse_and_normalize_values(
+        RawParameterValues(nominal="Ceramic"), isd_spec
+    )
+    assert text_type is ValueType.TEXT
+    assert text_norm.expression_nominal == "Ceramic"
+    assert text_warn == []

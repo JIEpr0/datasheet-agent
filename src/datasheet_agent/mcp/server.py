@@ -581,6 +581,10 @@ async def extract_datasheet_parameters_tool(
         list[Annotated[str, Field(min_length=1, max_length=128)]],
         Field(min_length=1, max_length=50, json_schema_extra={"uniqueItems": True}),
     ] = None,  # type: ignore[assignment]
+    parameter_names: Annotated[
+        list[Annotated[str, Field(min_length=1, max_length=128)]],
+        Field(min_length=1, max_length=50, json_schema_extra={"uniqueItems": True}),
+    ] = None,  # type: ignore[assignment]
     custom_parameters: Annotated[
         list[CustomParameterInput],
         Field(min_length=1, max_length=30),
@@ -590,7 +594,7 @@ async def extract_datasheet_parameters_tool(
     wait_timeout_seconds: Annotated[float, Field(gt=0, le=300)] = 60.0,
     ctx: Context,
 ) -> dict[str, Any]:
-    """对指定一份或多份已就绪手册抽取结构化参数，支持按模板、标准参数 key 或自定义参数定义抽取，优先复用同版本缓存。传入 job_id 时改为查询已有任务状态与结果。"""  # noqa: E501
+    """对指定一份或多份已就绪手册抽取结构化参数，支持按模板、标准参数 key、自由参数名或自定义参数定义抽取，优先复用同版本缓存。传入 job_id 时改为查询已有任务状态与结果。"""  # noqa: E501
     state = ctx.lifespan_context["state"]
     trace_id = _trace_id(_headers())
     service = _extraction_service(state)
@@ -609,6 +613,7 @@ async def extract_datasheet_parameters_tool(
             component_code=component_code,
             profile_id=profile_id,
             parameter_keys=parameter_keys,
+            parameter_names=parameter_names,
             custom_parameters=_to_parameter_specs(custom_parameters),
             target_mpn=target_mpn,
             force_refresh=force_refresh,

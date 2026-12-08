@@ -23,6 +23,7 @@ from datasheet_agent.extraction.models import (
     DocumentParametersPage,
     ExtractedParameterFact,
     ExtractionJobRecord,
+    ExtractionStatus,
     JobStatus,
     ParameterComparisonResult,
     ParameterProfile,
@@ -139,6 +140,7 @@ class ExtractionService:
         component_code: str | None = None,
         profile_id: str | None = None,
         parameter_keys: Sequence[str] | None = None,
+        parameter_names: Sequence[str] | None = None,
         custom_parameters: Sequence[ParameterSpec] | None = None,
         target_mpn: str | None = None,
         force_refresh: bool = False,
@@ -148,6 +150,7 @@ class ExtractionService:
         specs = self.profile_registry.resolve_parameters(
             profile_id=profile_id,
             parameter_keys=parameter_keys,
+            parameter_names=parameter_names,
             custom_parameters=custom_parameters,
         )
         documents = await self._resolve_documents(
@@ -283,6 +286,7 @@ class ExtractionService:
         component_code: str | None = None,
         profile_id: str | None = None,
         parameter_keys: Sequence[str] | None = None,
+        parameter_names: Sequence[str] | None = None,
         custom_parameters: Sequence[ParameterSpec] | None = None,
         target_mpn: str | None = None,
         auto_extract: bool = True,
@@ -291,6 +295,7 @@ class ExtractionService:
         specs = self.profile_registry.resolve_parameters(
             profile_id=profile_id,
             parameter_keys=parameter_keys,
+            parameter_names=parameter_names,
             custom_parameters=custom_parameters,
         )
         documents = await self._resolve_documents(
@@ -545,6 +550,43 @@ class ExtractionService:
                     schema_version=schema_version,
                     extractor_version=extractor_version,
                 )
+
+                # Stage-2 on-demand fallback: only scan APPLICATION_NOTES / OTHER for parameters
+                # still missing after Stage-1 primary table extraction.
+                found_keys = {
+                    fact.parameter_key
+                    for fact in extracted_facts
+                    if fact.status is ExtractionStatus.FOUND
+                }
+                unresolved_specs = [spec for spec in missing_specs if spec.key not in found_keys]
+                if unresolved_specs:
+                    seen_chunk_ids = {
+                        block.chunk_id for batch in batches for block in batch.blocks
+                    }
+                    fallback_batches = await self.locator.locate_fallback(
+                        resolved_doc.document_id,
+                        unresolved_specs,
+                        exclude_chunk_ids=seen_chunk_ids,
+                    )
+                    if fallback_batches:
+                        fallback_candidates = await self.extractor.extract_batches(
+                            document_name=resolved_doc.source_name,
+                            batches=fallback_batches,
+                            specs=unresolved_specs,
+                            target_mpn=target_mpn,
+                        )
+                        if fallback_candidates:
+                            extracted_facts = await asyncio.to_thread(
+                                validate_and_merge_candidates,
+                                document=resolved_doc,
+                                catalog=catalog,
+                                specs=missing_specs,
+                                candidates=[*raw_candidates, *fallback_candidates],
+                                known_symbols=self.profile_registry.all_known_symbols(),
+                                target_mpn=target_mpn,
+                                schema_version=schema_version,
+                                extractor_version=extractor_version,
+                            )
                 if target_mpn is None:
                     await asyncio.to_thread(
                         self.extraction_repository.replace_facts,
