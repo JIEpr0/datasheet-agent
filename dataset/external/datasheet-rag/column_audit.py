@@ -53,11 +53,14 @@ def _run_pdftohtml(pdf: Path, page_no: int) -> tuple[str, str]:
     result = subprocess.run(
         ["pdftohtml", "-xml", "-f", str(page_no), "-l", str(page_no), "-stdout", str(pdf)],
         capture_output=True,
-        text=True,
+        text=False,
         check=False,
-        timeout=60,
+        timeout=180,
     )
-    return result.stdout, result.stderr
+    return (
+        result.stdout.decode("utf-8", errors="replace"),
+        result.stderr.decode("utf-8", errors="replace"),
+    )
 
 
 def page_words(

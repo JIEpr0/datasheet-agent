@@ -1,8 +1,7 @@
 {
   "documents": 36,
-  "tables": 1908,
+  "tables": 1912,
   "anomalies": {
-    "page_unreadable": 4,
     "order_inversion": 2
   },
   "per_doc": {
@@ -13,10 +12,5 @@
       "order_inversion": 1
     }
   },
-  "unreadable_pages": [
-    "STM32F103RB:p1",
-    "STM32L476RG:p258",
-    "STM32L476RG:p263",
-    "STM32L476RG:p264"
-  ]
+  "unreadable_pages": []
 }
