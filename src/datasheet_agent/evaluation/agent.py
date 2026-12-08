@@ -125,6 +125,14 @@ def section_title_variants(title: str | None) -> list[str]:
     return variants
 
 
+_PAGE_REF = re.compile(r"(?:p\.?|page|第)\s*(\d{1,3})", re.IGNORECASE)
+
+
+def page_references(answer: str) -> set[int]:
+    """从答案里抽取页码引用，如 p.13 / page 13 / 第13页。"""
+    return {int(value) for value in _PAGE_REF.findall(answer or "")}
+
+
 def evidence_relevance(answer: str, evidence: Evidence) -> float:
     """答案与证据的粗相关度：共享数字权重最高，其次共享词。
 
@@ -136,7 +144,27 @@ def evidence_relevance(answer: str, evidence: Evidence) -> float:
     answer_tokens = set(re.findall(r"[A-Za-z_]{3,}", (answer or "").lower()))
     text_tokens = set(re.findall(r"[A-Za-z_]{3,}", (evidence.text or "").lower()))
     shared_tokens = len(answer_tokens & text_tokens)
-    return shared_numbers * 10 + shared_tokens
+    # 答案显式写了 chunk_id 的证据必须排在前面，避免被法官 20 条窗口截掉；
+    # 答案里提到的页码也加权，用于同名章节的消歧（仅影响排序，不删证据）。
+    explicit = 1000 if evidence.chunk_id and evidence.chunk_id in (answer or "") else 0
+    page_bonus = 500 if evidence.page and evidence.page in page_references(answer) else 0
+    return explicit + page_bonus + shared_numbers * 10 + shared_tokens
+
+
+def ambiguous_sections(evidence: list[Evidence]) -> list[str]:
+    """同一叶子章节名跨多个页码时，提示可能存在同名章节（供审计，不影响选证）。"""
+    pages: dict[str, set[int | None]] = {}
+    for item in evidence:
+        leaf = item.section_leaf or (item.section_title or "").split(">")[-1].strip()
+        if not leaf:
+            continue
+        pages.setdefault(leaf, set()).add(item.page)
+    ambiguous = [
+        leaf
+        for leaf, values in pages.items()
+        if len({page for page in values if page is not None}) > 1
+    ]
+    return sorted(ambiguous)
 
 
 def cites_evidence(answer: str, evidence: Evidence) -> bool:
@@ -217,6 +245,7 @@ async def evaluate_case(
         row["judge_evidence_dropped"] = max(0, len(cited) - 20)
         row["judge_evidence_text_truncated"] = sum(1 for e in cited[:20] if len(e.text) > 3000)
         cited_ids = {e.chunk_id for e in cited}
+        row["ambiguous_sections"] = ambiguous_sections(cited)
         row["unmatched_evidence_ids"] = [
             e.chunk_id for e in available if e.chunk_id not in cited_ids
         ][:50]
