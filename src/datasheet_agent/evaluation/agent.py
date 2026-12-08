@@ -244,10 +244,12 @@ async def evaluate_case(
         row["cited_evidence_ids"] = [e.chunk_id for e in cited]
         row["retrieved_evidence_count"] = len(available)
         row["cited_evidence_count"] = len(cited)
-        # 裁判实际只收到前 20 条、每条正文最多 3000 字符；把截断情况一并记录。
-        row["judge_evidence_ids"] = [e.chunk_id for e in cited[:20]]
-        row["judge_evidence_dropped"] = max(0, len(cited) - 20)
-        row["judge_evidence_text_truncated"] = sum(1 for e in cited[:20] if len(e.text) > 3000)
+        # 审计和真正构造 Judge 请求使用同一配置，防止默认值或覆盖值变化后漏记引用。
+        limit = _evidence_limit()
+        row["judge_evidence_limit"] = limit
+        row["judge_evidence_ids"] = [e.chunk_id for e in cited[:limit]]
+        row["judge_evidence_dropped"] = max(0, len(cited) - limit)
+        row["judge_evidence_text_truncated"] = sum(1 for e in cited[:limit] if len(e.text) > 3000)
         cited_ids = {e.chunk_id for e in cited}
         row["ambiguous_sections"] = ambiguous_sections(cited)
         row["unmatched_evidence_ids"] = [
