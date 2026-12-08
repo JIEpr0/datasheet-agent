@@ -321,15 +321,15 @@ async def test_rest_and_mcp_parameter_endpoints_round_trip() -> None:
         assert compared.status_code == 200
         assert compared.json()["rows"][0]["alignment_status"] == "consistent"
 
-    # Exercise MCP tools through FastMCP in-process client
+    # Exercise MCP tool through FastMCP in-process client (only extract tool exposed on MCP)
     state = SimpleNamespace(extraction_service=fake_service)
     server = create_mcp_server(fixed_state=state)
     async with Client(server) as session:
-        res_profiles = await session.call_tool_mcp(
-            "list_parameter_profiles", {"device_type": "ldo"}
-        )
-        assert res_profiles.is_error is False
-        assert res_profiles.structured_content["total_count"] == 1  # type: ignore[index]
+        tools = {tool.name for tool in await session.list_tools()}
+        assert "extract_datasheet_parameters" in tools
+        assert "list_parameter_profiles" not in tools
+        assert "get_structured_parameters" not in tools
+        assert "compare_datasheet_parameters" not in tools
 
         res_extract = await session.call_tool_mcp(
             "extract_datasheet_parameters",
@@ -337,21 +337,6 @@ async def test_rest_and_mcp_parameter_endpoints_round_trip() -> None:
         )
         assert res_extract.is_error is False
         assert res_extract.structured_content["status"] == "completed"  # type: ignore[index]
-
-        res_get = await session.call_tool_mcp("get_structured_parameters", {"document_id": "doc-a"})
-        assert res_get.is_error is False
-        assert len(res_get.structured_content["facts"]) == 1  # type: ignore[index]
-
-        res_cmp = await session.call_tool_mcp(
-            "compare_datasheet_parameters",
-            {
-                "mode": "same_component_verify",
-                "document_ids": ["doc-a", "doc-b"],
-                "parameter_keys": ["voh"],
-            },
-        )
-        assert res_cmp.is_error is False
-        assert res_cmp.structured_content["rows"][0]["alignment_status"] == "consistent"  # type: ignore[index]
 
 
 def test_comparator_aligns_keyless_text_power_rail_expressions_and_dual_sides() -> None:
