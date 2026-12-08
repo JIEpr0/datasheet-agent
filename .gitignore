@@ -23,3 +23,10 @@ dataset/external/datasheet-rag/parse_log.txt
 dataset/external/datasheet-rag/index_log.txt
 dataset/external/datasheet-rag/eval_run.log
 
+
+# Docling PoC / 缓存（隔离环境，不入库）
+.venv-docling/
+.uv-cache/
+.pip-cache/
+.hf-cache/
+runtime/audit-pdf/

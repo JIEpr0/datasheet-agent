@@ -1,0 +1,2 @@
+{"doc": "THVD1450", "page": 10, "table": 0, "type": "order_inversion", "detail": {"row": ["$V_{OL}$", "Output low voltage", "$I_{OL} = 8 mA$", "0.2", "0.4", "V"], "positions": {"TYP": 710, "MAX": 665}}}
+{"doc": "TJA1051", "page": 9, "table": 0, "type": "order_inversion", "detail": {"row": ["$I_{O(sc)dom}$", "dominant short-circuit output current", "pin CANL; $V_{CANL} = -15 V to +40 V$", "40", "70", "100"], "positions": {"MIN": 732, "TYP": 679, "MAX": 619}}}
