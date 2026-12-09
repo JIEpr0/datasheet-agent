@@ -22,6 +22,18 @@
 数值与单位需能在来源事实中定位，条件是否语义可比仍需查证，不能把格式验证视为正确性证明。
 `DATASHEET_REVIEW_PLANNING_ENABLED=0` 可回退到原逐册查证，便于固定输入对照；不影响原Chat入口。
 首轮开发小样及退步记录见[字段工作流试验报告](reports/agent/internal-fields-pilot-2026-12-09/README.md)。
+固定语料的逐题回归可使用 `deployment/evaluate_workflow_case.py`：先 `uv sync --frozen`，
+通过未跟踪的 `.env` 配置现有LLM/MCP依赖，再执行：
+
+```bash
+uv run python deployment/evaluate_workflow_case.py \
+  --input reports/agent/workflow-comparison-24/input-lock.json \
+  --case M03 --arm after --commit <实际源码提交> \
+  --mcp http://127.0.0.1:8006 --output /tmp/M03-after.json
+```
+
+脚本先核对文档SHA和块数，拒绝覆盖已有结果。比较两个源码版本时使用两个独立进程和同一输入，
+复杂题两侧均启用字段路径，M题两侧均重新查证；它与历史“固定查证结果仅比较合成”的实验口径不同。
 原理图评审场景的验证、逐册结果及料号来源复核见
 [场景验证报告](reports/agent/schematic-review-followup/README.md)。
 当前同6题第二版为3 pass / 1 partial / 2 fail，存在适用性阻断和耗时开销，质量准入未通过。

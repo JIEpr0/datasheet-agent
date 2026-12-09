@@ -55,7 +55,11 @@ async def test_document_subgraphs_overlap_and_keep_timed_out_document():
             assert [item.status for item in state["items"]] == ["failed", "supported"]
             return {}
 
-    runtime = Runtime(Settings(_env_file=None, review_document_concurrency=2), None, {})
+    runtime = Runtime(
+        Settings(_env_file=None, review_document_concurrency=2, review_planning_enabled=False),
+        None,
+        {},
+    )
     result = await runtime.graph().ainvoke({"question": "VIL？", "deadline": monotonic() + 5.4})
     response = result["response"]
     assert response.status == "partial"
@@ -84,7 +88,7 @@ async def test_field_subgraphs_overlap_then_run_dependents_with_request_budget()
     class Worker:
         async def astream(self, state, config, *, context, stream_mode):
             payload = json.loads(state["messages"][0].text)
-            key = payload["field"]["id"]
+            key = payload["fields"][0]["id"]
             seen.append(key)
             if key in {"a", "b"}:
                 if len(seen) == 2:
@@ -138,7 +142,8 @@ async def test_field_subgraphs_overlap_then_run_dependents_with_request_budget()
     result = await graph.ainvoke({"messages": [HumanMessage(content="document_id=abc question")]})
     trace = result["field_trace"]
     assert seen[-1] == "c" and set(seen[:2]) == {"a", "b"}
-    assert [task["field_id"] for task in trace["subgraphs"]] == ["a", "b", "c"]
+    assert {task["field_id"] for task in trace["subgraphs"][:2]} == {"a", "b"}
+    assert trace["subgraphs"][-1]["field_id"] == "c"
     assert trace["status"] == "answered"
     assert trace["budget"]["tool_calls"] == 3 and trace["budget"]["model_calls"] == 6
 
@@ -170,7 +175,7 @@ async def test_prerequisite_reserves_budget_for_full_evidence_before_releasing_d
 
     class Worker:
         async def astream(self, state, config, *, context, stream_mode):
-            key = json.loads(state["messages"][0].text)["field"]["id"]
+            key = json.loads(state["messages"][0].text)["fields"][0]["id"]
             if key == "package":
                 # 三字段共8次工具额度，前置字段加权后有4次，其中1次专用于补读。
                 assert context.max_tool_calls == 4 and context.investigation_tool_limit == 3
