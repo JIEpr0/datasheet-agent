@@ -188,6 +188,8 @@ async def run(args):
             settings.model_copy(
                 update={
                     "review_document_concurrency": 3,
+                    # 本脚本明确评测计划路径；服务默认开关不代表该实验的执行模式。
+                    "review_planning_enabled": True,
                     "review_max_tool_calls": inputs["max_tool_calls"] if q017 else 9,
                     "review_max_model_calls": inputs["max_model_calls"] if q017 else 8,
                 }

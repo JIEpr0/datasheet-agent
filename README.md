@@ -15,7 +15,8 @@
 复用原Chat入口和既有MCP，提供原文回填及缺项展示。明确单册ID且启用字段工作流时，可设置
 `DATASHEET_FIELD_WORKFLOW_CONCURRENCY=2` 使用独立字段子图。
 原理图评审入口支持 `DATASHEET_REVIEW_DOCUMENT_CONCURRENCY=2`，每册独立查证后汇总。两个并发配置均默认1。
-多册Review默认先规划各册必答项，再按共用证据组查证；完成组立即保存，后续超时保留已完成项及引用。
+设置 `DATASHEET_REVIEW_PLANNING_ENABLED=1` 可试用按册必答项计划、证据组查证与已完成结果保留。
+该计划路径默认关闭：常规多册和q017尚有未解决的证据读取/电气覆盖问题，不能根据单册收益直接推广。
 同一器件代码下对各册提出相同问题时，规划只返回一份问题模板，程序为每册展开独立ID和依赖，
 减少重复规划输出；各册事实、证据和执行额度仍隔离。不同问题或跨册推导继续使用逐册明确计划。
 多册路径在每册内部按已就绪的依赖层合并查证，关键前置项在剩余额度内至少分配4次工具/模型调用，
@@ -26,7 +27,7 @@
 明确的Min/Max或单一区间直接从已查证事实生成操作数，不额外调用模型抄写；
 无法唯一定位的表达再进入有界归纳。推导记录保存操作数、引文和程序/模型路径。
 数值与单位需能在来源事实中定位，条件是否语义可比仍需查证，不能把格式验证视为正确性证明。
-`DATASHEET_REVIEW_PLANNING_ENABLED=0` 可回退到原逐册查证，便于固定输入对照；不影响原Chat入口。
+`DATASHEET_REVIEW_PLANNING_ENABLED=0` 沿用逐册查证路径；原Chat入口不受这个开关影响。
 首轮开发小样及退步记录见[字段工作流试验报告](reports/agent/internal-fields-pilot-2026-12-09/README.md)。
 固定语料的逐题回归可使用 `deployment/evaluate_workflow_case.py`：先 `uv sync --frozen`，
 通过未跟踪的 `.env` 配置现有LLM/MCP依赖，再执行：

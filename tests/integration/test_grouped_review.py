@@ -89,7 +89,9 @@ async def test_scoped_plans_share_a_table_without_generating_foreign_model_missi
     if not preplanned:
         messages.insert(0, reply("ReviewPlan", {"documents": plans}, "plan"))
     model = ToolModel(responses=messages)
-    runtime = ReviewRuntime(Settings(_env_file=None), model, {"get_evidence": tool})
+    runtime = ReviewRuntime(
+        Settings(_env_file=None, review_planning_enabled=True), model, {"get_evidence": tool}
+    )
     result = await runtime.investigate(
         {
             "question": "A and B min/max?",
@@ -243,7 +245,7 @@ def test_review_plan_rejects_unowned_comparison_and_duplicate_ids():
 
 
 async def test_expired_request_does_not_submit_a_planner_call():
-    runtime = ReviewRuntime(Settings(_env_file=None), None, {})
+    runtime = ReviewRuntime(Settings(_env_file=None, review_planning_enabled=True), None, {})
     runtime.planner = AsyncMock()
     result = await runtime.investigate(
         {
