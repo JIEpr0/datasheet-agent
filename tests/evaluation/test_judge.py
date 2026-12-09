@@ -4,10 +4,12 @@ import httpx
 import pytest
 from pydantic import ValidationError
 
+from datasheet_agent.domain import Evidence
 from datasheet_agent.evaluation.judge import (
     OpenAICompatibleJudge,
     _last_json_object,
     aggregate_judgments,
+    judge_evidence_window,
 )
 from datasheet_agent.evaluation.models import (
     AnswerPrediction,
@@ -23,6 +25,15 @@ from datasheet_agent.evaluation.models import (
     ReviewStatus,
     SourceReview,
 )
+
+
+def test_evidence_window_keeps_each_manual_visible_when_truncating(monkeypatch):
+    monkeypatch.setenv("DATASHEET_JUDGE_EVIDENCE_LIMIT", "4")
+    first = [Evidence(chunk_id=f"a{i}", document_id="a", text="source") for i in range(8)]
+    last = Evidence(chunk_id="b1", document_id="b", text="source")
+    assert judge_evidence_window([*first, last]) == [first[0], last, first[1], first[2]]
+    assert judge_evidence_window(first) == first[:4]
+    assert judge_evidence_window([*first[:2], last]) == [*first[:2], last]
 
 
 def _result(case_id: int, verdict: str, score: int, *, numeric: bool = True) -> JudgeResult:

@@ -11,13 +11,14 @@ import json
 import os
 import re
 from collections.abc import Sequence
+from itertools import islice, zip_longest
 from typing import Any, Protocol
 
 import httpx
 from pydantic import ValidationError
 
 from datasheet_agent.config import Settings
-from datasheet_agent.domain import Answer
+from datasheet_agent.domain import Answer, Evidence
 from datasheet_agent.evaluation.models import (
     AnswerPrediction,
     GoldenCase,
@@ -265,6 +266,20 @@ def _evidence_limit() -> int:
         return 24
 
 
+def judge_evidence_window(evidence: Sequence[Evidence]) -> list[Evidence]:
+    limit = _evidence_limit()
+    if len(evidence) <= limit:
+        return list(evidence)
+    by_document: dict[str, list[Evidence]] = {}
+    for item in evidence:
+        by_document.setdefault(item.document_id, []).append(item)
+    # 逐册轮取，防止排序靠前的长手册占满窗口。每册内部原有顺序保留。
+    interleaved = (
+        item for group in zip_longest(*by_document.values()) for item in group if item is not None
+    )
+    return list(islice(interleaved, limit))
+
+
 def _judge_payload(
     case: GoldenCase, answer: Answer | AnswerPrediction, judge_model: str
 ) -> dict[str, Any]:
@@ -297,7 +312,7 @@ def _judge_payload(
                     "section": item.section_title,
                     "text": item.text[:3000],
                 }
-                for item in answer.evidence[: _evidence_limit()]
+                for item in judge_evidence_window(answer.evidence)
             ],
         }
     else:
