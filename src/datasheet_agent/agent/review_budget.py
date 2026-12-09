@@ -37,6 +37,9 @@ class ReviewBudget:
 class ReviewBudgetMiddleware(AgentMiddleware[AgentState[Any], ReviewBudget, Any]):
     """Use invocation context so concurrent requests never share mutable counters."""
 
+    def __init__(self, assessment_name: str = "DocumentAssessment") -> None:
+        self.assessment_name = assessment_name
+
     async def awrap_model_call(
         self,
         request: ModelRequest[ReviewBudget],
@@ -57,7 +60,7 @@ class ReviewBudgetMiddleware(AgentMiddleware[AgentState[Any], ReviewBudget, Any]
                     *request.messages,
                     HumanMessage(
                         content=(
-                            f"{budget.stop_reason}，检索已停止。现在只提交 DocumentAssessment。"
+                            f"{budget.stop_reason}，检索已停止。现在只提交 {self.assessment_name}。"
                             "依据已有工具证据保留已完成的查询项；"
                             "未完成查证的项标记 failed 并说明原因，"
                             "不得将预算不足伪装为已查证但未找到，也不得增加用户未要求的查询项。"
@@ -78,7 +81,8 @@ class ReviewBudgetMiddleware(AgentMiddleware[AgentState[Any], ReviewBudget, Any]
             budget.stop_reason = budget.stop_reason or "工具调用预算耗尽"
             return ToolMessage(
                 content=(
-                    f"{budget.stop_reason}，此调用未执行。请依据已有证据提交 DocumentAssessment。"
+                    f"{budget.stop_reason}，此调用未执行。"
+                    f"请依据已有证据提交 {self.assessment_name}。"
                 ),
                 tool_call_id=request.tool_call["id"],
                 name=request.tool_call["name"],

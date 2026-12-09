@@ -100,6 +100,32 @@ async def test_judge_failure_preserves_answer_and_tool_trace() -> None:
     assert len(row["messages"]) == 2
 
 
+async def test_field_workflow_trace_is_preserved_without_sending_gold_to_agent() -> None:
+    class FieldGraph(Graph):
+        async def astream(self, inputs: Any, config: Any, **kwargs: Any) -> Any:
+            assert "gold_answer" not in str(inputs)
+            yield {"plan": {"field_trace": {"route": "single_document_fields"}}}
+            async for update in super().astream(inputs, config, **kwargs):
+                yield update
+            yield {
+                "finish": {
+                    "field_trace": {
+                        "route": "single_document_fields",
+                        "status": "partial",
+                        "planned_fields": 2,
+                        "supported_fields": 1,
+                    }
+                }
+            }
+
+    row = await agent.evaluate_case(
+        FieldGraph(), Judge(), sample_case(), timeout=2, recursion_limit=10
+    )
+    assert row["field_workflow"]["planned_fields"] == 2
+    assert row["field_workflow"]["status"] == "partial"
+    assert row["answer"] and row["agent_error"] is None
+
+
 async def test_timeout_is_reported_as_agent_failure() -> None:
     import asyncio
 

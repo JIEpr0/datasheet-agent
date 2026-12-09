@@ -1,0 +1,495 @@
+"""可选单册字段工作流：计划、查证、一次补查、确定性合成。"""
+
+import asyncio
+import hashlib
+import json
+import re
+from dataclasses import asdict, dataclass
+from time import monotonic
+from typing import Annotated, Any, TypedDict, cast
+
+from langchain.agents import create_agent
+from langchain.agents.middleware import AgentMiddleware, AgentState, ToolCallRequest
+from langchain.agents.structured_output import ToolStrategy
+from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, ToolMessage
+from langgraph.graph import END, START, StateGraph, add_messages
+
+from datasheet_agent.agent.field_models import (
+    FieldAssessment,
+    FieldFinding,
+    FieldResult,
+    QuestionPlan,
+)
+from datasheet_agent.agent.review import INVESTIGATION_TOOLS, decode_tool_result
+from datasheet_agent.agent.review_budget import (
+    REVIEW_GRAPH_RECURSION_LIMIT,
+    ReviewBudget,
+    ReviewBudgetMiddleware,
+)
+from datasheet_agent.agent.tool_input import ToolInputRecoveryMiddleware
+from datasheet_agent.config import Settings
+
+PLAN_PROMPT = (
+    "将用户当前问题拆成不遗漏的单册必答字段，提交 QuestionPlan。只规划，不作答。"
+    "保留原问题点名的所有参数、引脚、Min/Typ/Max、条件和分类要求。"
+    "型号/封装适用性、输入输出方向等前置项必须先列出，后续字段通过 depends_on 引用。"
+    "条件分支记录 activation_condition，不假定前置结论。"
+    "仅当用户明确给出查证无结果时的处理规则，才设accept_not_found_dependency为true。"
+    "只问最大值不增添最小/典型值；必要的适用条件归入对应字段，不扩张为全文总结。"
+    "范围存在歧义时将歧义写入 scope_notes，不擅自加入题干未点名的控制引脚。"
+    "计划只能依据用户问题，不使用标准答案、评测题号或外部常识。最多16项，"
+    "超出范围或无法计划的用户请求必须写入omitted_requests，不得静默删减。"
+)
+FIELD_PROMPT = (
+    "本轮按 QuestionPlan 的全部字段提交 FieldAssessment，field_id 必须原样保留。"
+    "所有字段都需返回，包括未找到、歧义、不适用和失败项，不能只答主要参数。"
+    "先确认依赖项，再依据有引用的事实判断条件分支；不执行条件中的代码。"
+    "仅在本册查证，逐项区分事实与按用户规则作出的结论，保留必要工况。"
+    "已证实项必须引用工具实际返回的原始 chunk_id，并优先用 get_evidence 核对完整原文。"
+    "不能从TTL/CMOS驱动兼容性推定输入级结构或内部上下拉；"
+    "不能从端点漏电指标推定整个工作范围的内部结构或高阻行为。"
+    "分类依据不够时，按用户给出的规则处理未知情况，不编造分类依据。"
+    "not_found只表示本轮未找到证据，不能声称功能不存在。"
+    "图片只有路径时不能假装已读图，明确标记相关字段尚未得到证据。"
+)
+
+
+def prompt_fingerprints(base_prompt: str) -> dict[str, str]:
+    return {
+        name: hashlib.sha256(value.encode()).hexdigest()
+        for name, value in {"plan": PLAN_PROMPT, "worker": base_prompt + FIELD_PROMPT}.items()
+    }
+
+
+@dataclass
+class FieldBudget(ReviewBudget):
+    document_id: str = ""
+
+
+class DocumentScope(AgentMiddleware[AgentState[Any], FieldBudget, Any]):
+    async def awrap_tool_call(self, request: ToolCallRequest, handler: Any) -> Any:
+        document_id = cast(FieldBudget, request.runtime.context).document_id
+        args = dict(request.tool_call["args"])
+        key = (
+            "expected_document_id" if request.tool_call["name"] == "get_evidence" else "document_id"
+        )
+        if args.get(key) not in (None, document_id):
+            return ToolMessage(
+                content="工具参数越出本次指定手册范围，请使用当前 document_id。",
+                tool_call_id=request.tool_call["id"],
+                name=request.tool_call["name"],
+                status="error",
+            )
+        args[key] = document_id
+        return await handler(request.override(tool_call={**request.tool_call, "args": args}))
+
+
+def evidence_registry(messages: list[BaseMessage], document_id: str) -> tuple[set[str], set[str]]:
+    seen: set[str] = set()
+    full: set[str] = set()
+    for message in messages:
+        if not isinstance(message, ToolMessage):
+            continue
+        try:
+            payload = decode_tool_result(message)
+        except (ValueError, TypeError):
+            continue
+        if payload.get("document_id") != document_id:
+            continue
+        rows = list(payload.get("blocks", []))
+        if isinstance(payload.get("evidence"), dict):
+            rows.append(payload["evidence"])
+        for group in payload.get("results", []):
+            rows.extend(group.get("evidence", []))
+        rows = [r for r in rows if r.get("document_id") in (None, document_id)]
+        seen.update(r["chunk_id"] for r in rows if r.get("chunk_id"))
+        if message.name == "get_evidence":
+            full.update(
+                r["chunk_id"]
+                for r in rows
+                if r.get("chunk_id") and isinstance(r.get("content"), str) and r["content"].strip()
+            )
+    return seen, full
+
+
+def normalize_results(
+    plan: QuestionPlan,
+    assessment: FieldAssessment | None,
+    full: set[str],
+    previous: list[FieldResult] | None = None,
+) -> list[FieldResult]:
+    items = assessment.items if assessment else []
+    by_id: dict[str, FieldFinding | FieldResult] = {
+        item.field_id: item for item in previous or [] if item.status == "supported"
+    }
+    by_id.update(
+        {
+            item.field_id: item
+            for item in items
+            if item.field_id not in by_id or item.status != "failed"
+        }
+    )
+    duplicates = {
+        item.field_id for item in items if sum(x.field_id == item.field_id for x in items) > 1
+    }
+    results: dict[str, FieldResult] = {}
+    # 依赖的逻辑真假仍由查证模型判断；程序仅要求前置项存在且具有完整来源。
+    pending = list(plan.fields)
+    while pending:
+        for field in list(pending):
+            if any(key not in results for key in field.depends_on):
+                continue
+            pending.remove(field)
+            result = FieldResult(field_id=field.id, question=field.question, status="failed")
+            finding = by_id.get(field.id)
+            dependency_ready = all(
+                results[key].status == "supported"
+                or (field.accept_not_found_dependency and results[key].status == "not_found")
+                for key in field.depends_on
+            )
+            if finding is None or field.id in duplicates:
+                result.conclusion = "模型未返回唯一的计划查询项，尚未完成查证。"
+            elif set(finding.chunk_ids) - full or (
+                finding.status == "supported"
+                and (not finding.chunk_ids or not (finding.fact or finding.conclusion).strip())
+            ):
+                result.conclusion = "结果缺少本手册中已读取的完整证据或有效结论。"
+            elif finding.status == "supported" and not dependency_ready:
+                result.status = "ambiguous"
+                result.conclusion = "前置条件未确认，不能确认本字段对目标对象的适用性。"
+            elif finding.status == "not_applicable" and (
+                not field.depends_on or not finding.conclusion.strip() or not dependency_ready
+            ):
+                result.status = "ambiguous"
+                result.conclusion = "前置条件未确认，不能将本项视为不适用。"
+            else:
+                result = FieldResult(
+                    field_id=field.id,
+                    question=field.question,
+                    status=finding.status,
+                    fact=finding.fact if finding.status == "supported" else "",
+                    conclusion=(
+                        "本轮未找到足够证据，不代表手册中不存在该信息。"
+                        if finding.status == "not_found"
+                        else finding.conclusion
+                    ),
+                    conditions=finding.conditions,
+                    chunk_ids=list(dict.fromkeys(finding.chunk_ids)),
+                )
+            results[field.id] = result
+    return [results[field.id] for field in plan.fields]
+
+
+def render_results(results: list[FieldResult], warnings: list[str]) -> str:
+    labels = {
+        "supported": "已查证",
+        "not_found": "未找到足够证据",
+        "ambiguous": "待确认",
+        "not_applicable": "不适用",
+        "failed": "未完成",
+    }
+    lines = []
+    for item in results:
+        text = "；".join(dict.fromkeys(x for x in (item.fact, item.conclusion) if x))
+        if item.conditions:
+            text += "（条件：" + "；".join(item.conditions) + "）"
+        refs = " ".join(f"[{key}]" for key in item.chunk_ids)
+        lines.append(f"- {item.question}：{labels[item.status]}。{text} {refs}".rstrip())
+    if warnings:
+        lines.append("说明：" + "；".join(dict.fromkeys(warnings)))
+    return "\n".join(lines)
+
+
+class FieldState(TypedDict, total=False):
+    messages: Annotated[list[BaseMessage], add_messages]
+    document_id: str
+    question: str
+    deadline: float
+    field_plan: QuestionPlan
+    field_results: list[FieldResult]
+    field_budget: dict[str, Any]
+    worker_messages: list[BaseMessage]
+    warnings: list[str]
+    repair_used: bool
+    field_trace: dict[str, Any]
+
+
+class FieldRuntime:
+    def __init__(
+        self,
+        settings: Settings,
+        planner: Any,
+        worker: Any,
+        direct: Any,
+        tools: dict[str, Any],
+        base_prompt: str,
+    ) -> None:
+        self.settings, self.planner, self.worker, self.direct = settings, planner, worker, direct
+        self.tools = tools
+        self.fingerprints = prompt_fingerprints(base_prompt)
+
+    @staticmethod
+    def remaining(state: FieldState) -> float:
+        remaining = state["deadline"] - monotonic() - 1
+        if remaining <= 0:
+            raise TimeoutError("字段查证总预算耗尽")
+        return remaining
+
+    async def plan(self, state: FieldState) -> dict[str, Any]:
+        question = next(m.text for m in reversed(state["messages"]) if isinstance(m, HumanMessage))
+        ids = set(re.findall(r"document_id\s*=\s*([A-Za-z0-9_:-]+)", question))
+        if len(ids) != 1:
+            return {
+                "document_id": "",
+                "field_trace": {"route": "original_chat", "reason": "需要明确的单手册document_id"},
+            }
+        deadline = monotonic() + self.settings.field_workflow_timeout_seconds
+        result = await asyncio.wait_for(
+            self.planner.ainvoke(
+                {"messages": [HumanMessage(content=question)]}, {"recursion_limit": 6}
+            ),
+            timeout=self.settings.field_workflow_timeout_seconds - 1,
+        )
+        plan = QuestionPlan.model_validate(result.get("structured_response"))
+        doc_id = ids.pop()
+        budget = FieldBudget(
+            max_tool_calls=self.settings.field_workflow_max_tool_calls,
+            max_model_calls=self.settings.field_workflow_max_model_calls,
+            document_id=doc_id,
+        )
+        return {
+            "document_id": doc_id,
+            "question": question,
+            "field_plan": plan,
+            "deadline": deadline,
+            "field_results": [],
+            "field_budget": asdict(budget),
+            "repair_used": False,
+            "warnings": [
+                *plan.scope_notes,
+                *[f"未纳入本轮查证：{q}" for q in plan.omitted_requests],
+            ],
+            "worker_messages": [
+                HumanMessage(
+                    content=json.dumps(
+                        {"document_id": doc_id, "question": question, "plan": plan.model_dump()},
+                        ensure_ascii=False,
+                    )
+                )
+            ],
+            "messages": result.get("messages", [])[1:],
+            "field_trace": {
+                "route": "single_document_fields",
+                "plan": plan.model_dump(),
+                "prompt_sha256": self.fingerprints,
+                "planner_model_calls": sum(
+                    isinstance(message, AIMessage) for message in result.get("messages", [])
+                ),
+            },
+        }
+
+    async def investigate(self, state: FieldState) -> dict[str, Any]:
+        budget = FieldBudget(**state["field_budget"])
+        before = list(state["worker_messages"])
+        delta: list[BaseMessage] = []
+        assessment: FieldAssessment | None = None
+        warnings = list(state["warnings"])
+
+        async def collect() -> None:
+            nonlocal assessment
+            async for update in self.worker.astream(
+                {"messages": before},
+                {"recursion_limit": REVIEW_GRAPH_RECURSION_LIMIT},
+                context=budget,
+                stream_mode="updates",
+            ):
+                for value in update.values():
+                    if isinstance(value, dict):
+                        delta.extend(value.get("messages", []))
+                        if value.get("structured_response") is not None:
+                            assessment = FieldAssessment.model_validate(
+                                value["structured_response"]
+                            )
+
+        try:
+            await asyncio.wait_for(collect(), timeout=self.remaining(state))
+        except Exception as exc:
+            warnings.append(f"本轮查证未完整结束：{type(exc).__name__}")
+        messages = before + delta
+        seen, full = evidence_registry(messages, state["document_id"])
+        # 复用Review的回填原则：只为真实见过的ID补读，未知ID绝不直接查询后认可。
+        refs = (
+            dict.fromkeys(c for item in assessment.items for c in item.chunk_ids)
+            if assessment
+            else {}
+        )
+        for chunk_id in refs:
+            if chunk_id not in seen or chunk_id in full:
+                continue
+            if budget.tool_calls >= budget.max_tool_calls or budget.stop_reason:
+                break
+            call = {
+                "name": "get_evidence",
+                "args": {"chunk_id": chunk_id, "expected_document_id": state["document_id"]},
+                "id": f"hydrate-{len(before) + len(delta)}",
+                "type": "tool_call",
+            }
+            try:
+                remaining = self.remaining(state)
+                budget.tool_calls += 1
+                delta.append(AIMessage(content="", tool_calls=[call]))
+                response = await asyncio.wait_for(
+                    self.tools["get_evidence"].ainvoke(call), timeout=remaining
+                )
+                if not isinstance(response, ToolMessage):
+                    response = ToolMessage(
+                        content=json.dumps(response, ensure_ascii=False),
+                        name="get_evidence",
+                        tool_call_id=call["id"],
+                    )
+                delta.append(response)
+            except Exception as exc:
+                warnings.append(f"完整原文补读失败：{type(exc).__name__}")
+                if delta and isinstance(delta[-1], AIMessage) and delta[-1].tool_calls == [call]:
+                    delta.append(
+                        ToolMessage(
+                            content=f"完整原文读取失败：{type(exc).__name__}",
+                            name="get_evidence",
+                            tool_call_id=call["id"],
+                            status="error",
+                        )
+                    )
+        _, full = evidence_registry(before + delta, state["document_id"])
+        results = normalize_results(
+            state["field_plan"], assessment, full, state.get("field_results")
+        )
+        old = {item.field_id: item for item in state.get("field_results", [])}
+        # 补查不能删除或用失败结果覆盖已经完成的字段。
+        results = [
+            old[item.field_id]
+            if item.status == "failed"
+            and item.field_id in old
+            and old[item.field_id].status == "supported"
+            else item
+            for item in results
+        ]
+        known = {field.id for field in state["field_plan"].fields}
+        if assessment and any(item.field_id not in known for item in assessment.items):
+            warnings.append("模型返回计划外字段，未计入完整性或最终答案。")
+        if budget.stop_reason:
+            warnings.append(budget.stop_reason)
+        return {
+            "messages": delta,
+            "worker_messages": before + delta,
+            "field_results": results,
+            "field_budget": asdict(budget),
+            "warnings": warnings,
+        }
+
+    async def repair(self, state: FieldState) -> dict[str, Any]:
+        missing = [
+            item.field_id
+            for item in state["field_results"]
+            if item.status in {"failed", "not_found"}
+        ]
+        return {
+            "repair_used": True,
+            "worker_messages": [
+                *state["worker_messages"],
+                HumanMessage(
+                    content=(
+                        f"仅补查尚未完成的字段 {missing}，保留其他已完成项；"
+                        "仍需按原计划ID提交结果。预算不足标记failed。"
+                    )
+                ),
+            ],
+        }
+
+    def route(self, state: FieldState) -> str:
+        budget = state["field_budget"]
+        if (
+            not state["repair_used"]
+            and not budget.get("stop_reason")
+            and budget["tool_calls"] < budget["max_tool_calls"]
+            and budget["model_calls"] < budget["max_model_calls"]
+            and state["deadline"] - monotonic() > 2
+            and any(item.status in {"failed", "not_found"} for item in state["field_results"])
+        ):
+            return "repair"
+        return "finish"
+
+    async def direct_call(self, state: FieldState) -> dict[str, Any]:
+        result = await self.direct.ainvoke({"messages": state["messages"]})
+        return {"messages": result["messages"][len(state["messages"]) :]}
+
+    def finish(self, state: FieldState) -> dict[str, Any]:
+        results = state["field_results"]
+        complete = all(item.status in {"supported", "not_applicable"} for item in results)
+        complete = complete and not state["field_plan"].omitted_requests
+        has_answer = any(item.status == "supported" for item in results)
+        status = "answered" if complete else "partial" if has_answer else "unresolved"
+        if not has_answer and all(item.status == "failed" for item in results):
+            status = "failed"
+        trace = {
+            **state["field_trace"],
+            "results": [item.model_dump() for item in results],
+            "planned_fields": len(results),
+            "supported_fields": sum(i.status == "supported" for i in results),
+            "status": status,
+            "covered_fields": sum(i.status in {"supported", "not_applicable"} for i in results),
+            "repair_used": state["repair_used"],
+            "budget": state["field_budget"],
+            "warnings": state["warnings"],
+            "coverage_basis": "模型生成的计划；不等于已核验的真实需求召回率",
+        }
+        return {
+            "messages": [AIMessage(content=render_results(results, state["warnings"]))],
+            "field_trace": trace,
+        }
+
+    def graph(self) -> Any:
+        graph = StateGraph(FieldState)
+        for name in ["plan", "investigate", "repair", "finish", "direct_call"]:
+            graph.add_node(name, getattr(self, name))
+        graph.add_edge(START, "plan")
+        graph.add_conditional_edges(
+            "plan",
+            lambda s: "investigate" if s["document_id"] else "direct_call",
+            ["investigate", "direct_call"],
+        )
+        graph.add_conditional_edges("investigate", self.route, ["repair", "finish"])
+        graph.add_edge("repair", "investigate")
+        graph.add_edge("finish", END)
+        graph.add_edge("direct_call", END)
+        return graph.compile()
+
+
+def build_field_graph(
+    settings: Settings, model: Any, tools: list[Any], base_prompt: str, direct: Any
+) -> Any:
+    selected = [tool for tool in tools if tool.name in INVESTIGATION_TOOLS]
+    if "get_evidence" not in {tool.name for tool in selected}:
+        raise ValueError("字段工作流需要get_evidence完整原文工具")
+    planner = create_agent(
+        model=model,
+        tools=[],
+        system_prompt=PLAN_PROMPT,
+        response_format=ToolStrategy(QuestionPlan, handle_errors=False),
+    )
+    worker = create_agent(
+        model=model,
+        tools=selected,
+        system_prompt=base_prompt + FIELD_PROMPT,
+        response_format=ToolStrategy(FieldAssessment, handle_errors=False),
+        context_schema=FieldBudget,
+        middleware=[
+            ToolInputRecoveryMiddleware(
+                selected, max_corrections=settings.tool_input_max_corrections
+            ),
+            DocumentScope(),
+            ReviewBudgetMiddleware("FieldAssessment"),
+        ],
+    )
+    return FieldRuntime(
+        settings, planner, worker, direct, {t.name: t for t in selected}, base_prompt
+    ).graph()

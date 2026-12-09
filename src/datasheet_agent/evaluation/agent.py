@@ -235,6 +235,8 @@ async def evaluate_case(
             for state in update.values():
                 if isinstance(state, dict):
                     messages.extend(state.get("messages", []))
+                    if state.get("field_trace") is not None:
+                        row["field_workflow"] = state["field_trace"]
 
     try:
         await asyncio.wait_for(collect(), timeout=timeout)
@@ -438,6 +440,7 @@ async def run_evaluation(args: argparse.Namespace) -> None:
         "code_fingerprint": _code_fingerprint(),
         "strict_answer": os.getenv("DATASHEET_STRICT_ANSWER", "1") != "0",
         "chunk_id_mode": os.getenv("DATASHEET_REQUIRE_CHUNK_IDS", "0") == "1",
+        "field_workflow_enabled": settings.field_workflow_enabled,
         "judge_evidence_limit": _evidence_limit(),
         "judge_code_sha": _sha256_file(Path("src/datasheet_agent/evaluation/judge.py")),
         "split": args.split,
@@ -455,6 +458,7 @@ async def run_evaluation(args: argparse.Namespace) -> None:
                     "llm_max",
                     "llm_request",
                     "judge_llm_",
+                    "field_workflow_",
                 )
             )
             and "key" not in name

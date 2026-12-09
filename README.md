@@ -5,8 +5,14 @@
 章节分页读取接口。阶段 3～5 统一使用 LlamaIndex
 的 `TextNode`、`BaseRetriever` 和 Node Postprocessor；答案由 `agent/chat.py` 的 Agent 生成。
 
-内部 gold20 的逐册候选、审核入口和离线覆盖检查见
-[内部单册评测准备](dataset/internal/gold20/README.md)。当前为75个候选，尚未完成原件审核或真实模型基线。
+内部 gold20 拆分后的固定49题诊断、75题范围及缺件审查见
+[内部单册诊断报告](reports/agent/internal49-current-2026-12-09/README.md)。
+当前75个候选尚未完成原件/参考终审，不作为正式75题成绩。
+
+可选单手册字段计划、完整性核验与后续子图并行设计见
+[字段工作流与子图设计](doc/复杂问题字段工作流与子图并行设计.md)。
+设置 `DATASHEET_FIELD_WORKFLOW_ENABLED=true` 可对明确单册ID启用试验路径；默认关闭。
+复用原Chat入口和既有MCP，支持一次补查、原文回填及缺项展示；多字段子图并行和多手册合成仍待后续验证。
 
 ## 代码架构
 

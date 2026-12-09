@@ -93,7 +93,7 @@ async def build_graph(settings: Settings) -> Any:
         timeout=settings.llm_request_timeout_seconds,
         extra_body={"reasoning_split": True},
     )
-    return create_agent(
+    graph = create_agent(
         model=model,
         tools=tools,
         system_prompt=system_prompt(),
@@ -101,6 +101,11 @@ async def build_graph(settings: Settings) -> Any:
             ToolInputRecoveryMiddleware(tools, max_corrections=settings.tool_input_max_corrections)
         ],
     )
+    if settings.field_workflow_enabled:
+        from datasheet_agent.agent.field_workflow import build_field_graph
+
+        return build_field_graph(settings, model, tools, system_prompt(), graph)
+    return graph
 
 
 async def answer_question(graph: Any, question: str) -> str:

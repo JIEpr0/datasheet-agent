@@ -110,6 +110,10 @@ class Settings(BaseSettings):
 
     # Optional remote MCP; otherwise the agent starts the local stdio server.
     agent_mcp_url: HttpUrl | None = None
+    field_workflow_enabled: bool = False
+    field_workflow_timeout_seconds: float = Field(default=300.0, gt=5, le=1800)
+    field_workflow_max_tool_calls: int = Field(default=24, ge=1, le=100)
+    field_workflow_max_model_calls: int = Field(default=16, ge=1, le=100)
     review_timeout_seconds: float = Field(default=300.0, gt=5, le=3600)
     review_max_tool_calls: int = Field(default=12, ge=1, le=100)
     review_max_model_calls: int = Field(default=16, ge=1, le=200)
