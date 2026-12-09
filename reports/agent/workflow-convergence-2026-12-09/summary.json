@@ -1,0 +1,110 @@
+{
+  "run_type": "rerun_agent",
+  "commits": {
+    "before": "04cb34356ff7d28b5cc658a5c14ef803437f3a19",
+    "after": "3cf640d06aa7b2be5c4be8b6a8637ca6002e7266"
+  },
+  "expected_per_arm": 25,
+  "scores": {
+    "multi": {
+      "before": {
+        "n": 11,
+        "matched": 49,
+        "total": 49,
+        "seconds_median": 64.072,
+        "model_calls": 109,
+        "mcp_calls": 138,
+        "errors": 0,
+        "model_api_error_cases": 0,
+        "statuses": {
+          "partial": 11
+        },
+        "cross_matched": 1,
+        "cross_total": 2,
+        "docs_supported": 31,
+        "docs_total": 31,
+        "failed_items": 0
+      },
+      "after": {
+        "n": 11,
+        "matched": 44,
+        "total": 49,
+        "seconds_median": 63.351,
+        "model_calls": 125,
+        "mcp_calls": 109,
+        "errors": 0,
+        "model_api_error_cases": 3,
+        "statuses": {
+          "answered": 8,
+          "partial": 3
+        },
+        "cross_matched": 0,
+        "cross_total": 2,
+        "docs_supported": 28,
+        "docs_total": 31,
+        "failed_items": 7
+      }
+    },
+    "complex": {
+      "before": {
+        "n": 10,
+        "matched": 22,
+        "total": 29,
+        "seconds_median": 145.214,
+        "model_calls": 144,
+        "mcp_calls": 126,
+        "errors": 0,
+        "model_api_error_cases": 0,
+        "statuses": {
+          "partial": 6,
+          "answered": 4
+        },
+        "cross_matched": 0,
+        "cross_total": 0,
+        "docs_supported": 0,
+        "docs_total": 0,
+        "failed_items": 0
+      },
+      "after": {
+        "n": 10,
+        "matched": 29,
+        "total": 29,
+        "seconds_median": 65.281,
+        "model_calls": 90,
+        "mcp_calls": 66,
+        "errors": 0,
+        "model_api_error_cases": 0,
+        "statuses": {
+          "answered": 10
+        },
+        "cross_matched": 0,
+        "cross_total": 0,
+        "docs_supported": 0,
+        "docs_total": 0,
+        "failed_items": 0
+      }
+    }
+  },
+  "q017": {
+    "before": null,
+    "after": null
+  },
+  "missing": [
+    "before/M12",
+    "before/C12",
+    "before/q017",
+    "after/C11",
+    "after/C12",
+    "after/q017"
+  ],
+  "paired_questions": 21,
+  "captured_by_arm": {
+    "before": 22,
+    "after": 22
+  },
+  "unpaired_captured": [
+    "before/C11",
+    "after/M12"
+  ],
+  "completion_status": "budget_or_provider_blocked"
+}
