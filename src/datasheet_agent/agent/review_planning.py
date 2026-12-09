@@ -8,7 +8,15 @@ from datasheet_agent.agent.review_models import ReviewModel
 
 class DocumentChecks(ReviewModel):
     document_id: str
-    plan: QuestionPlan
+    plan: QuestionPlan | None = Field(
+        default=None, description="使用共享问题模板时留空；不同手册有不同问题时单独给出计划"
+    )
+
+    @property
+    def resolved_plan(self) -> QuestionPlan:
+        if self.plan is None:
+            raise ValueError("本册缺少已展开的任务计划")
+        return self.plan
 
 
 class ComparisonTask(ReviewModel):
@@ -19,13 +27,42 @@ class ComparisonTask(ReviewModel):
 
 class ReviewPlan(ReviewModel):
     documents: list[DocumentChecks] = Field(min_length=1, max_length=32)
+    shared_plan: QuestionPlan | None = Field(
+        default=None,
+        description="对每册问相同问题时只写一份共享字段模板，由程序分配独立ID；不包含文档事实",
+    )
     comparisons: list[ComparisonTask] = Field(default_factory=list, max_length=8)
     omitted_requests: list[str] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def unique_scope(self) -> "ReviewPlan":
+        if self.shared_plan is not None and self.comparisons:
+            raise ValueError("存在跨册推导时使用显式逐册字段ID，不使用共享模板")
+        for index, entry in enumerate(self.documents):
+            if entry.plan is not None:
+                continue
+            if self.shared_plan is None:
+                raise ValueError("文档既无独立计划，也无共享模板")
+            # 共享的是查证要求，不是事实/消息/额度。程序展开后，每册ID和依赖完全隔离；
+            # 用序号避免模型重复抄写长ID，也不会因模板ID过长或截断而发生碰撞。
+            mapping = {
+                field.id: f"doc{index}_f{n}" for n, field in enumerate(self.shared_plan.fields)
+            }
+            entry.plan = QuestionPlan.model_validate(
+                {
+                    **self.shared_plan.model_dump(),
+                    "fields": [
+                        {
+                            **field.model_dump(),
+                            "id": mapping[field.id],
+                            "depends_on": [mapping[key] for key in field.depends_on],
+                        }
+                        for field in self.shared_plan.fields
+                    ],
+                }
+            )
         docs = [entry.document_id for entry in self.documents]
-        ids = [f.id for entry in self.documents for f in entry.plan.fields]
+        ids = [f.id for entry in self.documents for f in entry.resolved_plan.fields]
         derived = [c.id for c in self.comparisons]
         if len(docs) != len(set(docs)) or len(ids + derived) != len(set(ids + derived)):
             raise ValueError("文档与全部任务ID必须唯一")
@@ -37,6 +74,10 @@ class ReviewPlan(ReviewModel):
 
 REVIEW_PLAN_PROMPT = (
     "为当前问题生成ReviewPlan。只规划，不查询不作答，不使用标准答案。"
+    "如果是在一个器件代码下对每册问同一组问题，必须只生成一份shared_plan，"
+    "documents仅填写各document_id，plan=null。共享模板不写具体型号事实，"
+    "程序会自动展开独立的字段ID和依赖，不要逐册重复输出相同字段。"
+    "如果各型号有不同问题，或需要额外的跨册推导，则shared_plan=null并使用各册独立plan。"
     "documents必须恰好覆盖输入文档，document_id原样返回；每个字段ID在所有文档间唯一。"
     "各册只分配该册目标型号的必答项，不能把其他型号的问题交给本册。"
     "共同问题按适用手册分别查证；同一册覆盖题干点名的多个型号时保留这些型号分支。"

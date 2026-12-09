@@ -518,7 +518,7 @@ class ReviewRuntime:
                     "warnings": [*warnings, f"任务规划失败：{type(exc).__name__}"],
                     "answer": self.render_items(items),
                 }
-        plans = {entry.document_id: entry.plan for entry in plan.documents} if plan else {}
+        plans = {entry.document_id: entry.resolved_plan for entry in plan.documents} if plan else {}
         if plan:
             warnings.extend(f"计划未覆盖请求：{q}" for q in plan.omitted_requests)
         concurrency = self.settings.review_document_concurrency
@@ -652,7 +652,11 @@ class ReviewRuntime:
         evidence = state.get("evidence", [])
         warnings = list(state.get("warnings", []))
         started = monotonic()
-        ids = {f.id: f"{doc.document_id}:{f.id}" for doc in plan.documents for f in doc.plan.fields}
+        ids = {
+            f.id: f"{doc.document_id}:{f.id}"
+            for doc in plan.documents
+            for f in doc.resolved_plan.fields
+        }
         by_id = {item.id: item for item in items}
         findings = {}
         for task in plan.comparisons:
