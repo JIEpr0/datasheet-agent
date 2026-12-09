@@ -225,6 +225,7 @@ class FieldState(TypedDict, total=False):
     field_results: list[FieldResult]
     field_budget: dict[str, Any]
     progress: dict[str, Any]
+    coalesce_ready: bool
     worker_messages: list[BaseMessage]
     warnings: list[str]
     repair_used: bool
@@ -430,6 +431,14 @@ class FieldRuntime:
         budget = FieldBudget(**state["field_budget"])
         concurrency = self.settings.field_workflow_concurrency
         progress = state.get("progress", {})
+        coalesce = state.get("coalesce_ready", False)
+
+        def dependencies_confirmed(field: QuestionField) -> bool:
+            return all(
+                results[key].status == "supported"
+                or (field.accept_not_found_dependency and results[key].status == "not_found")
+                for key in field.depends_on
+            )
 
         def publish() -> None:
             # 父图即使取消当前等待，也能交付已经校验完的组，绝不将摘要升级为事实。
@@ -445,14 +454,7 @@ class FieldRuntime:
         ) -> tuple[Any, ...]:
             started = monotonic()
             dependencies = {key: results[key] for f in fields for key in f.depends_on}
-            ready = all(
-                result.status == "supported"
-                or (
-                    all(f.accept_not_found_dependency for f in fields)
-                    and result.status == "not_found"
-                )
-                for result in dependencies.values()
-            )
+            ready = all(dependencies_confirmed(field) for field in fields)
             reason = None
             if not ready:
                 reason = "dependency_unresolved"
@@ -477,7 +479,7 @@ class FieldRuntime:
                 max_model_calls=max(1, models - 1),
                 hard_model_limit=models,
                 document_id=state["document_id"],
-                evidence_reserve=min(2, tools // 4),
+                evidence_reserve=min(2, max(int(coalesce and tools >= 2), tools // 4)),
                 investigation_deadline=deadline - 1 - min(12, remaining / 3),
                 finalization_deadline=deadline - 1,
             )
@@ -558,11 +560,17 @@ class FieldRuntime:
             grouped: dict[tuple[Any, ...], list[QuestionField]] = {}
             for field in pending.values():
                 if results.keys() >= set(field.depends_on):
+                    # 多册路径已有文档级并发：同一依赖层合并查证，避免逐组重复模型往返。
+                    # 未确认依赖单独分组，不能阻断同层可独立查证的字段。
                     key = (
-                        field.evidence_group or field.id,
-                        tuple(sorted(field.depends_on)),
-                        field.activation_condition,
-                        field.accept_not_found_dependency,
+                        ("frontier", dependencies_confirmed(field))
+                        if coalesce
+                        else (
+                            field.evidence_group or field.id,
+                            tuple(sorted(field.depends_on)),
+                            field.activation_condition,
+                            field.accept_not_found_dependency,
+                        )
                     )
                     grouped.setdefault(key, []).append(field)
             batch = list(grouped.values())[:concurrency]
@@ -580,18 +588,24 @@ class FieldRuntime:
             waves = max(1, (group_count + concurrency - 1) // concurrency)
             for fields in batch:
                 weight = sum(weights[f.id] for f in fields)
+                floor = 4 if coalesce and any(f.id in prerequisites for f in fields) else 0
                 tools = min(
                     tool_quota - allocated_tools,
-                    (tool_quota * weight + total_weight - 1) // total_weight,
+                    max(floor, (tool_quota * weight + total_weight - 1) // total_weight),
                 )
                 models = min(
                     model_quota - allocated_models,
-                    (model_quota * weight + total_weight - 1) // total_weight,
+                    max(floor, (model_quota * weight + total_weight - 1) // total_weight),
                 )
                 allocated_tools += tools
                 allocated_models += models
                 now = monotonic()
-                deadline = now + max(0, state["deadline"] - now) / waves
+                # 文档总时限与总调用额度仍生效；依赖层不再被等额切成十几秒的小片。
+                deadline = (
+                    state["deadline"]
+                    if coalesce
+                    else (now + max(0, state["deadline"] - now) / waves)
+                )
                 calls.append(asyncio.create_task(run_group(fields, tools, models, deadline)))
             try:
                 # 按完成顺序收集，慢组不会阻止快组进入可交付状态。

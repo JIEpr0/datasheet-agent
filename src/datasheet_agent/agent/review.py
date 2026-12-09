@@ -407,6 +407,7 @@ class ReviewRuntime:
                         "field_budget": asdict(budget),
                         "warnings": [],
                         "progress": progress,
+                        "coalesce_ready": True,
                     }
                 ),
                 timeout=max(0.001, state["deadline"] - started),
@@ -465,6 +466,7 @@ class ReviewRuntime:
                 "groups": progress.get("task_trace", []),
                 "plan": plan.model_dump(),
                 "budget": progress.get("field_budget", asdict(budget)),
+                "execution_mode": "dependency_frontiers",
             },
         }
 
