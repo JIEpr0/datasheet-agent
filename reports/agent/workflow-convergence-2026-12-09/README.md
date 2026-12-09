@@ -88,12 +88,13 @@
 ```bash
 uv sync --frozen
 uv run python deployment/evaluate_workflow_case.py \
-  --input reports/agent/workflow-comparison-24/input-lock.json \
+  --input reports/agent/workflow-convergence-2026-12-09/input.json \
   --case M03 --arm after --commit <实际源码提交> \
   --mcp http://127.0.0.1:8006 --output /tmp/M03-after.json
 ```
 
 脚本拒绝覆盖结果，并先核验源文件SHA、ready状态和块数。两版源码在独立进程中运行。
+本目录JSON/CSV/日志通过`.gitattributes`保留原始字节，避免Windows与Linux换行转换改变冻结SHA。
 q017使用`q017-input.json`及实际内部语料服务地址；本轮该阶段尚未执行。
 
 实跑源码完整离线检查：604通过、1跳过、4项可选实时模型检查未执行，见[日志](tests-final.log)。

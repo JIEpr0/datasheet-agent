@@ -29,7 +29,7 @@
 
 ```bash
 uv run python deployment/evaluate_workflow_case.py \
-  --input reports/agent/workflow-comparison-24/input-lock.json \
+  --input reports/agent/workflow-convergence-2026-12-09/input.json \
   --case M03 --arm after --commit <实际源码提交> \
   --mcp http://127.0.0.1:8006 --output /tmp/M03-after.json
 ```
