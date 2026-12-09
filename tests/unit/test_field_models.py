@@ -141,6 +141,28 @@ def test_supported_child_cannot_bypass_unknown_parent():
     assert result[1].status == "ambiguous"
 
 
+def test_uncertain_package_does_not_block_independent_register_fact():
+    request = QuestionPlan(
+        fields=[
+            {"id": "package", "question": "目标封装"},
+            {"id": "resolution", "question": "寄存器步长"},
+            {"id": "applicable", "question": "目标是否适用", "depends_on": ["package"]},
+        ]
+    )
+    result = normalize_results(
+        request,
+        FieldAssessment(
+            items=[
+                finding("package", status="ambiguous", fact="", chunk_ids=[]),
+                finding("resolution", fact="0.0078125 °C / LSB"),
+                finding("applicable", fact="适用"),
+            ]
+        ),
+        {"chunk-a"},
+    )
+    assert [r.status for r in result] == ["ambiguous", "supported", "ambiguous"]
+
+
 def test_explicit_unknown_fallback_can_use_completed_not_found_dependency():
     request = QuestionPlan.model_validate(
         {

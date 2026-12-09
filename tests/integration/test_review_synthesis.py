@@ -322,7 +322,9 @@ async def test_full_graph_keeps_srm_model_context_and_synthesizes():
         StructuredTool.from_function(coroutine=fn, description=fn.__name__)
         for fn in (resolve_datasheet, ingest_datasheet, get_evidence)
     ]
-    runtime = ReviewRuntime(Settings(_env_file=None), model, {t.name: t for t in tools})
+    runtime = ReviewRuntime(
+        Settings(_env_file=None, review_planning_enabled=False), model, {t.name: t for t in tools}
+    )
     result = await runtime.graph().ainvoke(
         {
             "question": "030000000001 Vgs(th) 最大值？",

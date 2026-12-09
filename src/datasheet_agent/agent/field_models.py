@@ -15,7 +15,10 @@ class QuestionField(ReviewModel):
         max_length=80,
         description="共用同一表或章节的字段使用同一组名；每个字段仍保留独立ID",
     )
-    depends_on: list[str] = Field(default_factory=list)
+    depends_on: list[str] = Field(
+        default_factory=list,
+        description="仅真正决定任务执行/结论的前置项；封装或测试条件说明不自动成为总开关",
+    )
     activation_condition: str = Field(default="", max_length=500)
     accept_not_found_dependency: bool = Field(
         default=False,

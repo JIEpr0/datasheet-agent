@@ -15,6 +15,7 @@ from datasheet_agent.agent.evidence_cache import read_once, request_reads
 from datasheet_agent.agent.field_models import FieldResult, QuestionPlan
 from datasheet_agent.agent.review import ReviewRuntime
 from datasheet_agent.agent.review_budget import ReviewBudget
+from datasheet_agent.agent.review_models import Evidence, Item
 from datasheet_agent.agent.review_planning import ReviewPlan
 from datasheet_agent.config import Settings
 
@@ -46,7 +47,8 @@ def finding(ident, value):
     }
 
 
-async def test_scoped_plans_share_a_table_without_generating_foreign_model_missing():
+@pytest.mark.parametrize("preplanned", [False, True])
+async def test_scoped_plans_share_a_table_without_generating_foreign_model_missing(preplanned):
     calls = []
 
     async def get_evidence(chunk_id: str, expected_document_id: str) -> dict:
@@ -84,6 +86,8 @@ async def test_scoped_plans_share_a_table_without_generating_foreign_model_missi
                 ),
             ]
         )
+    if not preplanned:
+        messages.insert(0, reply("ReviewPlan", {"documents": plans}, "plan"))
     model = ToolModel(responses=messages)
     runtime = ReviewRuntime(Settings(_env_file=None), model, {"get_evidence": tool})
     result = await runtime.investigate(
@@ -91,14 +95,19 @@ async def test_scoped_plans_share_a_table_without_generating_foreign_model_missi
             "question": "A and B min/max?",
             "documents": documents,
             "deadline": monotonic() + 60,
-            "review_plan": ReviewPlan.model_validate({"documents": plans}),
+            **(
+                {"review_plan": ReviewPlan.model_validate({"documents": plans})}
+                if preplanned
+                else {}
+            ),
         }
     )
     assert calls == ["a", "b"]
     assert len(result["items"]) == 4
     assert all(item.status == "supported" for item in result["items"])
     assert all(len(trace["groups"]) == 1 for trace in result["document_trace"])
-    assert "b_min" not in model.calls[0] and "a_min" not in model.calls[2]
+    worker_calls = [message for message in model.calls if '"fields":' in message]
+    assert "b_min" not in worker_calls[0] and "a_min" not in worker_calls[2]
 
 
 async def test_planned_document_timeout_keeps_verified_prior_group(monkeypatch):
@@ -231,3 +240,78 @@ def test_review_plan_rejects_unowned_comparison_and_duplicate_ids():
                 "comparisons": [{"id": "cmp", "question": "compare", "field_ids": ["foreign"]}],
             }
         )
+
+
+async def test_planned_aggregate_delivers_requested_intersection_with_source_citations():
+    plans, items, evidence, intervals = [], [], [], []
+    for doc, low in [("a", "4"), ("b", "4.5")]:
+        key = doc + "_range"
+        ident = doc + ":" + key
+        fact = low + "–36 V"
+        plans.append({"document_id": doc, "plan": {"fields": [{"id": key, "question": "range"}]}})
+        items.append(
+            Item(
+                id=ident,
+                target=doc,
+                document_ids=[doc],
+                question="range",
+                status="supported",
+                fact=fact,
+                evidence_ids=[doc + ":c"],
+            )
+        )
+        evidence.append(
+            Evidence(
+                id=doc + ":c", document_id=doc, file_name=doc + ".pdf", chunk_id="c", quote=fact
+            )
+        )
+        intervals.append(
+            {
+                "lower": {"item_id": ident, "value": low, "quote": fact},
+                "upper": {"item_id": ident, "value": "36", "quote": fact},
+                "unit": "V",
+                "scope": "recommended single supply",
+            }
+        )
+    plan = ReviewPlan.model_validate(
+        {
+            "documents": plans,
+            "comparisons": [
+                {"id": "common", "question": "common supply?", "field_ids": ["a_range", "b_range"]}
+            ],
+        }
+    )
+    model = ToolModel(
+        responses=[
+            reply(
+                "DerivedAssessment",
+                {
+                    "items": [
+                        {
+                            "task_id": "common",
+                            "status": "supported",
+                            "operation": "interval_intersection",
+                            "source_item_ids": [i.id for i in items],
+                            "conclusion": "",
+                            "conditions": [],
+                            "intervals": intervals,
+                        }
+                    ]
+                },
+                "derive",
+            )
+        ]
+    )
+    runtime = ReviewRuntime(Settings(_env_file=None), model, {})
+    state = {
+        "review_plan": plan,
+        "items": items,
+        "evidence": evidence,
+        "question": "common supply?",
+        "deadline": monotonic() + 20,
+    }
+    result = await runtime.aggregate(state)
+    response = runtime.finalize({**state, **result})["response"]
+    assert response.status == "answered"
+    assert "4.5–36 V" in response.answer
+    assert response.items[-1].evidence_ids == ["a:c", "b:c"]

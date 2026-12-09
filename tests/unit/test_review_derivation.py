@@ -1,0 +1,72 @@
+import pytest
+
+from datasheet_agent.agent.review_derivation import DerivedFinding, derived_item, intersection
+from datasheet_agent.agent.review_models import Item
+from datasheet_agent.agent.review_planning import ComparisonTask
+
+
+def source(ident, low, high):
+    return Item(
+        id=ident,
+        target=ident,
+        document_ids=[ident],
+        question="recommended supply",
+        status="supported",
+        fact=f"{low}–{high} V",
+        evidence_ids=[ident + ":c1"],
+    )
+
+
+def interval(ident, low, high, unit="V", scope="recommended single supply"):
+    return {
+        "lower": {"item_id": ident, "value": str(low), "quote": f"{low}–{high} V"},
+        "upper": {"item_id": ident, "value": str(high), "quote": f"{low}–{high} V"},
+        "unit": unit,
+        "scope": scope,
+    }
+
+
+def make_finding(intervals=None):
+    return DerivedFinding(
+        task_id="common",
+        status="supported",
+        operation="interval_intersection",
+        source_item_ids=["a", "b"],
+        conclusion="",
+        conditions=[],
+        intervals=intervals or [interval("a", 4, 36), interval("b", 4.5, 36)],
+    )
+
+
+def test_common_range_is_computed_and_bound_to_both_sources():
+    task = ComparisonTask(id="common", question="common supply?", field_ids=["a", "b"])
+    item = derived_item(task, [source("a", 4, 36), source("b", 4.5, 36)], make_finding())
+    assert item.status == "supported"
+    assert "4.5–36 V" in item.conclusion
+    assert item.evidence_ids == ["a:c1", "b:c1"]
+    assert item.document_ids == ["a", "b"]
+
+
+@pytest.mark.parametrize("change", ["forged_number", "foreign_id", "unit", "scope"])
+def test_invalid_or_incompatible_operands_do_not_produce_supported_conclusion(change):
+    finding = make_finding()
+    if change == "forged_number":
+        finding.intervals[0].lower.value = "1"
+    elif change == "foreign_id":
+        finding.intervals[0].lower.item_id = "c"
+    elif change == "unit":
+        finding.intervals[0].unit = "mV"
+    else:
+        finding.intervals[0].scope = "absolute maximum"
+    task = ComparisonTask(id="common", question="q", field_ids=["a", "b"])
+    item = derived_item(task, [source("a", 4, 36), source("b", 4.5, 36)], finding)
+    assert item.status == "ambiguous" and not item.evidence_ids
+
+
+def test_empty_intersection_and_unconfirmed_premise():
+    finding = make_finding([interval("a", 1, 2), interval("b", 3, 4)])
+    sources = {"a": source("a", 1, 2), "b": source("b", 3, 4)}
+    assert "没有共同交集" in intersection(finding.intervals, sources)
+    sources["b"].status = "ambiguous"
+    task = ComparisonTask(id="common", question="q", field_ids=["a", "b"])
+    assert derived_item(task, list(sources.values()), finding).status == "ambiguous"

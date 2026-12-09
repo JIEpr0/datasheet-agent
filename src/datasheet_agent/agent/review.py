@@ -32,6 +32,11 @@ from datasheet_agent.agent.review_budget import (
     ReviewBudgetMiddleware,
     ReviewFinalizationError,
 )
+from datasheet_agent.agent.review_derivation import (
+    DERIVATION_PROMPT,
+    DerivedAssessment,
+    derived_item,
+)
 from datasheet_agent.agent.review_models import (
     DocumentAssessment,
     Evidence,
@@ -566,6 +571,8 @@ class ReviewRuntime:
         }
 
     async def aggregate(self, state: State) -> dict[str, Any]:
+        if state.get("review_plan"):
+            return await self.aggregate_planned(state)
         items = state.get("items", [])
         supported = [item for item in items if item.status == "supported"]
         if len(state["documents"]) < 2 or not items:
@@ -636,6 +643,94 @@ class ReviewRuntime:
             "answer": answer,
             "warnings": warnings,
             "synthesis_trace": {**trace, "seconds": round(monotonic() - started, 3)},
+        }
+
+    async def aggregate_planned(self, state: State) -> dict[str, Any]:
+        plan = state["review_plan"]
+        items = list(state.get("items", []))
+        evidence = state.get("evidence", [])
+        warnings = list(state.get("warnings", []))
+        started = monotonic()
+        ids = {f.id: f"{doc.document_id}:{f.id}" for doc in plan.documents for f in doc.plan.fields}
+        by_id = {item.id: item for item in items}
+        tasks = [
+            {
+                "task_id": task.id,
+                "question": task.question,
+                "allowed_item_ids": [ids[key] for key in task.field_ids],
+            }
+            for task in plan.comparisons
+        ]
+        assessment = None
+        reason = None
+        if tasks:
+            try:
+                agent = create_agent(
+                    model=self.model,
+                    tools=[],
+                    system_prompt=DERIVATION_PROMPT,
+                    response_format=ToolStrategy(DerivedAssessment, handle_errors=False),
+                )
+                needed = {key for task in tasks for key in task["allowed_item_ids"]}
+                result = await asyncio.wait_for(
+                    agent.ainvoke(
+                        {
+                            "messages": [
+                                HumanMessage(
+                                    content=json.dumps(
+                                        {
+                                            "tasks": tasks,
+                                            "facts": [
+                                                by_id[key].model_dump()
+                                                for key in by_id
+                                                if key in needed
+                                            ],
+                                        },
+                                        ensure_ascii=False,
+                                    )
+                                )
+                            ]
+                        },
+                        {"recursion_limit": 4},
+                    ),
+                    timeout=max(0.001, min(18, state["deadline"] - monotonic() - 2)),
+                )
+                assessment = DerivedAssessment.model_validate(result.get("structured_response"))
+                if Counter(i.task_id for i in assessment.items) != Counter(
+                    t.id for t in plan.comparisons
+                ):
+                    raise ValueError("跨册推导漏项、重复或增加未知任务")
+            except Exception as exc:
+                assessment = None
+                reason = type(exc).__name__
+                logger.warning("Cross-document derivation stopped", exc_info=True)
+        findings = {i.task_id: i for i in assessment.items} if assessment else {}
+        derived = [
+            derived_item(task, [by_id[ids[key]] for key in task.field_ids], findings.get(task.id))
+            for task in plan.comparisons
+        ]
+        # 派生结论与手册事实分开呈现，其引用由实际前提传递，不伪装成某册原话。
+        answer = "\n\n".join(
+            filter(
+                None,
+                [
+                    "跨册结论：\n" + render_comparison(derived, evidence, []) if derived else "",
+                    render_comparison(items, evidence, warnings),
+                ],
+            )
+        )
+        return {
+            "items": [*items, *derived],
+            "answer": answer,
+            "warnings": warnings,
+            "synthesis_trace": {
+                "mode": "planned_comparison",
+                "reason": reason,
+                "input_items": len(items),
+                "input_evidence": len(evidence),
+                "derivations": [i.model_dump() for i in derived],
+                "seconds": round(monotonic() - started, 3),
+            },
         }
 
     @staticmethod

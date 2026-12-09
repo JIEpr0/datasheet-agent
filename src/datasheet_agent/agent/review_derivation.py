@@ -1,0 +1,141 @@
+"""回答当前问题的跨册推导；复用已查证事实，不修改参数提取或参数库。"""
+
+import re
+from decimal import Decimal
+from typing import Literal
+
+from pydantic import Field
+
+from datasheet_agent.agent.review_models import Item, ReviewModel
+from datasheet_agent.agent.review_planning import ComparisonTask
+
+
+class BoundOperand(ReviewModel):
+    item_id: str
+    value: str = Field(pattern=r"^-?\d+(?:\.\d+)?$")
+    quote: str = Field(
+        min_length=1, description="从该查询项fact/conclusion/conditions连续复制的原文"
+    )
+
+
+class IntervalOperand(ReviewModel):
+    lower: BoundOperand
+    upper: BoundOperand
+    unit: str = Field(min_length=1)
+    scope: str = Field(min_length=1, description="一致的物理含义及可比较条件，不能混用额定和极限")
+
+
+class DerivedFinding(ReviewModel):
+    task_id: str
+    status: Literal["supported", "ambiguous", "failed"]
+    operation: Literal["qualitative", "interval_intersection"]
+    source_item_ids: list[str] = Field(min_length=1)
+    conclusion: str
+    conditions: list[str]
+    intervals: list[IntervalOperand] = Field(default_factory=list)
+
+
+class DerivedAssessment(ReviewModel):
+    items: list[DerivedFinding] = Field(min_length=1, max_length=8)
+
+
+DERIVATION_PROMPT = (
+    "回答输入中明确要求的跨册推导任务，提交DerivedAssessment，每个task_id恰好一次。"
+    "只能使用该任务allowed_item_ids内已查证事实，source_item_ids保留全部必要前提。"
+    "模型不得检索、补充器件常识或改变型号/条件。未证实前提不能产生supported结论。"
+    "区间交集必须选interval_intersection，用intervals提供各型号的上下限操作数。"
+    "每个操作数的quote必须从对应输入项fact/conclusion/conditions连续复制，包含数值；"
+    "value使用原单位小数值，不作单位换算。scope写范围的相同物理含义和可比较工况。"
+    "条件不兼容、推荐工作与绝对最大额定混杂时标ambiguous，说明为什么不能比较。"
+    "交集由程序计算，conclusion不自行写交集数值。"
+    "定性区别/是否可替代等使用qualitative，直接回答用户要求并注明必要条件。"
+    "不要重复所有逐册数据，不写泛泛风险提示，只说明影响本题结论的缺口。"
+)
+
+
+def _bound(operand: BoundOperand, allowed: dict[str, Item]) -> Decimal:
+    item = allowed.get(operand.item_id)
+    if item is None or item.status != "supported":
+        raise ValueError("操作数来源不是已查证任务")
+    texts = [item.fact, item.conclusion, *item.conditions]
+    if not any(operand.quote in text for text in texts):
+        raise ValueError("操作数引文不在来源事实中")
+    number = Decimal(operand.value)
+    # 数值必须来自连续引文，不能只凭模型提交了合法ID就相信新数字。
+    tokens = re.findall(r"(?<![\d.])-?\d+(?:\.\d+)?(?![\d.])", operand.quote)
+    if not any(Decimal(token) == number for token in tokens):
+        raise ValueError("操作数数值与引文不符")
+    return number
+
+
+def intersection(intervals: list[IntervalOperand], allowed: dict[str, Item]) -> str:
+    if len(intervals) < 2:
+        raise ValueError("交集需要至少两个区间")
+    if len({r.unit for r in intervals}) != 1 or len({r.scope for r in intervals}) != 1:
+        raise ValueError("区间单位或比较口径不一致")
+    bounds = []
+    for interval in intervals:
+        lower = _bound(interval.lower, allowed)
+        upper = _bound(interval.upper, allowed)
+        if lower > upper:
+            raise ValueError("来源区间上下限倒置")
+        # 单位也要出现在对应事实里，禁止把mV静默当成V。
+        for operand in (interval.lower, interval.upper):
+            source = allowed[operand.item_id]
+            text = " ".join([source.fact, source.conclusion, *source.conditions])
+            if not re.search(rf"(?<![A-Za-z]){re.escape(interval.unit)}(?![A-Za-z])", text):
+                raise ValueError("单位没有对应来源")
+        bounds.append((lower, upper))
+    low, high = max(r[0] for r in bounds), min(r[1] for r in bounds)
+    if low > high:
+        return "这些已查证范围没有共同交集。"
+    return f"共同范围 / common range：{low:f}–{high:f} {intervals[0].unit}。"
+
+
+def derived_item(task: ComparisonTask, sources: list[Item], finding: DerivedFinding | None) -> Item:
+    by_id = {item.id: item for item in sources}
+    target = "、".join(dict.fromkeys(item.target for item in sources))
+    result = Item(
+        id=f"derived:{task.id}",
+        target=target or "跨册结论",
+        document_ids=list(dict.fromkeys(d for i in sources for d in i.document_ids)),
+        question=task.question,
+        status="failed",
+        conclusion="跨册推导未完成。",
+    )
+    if finding is None:
+        return result
+    if not finding.source_item_ids or set(finding.source_item_ids) != set(by_id):
+        result.conclusion = "跨册结论未完整绑定指定的前提任务。"
+        return result
+    if finding.status != "supported" or any(i.status != "supported" for i in sources):
+        result.status = "ambiguous"
+        result.conclusion = finding.conclusion or "跨册比较的必要前提尚未确认。"
+        return result
+    try:
+        if finding.operation == "interval_intersection":
+            operands = {
+                op.item_id
+                for interval in finding.intervals
+                for op in (interval.lower, interval.upper)
+            }
+            if operands != set(by_id):
+                raise ValueError("交集未使用全部指定区间前提")
+            conclusion = intersection(finding.intervals, by_id)
+        else:
+            conclusion = finding.conclusion.strip()
+            if not conclusion:
+                raise ValueError("跨册结论为空")
+    except ValueError as exc:
+        result.status = "ambiguous"
+        result.conclusion = str(exc)
+        return result
+    result.status = "supported"
+    result.conclusion = conclusion
+    result.conditions = list(
+        dict.fromkeys(
+            [*finding.conditions, *(condition for item in sources for condition in item.conditions)]
+        )
+    )
+    result.evidence_ids = list(dict.fromkeys(ref for item in sources for ref in item.evidence_ids))
+    return result
