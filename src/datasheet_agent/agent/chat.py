@@ -39,6 +39,16 @@ ID_CITATION_SUFFIX = (
     "未找到所需信息可以明确拒答且不附引用，不得为凑引用附上无关片段。"
 )
 
+# 复用现有Review里“只答所问属性、未描述不等于不具备”的业务约束；不指定答案数值。
+SINGLE_PARAM_GUARD_SUFFIX = (
+    "只回答问题点名的数值属性；只问典型值就不展开最大/最小值，只问最大值就不展开典型/最小值。"
+    "用户未指定测试条件时，必须先核对表头默认条件和同参数各条件行，"
+    "不能把特殊工况行的值当成默认值；需要时补读对应参数表与表头条件。"
+    "验证候选值时不要把该数值作为后续检索的必需前提，以免只找到支持先入结论的片段。"
+    "字段未提供或不适用时只说明未提供或不适用；"
+    "不得根据器件类别、图中未画出某模块等推断数量为零或功能不存在。"
+)
+
 
 def system_prompt() -> str:
     """默认启用严格后缀；显式设置 DATASHEET_STRICT_ANSWER=0 可回到旧口径。"""
@@ -47,6 +57,8 @@ def system_prompt() -> str:
         prompt += STRICT_ANSWER_SUFFIX
     if os.getenv("DATASHEET_REQUIRE_CHUNK_IDS", "0") == "1":
         prompt += ID_CITATION_SUFFIX
+    if os.getenv("DATASHEET_SINGLE_PARAM_GUARD", "0") == "1":
+        prompt += SINGLE_PARAM_GUARD_SUFFIX
     return prompt
 
 

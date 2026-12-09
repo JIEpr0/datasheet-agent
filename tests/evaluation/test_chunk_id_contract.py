@@ -13,6 +13,7 @@ def pool():
 
 def test_default_prompt_remains_original_baseline(monkeypatch):
     monkeypatch.delenv("DATASHEET_REQUIRE_CHUNK_IDS", raising=False)
+    monkeypatch.delenv("DATASHEET_SINGLE_PARAM_GUARD", raising=False)
     monkeypatch.setenv("DATASHEET_STRICT_ANSWER", "1")
     assert hashlib.sha256(system_prompt().encode()).hexdigest() == (
         "4f5210ef430df7937359d149ddb0379548085b92108235a6a242030ac2e69efa"
@@ -20,10 +21,22 @@ def test_default_prompt_remains_original_baseline(monkeypatch):
 
 
 def test_explicit_id_mode_adds_only_citation_requirement(monkeypatch):
+    monkeypatch.delenv("DATASHEET_SINGLE_PARAM_GUARD", raising=False)
     monkeypatch.setenv("DATASHEET_REQUIRE_CHUNK_IDS", "1")
     monkeypatch.setenv("DATASHEET_STRICT_ANSWER", "1")
     assert system_prompt().endswith(ID_CITATION_SUFFIX)
     assert "默认条件与全范围" not in system_prompt()
+
+
+def test_parameter_guard_is_separate_and_has_no_device_or_gold_values(monkeypatch):
+    from datasheet_agent.agent.chat import SINGLE_PARAM_GUARD_SUFFIX
+
+    monkeypatch.setenv("DATASHEET_SINGLE_PARAM_GUARD", "1")
+    monkeypatch.setenv("DATASHEET_REQUIRE_CHUNK_IDS", "1")
+    assert system_prompt().endswith(SINGLE_PARAM_GUARD_SUFFIX)
+    assert not any(
+        value in SINGLE_PARAM_GUARD_SUFFIX for value in ["OPA", "24LC", "250", "510", "600"]
+    )
 
 
 @pytest.mark.parametrize("answer", ["fact [chunk-123]", "fact `chunk-123` (p.3)"])
