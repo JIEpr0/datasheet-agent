@@ -1,0 +1,3409 @@
+{
+ "run_name": "test-end",
+ "split": "test",
+ "model": "RCH_SYS_YJQ_GLM_5",
+ "timestamp": "2026-12-09 01:42:48",
+ "single_results": [
+  {
+   "case_id": "EXT-S15",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "multi_mpn_filtering",
+    "symbol_anti_hijack",
+    "fuse_profile"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 180.1,
+   "poll_rounds": 0,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 2,
+   "relaxed_matches": 2,
+   "gold_found_total": 2,
+   "pred_found_total": 2,
+   "gold_found_matched": 2,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "rated_current",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "body_material",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S16",
+   "split": "test",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "fuse_profile",
+    "bilingual_unit_and_alias"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 120.5,
+   "poll_rounds": 0,
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 2,
+   "relaxed_matches": 2,
+   "gold_found_total": 3,
+   "pred_found_total": 5,
+   "gold_found_matched": 2,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "rated_current",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "rated_voltage",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.55,
+       "s_val": false,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": null,
+         "typ": null,
+         "max": null,
+         "nominal": "125",
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": null,
+         "nominal": 125.0,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "AC_or_DC": "AC"
+        },
+        "raw_condition": "Breaking Capacity: 400A/125V AC;100A/250V AC",
+        "warnings": [
+         "intra_document_conflict_same_condition"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "parameter_key": "body_material",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S17",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "hard_negative_zero_hallucination",
+    "cross_pdf_negative"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 66.3,
+   "poll_rounds": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 0,
+   "gold_found_total": 0,
+   "pred_found_total": 0,
+   "gold_found_matched": 0,
+   "neg_total": 2,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "voh",
+     "expected": "not_found",
+     "pred_records": 0,
+     "pass_strict": true
+    },
+    {
+     "parameter_key": "rds_on",
+     "expected": "not_found",
+     "pred_records": 0,
+     "pass_strict": true
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S18",
+   "split": "test",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "full_profile_crystal",
+    "unit_conversion",
+    "hard_negative_zero_hallucination"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 171.6,
+   "poll_rounds": 0,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 7,
+   "relaxed_matches": 7,
+   "gold_found_total": 7,
+   "pred_found_total": 7,
+   "gold_found_matched": 7,
+   "neg_total": 1,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "nominal_frequency",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "load_capacitance",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "esr_max",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "shunt_capacitance",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "crystal_type",
+     "expected": "not_found",
+     "pred_records": 0,
+     "pass_strict": true
+    },
+    {
+     "parameter_key": "oscillation_mode",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "operating_temperature",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 2,
+     "strict_matches": 2,
+     "relaxed_matches": 2,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 1,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S19",
+   "split": "test",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "full_profile_crystal",
+    "bilingual_unit_and_alias",
+    "unit_conversion",
+    "hard_negative_zero_hallucination"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 64.3,
+   "poll_rounds": 0,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 6,
+   "relaxed_matches": 6,
+   "gold_found_total": 6,
+   "pred_found_total": 6,
+   "gold_found_matched": 6,
+   "neg_total": 1,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "nominal_frequency",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "load_capacitance",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "esr_max",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "shunt_capacitance",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "crystal_type",
+     "expected": "not_found",
+     "pred_records": 0,
+     "pass_strict": true
+    },
+    {
+     "parameter_key": "oscillation_mode",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "operating_temperature",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S20",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "hard_negative_zero_hallucination",
+    "cross_pdf_negative"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 31.5,
+   "poll_rounds": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 0,
+   "gold_found_total": 0,
+   "pred_found_total": 0,
+   "gold_found_matched": 0,
+   "neg_total": 2,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "voh",
+     "expected": "not_found",
+     "pred_records": 0,
+     "pass_strict": true
+    },
+    {
+     "parameter_key": "rds_on",
+     "expected": "not_found",
+     "pred_records": 0,
+     "pass_strict": true
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S21",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "dual_side_pin_conditions",
+    "expression_values"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 61.6,
+   "poll_rounds": 0,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 1,
+   "relaxed_matches": 3,
+   "gold_found_total": 5,
+   "pred_found_total": 5,
+   "gold_found_matched": 1,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vol",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 2,
+     "strict_matches": 0,
+     "relaxed_matches": 2,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.9167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": null,
+         "typ": "0.5",
+         "max": "0.6",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": 0.5,
+         "max": 0.6,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "Vccx": "2.2 V to 5.5 V",
+         "IOL": "150uA or 13mA",
+         "VILA": "0 V",
+         "pins": "SDA2, SCL2"
+        },
+        "raw_condition": "I_{OL}= 150uA or 13mA, V_{ILA}= 0 V",
+        "warnings": []
+       }
+      },
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.875,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.5,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": null,
+         "typ": "0.1",
+         "max": "0.2",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": 0.1,
+         "max": 0.2,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "Vccx": "0.8 V to 5.5 V",
+         "IOL": "13mA",
+         "pins": "SDA1, SCL1"
+        },
+        "raw_condition": "I_{OL}= 13mA",
+        "warnings": []
+       }
+      }
+     ]
+    },
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 3,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 2,
+       "pred_index": 2,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.75,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.0,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": null,
+         "typ": null,
+         "max": "0.3VREF1",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": "0.3 * VREF1",
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "Vccx": "0.8 V to 5.5 V",
+         "pins": "SDA1, SCL1"
+        },
+        "raw_condition": "",
+        "warnings": []
+       }
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.75,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.0,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": null,
+         "typ": null,
+         "max": "0.4",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": 0.4,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "Vccx": "2.2 V to 5.5 V",
+         "pins": "SDA2, SCL2"
+        },
+        "raw_condition": "",
+        "warnings": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S22",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "dual_side_pin_conditions",
+    "null_qualifier_column",
+    "expression_values"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 117.4,
+   "poll_rounds": 0,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 5,
+   "relaxed_matches": 5,
+   "gold_found_total": 5,
+   "pred_found_total": 15,
+   "gold_found_matched": 5,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vol",
+     "expected": "found",
+     "pred_records": 11,
+     "gold_records": 3,
+     "strict_matches": 3,
+     "relaxed_matches": 3,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 2,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 2,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 4,
+     "gold_records": 2,
+     "strict_matches": 2,
+     "relaxed_matches": 2,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 1,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S23",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "dual_side_pin_conditions",
+    "expression_values"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 142.7,
+   "poll_rounds": 0,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 5,
+   "relaxed_matches": 5,
+   "gold_found_total": 5,
+   "pred_found_total": 5,
+   "gold_found_matched": 5,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vol",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 2,
+     "strict_matches": 2,
+     "relaxed_matches": 2,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 1,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 3,
+     "strict_matches": 3,
+     "relaxed_matches": 3,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 2,
+       "pred_index": 2,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S24",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "dual_side_pin_conditions",
+    "null_qualifier_column",
+    "expression_values"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 107.2,
+   "poll_rounds": 0,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 5,
+   "relaxed_matches": 5,
+   "gold_found_total": 5,
+   "pred_found_total": 5,
+   "gold_found_matched": 5,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vol",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 3,
+     "strict_matches": 3,
+     "relaxed_matches": 3,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 2,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 2,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 2,
+     "strict_matches": 2,
+     "relaxed_matches": 2,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 1,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S25",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "dual_side_pin_conditions",
+    "null_qualifier_column",
+    "expression_values"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 173.7,
+   "poll_rounds": 0,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 5,
+   "relaxed_matches": 5,
+   "gold_found_total": 5,
+   "pred_found_total": 7,
+   "gold_found_matched": 5,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vol",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 3,
+     "strict_matches": 3,
+     "relaxed_matches": 3,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 2,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 2,
+       "pred_index": 1,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 4,
+     "gold_records": 2,
+     "strict_matches": 2,
+     "relaxed_matches": 2,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 2,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S26",
+   "split": "test",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "dual_side_pin_conditions",
+    "expression_values"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 209.0,
+   "poll_rounds": 0,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 4,
+   "relaxed_matches": 4,
+   "gold_found_total": 4,
+   "pred_found_total": 5,
+   "gold_found_matched": 4,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vol",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 2,
+     "strict_matches": 2,
+     "relaxed_matches": 2,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 2,
+     "strict_matches": 2,
+     "relaxed_matches": 2,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S27",
+   "split": "test",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "dual_side_pin_conditions",
+    "expression_values"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 39.4,
+   "poll_rounds": 0,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 2,
+   "gold_found_total": 4,
+   "pred_found_total": 5,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vol",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 2,
+     "strict_matches": 0,
+     "relaxed_matches": 2,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.9167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": null,
+         "typ": "0.5",
+         "max": "0.6",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": 0.5,
+         "max": 0.6,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "pins": "SDA2, SCL2",
+         "IOL": "150 μA or 13 mA",
+         "VILA": "0 V",
+         "VCC": "2.2 V to 5.5 V (原文写作 V_{CC} × 2.2 V to 5.5 V)",
+         "TA": "-40°C to +125°C"
+        },
+        "raw_condition": "I_{OL} = 150 μA or 13 mA, V_{ILA} = 0 V, V_{CC} × 2.2 V to 5.5 V",
+        "warnings": []
+       }
+      },
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.875,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.5,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": null,
+         "typ": "0.1",
+         "max": "0.2",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": 0.1,
+         "max": 0.2,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "pins": "SDA1, SCL1",
+         "IOL": "13 mA",
+         "VCC": "0.8 V to 5.5 V (原文写作 V_{CC} × 0.8 V to 5.5 V)",
+         "TA": "-40°C to +125°C"
+        },
+        "raw_condition": "I_{OL} = 13 mA, V_{CC} × 0.8 V to 5.5 V",
+        "warnings": []
+       }
+      }
+     ]
+    },
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 2,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.75,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.0,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": null,
+         "typ": null,
+         "max": "0.3 x V_{REF1}",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": "0.3 * VREF1",
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "pins": "SDA1, SCL1",
+         "VCC": "0.8 V to 5.5 V (原文写作 V_{CC} × 0.8 V to 5.5 V)",
+         "TA": "-40°C to +125°C"
+        },
+        "raw_condition": "V_{CC} × 0.8 V to 5.5 V",
+        "warnings": []
+       }
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.75,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.0,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": null,
+         "typ": null,
+         "max": "0.4",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": 0.4,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "pins": "SDA2, SCL2",
+         "VCC": "2.2 V to 5.5 V (原文写作 V_{CC} × 2.2 V to 5.5 V)",
+         "TA": "-40°C to +125°C"
+        },
+        "raw_condition": "V_{CC} × 2.2 V to 5.5 V",
+        "warnings": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S28",
+   "split": "test",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "full_profile_mosfet",
+    "negative_polarity_preservation",
+    "null_qualifier_column"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 258.2,
+   "poll_rounds": 0,
+   "tp": 7,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 2,
+   "relaxed_matches": 7,
+   "gold_found_total": 11,
+   "pred_found_total": 10,
+   "gold_found_matched": 2,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vds_max",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "vgs_max",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.55,
+       "s_val": false,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "absolute_max_ratings",
+        "raw": {
+         "min": "±20",
+         "typ": null,
+         "max": "±20",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": "±20",
+         "expression_typ": null,
+         "expression_max": "±20",
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "TA": "25°C"
+        },
+        "raw_condition": "ABSOLUTE MAXIMUM RATINGS T_A=25°C, unless otherwise noted",
+        "warnings": []
+       }
+      }
+     ]
+    },
+    {
+     "parameter_key": "vgs_th",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.9,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "application_notes",
+        "raw": {
+         "min": "-1.0",
+         "typ": null,
+         "max": "-3.0",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": -1.0,
+         "typ": null,
+         "max": -3.0,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "TJ": "25°C",
+         "VDS": "VGS",
+         "ID": "-250 μA"
+        },
+        "raw_condition": "V_{DS}=V_{GS}, I_D=-250 μA；表头条件：T_J=25°C, unless otherwise noted",
+        "warnings": [
+         "domain_outside_preferred: got application_notes, expected ['electrical_characteristics']"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "parameter_key": "rds_on",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 2,
+     "strict_matches": 0,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 2,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.9,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "application_notes",
+        "raw": {
+         "min": null,
+         "typ": "0.0063",
+         "max": "0.0075",
+         "nominal": null,
+         "unit": "Ohm"
+        },
+        "norm": {
+         "min": null,
+         "typ": 0.0063,
+         "max": 0.0075,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "Ohm"
+        },
+        "conditions": {
+         "TJ": "25°C",
+         "VGS": "-10 V",
+         "ID": "-13 A"
+        },
+        "raw_condition": "V_{GS}=-10 V, I_D=-13 A；表头条件：T_J=25°C, unless otherwise noted",
+        "warnings": [
+         "domain_outside_preferred: got application_notes, expected ['electrical_characteristics']"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "parameter_key": "id_continuous",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 4,
+     "strict_matches": 0,
+     "relaxed_matches": 2,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 1,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.875,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.5,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "absolute_max_ratings",
+        "raw": {
+         "min": "-15",
+         "typ": null,
+         "max": "-10.5",
+         "nominal": null,
+         "unit": "A"
+        },
+        "norm": {
+         "min": -15.0,
+         "typ": null,
+         "max": -10.5,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "A"
+        },
+        "conditions": {
+         "TJ": "150°C",
+         "TA": "25°C",
+         "mounting": "Surface Mounted on 1×1 FR4 Board"
+        },
+        "raw_condition": "Continuous Drain Current ( T_J=150°C )^a, T_A=25°C; ABSOLUTE MAXIMUM RATINGS T_A=25°C, unless otherwise noted",
+        "warnings": []
+       }
+      },
+      {
+       "gold_index": 3,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.875,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.5,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "absolute_max_ratings",
+        "raw": {
+         "min": "-11.8",
+         "typ": null,
+         "max": "-8.3",
+         "nominal": null,
+         "unit": "A"
+        },
+        "norm": {
+         "min": -11.8,
+         "typ": null,
+         "max": -8.3,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "A"
+        },
+        "conditions": {
+         "TJ": "150°C",
+         "TA": "70°C",
+         "mounting": "Surface Mounted on 1×1 FR4 Board"
+        },
+        "raw_condition": "Continuous Drain Current ( T_J=150°C )^a, T_A=70°C; ABSOLUTE MAXIMUM RATINGS T_A=25°C, unless otherwise noted",
+        "warnings": []
+       }
+      }
+     ]
+    },
+    {
+     "parameter_key": "qg_total",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.9,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "application_notes",
+        "raw": {
+         "min": null,
+         "typ": "61",
+         "max": "95",
+         "nominal": null,
+         "unit": "nC"
+        },
+        "norm": {
+         "min": null,
+         "typ": 6.1e-08,
+         "max": 9.5e-08,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "C"
+        },
+        "conditions": {
+         "TJ": "25°C",
+         "VDS": "-15 V",
+         "VGS": "-5 V",
+         "ID": "-13 A"
+        },
+        "raw_condition": "V_{DS}=-15 V, V_{GS}=-5 V, I_D=-13 A；表头条件：T_J=25°C, unless otherwise noted",
+        "warnings": [
+         "domain_outside_preferred: got application_notes, expected ['electrical_characteristics', 'switching_timing']"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "parameter_key": "operating_temperature",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S29",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "full_profile_mosfet",
+    "negative_polarity_preservation",
+    "vendor_unit_typo_guard"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 165.0,
+   "poll_rounds": 0,
+   "tp": 7,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 5,
+   "relaxed_matches": 10,
+   "gold_found_total": 11,
+   "pred_found_total": 11,
+   "gold_found_matched": 5,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vds_max",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "vgs_max",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "vgs_th",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.9167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": "-1",
+         "typ": "-1.5",
+         "max": "-2",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": -1.0,
+         "typ": -1.5,
+         "max": -2.0,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "VDS": "VGS",
+         "ID": "-250 uA"
+        },
+        "raw_condition": "V_{DS}=V_{GS}, I_D=-250 μA",
+        "warnings": []
+       }
+      }
+     ]
+    },
+    {
+     "parameter_key": "rds_on",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 2,
+     "strict_matches": 0,
+     "relaxed_matches": 2,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.9167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": null,
+         "typ": "8.8",
+         "max": "12",
+         "nominal": null,
+         "unit": "mΩ"
+        },
+        "norm": {
+         "min": null,
+         "typ": 0.0088,
+         "max": 0.012,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "Ohm"
+        },
+        "conditions": {
+         "VGS": "-4.5 V",
+         "ID": "-12 A"
+        },
+        "raw_condition": "V_{GS}=-4.5 V, I_D=-12 A",
+        "warnings": []
+       }
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.9167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": null,
+         "typ": "6.3",
+         "max": "8.0",
+         "nominal": null,
+         "unit": "mΩ"
+        },
+        "norm": {
+         "min": null,
+         "typ": 0.0063,
+         "max": 0.008,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "Ohm"
+        },
+        "conditions": {
+         "VGS": "-10 V",
+         "ID": "-14.9 A"
+        },
+        "raw_condition": "V_{GS}=-10 V, I_D=-14.9 A",
+        "warnings": []
+       }
+      }
+     ]
+    },
+    {
+     "parameter_key": "id_continuous",
+     "expected": "found",
+     "pred_records": 4,
+     "gold_records": 4,
+     "strict_matches": 2,
+     "relaxed_matches": 4,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 3,
+       "pred_index": 3,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.875,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.5,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "absolute_max_ratings",
+        "raw": {
+         "min": null,
+         "typ": null,
+         "max": "-14.9",
+         "nominal": null,
+         "unit": "A"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": -14.9,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "A"
+        },
+        "conditions": {
+         "TA": "25°C",
+         "duration": "≤10 secs"
+        },
+        "raw_condition": "T_{A}=25°C^{1)}",
+        "warnings": []
+       }
+      },
+      {
+       "gold_index": 2,
+       "pred_index": 2,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.875,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.5,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "absolute_max_ratings",
+        "raw": {
+         "min": null,
+         "typ": null,
+         "max": "-11.9",
+         "nominal": null,
+         "unit": "A"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": -11.9,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "A"
+        },
+        "conditions": {
+         "TA": "70°C",
+         "duration": "≤10 secs"
+        },
+        "raw_condition": "T_{A}=70°C^{1)}",
+        "warnings": []
+       }
+      }
+     ]
+    },
+    {
+     "parameter_key": "qg_total",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "operating_temperature",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.75,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.0,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "absolute_max_ratings",
+        "raw": {
+         "min": "-55",
+         "typ": null,
+         "max": "150",
+         "nominal": null,
+         "unit": "°C"
+        },
+        "norm": {
+         "min": -55.0,
+         "typ": null,
+         "max": 150.0,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "C"
+        },
+        "conditions": {
+         "ambient_or_junction": "junction"
+        },
+        "raw_condition": "",
+        "warnings": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S30",
+   "split": "test",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "full_profile_mosfet",
+    "negative_polarity_preservation",
+    "null_qualifier_column"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 131.5,
+   "poll_rounds": 0,
+   "tp": 4,
+   "fp": 0,
+   "fn": 3,
+   "strict_matches": 4,
+   "relaxed_matches": 4,
+   "gold_found_total": 8,
+   "pred_found_total": 5,
+   "gold_found_matched": 4,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vds_max",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "vgs_max",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "vgs_th",
+     "expected": "found",
+     "pred_records": 0,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": []
+    },
+    {
+     "parameter_key": "rds_on",
+     "expected": "found",
+     "pred_records": 0,
+     "gold_records": 2,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": []
+    },
+    {
+     "parameter_key": "id_continuous",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "qg_total",
+     "expected": "found",
+     "pred_records": 0,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": []
+    },
+    {
+     "parameter_key": "operating_temperature",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S31",
+   "split": "test",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "expression_values",
+    "bilingual_unit_and_alias"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 23.8,
+   "poll_rounds": 0,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 0,
+   "gold_found_total": 2,
+   "pred_found_total": 2,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 2,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.75,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.0,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": "-0.5",
+         "typ": null,
+         "max": "+0.3 V_DD",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": -0.5,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": "0.3 * VDD",
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "VDD": "2.3 V to 3.6 V",
+         "VSS": "0 V",
+         "TA": "-40°C to +85°C",
+         "pins": "Input SCL; input/output SDA"
+        },
+        "raw_condition": "Table 7. Static characteristics at VDD = 2.3 V to 3.6 V, VSS = 0 V; Tamb = -40°C to +85°C; unless otherwise specified. I",
+        "warnings": []
+       }
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.75,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.0,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": "-0.5",
+         "typ": null,
+         "max": "+0.3 V_DD",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": -0.5,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": "0.3 * VDD",
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "VDD": "4.5 V to 5.5 V",
+         "VSS": "0 V",
+         "TA": "-40°C to +85°C",
+         "pins": "Input SCL; input/output SDA"
+        },
+        "raw_condition": "Table 8. Static characteristics at VDD = 4.5 V to 5.5 V, VSS = 0 V; Tamb = -40°C to +85°C; unless otherwise specified. I",
+        "warnings": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S32",
+   "split": "test",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "expression_values",
+    "bilingual_unit_and_alias"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 89.3,
+   "poll_rounds": 0,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 0,
+   "gold_found_total": 1,
+   "pred_found_total": 2,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.75,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.0,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": "0",
+         "typ": null,
+         "max": "0.3*AVDD",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": 0.0,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": "0.3 * AVDD",
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "AVDD": "+2.3V to +3.6V",
+         "TA": "-40°C to +85°C"
+        },
+        "raw_condition": "AVDD = +2.3V to +3.6V, T_A = -40°C to +85°C, unless otherwise noted. Typical values are at AVDD = +3.3V, T_A = +25°C.",
+        "warnings": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S33",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "expression_values",
+    "roc_only_parameter"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 38.4,
+   "poll_rounds": 0,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 0,
+   "gold_found_total": 1,
+   "pred_found_total": 1,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.3833,
+       "s_val": false,
+       "s_unit": true,
+       "s_cond": 0.333,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": "-0.5",
+         "typ": null,
+         "max": "0.3 \\times V_{CC}",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": -0.5,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": "0.3 times VCC",
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "input_pins": "SCL, SDA"
+        },
+        "raw_condition": "SCL, SDA",
+        "warnings": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S34",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "vendor_unit_typo_guard",
+    "expression_values"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 78.7,
+   "poll_rounds": 0,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 0,
+   "gold_found_total": 2,
+   "pred_found_total": 2,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 2,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.8333,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.333,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": null,
+         "typ": null,
+         "max": "0.3VCC",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": "0.3 * VCC",
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "VCC": "2.3V",
+         "TA": "-40 ~ +85°C"
+        },
+        "raw_condition": "VCC=2.3V（表头全局条件：All test condition is VCC = 2.3V~3.6V, TA = -40 ~ +85°C, unless otherwise noted.）",
+        "warnings": []
+       }
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.8333,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.333,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": null,
+         "typ": null,
+         "max": "0.3VCC",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": "0.3 * VCC",
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "VCC": "5.5V",
+         "TA": "-40 ~ +85°C"
+        },
+        "raw_condition": "VCC=5.5V（表头全局条件：All test condition is VCC = 2.3V~3.6V, TA = -40 ~ +85°C, unless otherwise noted.）",
+        "warnings": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S35",
+   "split": "test",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "expression_values"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 19.8,
+   "poll_rounds": 0,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 0,
+   "gold_found_total": 1,
+   "pred_found_total": 1,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.8333,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.333,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": "-0.5",
+         "typ": null,
+         "max": "0.3* VCC",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": -0.5,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": "0.3 * VCC",
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "Pins": "SCL, SDA",
+         "VCC": "1.65 V to 5.5 V (同表 Recommended Operating Conditions 的供电电压范围)"
+        },
+        "raw_condition": "SCL, SDA",
+        "warnings": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S36",
+   "split": "test",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "expression_values"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 40.5,
+   "poll_rounds": 0,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 1,
+   "gold_found_total": 1,
+   "pred_found_total": 2,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.9167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": "-0.5",
+         "typ": null,
+         "max": "0.3 × V_{CC}",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": -0.5,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": "0.3 * VCC",
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "applicable_pins": "SCL, SDA",
+         "VCC": "2.3 to 5.5",
+         "TA": "-40 to 85"
+        },
+        "raw_condition": "Low-Level Input Voltage, SCL, SDA (Recommended Operating Conditions: VCC 2.3 to 5.5 V, Operating Temperature Range -40 t",
+        "warnings": []
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "multi_results": [
+  {
+   "case_id": "CMP-M05",
+   "split": "test",
+   "difficulty": "easy",
+   "scenario_tags": [
+    "same_component_verify",
+    "consistent_text"
+   ],
+   "status": "completed",
+   "warnings": [],
+   "elapsed": 0.0,
+   "alignment_total": 1,
+   "alignment_correct": 1,
+   "alignment_accuracy": 1.0,
+   "align_results": [
+    {
+     "parameter_key": "body_material",
+     "expected": "consistent",
+     "acceptable": [
+      "consistent"
+     ],
+     "actual": "consistent",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "case_id": "CMP-M06",
+   "split": "test",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "same_component_verify",
+    "bilingual_unit_and_alias",
+    "unit_conversion",
+    "all_missing_check"
+   ],
+   "status": "completed",
+   "warnings": [],
+   "elapsed": 0.0,
+   "alignment_total": 7,
+   "alignment_correct": 7,
+   "alignment_accuracy": 1.0,
+   "align_results": [
+    {
+     "parameter_key": "nominal_frequency",
+     "expected": "consistent",
+     "acceptable": [
+      "consistent"
+     ],
+     "actual": "consistent",
+     "pass": true
+    },
+    {
+     "parameter_key": "load_capacitance",
+     "expected": "consistent",
+     "acceptable": [
+      "consistent"
+     ],
+     "actual": "consistent",
+     "pass": true
+    },
+    {
+     "parameter_key": "esr_max",
+     "expected": "consistent",
+     "acceptable": [
+      "consistent"
+     ],
+     "actual": "consistent",
+     "pass": true
+    },
+    {
+     "parameter_key": "shunt_capacitance",
+     "expected": "consistent",
+     "acceptable": [
+      "consistent"
+     ],
+     "actual": "consistent",
+     "pass": true
+    },
+    {
+     "parameter_key": "crystal_type",
+     "expected": "all_missing",
+     "acceptable": [
+      "all_missing"
+     ],
+     "actual": "all_missing",
+     "pass": true
+    },
+    {
+     "parameter_key": "oscillation_mode",
+     "expected": "consistent",
+     "acceptable": [
+      "consistent"
+     ],
+     "actual": "consistent",
+     "pass": true
+    },
+    {
+     "parameter_key": "operating_temperature",
+     "expected": "consistent",
+     "acceptable": [
+      "conditional_difference",
+      "consistent"
+     ],
+     "actual": "consistent",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "case_id": "CMP-M07",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "same_component_verify",
+    "true_conflict",
+    "dual_side_pin_conditions",
+    "high_concurrency"
+   ],
+   "status": "completed",
+   "warnings": [],
+   "elapsed": 0.0,
+   "alignment_total": 2,
+   "alignment_correct": 0,
+   "alignment_accuracy": 0.0,
+   "align_results": [
+    {
+     "parameter_key": "vol",
+     "expected": "conflict",
+     "acceptable": [
+      "conflict"
+     ],
+     "actual": "consistent",
+     "pass": false,
+     "summary": "各手册在等价条件下归一化数值一致。",
+     "cell_summaries": {
+      "doc-c5bdf4f96020a08b4e4ac45603572c95": "typ=0.5, max=0.6 V (IOL=150uA or 13mA, VILA=0 V, Vccx=2.2 V to 5.5 V, pins=SDA2, SCL2) ; typ=0.1, max=0.2 V (IOL=13mA, Vccx=0.8 V to 5.5 V, pins=SDA1, SCL1)",
+      "doc-ec835b6fda36b3663aaea138a5261ea2": "typ=0.54, max=0.6 V (IOL=13 mA, port=B (SDAB/SCLB), T_amb=-40 °C to +85 °C, VCC(B)=2.2 V) ; typ=~0.24 V (TA=25 °C (Nom), IOL=20 mA, port=A, VCC(B)=2.2 V) ; typ=~0.22 V (TA=85 °C (Hot), IOL=30 mA, port=A, VCC(B)=2.2 V) ; typ=0.1, max=0.2 V (IOL=13 mA, port=A (SDAA/SCLA), T_amb=-40 °C to +85 °C, VCC(B)=2.2 V) ; min=0.47 V (IOL=150 μA, port=B (SDAB/SCLB), T_amb=-40 °C to +85 °C, VCC(B)=2.2 V) ; typ=0 V (TA=85 °C (Hot), IOL=0 mA, port=A, VCC(B)=2.2 V) ; typ=~0.11 V (TA=25 °C (Nom), IOL=10 mA, port=A, VCC(B)=2.2 V) ; typ=~0.14 V (TA=85 °C (Hot), IOL=20 mA, port=A, VCC(B)=2.2 V) ; typ=~0.38 V (TA=25 °C (Nom), IOL=30 mA, port=A, VCC(B)=2.2 V) ; typ=~0.07 V (TA=85 °C (Hot), IOL=10 mA, port=A, VCC(B)=2.2 V) ; typ=0 V (TA=25 °C (Nom), IOL=0 mA, port=A, VCC(B)=2.2 V)",
+      "doc-ea69a7b981ea61cd37bf404c2164ca3a": "typ=0.1, max=0.23 V (TA=-40°C to 85°C, I_OL=30mA, pins=SDAA, SCLA, V_CCB=2.2V to 5.5V) ; min=0.48, typ=0.53, max=0.58 V (TA=-40°C to 85°C, I_OL=100μA or 30mA, pins=SDAB, SCLB, V_CCB=2.2V to 5.5V, V_ILA=0V)",
+      "doc-f7f75dc4cc309b950ab1a2f0213c0906": "min=0.47 V (T_A=-40°C to +85°C, I_OL=150μA, port=SDAB/SCLB (B侧), V_CC(A)=0.6V to 5.5V, V_CC(B)=2.2V) ; typ=0.54, max=0.6 V (T_A=-40°C to +85°C, I_OL=13mA, port=SDAB/SCLB (B侧), V_CC(A)=0.6V to 5.5V, V_CC(B)=2.2V) ; typ=0.1, max=0.2 V (I_OL=13mA, port=SDAA/SCLA (A侧), V_CC(B)=2.2V)",
+      "doc-b09e51ba94956dd84fb998463d71d248": "typ=0.1, max=0.2 V (IOL=13mA, VCCB=2.2V, pin_group=SDAA and SCLA (A-side)) ; typ=0.56, max=0.62 V (IOL=13mA, VCCB=2.2V, pin_group=SDAB and SCLB (B-side)) ; min=0.45 V (IOL=150uA, VCCB=2.2V, pin_group=SDAB and SCLB (B-side))",
+      "doc-67dde2d9fb39f4d111aa27503d366713": "typ=0.5, max=0.62 V (TA=-40°C to +125°C, GND=0 V, IOL=150 μA or 13 mA, VILA=0 V, pins=SDA2, SCL2, VREF2=2.25 V to 5.5 V) ; typ=0.1, max=0.2 V (TA=-40°C to +125°C, GND=0 V, IOL=13 mA, pins=SDA1, SCL1, VREF1=0.85 V to 5.5 V)",
+      "doc-386d6cd014e7d3bea45de7752ab48ed6": "typ=0.1, max=0.2 V (TA=-40°C to +125°C, IOL=13 mA, VCC=0.8 V to 5.5 V (原文写作 V_{CC} × 0.8 V to 5.5 V), pins=SDA1, SCL1) ; typ=0.5, max=0.6 V (TA=-40°C to +125°C, IOL=150 μA or 13 mA, VCC=2.2 V to 5.5 V (原文写作 V_{CC} × 2.2 V to 5.5 V), VILA=0 V, pins=SDA2, SCL2)"
+     }
+    },
+    {
+     "parameter_key": "vil",
+     "expected": "conflict",
+     "acceptable": [
+      "conflict"
+     ],
+     "actual": "consistent",
+     "pass": false,
+     "summary": "各手册在等价条件下归一化数值一致。",
+     "cell_summaries": {
+      "doc-c5bdf4f96020a08b4e4ac45603572c95": "max=0.3 * VREF1 V (Vccx=0.8 V to 5.5 V, pins=SDA1, SCL1) ; max=0.3 * VREF2 V (Vccx=2.2 V to 5.5 V, pins=EN) ; max=0.4 V (Vccx=2.2 V to 5.5 V, pins=SDA2, SCL2)",
+      "doc-ec835b6fda36b3663aaea138a5261ea2": "min=-0.5, max=0.4 V (port=B (SDAB/SCLB), T_amb=-40 °C to +85 °C, VCC(B)=2.2 V to 5.5 V) ; max=0.3 * VCC(A) V (port=A, noise=envelope noise present) ; min=-0.5, max=0.3 * VCC(B) V (GND=0 V, Tamb=-40 °C to +85 °C, VCC(A)=0.8 V to 5.5 V, VCC(B)=2.2 V to 5.5 V) ; min=-0.5, max=0.25 * VCC(A) V (port=A (SDAA/SCLA), T_amb=-40 °C to +85 °C, VCC(A)=0.8 V to 5.5 V)",
+      "doc-ea69a7b981ea61cd37bf404c2164ca3a": "max=0.4 V (TA=-40°C to 85°C, pins=SDAB, SCLB, V_CCB=2.2V to 5.5V) ; max=0.3 * VCCB V (TA=-40°C to 85°C, pins=EN, V_CCB=2.2V to 5.5V) ; max=0.3 * VCCA V (TA=-40°C to 85°C, pins=SDAA, SCLA, V_CCB=2.2V to 5.5V)",
+      "doc-f7f75dc4cc309b950ab1a2f0213c0906": "min=-0.5, max=0.4 V (T_A=-40°C to +85°C, port=SDAB/SCLB (B侧), V_CC(A)=0.6V to 5.5V, V_CC(B)=2.2V to 5.5V) ; min=-0.5, max=0.25 * VCC(A) V (T_A=-40°C to +85°C, port=SDAA/SCLA (A侧), V_CC(A)=0.6V to 5.5V)",
+      "doc-b09e51ba94956dd84fb998463d71d248": "min=-0.5, max=0.4 V (TA=-40°C to 105°C, VCCB=2.2V~5.5V, pin_group=SDAB and SCLB (B-side)) ; min=-0.5, max=0.3 * VCCB V (TA=-40°C to 105°C, VCCB=2.2V~5.5V, pin_group=EN (Enable)) ; min=-0.5, max=0.3 * VCCA V (TA=-40°C to 105°C, VCCA=0.8V~5.5V, pin_group=SDAA and SCLA (A-side)) ; max=0.3 * Vcca V (Vcca=A 端口电源电压（阈值为相对表达 0.3 × Vcca）, port=A, envelope_noise=with envelope noise)",
+      "doc-67dde2d9fb39f4d111aa27503d366713": "max=0.4 V (TA=-40°C to +125°C, GND=0 V, pins=SDA2, SCL2, VREF2=2.25 V to 5.5 V) ; max=0.3 * VREF2 V (TA=-40°C to +125°C, GND=0 V, pins=EN, VREF2=2.25 V to 5.5 V) ; max=0.3 * VREF1 V (TA=-40°C to +125°C, GND=0 V, pins=SDA1, SCL1, VREF1=0.85 V to 5.5 V)",
+      "doc-386d6cd014e7d3bea45de7752ab48ed6": "max=0.4 V (TA=-40°C to +125°C, VCC=2.2 V to 5.5 V (原文写作 V_{CC} × 2.2 V to 5.5 V), pins=SDA2, SCL2) ; max=0.3 * VREF1 V (TA=-40°C to +125°C, VCC=0.8 V to 5.5 V (原文写作 V_{CC} × 0.8 V to 5.5 V), pins=SDA1, SCL1) ; max=0.3 * VREF2 V (TA=-40°C to +125°C, VCC=2.2 V to 5.5 V (原文写作 V_{CC} × 2.2 V to 5.5 V), pins=EN)"
+     }
+    }
+   ]
+  },
+  {
+   "case_id": "CMP-M08",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "same_component_verify",
+    "negative_polarity_preservation",
+    "vendor_unit_typo_guard"
+   ],
+   "status": "completed",
+   "warnings": [],
+   "elapsed": 0.0,
+   "alignment_total": 4,
+   "alignment_correct": 1,
+   "alignment_accuracy": 0.25,
+   "align_results": [
+    {
+     "parameter_key": "vds_max",
+     "expected": "consistent",
+     "acceptable": [
+      "consistent"
+     ],
+     "actual": "conflict",
+     "pass": false,
+     "summary": "检测到 1 处同条件数值冲突。",
+     "cell_summaries": {
+      "doc-52babf45993315939c83be9b6eee72de": "min=-30, max=-30 V (TA=25°C)",
+      "doc-f391eea4f0ea21cb1c2970fc544a1a5f": "min=-30 V (ID=-250 uA, VGS=0 V)",
+      "doc-505fda07eb47e4b122d321d06a24a952": "max=-30 V (TA=25°C) ; min=-30 V (ID=-250uA, VGS=0V)"
+     }
+    },
+    {
+     "parameter_key": "vgs_max",
+     "expected": "consistent",
+     "acceptable": [
+      "consistent"
+     ],
+     "actual": "conflict",
+     "pass": false,
+     "summary": "检测到 1 处同条件数值冲突。",
+     "cell_summaries": {
+      "doc-52babf45993315939c83be9b6eee72de": "min=±20, max=±20 V (TA=25°C)",
+      "doc-f391eea4f0ea21cb1c2970fc544a1a5f": "min=-20, max=20 V",
+      "doc-505fda07eb47e4b122d321d06a24a952": "min=-20, max=20 V (TA=25°C)"
+     }
+    },
+    {
+     "parameter_key": "vgs_th",
+     "expected": "conflict",
+     "acceptable": [
+      "conflict"
+     ],
+     "actual": "conflict",
+     "pass": true
+    },
+    {
+     "parameter_key": "rds_on",
+     "expected": "conflict",
+     "acceptable": [
+      "conditional_difference",
+      "conflict"
+     ],
+     "actual": "partial_missing",
+     "pass": false,
+     "summary": "2/3 份手册提取到该参数，其余手册缺失。",
+     "cell_summaries": {
+      "doc-52babf45993315939c83be9b6eee72de": "typ=0.0063, max=0.0075 Ohm (ID=-13 A, TJ=25°C, VGS=-10 V) ; max=0.011 Ohm (VGS=-4.5 V) ; max=0.0075 Ohm (VGS=-10 V)",
+      "doc-f391eea4f0ea21cb1c2970fc544a1a5f": "typ=0.0063, max=0.008 Ohm (ID=-14.9 A, VGS=-10 V) ; typ=0.0088, max=0.012 Ohm (ID=-12 A, VGS=-4.5 V)",
+      "doc-505fda07eb47e4b122d321d06a24a952": "not_found"
+     }
+    }
+   ]
+  },
+  {
+   "case_id": "CMP-M09",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "same_component_verify",
+    "expression_values",
+    "bilingual_unit_and_alias",
+    "vendor_unit_typo_guard"
+   ],
+   "status": "completed",
+   "warnings": [],
+   "elapsed": 0.0,
+   "alignment_total": 1,
+   "alignment_correct": 1,
+   "alignment_accuracy": 1.0,
+   "align_results": [
+    {
+     "parameter_key": "vil",
+     "expected": "conditional_difference",
+     "acceptable": [
+      "conditional_difference",
+      "conflict",
+      "consistent"
+     ],
+     "actual": "consistent",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "case_id": "CMP-M11",
+   "split": "test",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "cross_device_compare",
+    "all_missing_check",
+    "hard_negative_zero_hallucination"
+   ],
+   "status": "completed",
+   "warnings": [],
+   "elapsed": 0.0,
+   "alignment_total": 2,
+   "alignment_correct": 2,
+   "alignment_accuracy": 1.0,
+   "align_results": [
+    {
+     "parameter_key": "voh",
+     "expected": "all_missing",
+     "acceptable": [
+      "all_missing"
+     ],
+     "actual": "all_missing",
+     "pass": true
+    },
+    {
+     "parameter_key": "rds_on",
+     "expected": "all_missing",
+     "acceptable": [
+      "all_missing"
+     ],
+     "actual": "all_missing",
+     "pass": true
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "presence_precision": 1.0,
+  "presence_recall": 0.9483,
+  "presence_f1": 0.9735,
+  "strict_matches_total": 53,
+  "relaxed_matches_total": 68,
+  "gold_found_total": 89,
+  "pred_found_total": 103,
+  "strict_record_recall": 0.5955,
+  "strict_record_f1": 0.5521,
+  "relaxed_record_f1": 0.7083,
+  "intrinsic_hallucination_rate": 0.0,
+  "neg_total": 6,
+  "neg_fp": 0,
+  "alignment_total": 17,
+  "alignment_correct": 12,
+  "alignment_accuracy": 0.7059,
+  "by_difficulty": {
+   "medium": {
+    "cases": 11,
+    "strict_matches": 25,
+    "gold_records": 48,
+    "strict_recall": 0.5208,
+    "strict_record_f1": 0.5102
+   },
+   "hard": {
+    "cases": 11,
+    "strict_matches": 28,
+    "gold_records": 41,
+    "strict_recall": 0.6829,
+    "strict_record_f1": 0.5957
+   }
+  }
+ },
+ "gates": [
+  {
+   "门槛": "内在幻觉率 ≤ 1.0%",
+   "实测": "0.0%",
+   "达标": true
+  },
+  {
+   "门槛": "Parameter Presence F1 ≥ 0.94",
+   "实测": "0.9735",
+   "达标": true
+  },
+  {
+   "门槛": "Alignment Status Accuracy ≥ 0.90",
+   "实测": "0.7059",
+   "达标": false
+  }
+ ]
+}

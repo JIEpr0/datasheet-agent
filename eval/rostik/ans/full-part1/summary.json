@@ -1,0 +1,9 @@
+{
+ "cases": 24,
+ "completed": 16,
+ "gold_measurements": 300,
+ "matched": 114,
+ "value_wrong": 30,
+ "missed": 151,
+ "match_rate": 0.38
+}

@@ -1,0 +1,3821 @@
+[
+ {
+  "case": "case_001",
+  "brand": "GigaDevice Semiconductor",
+  "mpn": "GD25B128EYIGY",
+  "gold_attrs": 11,
+  "gold_measurements": 11,
+  "matched": 8,
+  "value_wrong": 2,
+  "missed": 1,
+  "elapsed": 0.0,
+  "status": "completed",
+  "detail": [
+   {
+    "attr": "page_program_time_typ",
+    "gold": {
+     "value": 0.5,
+     "unit": "ms",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": 0.0005,
+     "max": 0.0024,
+     "unit": "s",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "sector_erase_time_typ",
+    "gold": {
+     "value": 45,
+     "unit": "ms",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": 0.045,
+     "max": 0.3,
+     "unit": "s",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "block_erase_time_min",
+    "gold": {
+     "value": 0.15,
+     "unit": "s",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "block_erase_time_max",
+    "gold": {
+     "value": 0.25,
+     "unit": "s",
+     "conditions": null
+    },
+    "matched": false,
+    "pred_count": 2
+   },
+   {
+    "attr": "chip_erase_time_typ",
+    "gold": {
+     "value": 50,
+     "unit": "s",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": 50.0,
+     "max": null,
+     "unit": "s",
+     "domain": "application_notes"
+    }
+   },
+   {
+    "attr": "clock_frequency",
+    "gold": {
+     "value": 133,
+     "unit": "MHz",
+     "conditions": "30PF load"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": null,
+     "unit": "Hz",
+     "domain": "application_notes"
+    }
+   },
+   {
+    "attr": "standby_current_typ",
+    "gold": {
+     "value": 14,
+     "unit": "µA",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": 1.4e-05,
+     "max": null,
+     "unit": "A",
+     "domain": "application_notes"
+    }
+   },
+   {
+    "attr": "deep_power_down_current_typ",
+    "gold": {
+     "value": 1,
+     "unit": "µA",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": 1e-06,
+     "max": null,
+     "unit": "A",
+     "domain": "application_notes"
+    }
+   },
+   {
+    "attr": "program_erase_cycles_min",
+    "gold": {
+     "value": 100000,
+     "unit": null,
+     "conditions": null
+    },
+    "matched": false,
+    "pred_count": 1
+   },
+   {
+    "attr": "voltage_range_min",
+    "gold": {
+     "value": 2.7,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": 2.7,
+     "typ": null,
+     "max": null,
+     "unit": "V",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "voltage_range_max",
+    "gold": {
+     "value": 3.6,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 3.6,
+     "unit": "V",
+     "domain": "electrical_characteristics"
+    }
+   }
+  ]
+ },
+ {
+  "case": "case_002",
+  "brand": "Winbond Electronics",
+  "mpn": "W25Q16FWSNIG TR",
+  "gold_attrs": 4,
+  "gold_measurements": 4,
+  "matched": 4,
+  "value_wrong": 0,
+  "missed": 0,
+  "elapsed": 185.0,
+  "status": "completed",
+  "detail": [
+   {
+    "attr": "tvsl_min",
+    "gold": {
+     "value": 10,
+     "unit": "µs",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": "10",
+     "typ": null,
+     "max": null,
+     "unit": "us",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "tpuw_min",
+    "gold": {
+     "value": 5,
+     "unit": "ms",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": "5",
+     "typ": null,
+     "max": null,
+     "unit": "ms",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "vwi_min",
+    "gold": {
+     "value": 1.0,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": 1.0,
+     "typ": null,
+     "max": null,
+     "unit": "V",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "vwi_max",
+    "gold": {
+     "value": 1.4,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 1.4,
+     "unit": "V",
+     "domain": "electrical_characteristics"
+    }
+   }
+  ]
+ },
+ {
+  "case": "case_004",
+  "brand": "Microchip Technology",
+  "mpn": "SST25VF020-20-4I-QAE-T",
+  "gold_attrs": 22,
+  "gold_measurements": 22,
+  "matched": 0,
+  "value_wrong": 0,
+  "missed": 22,
+  "elapsed": 600.0,
+  "status": "running",
+  "detail": [
+   {
+    "attr": "temperature_under_bias_min",
+    "gold": {
+     "value": -55,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "temperature_under_bias_max",
+    "gold": {
+     "value": 125,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "storage_temperature_min",
+    "gold": {
+     "value": -65,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "storage_temperature_max",
+    "gold": {
+     "value": 150,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "dc_voltage_on_pin_to_ground_min",
+    "gold": {
+     "value": -0.5,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "transient_voltage_on_pin_to_ground_min",
+    "gold": {
+     "value": -2.0,
+     "unit": "V",
+     "conditions": "<20 ns"
+    },
+    "matched": false
+   },
+   {
+    "attr": "package_power_dissipation_capability",
+    "gold": {
+     "value": 1.0,
+     "unit": "W",
+     "conditions": "Ta = 25°C"
+    },
+    "matched": false
+   },
+   {
+    "attr": "surface_mount_solder_reflow_temperature",
+    "gold": {
+     "value": 260,
+     "unit": "°C",
+     "conditions": "for 10 seconds"
+    },
+    "matched": false
+   },
+   {
+    "attr": "output_short_circuit_current",
+    "gold": {
+     "value": 50,
+     "unit": "mA",
+     "conditions": "Output shorted for no more than one second. No more than one output shorted at a time."
+    },
+    "matched": false
+   },
+   {
+    "attr": "ambient_temp_industrial_min",
+    "gold": {
+     "value": -40,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "ambient_temp_industrial_max",
+    "gold": {
+     "value": 85,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "vdd_industrial_min",
+    "gold": {
+     "value": 2.7,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "vdd_industrial_max",
+    "gold": {
+     "value": 3.6,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "input_rise_fall_time",
+    "gold": {
+     "value": 5,
+     "unit": "ns",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "output_load_cl",
+    "gold": {
+     "value": 30,
+     "unit": "pF",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "read_current_max",
+    "gold": {
+     "value": 10,
+     "unit": "mA",
+     "conditions": "CE#=0.1 VDD/0.9 VDD @ 20 MHz, SO=open, VDD = 2.7-3.6V"
+    },
+    "matched": false
+   },
+   {
+    "attr": "program_and_erase_current_max",
+    "gold": {
+     "value": 30,
+     "unit": "mA",
+     "conditions": "CE#=VDD, VDD = 2.7-3.6V"
+    },
+    "matched": false
+   },
+   {
+    "attr": "standby_current_max",
+    "gold": {
+     "value": 15,
+     "unit": "µA",
+     "conditions": "CE#=VDD, VIN=VDD or VSS, VDD = 2.7-3.6V"
+    },
+    "matched": false
+   },
+   {
+    "attr": "input_leakage_current_max",
+    "gold": {
+     "value": 1,
+     "unit": "µA",
+     "conditions": "VIN=GND to VDD, VDD=VDD Max, VDD = 2.7-3.6V"
+    },
+    "matched": false
+   },
+   {
+    "attr": "output_leakage_current_max",
+    "gold": {
+     "value": 1,
+     "unit": "µA",
+     "conditions": "VOUT=GND to VDD, VDD=VDD Max, VDD = 2.7-3.6V"
+    },
+    "matched": false
+   },
+   {
+    "attr": "input_low_voltage_max",
+    "gold": {
+     "value": 0.8,
+     "unit": "V",
+     "conditions": "VDD=VDD Min, VDD = 2.7-3.6V"
+    },
+    "matched": false
+   },
+   {
+    "attr": "output_low_voltage_max",
+    "gold": {
+     "value": 0.2,
+     "unit": "V",
+     "conditions": "IOL=100 µA, VDD=VDD Min, VDD = 2.7-3.6V"
+    },
+    "matched": false
+   }
+  ]
+ },
+ {
+  "case": "case_006",
+  "brand": "Macronix",
+  "mpn": "MX25U8035EZUI-10G",
+  "gold_attrs": 18,
+  "gold_measurements": 18,
+  "matched": 16,
+  "value_wrong": 2,
+  "missed": 0,
+  "elapsed": 350.5,
+  "status": "completed",
+  "detail": [
+   {
+    "attr": "input_load_current_max",
+    "gold": {
+     "value": 2,
+     "unit": "uA",
+     "conditions": "VCC = VCC Max, VIN = VCC or GND"
+    },
+    "matched": false,
+    "pred_count": 1
+   },
+   {
+    "attr": "output_leakage_current_max",
+    "gold": {
+     "value": 2,
+     "unit": "uA",
+     "conditions": "VCC = VCC Max, VOUT = VCC or GND"
+    },
+    "matched": false,
+    "pred_count": 1
+   },
+   {
+    "attr": "vcc_standby_current_typ",
+    "gold": {
+     "value": 25,
+     "unit": "uA",
+     "conditions": "VIN = VCC or GND, CS# = VCC"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": 2.5e-05,
+     "max": null,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "vcc_standby_current_max",
+    "gold": {
+     "value": 80,
+     "unit": "uA",
+     "conditions": "VIN = VCC or GND, CS# = VCC"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 8e-05,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "deep_power_down_current_typ",
+    "gold": {
+     "value": 2,
+     "unit": "uA",
+     "conditions": "VIN = VCC or GND, CS# = VCC"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": 2e-06,
+     "max": null,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "deep_power_down_current_max",
+    "gold": {
+     "value": 15,
+     "unit": "uA",
+     "conditions": "VIN = VCC or GND, CS# = VCC"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 1.5e-05,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "vcc_read_current_104mhz_max",
+    "gold": {
+     "value": 20,
+     "unit": "mA",
+     "conditions": "f=104MHz, (4 x I/O read), SCLK=0.1VCC/0.9VCC, SO=Open"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 0.02,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "vcc_read_current_84mhz_max",
+    "gold": {
+     "value": 15,
+     "unit": "mA",
+     "conditions": "f=84MHz, SCLK=0.1VCC/0.9VCC, SO=Open"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 0.015,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "vcc_program_current_pp_typ",
+    "gold": {
+     "value": 20,
+     "unit": "mA",
+     "conditions": "Program in Progress, CS# = VCC"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": 0.02,
+     "max": null,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "vcc_program_current_pp_max",
+    "gold": {
+     "value": 25,
+     "unit": "mA",
+     "conditions": "Program in Progress, CS# = VCC"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 0.025,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "vcc_write_status_register_current_typ",
+    "gold": {
+     "value": 10,
+     "unit": "mA",
+     "conditions": "Program status register in progress, CS#=VCC"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": 0.01,
+     "max": null,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "vcc_write_status_register_current_max",
+    "gold": {
+     "value": 20,
+     "unit": "mA",
+     "conditions": "Program status register in progress, CS#=VCC"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 0.02,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "vcc_erase_current_typ",
+    "gold": {
+     "value": 20,
+     "unit": "mA",
+     "conditions": "Erase in Progress, CS#=VCC"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": 0.02,
+     "max": null,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "vcc_erase_current_max",
+    "gold": {
+     "value": 25,
+     "unit": "mA",
+     "conditions": "Erase in Progress, CS#=VCC"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 0.025,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "vcc_chip_erase_current_typ",
+    "gold": {
+     "value": 20,
+     "unit": "mA",
+     "conditions": "Erase in Progress, CS#=VCC"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": 0.02,
+     "max": null,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "vcc_chip_erase_current_max",
+    "gold": {
+     "value": 25,
+     "unit": "mA",
+     "conditions": "Erase in Progress, CS#=VCC"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 0.025,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "input_low_voltage_min",
+    "gold": {
+     "value": -0.5,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": -0.5,
+     "typ": null,
+     "max": null,
+     "unit": "V",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "output_low_voltage_max",
+    "gold": {
+     "value": 0.2,
+     "unit": "V",
+     "conditions": "IOL = 100uA"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 0.2,
+     "unit": "V",
+     "domain": "electrical_characteristics"
+    }
+   }
+  ]
+ },
+ {
+  "case": "case_007",
+  "brand": "ISSI, Integrated Silicon Solution Inc",
+  "mpn": "IS25LQ080B-JBLE",
+  "gold_attrs": 23,
+  "gold_measurements": 24,
+  "matched": 0,
+  "value_wrong": 0,
+  "missed": 23,
+  "elapsed": 600.0,
+  "status": "running",
+  "detail": [
+   {
+    "attr": "memory_density_mbit",
+    "gold": {
+     "value": 8,
+     "unit": "Mbit",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "memory_density_mbyte",
+    "gold": {
+     "value": 1,
+     "unit": "Mbyte",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "page_size",
+    "gold": {
+     "value": 256,
+     "unit": "bytes",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "spi_clock_frequency",
+    "gold": {
+     "value": 104,
+     "unit": "MHz",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "equivalent_quad_spi_clock_frequency",
+    "gold": {
+     "value": 416,
+     "unit": "MHz",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "continuous_data_throughput",
+    "gold": {
+     "value": 52,
+     "unit": "MB/S",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "erase_program_cycles_min",
+    "gold": {
+     "value": 100000,
+     "unit": "cycles",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "data_retention_min",
+    "gold": {
+     "value": 20,
+     "unit": "year",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "sector_size",
+    "gold": {
+     "value": 4,
+     "unit": "Kbyte",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "block_size",
+    "gold": {
+     "value": 32,
+     "unit": "Kbyte",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "page_program_size_min",
+    "gold": {
+     "value": 1,
+     "unit": "byte",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "page_program_size_max",
+    "gold": {
+     "value": 256,
+     "unit": "bytes",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "supply_voltage_min",
+    "gold": {
+     "value": 2.3,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "supply_voltage_max",
+    "gold": {
+     "value": 3.6,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "active_read_current",
+    "gold": {
+     "value": 10,
+     "unit": "mA",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "standby_current",
+    "gold": {
+     "value": 8,
+     "unit": "uA",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "deep_power_down_current",
+    "gold": {
+     "value": 5,
+     "unit": "uA",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "operating_temperature_extended_min",
+    "gold": {
+     "value": -40,
+     "unit": "C",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "operating_temperature_extended_max",
+    "gold": {
+     "value": 105,
+     "unit": "C",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "security_area_size",
+    "gold": {
+     "value": 256,
+     "unit": "Byte",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "unique_id_size",
+    "gold": {
+     "value": 128,
+     "unit": "bit",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "package_pin_count",
+    "gold": {
+     "value": 8,
+     "unit": "pin",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "package_body_width_nominal",
+    "gold": {
+     "value": 208,
+     "unit": "mil",
+     "conditions": null
+    },
+    "matched": false
+   }
+  ]
+ },
+ {
+  "case": "case_008",
+  "brand": "Macronix",
+  "mpn": "MX35UF2G14AC-Z4I",
+  "gold_attrs": 18,
+  "gold_measurements": 18,
+  "matched": 0,
+  "value_wrong": 0,
+  "missed": 18,
+  "elapsed": 600.1,
+  "status": "running",
+  "detail": [
+   {
+    "attr": "temperature_under_bias_min",
+    "gold": {
+     "value": -50,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "temperature_under_bias_max",
+    "gold": {
+     "value": 125,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "storage_temperature_min",
+    "gold": {
+     "value": -65,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "storage_temperature_max",
+    "gold": {
+     "value": 150,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "input_voltage_wrt_gnd_min",
+    "gold": {
+     "value": -0.6,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "input_voltage_wrt_gnd_max",
+    "gold": {
+     "value": 2.4,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "vcc_supply_voltage_wrt_gnd_min",
+    "gold": {
+     "value": -0.6,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "vcc_supply_voltage_wrt_gnd_max",
+    "gold": {
+     "value": 2.4,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "esd_protection_min",
+    "gold": {
+     "value": 2000,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "output_load_capacitance",
+    "gold": {
+     "value": 30,
+     "unit": "pF",
+     "conditions": "1TTL+CL"
+    },
+    "matched": false
+   },
+   {
+    "attr": "input_rising_falling_time",
+    "gold": {
+     "value": 2.5,
+     "unit": "ns",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "input_capacitance_max",
+    "gold": {
+     "value": 10,
+     "unit": "pF",
+     "conditions": "TA = +25°C, F = 1 MHz, VIN = 0V"
+    },
+    "matched": false
+   },
+   {
+    "attr": "output_capacitance_max",
+    "gold": {
+     "value": 10,
+     "unit": "pF",
+     "conditions": "TA = +25°C, F = 1 MHz, VOUT = 0V"
+    },
+    "matched": false
+   },
+   {
+    "attr": "operating_temperature_min",
+    "gold": {
+     "value": -40,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "operating_temperature_max",
+    "gold": {
+     "value": 85,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "vcc_operating",
+    "gold": {
+     "value": 1.8,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "vcc_tolerance_min",
+    "gold": {
+     "value": 1.7,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "vcc_tolerance_max",
+    "gold": {
+     "value": 1.95,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false
+   }
+  ]
+ },
+ {
+  "case": "case_009",
+  "brand": "Macronix",
+  "mpn": "MX35UF1G14AC-Z4I",
+  "gold_attrs": 7,
+  "gold_measurements": 7,
+  "matched": 5,
+  "value_wrong": 2,
+  "missed": 0,
+  "elapsed": 558.6,
+  "status": "completed",
+  "detail": [
+   {
+    "attr": "density",
+    "gold": {
+     "value": 1,
+     "unit": "Gb",
+     "conditions": null
+    },
+    "matched": false,
+    "pred_count": 8
+   },
+   {
+    "attr": "organization",
+    "gold": {
+     "value": 4,
+     "unit": null,
+     "conditions": null
+    },
+    "matched": false,
+    "pred_count": 3
+   },
+   {
+    "attr": "vcc_range_typ",
+    "gold": {
+     "value": 1.8,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": 1.8,
+     "max": null,
+     "unit": "V",
+     "domain": "other"
+    }
+   },
+   {
+    "attr": "operating_temperature_min",
+    "gold": {
+     "value": -40,
+     "unit": "°C",
+     "conditions": "Industrial Grade"
+    },
+    "matched": true,
+    "pred": {
+     "min": -40.0,
+     "typ": null,
+     "max": null,
+     "unit": "C",
+     "domain": "recommended_operating"
+    }
+   },
+   {
+    "attr": "operating_temperature_max",
+    "gold": {
+     "value": 85,
+     "unit": "°C",
+     "conditions": "Industrial Grade"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 85.0,
+     "unit": "C",
+     "domain": "recommended_operating"
+    }
+   },
+   {
+    "attr": "voltage_min",
+    "gold": {
+     "value": 1.7,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": 1.7,
+     "typ": null,
+     "max": null,
+     "unit": "V",
+     "domain": "other"
+    }
+   },
+   {
+    "attr": "voltage_max",
+    "gold": {
+     "value": 1.95,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 1.95,
+     "unit": "V",
+     "domain": "other"
+    }
+   }
+  ]
+ },
+ {
+  "case": "case_010",
+  "brand": "Microchip Technology",
+  "mpn": "SST39VF1601C-70-4I-EKE",
+  "gold_attrs": 10,
+  "gold_measurements": 10,
+  "matched": 0,
+  "value_wrong": 0,
+  "missed": 10,
+  "elapsed": 600.0,
+  "status": "running",
+  "detail": [
+   {
+    "attr": "idd_active_read_current_typ",
+    "gold": {
+     "value": 9,
+     "unit": "mA",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "idd_standby_current_typ",
+    "gold": {
+     "value": 3,
+     "unit": "µA",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "idd_active_read_current_per_mhz_typ",
+    "gold": {
+     "value": 2,
+     "unit": "mA/MHz",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "program_operation_time_max",
+    "gold": {
+     "value": 10,
+     "unit": "µs",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "sector_size",
+    "gold": {
+     "value": 2,
+     "unit": "KWord",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "block_size_1",
+    "gold": {
+     "value": 32,
+     "unit": "KWord",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "block_size_2",
+    "gold": {
+     "value": 16,
+     "unit": "KWord",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "block_size_3",
+    "gold": {
+     "value": 4,
+     "unit": "KWord",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "block_size_4",
+    "gold": {
+     "value": 8,
+     "unit": "KWord",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "erase_suspend_latency_typ",
+    "gold": {
+     "value": 20,
+     "unit": "µs",
+     "conditions": null
+    },
+    "matched": false
+   }
+  ]
+ },
+ {
+  "case": "case_012",
+  "brand": "Macronix",
+  "mpn": "MX35LF4GE4AD-Z4I",
+  "gold_attrs": 8,
+  "gold_measurements": 8,
+  "matched": 0,
+  "value_wrong": 0,
+  "missed": 8,
+  "elapsed": 600.0,
+  "status": "running",
+  "detail": [
+   {
+    "attr": "voltage_min",
+    "gold": {
+     "value": 2.7,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "voltage_max",
+    "gold": {
+     "value": 3.6,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "density",
+    "gold": {
+     "value": 4,
+     "unit": "Gb",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "organization",
+    "gold": {
+     "value": 4,
+     "unit": "none",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "package_dimension_length",
+    "gold": {
+     "value": 8,
+     "unit": "mm",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "package_dimension_width",
+    "gold": {
+     "value": 6,
+     "unit": "mm",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "operating_temperature_min",
+    "gold": {
+     "value": -40,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "operating_temperature_max",
+    "gold": {
+     "value": 85,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": false
+   }
+  ]
+ },
+ {
+  "case": "case_014",
+  "brand": "Winbond Electronics",
+  "mpn": "W25Q16JVUXIQ TR",
+  "gold_attrs": 3,
+  "gold_measurements": 3,
+  "matched": 0,
+  "value_wrong": 0,
+  "missed": 3,
+  "elapsed": 600.0,
+  "status": "running",
+  "detail": [
+   {
+    "attr": "package_length",
+    "gold": {
+     "value": 3,
+     "unit": "mm",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "package_width",
+    "gold": {
+     "value": 2,
+     "unit": "mm",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "pin_count",
+    "gold": {
+     "value": 8,
+     "unit": null,
+     "conditions": null
+    },
+    "matched": false
+   }
+  ]
+ },
+ {
+  "case": "case_016",
+  "brand": "Kioxia America, Inc.",
+  "mpn": "THGBMTG5D1LBAIL",
+  "gold_attrs": 7,
+  "gold_measurements": 7,
+  "matched": 6,
+  "value_wrong": 1,
+  "missed": 0,
+  "elapsed": 245.9,
+  "status": "completed",
+  "detail": [
+   {
+    "attr": "package_width",
+    "gold": {
+     "value": 11.5,
+     "unit": "mm",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": null,
+     "unit": "mm",
+     "domain": "application_notes"
+    }
+   },
+   {
+    "attr": "package_length",
+    "gold": {
+     "value": 13,
+     "unit": "mm",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": null,
+     "unit": "mm",
+     "domain": "application_notes"
+    }
+   },
+   {
+    "attr": "package_ball_count",
+    "gold": {
+     "value": 153,
+     "unit": "balls",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": null,
+     "unit": null,
+     "domain": "application_notes"
+    }
+   },
+   {
+    "attr": "alternative_package_width",
+    "gold": {
+     "value": 11,
+     "unit": "mm",
+     "conditions": "4GB package option"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": null,
+     "unit": "mm",
+     "domain": "application_notes"
+    }
+   },
+   {
+    "attr": "alternative_package_length",
+    "gold": {
+     "value": 10,
+     "unit": "mm",
+     "conditions": "4GB package option"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": null,
+     "unit": "mm",
+     "domain": "application_notes"
+    }
+   },
+   {
+    "attr": "flash_technology_node_size",
+    "gold": {
+     "value": 15,
+     "unit": "nm",
+     "conditions": "Based on 15nm 2D flash memory (for 4GB, 8GB densities)"
+    },
+    "matched": false,
+    "pred_count": 1
+   },
+   {
+    "attr": "max_interface_speed",
+    "gold": {
+     "value": 400,
+     "unit": "MB/s",
+     "conditions": "e-MMC v5.1 standard"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": "400",
+     "unit": "MB/s",
+     "domain": "other"
+    }
+   }
+  ]
+ },
+ {
+  "case": "case_019",
+  "brand": "Winbond Electronics",
+  "mpn": "W25Q256JWFIQ",
+  "gold_attrs": 16,
+  "gold_measurements": 16,
+  "matched": 6,
+  "value_wrong": 0,
+  "missed": 10,
+  "elapsed": 482.2,
+  "status": "completed",
+  "detail": [
+   {
+    "attr": "supply_voltage_min",
+    "gold": {
+     "value": -0.6,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "supply_voltage_max",
+    "gold": {
+     "value": 2.5,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "voltage_applied_to_any_pin_min",
+    "gold": {
+     "value": -0.6,
+     "unit": "V",
+     "conditions": "Relative to Ground"
+    },
+    "matched": false
+   },
+   {
+    "attr": "voltage_applied_to_any_pin_max_offset",
+    "gold": {
+     "value": 0.4,
+     "unit": "V",
+     "conditions": "Relative to Ground"
+    },
+    "matched": false
+   },
+   {
+    "attr": "transient_voltage_on_any_pin_min",
+    "gold": {
+     "value": -2.0,
+     "unit": "V",
+     "conditions": "<20nS Transient Relative to Ground"
+    },
+    "matched": false
+   },
+   {
+    "attr": "transient_voltage_on_any_pin_max_offset",
+    "gold": {
+     "value": 2.0,
+     "unit": "V",
+     "conditions": "<20nS Transient Relative to Ground"
+    },
+    "matched": false
+   },
+   {
+    "attr": "storage_temperature_min",
+    "gold": {
+     "value": -65,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "storage_temperature_max",
+    "gold": {
+     "value": 150,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "electrostatic_discharge_voltage_hbm_min",
+    "gold": {
+     "value": -2000,
+     "unit": "V",
+     "conditions": "Human Body Model[3]"
+    },
+    "matched": false
+   },
+   {
+    "attr": "electrostatic_discharge_voltage_hbm_max",
+    "gold": {
+     "value": 2000,
+     "unit": "V",
+     "conditions": "Human Body Model[3]"
+    },
+    "matched": false
+   },
+   {
+    "attr": "supply_voltage_operating_min",
+    "gold": {
+     "value": 1.7,
+     "unit": "V",
+     "conditions": "FR = 133MHz, fR = 50MHz"
+    },
+    "matched": true,
+    "pred": {
+     "min": 1.7,
+     "typ": null,
+     "max": null,
+     "unit": "V",
+     "domain": "recommended_operating"
+    }
+   },
+   {
+    "attr": "supply_voltage_operating_max",
+    "gold": {
+     "value": 1.95,
+     "unit": "V",
+     "conditions": "FR = 133MHz, fR = 50MHz"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 1.95,
+     "unit": "V",
+     "domain": "recommended_operating"
+    }
+   },
+   {
+    "attr": "ambient_temperature_operating_industrial_min",
+    "gold": {
+     "value": -40,
+     "unit": "°C",
+     "conditions": "Industrial"
+    },
+    "matched": true,
+    "pred": {
+     "min": -40.0,
+     "typ": null,
+     "max": null,
+     "unit": "C",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "ambient_temperature_operating_industrial_max",
+    "gold": {
+     "value": 85,
+     "unit": "°C",
+     "conditions": "Industrial"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 85.0,
+     "unit": "C",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "ambient_temperature_operating_industrial_plus_min",
+    "gold": {
+     "value": -40,
+     "unit": "°C",
+     "conditions": "Industrial Plus"
+    },
+    "matched": true,
+    "pred": {
+     "min": -40.0,
+     "typ": null,
+     "max": null,
+     "unit": "C",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "ambient_temperature_operating_industrial_plus_max",
+    "gold": {
+     "value": 105,
+     "unit": "°C",
+     "conditions": "Industrial Plus"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 105.0,
+     "unit": "C",
+     "domain": "electrical_characteristics"
+    }
+   }
+  ]
+ },
+ {
+  "case": "case_020",
+  "brand": "Winbond Electronics",
+  "mpn": "W25Q256JWYIQ TR",
+  "gold_attrs": 19,
+  "gold_measurements": 19,
+  "matched": 0,
+  "value_wrong": 0,
+  "missed": 19,
+  "elapsed": 600.0,
+  "status": "running",
+  "detail": [
+   {
+    "attr": "write_protect_setup_time_before_cs_low_min",
+    "gold": {
+     "value": 20,
+     "unit": "ns",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "write_protect_hold_time_after_cs_high_min",
+    "gold": {
+     "value": 100,
+     "unit": "ns",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "cs_high_to_power_down_mode_max",
+    "gold": {
+     "value": 3,
+     "unit": "µs",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "cs_high_to_standby_mode_no_id_read_max",
+    "gold": {
+     "value": 30,
+     "unit": "µs",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "cs_high_to_next_instruction_after_suspend_max",
+    "gold": {
+     "value": 20,
+     "unit": "µs",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "cs_high_to_next_instruction_after_reset_max",
+    "gold": {
+     "value": 30,
+     "unit": "µs",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "reset_pin_low_period_min",
+    "gold": {
+     "value": 1,
+     "unit": "µs",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "write_status_register_time_typ",
+    "gold": {
+     "value": 2,
+     "unit": "ms",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "write_status_register_time_max",
+    "gold": {
+     "value": 30,
+     "unit": "ms",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "page_program_time_typ",
+    "gold": {
+     "value": 0.8,
+     "unit": "ms",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "page_program_time_max",
+    "gold": {
+     "value": 5,
+     "unit": "ms",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "sector_erase_time_4kb_typ",
+    "gold": {
+     "value": 50,
+     "unit": "ms",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "sector_erase_time_4kb_max",
+    "gold": {
+     "value": 400,
+     "unit": "ms",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "block_erase_time_32kb_typ",
+    "gold": {
+     "value": 120,
+     "unit": "ms",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "block_erase_time_32kb_max",
+    "gold": {
+     "value": 1600,
+     "unit": "ms",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "block_erase_time_64kb_typ",
+    "gold": {
+     "value": 200,
+     "unit": "ms",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "block_erase_time_64kb_max",
+    "gold": {
+     "value": 2000,
+     "unit": "ms",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "chip_erase_time_typ",
+    "gold": {
+     "value": 90,
+     "unit": "s",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "chip_erase_time_max",
+    "gold": {
+     "value": 400,
+     "unit": "s",
+     "conditions": null
+    },
+    "matched": false
+   }
+  ]
+ },
+ {
+  "case": "case_021",
+  "brand": "Macronix",
+  "mpn": "MX29F800CBTI-70G",
+  "gold_attrs": 5,
+  "gold_measurements": 5,
+  "matched": 5,
+  "value_wrong": 0,
+  "missed": 0,
+  "elapsed": 214.2,
+  "status": "completed",
+  "detail": [
+   {
+    "attr": "tvr_min",
+    "gold": {
+     "value": 20,
+     "unit": "us/V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": "20",
+     "typ": null,
+     "max": null,
+     "unit": "us/V",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "tvr_max",
+    "gold": {
+     "value": 500000,
+     "unit": "us/V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": "500000",
+     "unit": "us/V",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "tr_max",
+    "gold": {
+     "value": 20,
+     "unit": "us/V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": "20",
+     "unit": "us/V",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "tf_max",
+    "gold": {
+     "value": 20,
+     "unit": "us/V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": "20",
+     "unit": "us/V",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "tvcs_min",
+    "gold": {
+     "value": 50,
+     "unit": "us",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": "50",
+     "typ": null,
+     "max": null,
+     "unit": "us",
+     "domain": "electrical_characteristics"
+    }
+   }
+  ]
+ },
+ {
+  "case": "case_023",
+  "brand": "BYTe Semiconductor",
+  "mpn": "BY25Q40BSMIG(R)",
+  "gold_attrs": 29,
+  "gold_measurements": 29,
+  "matched": 3,
+  "value_wrong": 2,
+  "missed": 24,
+  "elapsed": 382.4,
+  "status": "completed",
+  "detail": [
+   {
+    "attr": "t_chhh",
+    "gold": {
+     "value": 5,
+     "unit": "ns",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false
+   },
+   {
+    "attr": "t_hlqz_max",
+    "gold": {
+     "value": 6,
+     "unit": "ns",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false
+   },
+   {
+    "attr": "t_hhqx_max",
+    "gold": {
+     "value": 6,
+     "unit": "ns",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false
+   },
+   {
+    "attr": "t_clqv_max",
+    "gold": {
+     "value": 7,
+     "unit": "ns",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false
+   },
+   {
+    "attr": "t_whsl_min",
+    "gold": {
+     "value": 20,
+     "unit": "ns",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false
+   },
+   {
+    "attr": "t_shwl_min",
+    "gold": {
+     "value": 100,
+     "unit": "ns",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false
+   },
+   {
+    "attr": "t_dp_min",
+    "gold": {
+     "value": 20,
+     "unit": "µs",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false
+   },
+   {
+    "attr": "t_res1_min",
+    "gold": {
+     "value": 20,
+     "unit": "µs",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false
+   },
+   {
+    "attr": "t_res2_min",
+    "gold": {
+     "value": 20,
+     "unit": "µs",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false
+   },
+   {
+    "attr": "t_sus_min",
+    "gold": {
+     "value": 20,
+     "unit": "µs",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false
+   },
+   {
+    "attr": "t_rst_r_min",
+    "gold": {
+     "value": 20,
+     "unit": "µs",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false
+   },
+   {
+    "attr": "t_rst_p_min",
+    "gold": {
+     "value": 20,
+     "unit": "µs",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false
+   },
+   {
+    "attr": "t_rst_e_min",
+    "gold": {
+     "value": 12,
+     "unit": "µs",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false
+   },
+   {
+    "attr": "t_w_typ",
+    "gold": {
+     "value": 5,
+     "unit": "ms",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false
+   },
+   {
+    "attr": "t_w_max",
+    "gold": {
+     "value": 30,
+     "unit": "ms",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false
+   },
+   {
+    "attr": "t_bp1_typ",
+    "gold": {
+     "value": 30,
+     "unit": "µs",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false
+   },
+   {
+    "attr": "t_bp1_max",
+    "gold": {
+     "value": 50,
+     "unit": "µs",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false
+   },
+   {
+    "attr": "t_bp2_typ",
+    "gold": {
+     "value": 2.5,
+     "unit": "µs",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false
+   },
+   {
+    "attr": "t_bp2_max",
+    "gold": {
+     "value": 12,
+     "unit": "µs",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false
+   },
+   {
+    "attr": "t_pp_typ",
+    "gold": {
+     "value": 0.6,
+     "unit": "ms",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": "0.6",
+     "max": null,
+     "unit": "ms",
+     "domain": "other"
+    }
+   },
+   {
+    "attr": "t_pp_max",
+    "gold": {
+     "value": 2.4,
+     "unit": "ms",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false
+   },
+   {
+    "attr": "t_se_typ",
+    "gold": {
+     "value": 45,
+     "unit": "ms",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false,
+    "pred_count": 1
+   },
+   {
+    "attr": "t_se_max",
+    "gold": {
+     "value": 300,
+     "unit": "ms",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false
+   },
+   {
+    "attr": "t_be_32k_typ",
+    "gold": {
+     "value": 0.15,
+     "unit": "S",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": "0.15",
+     "max": null,
+     "unit": "s",
+     "domain": "other"
+    }
+   },
+   {
+    "attr": "t_be_64k_typ",
+    "gold": {
+     "value": 0.25,
+     "unit": "S",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": "0.25",
+     "max": null,
+     "unit": "s",
+     "domain": "other"
+    }
+   },
+   {
+    "attr": "t_be_32k_max",
+    "gold": {
+     "value": 0.7,
+     "unit": "S",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false
+   },
+   {
+    "attr": "t_be_64k_max",
+    "gold": {
+     "value": 0.8,
+     "unit": "S",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false
+   },
+   {
+    "attr": "t_ce_typ",
+    "gold": {
+     "value": 1.5,
+     "unit": "S",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false,
+    "pred_count": 1
+   },
+   {
+    "attr": "t_ce_max",
+    "gold": {
+     "value": 3,
+     "unit": "S",
+     "conditions": "Tested with clock frequency lower than 50 MHz"
+    },
+    "matched": false
+   }
+  ]
+ },
+ {
+  "case": "case_026",
+  "brand": "Macronix",
+  "mpn": "MX25L51245GMJ-08G",
+  "gold_attrs": 17,
+  "gold_measurements": 19,
+  "matched": 15,
+  "value_wrong": 2,
+  "missed": 0,
+  "elapsed": 477.8,
+  "status": "completed",
+  "detail": [
+   {
+    "attr": "input_load_current_max",
+    "gold": {
+     "value": 2,
+     "unit": "uA",
+     "conditions": "VCC = VCC Max, VIN = VCC or GND"
+    },
+    "matched": false,
+    "pred_count": 1
+   },
+   {
+    "attr": "output_leakage_current_max",
+    "gold": {
+     "value": 2,
+     "unit": "uA",
+     "conditions": "VCC = VCC Max, VOUT = VCC or GND"
+    },
+    "matched": false,
+    "pred_count": 1
+   },
+   {
+    "attr": "vcc_standby_current_typ",
+    "gold": {
+     "value": 20,
+     "unit": "uA",
+     "conditions": "VIN = VCC or GND, CS# = VCC"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": 2e-05,
+     "max": null,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "vcc_standby_current_max",
+    "gold": {
+     "value": 100,
+     "unit": "uA",
+     "conditions": "VIN = VCC or GND, CS# = VCC"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 0.0001,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "deep_power_down_current_typ",
+    "gold": {
+     "value": 3,
+     "unit": "uA",
+     "conditions": "VIN = VCC or GND, CS# = VCC"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": 3e-06,
+     "max": null,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "deep_power_down_current_max",
+    "gold": {
+     "value": 20,
+     "unit": "uA",
+     "conditions": "VIN = VCC or GND, CS# = VCC"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 2e-05,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "vcc_read_current_max",
+    "gold": {
+     "value": 30,
+     "unit": "mA",
+     "conditions": "f=100MHz, (DTR 4 x I/O read), SCLK=0.1VCC/0.9VCC, SO=Open"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 0.03,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "vcc_program_current_typ",
+    "gold": {
+     "value": 20,
+     "unit": "mA",
+     "conditions": "Program in Progress, CS# = VCC"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": 0.02,
+     "max": null,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "vcc_program_current_max",
+    "gold": {
+     "value": 25,
+     "unit": "mA",
+     "conditions": "Program in Progress, CS# = VCC"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 0.025,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "vcc_write_status_register_current_max",
+    "gold": {
+     "value": 20,
+     "unit": "mA",
+     "conditions": "Program status register in progress, CS#=VCC"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 0.02,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "vcc_erase_current_typ",
+    "gold": {
+     "value": 20,
+     "unit": "mA",
+     "conditions": "Erase in Progress, CS#=VCC"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": 0.02,
+     "max": null,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "vcc_erase_current_max",
+    "gold": {
+     "value": 25,
+     "unit": "mA",
+     "conditions": "Erase in Progress, CS#=VCC"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 0.025,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "vcc_chip_erase_current_typ",
+    "gold": {
+     "value": 20,
+     "unit": "mA",
+     "conditions": "Erase in Progress, CS#=VCC"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": 0.02,
+     "max": null,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "vcc_chip_erase_current_max",
+    "gold": {
+     "value": 25,
+     "unit": "mA",
+     "conditions": "Erase in Progress, CS#=VCC"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 0.025,
+     "unit": "A",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "input_low_voltage_min",
+    "gold": {
+     "value": -0.5,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": -0.5,
+     "typ": null,
+     "max": null,
+     "unit": "V",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "input_low_voltage_max",
+    "gold": {
+     "value": 0.8,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 0.8,
+     "unit": "V",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "output_low_voltage_max",
+    "gold": {
+     "value": 0.2,
+     "unit": "V",
+     "conditions": "IOL = 100uA"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 0.2,
+     "unit": "V",
+     "domain": "electrical_characteristics"
+    }
+   }
+  ]
+ },
+ {
+  "case": "case_028",
+  "brand": "GigaDevice Semiconductor (HK) Limited",
+  "mpn": "GD5F4GQ6UEYJGR",
+  "gold_attrs": 9,
+  "gold_measurements": 9,
+  "matched": 4,
+  "value_wrong": 5,
+  "missed": 0,
+  "elapsed": 479.8,
+  "status": "completed",
+  "detail": [
+   {
+    "attr": "input_capacitance_max",
+    "gold": {
+     "value": 6,
+     "unit": "pF",
+     "conditions": "VIN=0V"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 6e-12,
+     "unit": "F",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "output_capacitance_max",
+    "gold": {
+     "value": 8,
+     "unit": "pF",
+     "conditions": "VOUT=0V"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 8e-12,
+     "unit": "F",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "load_capacitance_typ",
+    "gold": {
+     "value": 30,
+     "unit": "pF",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": 3e-11,
+     "max": null,
+     "unit": "F",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "input_rise_and_fall_time_max",
+    "gold": {
+     "value": 5,
+     "unit": "ns",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 5e-09,
+     "unit": "s",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "input_pulse_voltage_min",
+    "gold": {
+     "value": 0.1,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false,
+    "pred_count": 1
+   },
+   {
+    "attr": "input_pulse_voltage_max",
+    "gold": {
+     "value": 0.8,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false,
+    "pred_count": 1
+   },
+   {
+    "attr": "input_timing_reference_voltage_min",
+    "gold": {
+     "value": 0.2,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false,
+    "pred_count": 1
+   },
+   {
+    "attr": "input_timing_reference_voltage_max",
+    "gold": {
+     "value": 0.7,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false,
+    "pred_count": 2
+   },
+   {
+    "attr": "output_timing_reference_voltage",
+    "gold": {
+     "value": 0.5,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false,
+    "pred_count": 2
+   }
+  ]
+ },
+ {
+  "case": "case_031",
+  "brand": "Renesas Electronics Corporation",
+  "mpn": "AT25QL641-MHE-T",
+  "gold_attrs": 10,
+  "gold_measurements": 10,
+  "matched": 0,
+  "value_wrong": 0,
+  "missed": 10,
+  "elapsed": 600.0,
+  "status": "running",
+  "detail": [
+   {
+    "attr": "device_density",
+    "gold": {
+     "value": 64,
+     "unit": "Mbit",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "pad_count",
+    "gold": {
+     "value": 8,
+     "unit": null,
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "body_length",
+    "gold": {
+     "value": 5,
+     "unit": "mm",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "body_width",
+    "gold": {
+     "value": 6,
+     "unit": "mm",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "body_height",
+    "gold": {
+     "value": 0.6,
+     "unit": "mm",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "operating_voltage_min",
+    "gold": {
+     "value": 1.7,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "operating_voltage_max",
+    "gold": {
+     "value": 2.0,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "max_frequency",
+    "gold": {
+     "value": 133,
+     "unit": "MHz",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "operating_temperature_min",
+    "gold": {
+     "value": -40,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "operating_temperature_max",
+    "gold": {
+     "value": 85,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": false
+   }
+  ]
+ },
+ {
+  "case": "case_033",
+  "brand": "Lexar Enterprise",
+  "mpn": "FEMDRW016G-88A43",
+  "gold_attrs": 9,
+  "gold_measurements": 10,
+  "matched": 6,
+  "value_wrong": 3,
+  "missed": 0,
+  "elapsed": 343.1,
+  "status": "completed",
+  "detail": [
+   {
+    "attr": "storage_density",
+    "gold": {
+     "value": 16,
+     "unit": "GB",
+     "conditions": null
+    },
+    "matched": false,
+    "pred_count": 14
+   },
+   {
+    "attr": "supply_voltage",
+    "gold": {
+     "value": 1.8,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false,
+    "pred_count": 3
+   },
+   {
+    "attr": "operating_temperature_min",
+    "gold": {
+     "value": -40,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": -40.0,
+     "typ": null,
+     "max": null,
+     "unit": "C",
+     "domain": "other"
+    }
+   },
+   {
+    "attr": "operating_temperature_max",
+    "gold": {
+     "value": 85,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 85.0,
+     "unit": "C",
+     "domain": "other"
+    }
+   },
+   {
+    "attr": "interface_standard_version",
+    "gold": {
+     "value": 5.1,
+     "unit": null,
+     "conditions": null
+    },
+    "matched": false,
+    "pred_count": 3
+   },
+   {
+    "attr": "package_pin_count",
+    "gold": {
+     "value": 153,
+     "unit": "pins",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": null,
+     "unit": null,
+     "domain": "other"
+    }
+   },
+   {
+    "attr": "package_length",
+    "gold": {
+     "value": 11.5,
+     "unit": "mm",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": null,
+     "unit": "mm",
+     "domain": "other"
+    }
+   },
+   {
+    "attr": "package_width",
+    "gold": {
+     "value": 13,
+     "unit": "mm",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": null,
+     "unit": "mm",
+     "domain": "other"
+    }
+   },
+   {
+    "attr": "package_height",
+    "gold": {
+     "value": 1.0,
+     "unit": "mm",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": null,
+     "unit": "mm",
+     "domain": "other"
+    }
+   }
+  ]
+ },
+ {
+  "case": "case_034",
+  "brand": "Insignis Technology Corporation",
+  "mpn": "NSEC53K002-ITJ",
+  "gold_attrs": 13,
+  "gold_measurements": 14,
+  "matched": 8,
+  "value_wrong": 4,
+  "missed": 1,
+  "elapsed": 335.5,
+  "status": "completed",
+  "detail": [
+   {
+    "attr": "clock_frequency_min",
+    "gold": {
+     "value": 0,
+     "unit": "MHz",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": "0",
+     "typ": null,
+     "max": null,
+     "unit": "Hz",
+     "domain": "application_notes"
+    }
+   },
+   {
+    "attr": "clock_frequency_max",
+    "gold": {
+     "value": 200,
+     "unit": "MHz",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 200000000.0,
+     "unit": "Hz",
+     "domain": "application_notes"
+    }
+   },
+   {
+    "attr": "data_transfer_rate_legacy_max",
+    "gold": {
+     "value": 52,
+     "unit": "MByte/s",
+     "conditions": "using 8 parallel data lines at 52 MHz"
+    },
+    "matched": false,
+    "pred_count": 1
+   },
+   {
+    "attr": "single_data_rate_max",
+    "gold": {
+     "value": 200,
+     "unit": "MByte/s",
+     "conditions": "@ 200MHz"
+    },
+    "matched": false,
+    "pred_count": 1
+   },
+   {
+    "attr": "dual_data_rate_max",
+    "gold": {
+     "value": 400,
+     "unit": "MByte/s",
+     "conditions": "@ 200MHz"
+    },
+    "matched": false,
+    "pred_count": 1
+   },
+   {
+    "attr": "operating_voltage_vccq",
+    "gold": {
+     "value": 1.8,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": null,
+     "unit": "V",
+     "domain": "other"
+    }
+   },
+   {
+    "attr": "operating_voltage_vcc",
+    "gold": {
+     "value": 3.3,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": null,
+     "unit": "V",
+     "domain": "application_notes"
+    }
+   },
+   {
+    "attr": "operating_temperature_min",
+    "gold": {
+     "value": -40,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": -40.0,
+     "typ": null,
+     "max": null,
+     "unit": "C",
+     "domain": "other"
+    }
+   },
+   {
+    "attr": "operating_temperature_max",
+    "gold": {
+     "value": 85,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 85.0,
+     "unit": "C",
+     "domain": "other"
+    }
+   },
+   {
+    "attr": "storage_temperature_min",
+    "gold": {
+     "value": -40,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": -40.0,
+     "typ": null,
+     "max": null,
+     "unit": "C",
+     "domain": "other"
+    }
+   },
+   {
+    "attr": "storage_temperature_max",
+    "gold": {
+     "value": 85,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 85.0,
+     "unit": "C",
+     "domain": "other"
+    }
+   },
+   {
+    "attr": "component_weight_typ",
+    "gold": {
+     "value": 0.37,
+     "unit": "g",
+     "conditions": "4Gb eMMC 153 ball"
+    },
+    "matched": false
+   },
+   {
+    "attr": "package_pitch",
+    "gold": {
+     "value": 0.5,
+     "unit": "mm",
+     "conditions": null
+    },
+    "matched": false,
+    "pred_count": 1
+   }
+  ]
+ },
+ {
+  "case": "case_051",
+  "brand": "Analog Devices Inc./Maxim Integrated",
+  "mpn": "MAX563CWN+",
+  "gold_attrs": 9,
+  "gold_measurements": 9,
+  "matched": 8,
+  "value_wrong": 1,
+  "missed": 0,
+  "elapsed": 254.4,
+  "status": "completed",
+  "detail": [
+   {
+    "attr": "supply_voltage_min",
+    "gold": {
+     "value": 3.0,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": 3.0,
+     "typ": null,
+     "max": null,
+     "unit": "V",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "supply_voltage_max",
+    "gold": {
+     "value": 3.6,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 3.6,
+     "unit": "V",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "shutdown_vplus_pulldown_resistor",
+    "gold": {
+     "value": 1,
+     "unit": "kΩ",
+     "conditions": null
+    },
+    "matched": false,
+    "pred_count": 1
+   },
+   {
+    "attr": "driver_output_voltage_high_min",
+    "gold": {
+     "value": 3.7,
+     "unit": "V",
+     "conditions": "VCC = 3.0V, loaded with 3kΩ receivers"
+    },
+    "matched": true,
+    "pred": {
+     "min": 3.7,
+     "typ": 4.5,
+     "max": null,
+     "unit": "V",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "driver_output_voltage_low_max",
+    "gold": {
+     "value": -3.7,
+     "unit": "V",
+     "conditions": "VCC = 3.0V, loaded with 3kΩ receivers"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": -3.7,
+     "unit": "V",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "receiver_load_resistance",
+    "gold": {
+     "value": 3,
+     "unit": "kΩ",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": null,
+     "unit": "Ohm",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "data_rate_guaranteed_max",
+    "gold": {
+     "value": 116,
+     "unit": "kbps",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": "200",
+     "max": "116",
+     "unit": "kbps",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "excessive_cable_capacitance_load_threshold",
+    "gold": {
+     "value": 1000,
+     "unit": "pF",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": null,
+     "unit": "F",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "driver_output_leakage_current_max",
+    "gold": {
+     "value": 10,
+     "unit": "µA",
+     "conditions": "SHDN low, output pulled to GND or driven to ±15V"
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 1e-05,
+     "unit": "A",
+     "domain": "other"
+    }
+   }
+  ]
+ },
+ {
+  "case": "case_053",
+  "brand": "Analog Devices Inc.",
+  "mpn": "LTC1334IG#PBF",
+  "gold_attrs": 7,
+  "gold_measurements": 7,
+  "matched": 4,
+  "value_wrong": 3,
+  "missed": 0,
+  "elapsed": 269.4,
+  "status": "completed",
+  "detail": [
+   {
+    "attr": "operating_supply_voltage",
+    "gold": {
+     "value": 5,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": null,
+     "unit": "V",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "esd_withstand_voltage",
+    "gold": {
+     "value": 10,
+     "unit": "kV",
+     "conditions": null
+    },
+    "matched": false,
+    "pred_count": 2
+   },
+   {
+    "attr": "charge_pump_capacitor_value",
+    "gold": {
+     "value": 0.1,
+     "unit": "µF",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": null,
+     "unit": "uF",
+     "domain": "application_notes"
+    }
+   },
+   {
+    "attr": "supply_current_typ",
+    "gold": {
+     "value": 8,
+     "unit": "mA",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": 0.008,
+     "max": null,
+     "unit": "A",
+     "domain": "application_notes"
+    }
+   },
+   {
+    "attr": "shutdown_supply_current",
+    "gold": {
+     "value": 10,
+     "unit": "µA",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": null,
+     "unit": "A",
+     "domain": "application_notes"
+    }
+   },
+   {
+    "attr": "receiver_input_voltage_tolerance",
+    "gold": {
+     "value": 25,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false,
+    "pred_count": 1
+   },
+   {
+    "attr": "rs232_output_swing_voltage",
+    "gold": {
+     "value": 5,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": false,
+    "pred_count": 4
+   }
+  ]
+ },
+ {
+  "case": "case_055",
+  "brand": "MaxLinear, Inc.",
+  "mpn": "SP3232ECT-L/TR",
+  "gold_attrs": 8,
+  "gold_measurements": 8,
+  "matched": 6,
+  "value_wrong": 0,
+  "missed": 2,
+  "elapsed": 208.7,
+  "status": "completed",
+  "detail": [
+   {
+    "attr": "operating_temperature_min",
+    "gold": {
+     "value": 0,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "operating_temperature_max",
+    "gold": {
+     "value": 70,
+     "unit": "°C",
+     "conditions": null
+    },
+    "matched": false
+   },
+   {
+    "attr": "number_of_pins",
+    "gold": {
+     "value": 16,
+     "unit": "Pin",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": null,
+     "unit": null,
+     "domain": "application_notes"
+    }
+   },
+   {
+    "attr": "supply_voltage_min",
+    "gold": {
+     "value": 3.0,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": 3.0,
+     "typ": null,
+     "max": null,
+     "unit": "V",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "supply_voltage_max",
+    "gold": {
+     "value": 5.5,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 5.5,
+     "unit": "V",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "number_of_rs_232_drivers",
+    "gold": {
+     "value": 2,
+     "unit": null,
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": null,
+     "unit": null,
+     "domain": "application_notes"
+    }
+   },
+   {
+    "attr": "number_of_rs_232_receivers",
+    "gold": {
+     "value": 2,
+     "unit": null,
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": null,
+     "unit": null,
+     "domain": "application_notes"
+    }
+   },
+   {
+    "attr": "number_of_external_capacitors",
+    "gold": {
+     "value": 4,
+     "unit": "Capacitors",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": null,
+     "unit": null,
+     "domain": "other"
+    }
+   }
+  ]
+ },
+ {
+  "case": "case_056",
+  "brand": "MaxLinear, Inc.",
+  "mpn": "SP3232ECA-L",
+  "gold_attrs": 13,
+  "gold_measurements": 13,
+  "matched": 10,
+  "value_wrong": 3,
+  "missed": 0,
+  "elapsed": 258.9,
+  "status": "completed",
+  "detail": [
+   {
+    "attr": "supply_voltage_min",
+    "gold": {
+     "value": 3.0,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": 3.0,
+     "typ": null,
+     "max": null,
+     "unit": "V",
+     "domain": "application_notes"
+    }
+   },
+   {
+    "attr": "supply_voltage_max",
+    "gold": {
+     "value": 5.5,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 5.5,
+     "unit": "V",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "external_capacitor_value_typ",
+    "gold": {
+     "value": 0.1,
+     "unit": "µF",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": "0.1",
+     "max": null,
+     "unit": "µF",
+     "domain": "application_notes"
+    }
+   },
+   {
+    "attr": "supply_voltage_operating_typ",
+    "gold": {
+     "value": 3.3,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": 3.3,
+     "max": null,
+     "unit": "V",
+     "domain": "other"
+    }
+   },
+   {
+    "attr": "number_of_drivers",
+    "gold": {
+     "value": 2,
+     "unit": null,
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": null,
+     "unit": null,
+     "domain": "application_notes"
+    }
+   },
+   {
+    "attr": "number_of_receivers",
+    "gold": {
+     "value": 2,
+     "unit": null,
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": null,
+     "unit": null,
+     "domain": "application_notes"
+    }
+   },
+   {
+    "attr": "esd_hbm_max",
+    "gold": {
+     "value": 15,
+     "unit": "kV",
+     "conditions": null
+    },
+    "matched": false,
+    "pred_count": 5
+   },
+   {
+    "attr": "esd_air_discharge_max",
+    "gold": {
+     "value": 15,
+     "unit": "kV",
+     "conditions": null
+    },
+    "matched": false,
+    "pred_count": 5
+   },
+   {
+    "attr": "shutdown_supply_current_max",
+    "gold": {
+     "value": 1,
+     "unit": "µA",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": null,
+     "typ": null,
+     "max": 1e-06,
+     "unit": "A",
+     "domain": "application_notes"
+    }
+   },
+   {
+    "attr": "data_rate_min",
+    "gold": {
+     "value": 120,
+     "unit": "kbps",
+     "conditions": "under full load"
+    },
+    "matched": true,
+    "pred": {
+     "min": "120",
+     "typ": "235",
+     "max": null,
+     "unit": "kbps",
+     "domain": "electrical_characteristics"
+    }
+   },
+   {
+    "attr": "interoperable_voltage_min",
+    "gold": {
+     "value": 2.7,
+     "unit": "V",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": 2.7,
+     "typ": null,
+     "max": null,
+     "unit": "V",
+     "domain": "application_notes"
+    }
+   },
+   {
+    "attr": "esd_contact_discharge_max",
+    "gold": {
+     "value": 8,
+     "unit": "kV",
+     "conditions": null
+    },
+    "matched": false,
+    "pred_count": 4
+   },
+   {
+    "attr": "internal_receiver_resistance_typ",
+    "gold": {
+     "value": 5,
+     "unit": "kΩ",
+     "conditions": null
+    },
+    "matched": true,
+    "pred": {
+     "min": 3000.0,
+     "typ": 5000.0,
+     "max": 7000.0,
+     "unit": "Ohm",
+     "domain": "electrical_characteristics"
+    }
+   }
+  ]
+ }
+]
