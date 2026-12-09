@@ -55,7 +55,12 @@ DERIVATION_PROMPT = (
 
 def direct_intersection(task: ComparisonTask, sources: list[Item]) -> DerivedFinding | None:
     """明确的上下限直接作为操作数，避免简单交集还等待模型重新抄写数值。"""
-    if not re.search(r"intersection|overlap|共同.{0,6}范围|交集", task.question, re.I):
+    if not re.search(
+        r"intersection|overlap|\bcommon\b.*(?:range|interval)|(?:range|interval).*\bcommon\b"
+        r"|共同.{0,6}(?:范围|区间)|交集",
+        task.question,
+        re.I,
+    ):
         return None
     unit_pattern = r"(?:mV|V|mA|A|GHz|MHz|kHz|Hz|°C|℃)"
     number = r"[−-]?\d+(?:\.\d+)?"

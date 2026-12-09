@@ -77,7 +77,15 @@ def test_empty_intersection_and_unconfirmed_premise():
     assert derived_item(task, list(sources.values()), finding).status == "ambiguous"
 
 
-def test_explicit_min_max_intersection_needs_no_model_to_transcribe_operands():
+@pytest.mark.parametrize(
+    "question",
+    [
+        "intersection of operating ranges",
+        "What single-supply voltage interval is common to both recommended operating ranges?",
+        "common operating range",
+    ],
+)
+def test_explicit_min_max_intersection_needs_no_model_to_transcribe_operands(question):
     sources = []
     for doc, low in [("a", "4"), ("b", "4.5")]:
         for role, value in [("minimum", low), ("maximum", "36")]:
@@ -95,7 +103,7 @@ def test_explicit_min_max_intersection_needs_no_model_to_transcribe_operands():
             )
     task = ComparisonTask(
         id="intersection",
-        question="intersection of operating ranges",
+        question=question,
         field_ids=[i.id for i in sources],
     )
     finding = direct_intersection(task, sources)
