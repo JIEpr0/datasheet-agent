@@ -879,3 +879,110 @@ def test_app_notes_cap_roc_guard_colspan_cleanup_and_sda12_sides() -> None:
     # 5. SDA1/SCL1 -> SIDE=A and SDA2/SCL2 -> SIDE=B.
     assert comparison_condition_map(vol_spec, {"pins": "SDA1, SCL1"}, "")["SIDE"] == "A"
     assert comparison_condition_map(vol_spec, {"pins": "SDA2, SCL2"}, "")["SIDE"] == "B"
+
+
+@pytest.mark.asyncio
+async def test_client_fail_fast_truncation_and_split_depth_cap() -> None:
+    from datasheet_agent.config import Settings
+    from datasheet_agent.extraction.extractor import (
+        LLMOutputTruncatedError,
+        LLMParameterExtractor,
+        OpenAICompatibleExtractionClient,
+    )
+    from datasheet_agent.extraction.locator import CandidateBatch, CandidateBlock
+
+    # 1. from_settings raises max_tokens floor to 8192 and disables serial truncation retries.
+    settings = Settings(llm_url="http://llm.test/v1", llm_model="glm-5", llm_max_tokens=2048)
+    client_from_cfg = OpenAICompatibleExtractionClient.from_settings(settings)
+    try:
+        assert client_from_cfg._max_tokens == 8192
+        assert client_from_cfg._max_truncation_retries == 0
+    finally:
+        await client_from_cfg.close()
+
+    calls = 0
+
+    def counting_truncation(_request: httpx.Request) -> httpx.Response:
+        nonlocal calls
+        calls += 1
+        return httpx.Response(
+            200,
+            json={
+                "choices": [
+                    {"finish_reason": "length", "message": {"content": '{"candidates":['}}
+                ]
+            },
+        )
+
+    fast_client = OpenAICompatibleExtractionClient(
+        base_url="http://llm.test/v1",
+        api_key="k",
+        model="glm-5",
+        max_tokens=8192,
+        max_retries=2,
+        max_truncation_retries=0,
+        transport=httpx.MockTransport(counting_truncation),
+    )
+    try:
+        with pytest.raises(RuntimeError, match="after 1 attempt") as exc_info:
+            await fast_client.complete_json("system", "user")
+        assert isinstance(exc_info.value.__cause__, LLMOutputTruncatedError)
+        assert calls == 1
+    finally:
+        await fast_client.close()
+
+    # 2. Default max_split_depth=2 caps worst-case split tree to 1 + 2 + 4 = 7 calls.
+    class _PartialSplitClient:
+        def __init__(self) -> None:
+            self.calls = 0
+
+        async def complete_json(self, _system: str, user_prompt: str) -> dict[str, object]:
+            self.calls += 1
+            if "chunk-0" in user_prompt and "chunk-1" not in user_prompt:
+                return {
+                    "candidates": [
+                        {
+                            "parameter_key": "voh",
+                            "status": "found",
+                            "value_min": "3.0",
+                            "raw_unit": "V",
+                            "evidence_chunk_ids": ["chunk-0"],
+                        }
+                    ]
+                }
+            raise RuntimeError("truncated") from LLMOutputTruncatedError("length")
+
+        async def close(self) -> None:
+            return None
+
+    registry = ProfileRegistry()
+    voh_spec = registry.get_spec("voh")
+    assert voh_spec is not None
+    blocks = tuple(
+        CandidateBlock(
+            chunk_id=f"chunk-{i}",
+            page=5,
+            section_id="s1",
+            section_title="Electrical Characteristics",
+            section_domain=SectionDomain.ELECTRICAL_CHARACTERISTICS,
+            element_type="table_row",
+            text=f"VOH row {i}",
+        )
+        for i in range(4)
+    )
+    batch = CandidateBatch(
+        section_domain=SectionDomain.ELECTRICAL_CHARACTERISTICS,
+        blocks=blocks,
+        target_parameter_keys=("voh",),
+    )
+    split_client = _PartialSplitClient()
+    extractor = LLMParameterExtractor(split_client)
+    assert extractor._max_split_depth == 2
+    recovered = await extractor.extract_batches(
+        document_name="tps7a8401a.pdf",
+        batches=[batch],
+        specs=[voh_spec],
+    )
+    assert split_client.calls == 7
+    assert len(recovered) == 1
+    assert recovered[0].value_min == "3.0"

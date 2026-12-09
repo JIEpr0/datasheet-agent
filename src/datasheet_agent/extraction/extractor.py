@@ -88,12 +88,16 @@ class OpenAICompatibleExtractionClient:
         timeout_seconds: float = 120.0,
         max_tokens: int = 4096,
         max_retries: int = 2,
+        max_truncation_retries: int | None = None,
         retry_base_seconds: float = 1.0,
         transport: httpx.AsyncBaseTransport | None = None,
     ) -> None:
         self.model = model
         self._max_tokens = max_tokens
         self._max_retries = max_retries
+        self._max_truncation_retries = (
+            max_retries if max_truncation_retries is None else max_truncation_retries
+        )
         self._retry_base_seconds = retry_base_seconds
         self._client = httpx.AsyncClient(
             base_url=base_url.rstrip("/") + "/",
@@ -106,6 +110,9 @@ class OpenAICompatibleExtractionClient:
     def from_settings(cls, settings: Settings) -> OpenAICompatibleExtractionClient:
         if not settings.llm_url or not settings.llm_model:
             raise ValueError("DATASHEET_LLM_URL and DATASHEET_LLM_MODEL are required")
+        # Start with at least 8192 output tokens (reasoning models emit <think> chains inside
+        # max_tokens) and fail fast on truncation so LLMParameterExtractor splits immediately
+        # instead of wasting serial same-batch retries.
         return cls(
             base_url=str(settings.llm_url),
             api_key=(
@@ -113,8 +120,9 @@ class OpenAICompatibleExtractionClient:
             ),
             model=settings.llm_model,
             timeout_seconds=settings.llm_request_timeout_seconds,
-            max_tokens=max(settings.llm_max_tokens, 2048),
+            max_tokens=max(settings.llm_max_tokens, 8192),
             max_retries=settings.extraction_max_retries,
+            max_truncation_retries=0,
         )
 
     async def close(self) -> None:
@@ -134,7 +142,9 @@ class OpenAICompatibleExtractionClient:
         }
         last_error: Exception | None = None
         last_content = ""
+        attempts_made = 0
         for attempt in range(self._max_retries + 1):
+            attempts_made = attempt + 1
             try:
                 response = await self._client.post("chat/completions", json=request_body)
                 if response.status_code == 429 or response.status_code >= 500:
@@ -156,7 +166,7 @@ class OpenAICompatibleExtractionClient:
                 return extract_json_object(content)
             except LLMOutputTruncatedError as exc:
                 last_error = exc
-                if attempt >= self._max_retries:
+                if attempt >= self._max_truncation_retries:
                     break
                 # Retry with an explicit instruction to be terse; halve the
                 # effective budget pressure by asking the model to prioritize
@@ -204,7 +214,7 @@ class OpenAICompatibleExtractionClient:
                 await asyncio.sleep(min(self._retry_base_seconds * 2**attempt, 8.0))
         assert last_error is not None
         raise RuntimeError(
-            f"parameter extraction LLM failed after {self._max_retries + 1} attempt(s): "
+            f"parameter extraction LLM failed after {attempts_made} attempt(s): "
             f"{type(last_error).__name__}"
         ) from last_error
 
@@ -304,7 +314,7 @@ class LLMParameterExtractor:
         client: LLMExtractionClient,
         *,
         max_batch_concurrency: int = 3,
-        max_split_depth: int = 3,
+        max_split_depth: int = 2,
     ) -> None:
         self.client = client
         self._semaphore = asyncio.Semaphore(max_batch_concurrency)
@@ -381,6 +391,13 @@ class LLMParameterExtractor:
                     if len(sub_errors) < len(sub_results):
                         return recovered
                     raise sub_errors[0] from exc
+                if self._is_truncation_error(exc):
+                    logger.warning(
+                        "skipping truncated extraction batch at max_split_depth=%d (%d blocks)",
+                        split_depth,
+                        len(batch.blocks),
+                        extra={"document_name": document_name, "depth": split_depth},
+                    )
                 raise
 
         runnable: list[tuple[CandidateBatch, list[ParameterSpec]]] = []
