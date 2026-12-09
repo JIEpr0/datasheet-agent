@@ -53,6 +53,93 @@ DERIVATION_PROMPT = (
 )
 
 
+def direct_intersection(task: ComparisonTask, sources: list[Item]) -> DerivedFinding | None:
+    """明确的上下限直接作为操作数，避免简单交集还等待模型重新抄写数值。"""
+    if not re.search(r"intersection|overlap|共同.{0,6}范围|交集", task.question, re.I):
+        return None
+    unit_pattern = r"(?:mV|V|mA|A|GHz|MHz|kHz|Hz|°C|℃)"
+    number = r"[−-]?\d+(?:\.\d+)?"
+    groups: dict[str, dict[str, BoundOperand]] = {}
+    units: set[str] = set()
+    conditions: dict[str, set[str]] = {}
+    for item in sources:
+        if item.status != "supported" or len(item.document_ids) != 1:
+            return None
+        owner = item.document_ids[0]
+        target = groups.setdefault(owner, {})
+        label = (
+            re.sub(
+                r"absolute maximum ratings?|绝对最大(?:额定)?(?:值)?", "", item.question, flags=re.I
+            )
+            + " "
+            + item.fact
+        )
+        if re.search(r"absolute maximum|绝对最大|绝对极限|±|dual.supply|双电源", item.fact, re.I):
+            return None
+        # 不把不同明确温度/偏置条件的数值直接相交；复杂条件留给有界语义查证。
+        signatures = conditions.setdefault(owner, set())
+        signatures.update(
+            re.findall(
+                rf"(?:VCC|VDD|VSS|TA|TJ)\s*=\s*{number}\s*{unit_pattern}|{number}\s*(?:°C|℃)",
+                " ".join(item.conditions),
+                re.I,
+            )
+        )
+        interval = re.fullmatch(
+            rf".*?(?<![\w.])({number})\s*({unit_pattern})?\s*(?:–|—|~|～|\bto\b|至|-)"
+            rf"\s*({number})\s*({unit_pattern})(?:\s*\([^)]*\))?[.。]?",
+            item.fact,
+            re.I,
+        )
+        if interval:
+            if interval[2] and interval[2] != interval[4]:
+                return None
+            units.add(interval[4])
+            operands = [("lower", interval[1]), ("upper", interval[3])]
+        else:
+            values = list(
+                re.finditer(rf"(?<![\w.])({number})\s*({unit_pattern})(?![A-Za-z])", item.fact)
+            )
+            lower = bool(re.search(r"\bmin(?:imum)?\b|最小|最低|下限", label, re.I))
+            upper = bool(re.search(r"\bmax(?:imum)?\b|最大|最高|上限", label, re.I))
+            if len(values) != 1 or lower == upper:
+                return None
+            units.add(values[0][2])
+            operands = [("lower" if lower else "upper", values[0][1])]
+        for role, value in operands:
+            if role in target:
+                return None
+            target[role] = BoundOperand(
+                item_id=item.id, value=value.replace("−", "-"), quote=item.fact
+            )
+    if (
+        len(groups) < 2
+        or len(units) != 1
+        or any(set(g) != {"lower", "upper"} for g in groups.values())
+    ):
+        return None
+    if len({tuple(sorted(values)) for values in conditions.values()}) != 1:
+        return None
+    unit = next(iter(units))
+    return DerivedFinding(
+        task_id=task.id,
+        status="supported",
+        operation="interval_intersection",
+        source_item_ids=[item.id for item in sources],
+        conclusion="",
+        conditions=[],
+        intervals=[
+            IntervalOperand(
+                lower=group["lower"],
+                upper=group["upper"],
+                unit=unit,
+                scope="题设要求的显式工作范围",
+            )
+            for group in groups.values()
+        ],
+    )
+
+
 def _bound(operand: BoundOperand, allowed: dict[str, Item]) -> Decimal:
     item = allowed.get(operand.item_id)
     if item is None or item.status != "supported":
@@ -62,8 +149,8 @@ def _bound(operand: BoundOperand, allowed: dict[str, Item]) -> Decimal:
         raise ValueError("操作数引文不在来源事实中")
     number = Decimal(operand.value)
     # 数值必须来自连续引文，不能只凭模型提交了合法ID就相信新数字。
-    tokens = re.findall(r"(?<![\d.])-?\d+(?:\.\d+)?(?![\d.])", operand.quote)
-    if not any(Decimal(token) == number for token in tokens):
+    tokens = re.findall(r"(?<![\d.])[−-]?\d+(?:\.\d+)?(?![\d.])", operand.quote)
+    if not any(Decimal(token.replace("−", "-")) == number for token in tokens):
         raise ValueError("操作数数值与引文不符")
     return number
 

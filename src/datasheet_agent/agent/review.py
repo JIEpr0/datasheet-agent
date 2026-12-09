@@ -36,6 +36,7 @@ from datasheet_agent.agent.review_derivation import (
     DERIVATION_PROMPT,
     DerivedAssessment,
     derived_item,
+    direct_intersection,
 )
 from datasheet_agent.agent.review_models import (
     DocumentAssessment,
@@ -653,6 +654,12 @@ class ReviewRuntime:
         started = monotonic()
         ids = {f.id: f"{doc.document_id}:{f.id}" for doc in plan.documents for f in doc.plan.fields}
         by_id = {item.id: item for item in items}
+        findings = {}
+        for task in plan.comparisons:
+            direct = direct_intersection(task, [by_id[ids[key]] for key in task.field_ids])
+            if direct is not None:
+                findings[task.id] = direct
+        direct_ids = set(findings)
         tasks = [
             {
                 "task_id": task.id,
@@ -660,6 +667,7 @@ class ReviewRuntime:
                 "allowed_item_ids": [ids[key] for key in task.field_ids],
             }
             for task in plan.comparisons
+            if task.id not in direct_ids
         ]
         assessment = None
         reason = None
@@ -697,14 +705,15 @@ class ReviewRuntime:
                 )
                 assessment = DerivedAssessment.model_validate(result.get("structured_response"))
                 if Counter(i.task_id for i in assessment.items) != Counter(
-                    t.id for t in plan.comparisons
+                    t["task_id"] for t in tasks
                 ):
                     raise ValueError("跨册推导漏项、重复或增加未知任务")
             except Exception as exc:
                 assessment = None
                 reason = type(exc).__name__
                 logger.warning("Cross-document derivation stopped", exc_info=True)
-        findings = {i.task_id: i for i in assessment.items} if assessment else {}
+        if assessment:
+            findings.update({i.task_id: i for i in assessment.items})
         derived = [
             derived_item(task, [by_id[ids[key]] for key in task.field_ids], findings.get(task.id))
             for task in plan.comparisons
@@ -729,6 +738,11 @@ class ReviewRuntime:
                 "input_items": len(items),
                 "input_evidence": len(evidence),
                 "derivations": [i.model_dump() for i in derived],
+                "derivation_methods": {
+                    task.id: "program" if task.id in direct_ids else "model"
+                    for task in plan.comparisons
+                },
+                "derivation_assessments": [finding.model_dump() for finding in findings.values()],
                 "seconds": round(monotonic() - started, 3),
             },
         }

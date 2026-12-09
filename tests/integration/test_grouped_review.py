@@ -277,7 +277,11 @@ async def test_planned_aggregate_delivers_requested_intersection_with_source_cit
         {
             "documents": plans,
             "comparisons": [
-                {"id": "common", "question": "common supply?", "field_ids": ["a_range", "b_range"]}
+                {
+                    "id": "common",
+                    "question": "intersection of supply ranges?",
+                    "field_ids": ["a_range", "b_range"],
+                }
             ],
         }
     )
@@ -307,7 +311,7 @@ async def test_planned_aggregate_delivers_requested_intersection_with_source_cit
         "review_plan": plan,
         "items": items,
         "evidence": evidence,
-        "question": "common supply?",
+        "question": "intersection of operating supply ranges?",
         "deadline": monotonic() + 20,
     }
     result = await runtime.aggregate(state)
@@ -315,3 +319,5 @@ async def test_planned_aggregate_delivers_requested_intersection_with_source_cit
     assert response.status == "answered"
     assert "4.5–36 V" in response.answer
     assert response.items[-1].evidence_ids == ["a:c", "b:c"]
+    assert result["synthesis_trace"]["derivation_methods"] == {"common": "program"}
+    assert model.calls == []

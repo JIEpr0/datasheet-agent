@@ -1,6 +1,11 @@
 import pytest
 
-from datasheet_agent.agent.review_derivation import DerivedFinding, derived_item, intersection
+from datasheet_agent.agent.review_derivation import (
+    DerivedFinding,
+    derived_item,
+    direct_intersection,
+    intersection,
+)
 from datasheet_agent.agent.review_models import Item
 from datasheet_agent.agent.review_planning import ComparisonTask
 
@@ -70,3 +75,39 @@ def test_empty_intersection_and_unconfirmed_premise():
     sources["b"].status = "ambiguous"
     task = ComparisonTask(id="common", question="q", field_ids=["a", "b"])
     assert derived_item(task, list(sources.values()), finding).status == "ambiguous"
+
+
+def test_explicit_min_max_intersection_needs_no_model_to_transcribe_operands():
+    sources = []
+    for doc, low in [("a", "4"), ("b", "4.5")]:
+        for role, value in [("minimum", low), ("maximum", "36")]:
+            sources.append(
+                Item(
+                    id=f"{doc}:{role}",
+                    target=doc,
+                    document_ids=[doc],
+                    question=f"{role} recommended single supply, not absolute maximum ratings",
+                    status="supported",
+                    fact=f"{value} V ({role})",
+                    conditions=["Single supply"],
+                    evidence_ids=[doc + ":c"],
+                )
+            )
+    task = ComparisonTask(
+        id="intersection",
+        question="intersection of operating ranges",
+        field_ids=[i.id for i in sources],
+    )
+    finding = direct_intersection(task, sources)
+    assert finding is not None
+    assert "4.5–36 V" in derived_item(task, sources, finding).conclusion
+    sources[-1].conditions = ["TA=85 °C"]
+    assert direct_intersection(task, sources) is None
+
+
+def test_direct_interval_keeps_unicode_negative_sign():
+    sources = [source("a", "−40", 85), source("b", "−20", 125)]
+    task = ComparisonTask(id="overlap", question="range overlap", field_ids=["a", "b"])
+    finding = direct_intersection(task, sources)
+    assert finding is not None
+    assert "-20–85 V" in derived_item(task, sources, finding).conclusion
