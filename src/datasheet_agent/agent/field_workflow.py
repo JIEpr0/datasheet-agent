@@ -344,7 +344,7 @@ class FieldRuntime:
         for chunk_id in refs:
             if chunk_id not in seen or chunk_id in full:
                 continue
-            if budget.tool_calls >= budget.max_tool_calls or budget.stop_reason:
+            if budget.tool_calls >= budget.max_tool_calls:
                 break
             call = {
                 "name": "get_evidence",
@@ -446,6 +446,7 @@ class FieldRuntime:
                 max_model_calls=max(1, models - 1),
                 hard_model_limit=models,
                 document_id=state["document_id"],
+                evidence_reserve=min(2, tools // 4),
             )
             # 保留原依赖关系作结果校验。子图只接收本字段和已查证的前置结果。
             child_plan = QuestionPlan.model_construct(fields=[field])
@@ -455,7 +456,8 @@ class FieldRuntime:
                 "field": field.model_dump(),
                 "dependencies": [item.model_dump() for item in dependencies.values()],
                 "instruction": "只查并提交本字段。先用已有前置结论判断激活条件，"
-                "不满足时直接提交not_applicable，条件无法判断时提交ambiguous。",
+                "不满足时直接提交not_applicable，条件无法判断时提交ambiguous。"
+                "每项仅引用直接支撑本字段的最少证据，后续字段的证据留给各自子图。",
             }
             child = await self.field_graph.ainvoke(
                 {
@@ -483,23 +485,38 @@ class FieldRuntime:
         while pending:
             batch = [field for field in pending.values() if results.keys() >= set(field.depends_on)]
             batch = batch[:concurrency]
-            # 额度在发起并行调用前分配，未用完的份额由后续字段继续使用。
+            # 前置项阻断多个后续字段，多给一份额度。各子图的额度之和仍受请求上限约束。
+            prerequisites = {parent for field in pending.values() for parent in field.depends_on}
+            weights = {field: 1 + int(field in prerequisites) for field in pending}
+            total_weight = sum(weights.values())
             tool_quota = max(0, budget.max_tool_calls - budget.tool_calls)
             model_quota = max(0, budget.max_model_calls - budget.model_calls)
-            size = len(pending)
-            outputs = await asyncio.gather(
-                *(
-                    run_field(
-                        field,
-                        tool_quota // size + int(i < tool_quota % size),
-                        model_quota // size + int(i < model_quota % size),
-                    )
-                    for i, field in enumerate(batch)
+            tool_allocated = model_allocated = 0
+            allocations: list[tuple[QuestionField, int, int]] = []
+            for field in batch:
+                weight = weights[field.id]
+                tools = min(
+                    tool_quota - tool_allocated,
+                    (tool_quota * weight + total_weight - 1) // total_weight,
                 )
+                models = min(
+                    model_quota - model_allocated,
+                    (model_quota * weight + total_weight - 1) // total_weight,
+                )
+                allocations.append((field, tools, models))
+                tool_allocated += tools
+                model_allocated += models
+            outputs = await asyncio.gather(
+                *(run_field(field, tools, models) for field, tools, models in allocations)
             )
-            for field, (item, delta, tools, models, seconds, reason) in zip(
-                batch, outputs, strict=True
-            ):
+            for (field, tool_limit, model_limit), (
+                item,
+                delta,
+                tools,
+                models,
+                seconds,
+                reason,
+            ) in zip(allocations, outputs, strict=True):
                 results[field.id] = item
                 pending.pop(field.id)
                 messages.extend(delta)
@@ -514,6 +531,8 @@ class FieldRuntime:
                         "reason": reason,
                         "tool_calls": tools,
                         "model_calls": models,
+                        "tool_limit": tool_limit,
+                        "model_limit": model_limit,
                     }
                 )
         return {

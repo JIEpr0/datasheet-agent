@@ -141,3 +141,92 @@ async def test_field_subgraphs_overlap_then_run_dependents_with_request_budget()
     assert [task["field_id"] for task in trace["subgraphs"]] == ["a", "b", "c"]
     assert trace["status"] == "answered"
     assert trace["budget"]["tool_calls"] == 3 and trace["budget"]["model_calls"] == 6
+
+
+async def test_prerequisite_reserves_budget_for_full_evidence_before_releasing_dependents():
+    class EvidenceReader:
+        async def ainvoke(self, call):
+            return {
+                "document_id": "doc",
+                "evidence": {
+                    "chunk_id": call["args"]["chunk_id"],
+                    "content": "unabridged source",
+                },
+            }
+
+    plan = QuestionPlan.model_validate(
+        {
+            "fields": [
+                {"id": "package", "question": "package"},
+                {"id": "pin", "question": "pin", "depends_on": ["package"]},
+                {"id": "limit", "question": "limit", "depends_on": ["package"]},
+            ]
+        }
+    )
+
+    class Planner:
+        async def ainvoke(self, state, config):
+            return {"structured_response": plan}
+
+    class Worker:
+        async def astream(self, state, config, *, context, stream_mode):
+            key = json.loads(state["messages"][0].text)["field"]["id"]
+            if key == "package":
+                # 三字段共8次工具额度，前置字段加权后有4次，其中1次专用于补读。
+                assert context.max_tool_calls == 4 and context.investigation_tool_limit == 3
+                context.tool_calls = context.investigation_tool_limit
+                context.stop_reason = "工具调用预算耗尽"
+            else:
+                context.tool_calls = 1
+            chunk = f"chunk-{key}"
+            yield {
+                "tools": {
+                    "messages": [
+                        ToolMessage(
+                            content=json.dumps(
+                                {
+                                    "document_id": "doc",
+                                    "results": [
+                                        {
+                                            "evidence": [{"chunk_id": chunk, "excerpt": "result"}],
+                                        }
+                                    ],
+                                }
+                            ),
+                            tool_call_id=key,
+                            name="search_evidence",
+                        )
+                    ]
+                }
+            }
+            yield {
+                "model": {
+                    "structured_response": {
+                        "items": [
+                            {
+                                "field_id": key,
+                                "question": key,
+                                "status": "supported",
+                                "fact": key,
+                                "conclusion": "",
+                                "conditions": [],
+                                "chunk_ids": [chunk],
+                            }
+                        ]
+                    }
+                }
+            }
+
+    settings = Settings(
+        _env_file=None, field_workflow_concurrency=2, field_workflow_max_tool_calls=8
+    )
+    runtime = FieldRuntime(
+        settings, Planner(), Worker(), None, {"get_evidence": EvidenceReader()}, ""
+    )
+    result = await runtime.graph().ainvoke(
+        {"messages": [HumanMessage(content="document_id=doc q")]}
+    )
+    trace = result["field_trace"]
+    assert trace["status"] == "answered"
+    assert trace["subgraphs"][0]["tool_calls"] == 4
+    assert trace["budget"]["tool_calls"] == 8

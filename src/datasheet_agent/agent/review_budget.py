@@ -34,6 +34,11 @@ class ReviewBudget:
     stop_reason: str | None = None
     document_id: str = ""
     hard_model_limit: int | None = None
+    evidence_reserve: int = 0
+
+    @property
+    def investigation_tool_limit(self) -> int:
+        return self.max_tool_calls - self.evidence_reserve
 
 
 class DocumentScope(AgentMiddleware[AgentState[Any], ReviewBudget, Any]):
@@ -75,7 +80,7 @@ class ReviewBudgetMiddleware(AgentMiddleware[AgentState[Any], ReviewBudget, Any]
         budget = request.runtime.context
         if budget.hard_model_limit is not None and budget.model_calls >= budget.hard_model_limit:
             raise ReviewFinalizationError("子图模型调用预算耗尽")
-        if budget.tool_calls >= budget.max_tool_calls:
+        if budget.tool_calls >= budget.investigation_tool_limit:
             budget.stop_reason = budget.stop_reason or "工具调用预算耗尽"
         if budget.model_calls >= budget.max_model_calls:
             budget.stop_reason = budget.stop_reason or "模型调用预算耗尽"
@@ -106,7 +111,7 @@ class ReviewBudgetMiddleware(AgentMiddleware[AgentState[Any], ReviewBudget, Any]
         handler: Callable[[ToolCallRequest], Awaitable[ToolMessage | Command[Any]]],
     ) -> ToolMessage | Command[Any]:
         budget = cast(ReviewBudget, request.runtime.context)
-        if budget.stop_reason or budget.tool_calls >= budget.max_tool_calls:
+        if budget.stop_reason or budget.tool_calls >= budget.investigation_tool_limit:
             budget.stop_reason = budget.stop_reason or "工具调用预算耗尽"
             return ToolMessage(
                 content=(
