@@ -163,6 +163,15 @@ def test_uncertain_package_does_not_block_independent_register_fact():
     assert [r.status for r in result] == ["ambiguous", "supported", "ambiguous"]
 
 
+def test_structured_submission_can_omit_question_without_losing_original_label():
+    original = QuestionPlan(fields=[{"id": "value", "question": "所需参数的最大值"}])
+    answer = finding("value", fact="Max=4 V")
+    answer.pop("question")
+    result = normalize_results(original, FieldAssessment(items=[answer]), {"chunk-a"})
+    assert result[0].status == "supported"
+    assert result[0].question == "所需参数的最大值"
+
+
 def test_explicit_unknown_fallback_can_use_completed_not_found_dependency():
     request = QuestionPlan.model_validate(
         {

@@ -62,6 +62,7 @@ class QuestionPlan(ReviewModel):
 
 class FieldFinding(Finding):
     field_id: str = Field(min_length=1)
+    question: str = Field(default="", description="留空；应用按field_id补回原始问题，无须重复生成")
 
 
 class FieldAssessment(ReviewModel):

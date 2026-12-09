@@ -60,6 +60,8 @@ PLAN_PROMPT = (
 ) + INPUT_CLASSIFICATION_POLICY
 FIELD_PROMPT = (
     "本轮按 QuestionPlan 的全部字段提交 FieldAssessment，field_id 必须原样保留。"
+    "这是内部结构化提交，question留空；只在chunk_ids填写引用ID，fact/conclusion/conditions不重复引用。"
+    "应用负责补回问题和显示引用；直接查值的conclusion留空，不复述fact。"
     "所有字段都需返回，包括未找到、歧义、不适用和失败项，不能只答主要参数。"
     "先确认依赖项，再依据有引用的事实判断条件分支；不执行条件中的代码。"
     "仅在本册查证，逐项区分事实与按用户规则作出的结论，保留必要工况。"
@@ -472,15 +474,21 @@ class FieldRuntime:
                     )
                     for f in fields
                 ]
-                return fields, items, [], 0, 0, 0.0, reason, tools, models
+                return fields, items, [], 0, 0, 0.0, reason, tools, models, 0.0
             remaining = deadline - started
+            # 大依赖层的结构化提交比单字段更长；在同一文档时限内预留输出时间。
+            closing = (
+                min(remaining * 0.65, max(12, 5 * len(fields)))
+                if coalesce
+                else min(12, remaining / 3)
+            )
             child_budget = FieldBudget(
                 max_tool_calls=tools,
                 max_model_calls=max(1, models - 1),
                 hard_model_limit=models,
                 document_id=state["document_id"],
                 evidence_reserve=min(2, max(int(coalesce and tools >= 2), tools // 4)),
-                investigation_deadline=deadline - 1 - min(12, remaining / 3),
+                investigation_deadline=deadline - 1 - closing,
                 finalization_deadline=deadline - 1,
             )
             child_plan = QuestionPlan.model_construct(fields=fields)
@@ -553,6 +561,7 @@ class FieldRuntime:
                 "；".join(child["warnings"]) or None,
                 tools,
                 models,
+                closing,
             )
 
         publish()
@@ -610,7 +619,18 @@ class FieldRuntime:
             try:
                 # 按完成顺序收集，慢组不会阻止快组进入可交付状态。
                 for completed in asyncio.as_completed(calls):
-                    fields, items, delta, tools, models, seconds, reason, tl, ml = await completed
+                    (
+                        fields,
+                        items,
+                        delta,
+                        tools,
+                        models,
+                        seconds,
+                        reason,
+                        tl,
+                        ml,
+                        closing,
+                    ) = await completed
                     for item in items:
                         results[item.field_id] = item
                         pending.pop(item.field_id)
@@ -631,6 +651,7 @@ class FieldRuntime:
                             "model_calls": models,
                             "tool_limit": tl,
                             "model_limit": ml,
+                            "finalization_reserved_seconds": round(closing, 3),
                         }
                     )
                     publish()
