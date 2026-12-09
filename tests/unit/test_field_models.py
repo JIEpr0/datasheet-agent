@@ -200,6 +200,27 @@ def test_unknown_direction_cannot_silently_skip_input_branch():
     assert result[1].status == "ambiguous"
 
 
+def test_unconfirmed_applicability_retains_cited_source_fact_with_explicit_qualification():
+    result = normalize_results(
+        plan(),
+        FieldAssessment(
+            items=[
+                finding(
+                    status="not_found", fact="16脚封装表的pin3是RESET输入", chunk_ids=["chunk-a"]
+                ),
+                finding("vil", status="not_found", fact="", chunk_ids=[]),
+            ]
+        ),
+        {"chunk-a"},
+    )
+    assert result[0].fact == "16脚封装表的pin3是RESET输入"
+    assert result[1].status == "ambiguous"
+    text = render_results(result, [])
+    assert "对目标的适用性待确认" in text
+    assert "[chunk-a]" in text
+    assert "不等于手册未提供参数" in text
+
+
 def test_plan_supports_forward_dependency_and_preserves_display_order():
     question_plan = QuestionPlan(fields=list(reversed(plan().fields)))
     result = normalize_results(

@@ -29,6 +29,14 @@ from datasheet_agent.agent.review_budget import (
 from datasheet_agent.agent.tool_input import ToolInputRecoveryMiddleware
 from datasheet_agent.config import Settings
 
+INPUT_CLASSIFICATION_POLICY = (
+    "业务规则：当题干分类表确实包含其他输入管脚类别（例如e类）时，"
+    "若已确认目标引脚是输入，但查证后无法确定具体输入级结构或内部上下拉，"
+    "按该表的其他输入类别兜底，并明确写结构未知；不推断上下拉不存在。"
+    "这属于题设分类规则，不是手册原文中的物理结构事实。"
+    "型号、封装或引脚方向本身未确认时，不得用此规则兜底为已证实的目标分类。"
+)
+
 PLAN_PROMPT = (
     "将用户当前问题拆成不遗漏的单册必答字段，提交 QuestionPlan。只规划，不作答。"
     "保留原问题点名的所有参数、引脚、Min/Typ/Max、条件和分类要求。"
@@ -36,10 +44,12 @@ PLAN_PROMPT = (
     "条件分支记录 activation_condition，不假定前置结论。"
     "仅当用户明确给出查证无结果时的处理规则，才设accept_not_found_dependency为true。"
     "只问最大值不增添最小/典型值；必要的适用条件归入对应字段，不扩张为全文总结。"
+    "共用同一查证步骤的关联项如VIH/VIL、tr/tf可以同组，但组内必须逐项回答。"
     "范围存在歧义时将歧义写入 scope_notes，不擅自加入题干未点名的控制引脚。"
+    "scope_notes只记录会改变用户判断的范围歧义，不重复document_id、工具名或实现约束。"
     "计划只能依据用户问题，不使用标准答案、评测题号或外部常识。最多16项，"
     "超出范围或无法计划的用户请求必须写入omitted_requests，不得静默删减。"
-)
+) + INPUT_CLASSIFICATION_POLICY
 FIELD_PROMPT = (
     "本轮按 QuestionPlan 的全部字段提交 FieldAssessment，field_id 必须原样保留。"
     "所有字段都需返回，包括未找到、歧义、不适用和失败项，不能只答主要参数。"
@@ -51,7 +61,7 @@ FIELD_PROMPT = (
     "分类依据不够时，按用户给出的规则处理未知情况，不编造分类依据。"
     "not_found只表示本轮未找到证据，不能声称功能不存在。"
     "图片只有路径时不能假装已读图，明确标记相关字段尚未得到证据。"
-)
+) + INPUT_CLASSIFICATION_POLICY
 
 
 def prompt_fingerprints(base_prompt: str) -> dict[str, str]:
@@ -154,9 +164,18 @@ def normalize_results(
                 and (not finding.chunk_ids or not (finding.fact or finding.conclusion).strip())
             ):
                 result.conclusion = "结果缺少本手册中已读取的完整证据或有效结论。"
-            elif finding.status == "supported" and not dependency_ready:
+            elif not dependency_ready and finding.status in {
+                "supported",
+                "not_found",
+                "not_applicable",
+            }:
                 result.status = "ambiguous"
-                result.conclusion = "前置条件未确认，不能确认本字段对目标对象的适用性。"
+                result.fact = finding.fact if finding.chunk_ids else ""
+                result.conditions = finding.conditions if finding.chunk_ids else []
+                result.chunk_ids = list(dict.fromkeys(finding.chunk_ids))
+                result.conclusion = (
+                    "前置条件未确认，本分支尚未完成对目标对象的查证，不等于手册未提供参数。"
+                )
             elif finding.status == "not_applicable" and (
                 not field.depends_on or not finding.conclusion.strip() or not dependency_ready
             ):
@@ -167,7 +186,12 @@ def normalize_results(
                     field_id=field.id,
                     question=field.question,
                     status=finding.status,
-                    fact=finding.fact if finding.status == "supported" else "",
+                    fact=(
+                        finding.fact
+                        if finding.status == "supported"
+                        or (finding.status in {"ambiguous", "not_found"} and finding.chunk_ids)
+                        else ""
+                    ),
                     conclusion=(
                         "本轮未找到足够证据，不代表手册中不存在该信息。"
                         if finding.status == "not_found"
@@ -190,7 +214,10 @@ def render_results(results: list[FieldResult], warnings: list[str]) -> str:
     }
     lines = []
     for item in results:
-        text = "；".join(dict.fromkeys(x for x in (item.fact, item.conclusion) if x))
+        fact = item.fact
+        if fact and item.status != "supported":
+            fact = "相关来源事实（对目标的适用性待确认）：" + fact
+        text = "；".join(dict.fromkeys(x for x in (fact, item.conclusion) if x))
         if item.conditions:
             text += "（条件：" + "；".join(item.conditions) + "）"
         refs = " ".join(f"[{key}]" for key in item.chunk_ids)
