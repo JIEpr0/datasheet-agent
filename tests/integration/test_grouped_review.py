@@ -242,6 +242,21 @@ def test_review_plan_rejects_unowned_comparison_and_duplicate_ids():
         )
 
 
+async def test_expired_request_does_not_submit_a_planner_call():
+    runtime = ReviewRuntime(Settings(_env_file=None), None, {})
+    runtime.planner = AsyncMock()
+    result = await runtime.investigate(
+        {
+            "question": "compare",
+            "deadline": monotonic() - 1,
+            "documents": [{"document_id": doc, "file_name": doc + ".pdf"} for doc in ["a", "b"]],
+        }
+    )
+    runtime.planner.ainvoke.assert_not_awaited()
+    assert result["planning_trace"]["error"] == "TimeoutError"
+    assert all(item.status == "failed" for item in result["items"])
+
+
 async def test_planned_aggregate_delivers_requested_intersection_with_source_citations():
     plans, items, evidence, intervals = [], [], [], []
     for doc, low in [("a", "4"), ("b", "4.5")]:

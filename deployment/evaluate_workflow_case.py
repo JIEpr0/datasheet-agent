@@ -239,6 +239,7 @@ async def run(args):
                 document_trace=data.get("document_trace", []),
                 synthesis_trace=data.get("synthesis_trace"),
                 review_plan=data.get("review_plan"),
+                planning_trace=data.get("planning_trace"),
             )
         except Exception as exc:
             report["error"] = f"{type(exc).__name__}: {str(exc)[:500]}"

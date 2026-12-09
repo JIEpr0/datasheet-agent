@@ -164,6 +164,7 @@ class State(TypedDict, total=False):
     document_trace: list[dict[str, Any]]
     synthesis_trace: dict[str, Any]
     review_plan: ReviewPlan
+    planning_trace: dict[str, Any]
 
 
 class DocumentTaskState(TypedDict, total=False):
@@ -475,8 +476,17 @@ class ReviewRuntime:
         traces: list[dict[str, Any]] = []
         documents = state["documents"]
         plan = state.get("review_plan")
+        planning_trace: dict[str, Any] = {
+            "mode": "provided" if plan else "not_required",
+            "seconds": 0.0,
+        }
         if plan is None and len(documents) > 1 and self.settings.review_planning_enabled:
+            plan_started = monotonic()
+            plan_budget = max(0, min(45, (state["deadline"] - plan_started) / 4))
+            planning_trace.update(mode="model", budget_seconds=round(plan_budget, 3))
             try:
+                if plan_budget <= 0:
+                    raise TimeoutError("请求预算已耗尽，未派发规划")
                 if self.planner is None:
                     self.planner = create_agent(
                         model=self.model,
@@ -501,12 +511,16 @@ class ReviewRuntime:
                         },
                         {"recursion_limit": 4},
                     ),
-                    timeout=max(0.001, min(25, (state["deadline"] - monotonic()) / 4)),
+                    timeout=plan_budget,
                 )
                 plan = ReviewPlan.model_validate(result.get("structured_response"))
                 if {d.document_id for d in plan.documents} != {d["document_id"] for d in documents}:
                     raise ValueError("计划未覆盖指定手册或包含范围外手册")
             except Exception as exc:
+                planning_trace.update(
+                    seconds=round(monotonic() - plan_started, 3),
+                    error=type(exc).__name__,
+                )
                 logger.warning("Review planning failed", exc_info=True)
                 items = [self.item(d, state["question"], status="failed") for d in documents]
                 for item in items:
@@ -515,9 +529,17 @@ class ReviewRuntime:
                     "items": items,
                     "evidence": [],
                     "document_trace": [],
+                    "planning_trace": planning_trace,
                     "warnings": [*warnings, f"任务规划失败：{type(exc).__name__}"],
                     "answer": self.render_items(items),
                 }
+            planning_trace.update(
+                seconds=round(monotonic() - plan_started, 3),
+                shared_template=plan.shared_plan is not None,
+                shared_fields=len(plan.shared_plan.fields) if plan.shared_plan else 0,
+                expanded_fields=sum(len(doc.resolved_plan.fields) for doc in plan.documents),
+            )
+            logger.info("Review planning completed: %s", planning_trace)
         plans = {entry.document_id: entry.resolved_plan for entry in plan.documents} if plan else {}
         if plan:
             warnings.extend(f"计划未覆盖请求：{q}" for q in plan.omitted_requests)
@@ -568,6 +590,7 @@ class ReviewRuntime:
             "warnings": warnings,
             "answer": answer,
             "document_trace": traces,
+            "planning_trace": planning_trace,
             **({"review_plan": plan} if plan else {}),
         }
 
