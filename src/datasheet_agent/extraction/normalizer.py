@@ -1093,6 +1093,12 @@ def validate_and_merge_candidates(
                 if chunk.bbox is not None
                 else None
             )
+            # 引用必须来自当前块；模型摘录不匹配时回填真实原文，不能发布伪造引文。
+            quote = (candidate.evidence_quote or "").strip()
+            if not quote or quote not in chunk.text:
+                if quote:
+                    warnings.append("evidence_quote_replaced_with_source")
+                quote = chunk.text[:240].strip()
             evidence_items.append(
                 FactEvidence(
                     chunk_id=chunk.chunk_id,
@@ -1100,7 +1106,7 @@ def validate_and_merge_candidates(
                     bbox=bbox,
                     section_id=section.section_id if section else None,
                     section_title=section_title_for(section),
-                    quote=(candidate.evidence_quote or chunk.text[:240]).strip(),
+                    quote=quote,
                 )
             )
         if not evidence_items:

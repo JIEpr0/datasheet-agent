@@ -179,7 +179,8 @@ TOOL_METADATA: dict[str, dict[str, Any]] = {
         "annotations": {
             "readOnlyHint": False,
             "destructiveHint": False,
-            "idempotentHint": True,
+            # 提交模式会创建新任务且可能重新计费；job_id轮询虽只读，整体不能宣称幂等。
+            "idempotentHint": False,
             "openWorldHint": False,
         },
     },

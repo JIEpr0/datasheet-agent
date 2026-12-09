@@ -424,9 +424,7 @@ class CandidateLocator:
                 # that remain in OTHER, filter by target symbols/aliases to drop package/revision
                 # noise tables unless the table belongs to a small OTHER-allowed spec section.
                 if block.section_domain is SectionDomain.OTHER:
-                    if other_wanted and len(raw_blocks) <= 30:
-                        blocks.append(block)
-                    elif _block_matches_terms(block, terms):
+                    if other_wanted and len(raw_blocks) <= 30 or _block_matches_terms(block, terms):
                         blocks.append(block)
                 else:
                     blocks.append(block)

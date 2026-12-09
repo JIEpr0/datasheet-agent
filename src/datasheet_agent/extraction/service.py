@@ -428,6 +428,15 @@ class ExtractionService:
             await asyncio.to_thread(self.extraction_repository.save_job, finished)
             return finished
         except asyncio.CancelledError:
+            # 正常关停必须结束已落库任务，避免客户端永远轮询running；不增加自动重放。
+            cancelled = running_job.model_copy(
+                update={
+                    "status": JobStatus.FAILED,
+                    "error": "service stopped before extraction completed",
+                    "updated_at": datetime.now(timezone.utc),
+                }
+            )
+            await asyncio.to_thread(self.extraction_repository.save_job, cancelled)
             raise
         except Exception as exc:
             logger.exception("parameter extraction job failed", extra={"job_id": job.job_id})
@@ -469,10 +478,14 @@ class ExtractionService:
         schema_version = self.settings.extraction_schema_version
         extractor_version = self.settings.extraction_extractor_version
         requested_keys = [spec.key for spec in specs]
+        cacheable = target_mpn is None and all(
+            self.profile_registry.get_spec(spec.key) == spec for spec in specs
+        )
 
         cached_facts: list[ExtractedParameterFact] = []
         missing_specs: list[ParameterSpec] = list(specs)
-        if not force_refresh and target_mpn is None:
+        # 当前事实缓存按parameter_key隔离；自定义同名规格可能含不同语义，不能串用。
+        if not force_refresh and cacheable:
             cached_facts = await asyncio.to_thread(
                 self.extraction_repository.list_facts,
                 resolved_doc.document_id,
@@ -560,9 +573,7 @@ class ExtractionService:
                 }
                 unresolved_specs = [spec for spec in missing_specs if spec.key not in found_keys]
                 if unresolved_specs:
-                    seen_chunk_ids = {
-                        block.chunk_id for batch in batches for block in batch.blocks
-                    }
+                    seen_chunk_ids = {block.chunk_id for batch in batches for block in batch.blocks}
                     fallback_batches = await self.locator.locate_fallback(
                         resolved_doc.document_id,
                         unresolved_specs,
@@ -587,7 +598,7 @@ class ExtractionService:
                                 schema_version=schema_version,
                                 extractor_version=extractor_version,
                             )
-                if target_mpn is None:
+                if cacheable:
                     await asyncio.to_thread(
                         self.extraction_repository.replace_facts,
                         document_id=resolved_doc.document_id,
@@ -641,7 +652,7 @@ class ExtractionService:
     ) -> str:
         payload = {
             "document_ids": list(document_ids),
-            "parameter_keys": [spec.key for spec in specs],
+            "parameter_specs": [spec.model_dump(mode="json") for spec in specs],
             "target_mpn": target_mpn,
         }
         return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:16]

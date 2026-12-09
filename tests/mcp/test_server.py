@@ -222,6 +222,7 @@ async def test_generated_contract_is_current_and_retains_metadata():
 
 
 async def test_stdio_transport_discovers_tools(tmp_path):
+    import os
     import sys
 
     from fastmcp.client.transports import StdioTransport
@@ -233,7 +234,10 @@ async def test_stdio_transport_discovers_tools(tmp_path):
         "create_mcp_server(fixed_state=object()).run(transport='stdio', show_banner=False)\n",
         encoding="utf-8",
     )
-    async with Client(StdioTransport(sys.executable, [str(script)]), timeout=10) as client:
+    # 子进程显式加载本次checkout，避免虚拟环境editable路径指向旧版8工具代码。
+    source_root = str(Path(__file__).resolve().parents[2] / "src")
+    env = {**os.environ, "PYTHONPATH": source_root + os.pathsep + os.getenv("PYTHONPATH", "")}
+    async with Client(StdioTransport(sys.executable, [str(script)], env=env), timeout=10) as client:
         tools = await client.list_tools()
     assert {tool.name for tool in tools} == {tool["name"] for tool in load_contract()["tools"]}
 

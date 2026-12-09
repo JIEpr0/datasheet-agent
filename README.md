@@ -1,5 +1,28 @@
 # Datasheet Agent
 
+已集成同事 yj 的[参数抽取模块](doc/参数抽取实现合入说明--yj.md)，来源
+`JIEpr0/datasheet-agent@64912d9`（抽取实现至`7a71d48`）。提供6套模板、29个标准参数、
+自由参数名抽取、条件/单位归一化、原文证据及版本缓存。集成范围和兼容修复见
+[合入记录](doc/参数抽取集成验证.md)。
+
+安装继续使用 `uv sync --frozen`，环境和数据库沿用下文及`.env.example`。
+服务启动自动创建抽取任务/事实表，无需删除已有数据。复用`DATASHEET_LLM_*`，启动不调用模型；
+无LLM配置仍可读取模板，首次抽取需要配置模型。示例：
+
+```bash
+curl http://127.0.0.1:8000/v1/parameter-profiles
+curl -X POST http://127.0.0.1:8000/v1/parameter-extractions \
+  -H 'Content-Type: application/json' \
+  -d '{"document_ids":["<ready-document-id>"],"parameter_keys":["voh","vol"],"wait":false}'
+curl http://127.0.0.1:8000/v1/parameter-extractions/<job_id>
+```
+
+新MCP工具`extract_datasheet_parameters`支持提交及按job_id轮询，工具数由8变9。
+原Review四个检索/阅读工具白名单保持原状；普通Chat可看到新增工具，重新评测需记录工具契约版本。
+同版本内置参数支持持久化缓存；目标型号限定及自定义规格暂按请求抽取，不复用键不完整的通用缓存。
+同步等待超时后继续轮询同一个job_id，避免重复提交。正常关停标记未完成任务失败；
+进程强杀/机器掉电后的自动任务恢复尚不支持，不能把持久化记录理解为持久化执行队列。
+
 器件手册证据问答服务。已实现 PDF 入库、MinerU 解析、结构化切块、Elasticsearch
 混合检索、Xinference 重排和通过 Agent 工具调用完成的手册问答，以及 Evidence 详情、文档目录与
 章节分页读取接口。阶段 3～5 统一使用 LlamaIndex
