@@ -530,6 +530,8 @@ class ReviewRuntime:
             max_tool_calls=self.settings.review_max_tool_calls,
             max_model_calls=self.settings.review_max_model_calls,
             document_id=document["document_id"],
+            # 合成预留属于主图。本册另留一段时间给结构化提交和引用回填。
+            investigation_deadline=state["deadline"] - 5 - min(25, remaining / 3),
         )
         try:
             result = await asyncio.wait_for(

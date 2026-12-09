@@ -1,7 +1,9 @@
 """Per-document call budgets with a bounded final assessment phase."""
 
+import asyncio
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
+from time import monotonic
 from typing import Any, cast
 
 from langchain.agents.middleware import (
@@ -35,10 +37,15 @@ class ReviewBudget:
     document_id: str = ""
     hard_model_limit: int | None = None
     evidence_reserve: int = 0
+    investigation_deadline: float | None = None
 
     @property
     def investigation_tool_limit(self) -> int:
         return self.max_tool_calls - self.evidence_reserve
+
+    def check_deadline(self) -> None:
+        if self.investigation_deadline is not None and monotonic() >= self.investigation_deadline:
+            self.stop_reason = self.stop_reason or "本册开始提交结果，查证时间已用完"
 
 
 class DocumentScope(AgentMiddleware[AgentState[Any], ReviewBudget, Any]):
@@ -78,6 +85,7 @@ class ReviewBudgetMiddleware(AgentMiddleware[AgentState[Any], ReviewBudget, Any]
         handler: Callable[[ModelRequest[ReviewBudget]], Awaitable[ModelResponse[Any]]],
     ) -> ModelResponse[Any]:
         budget = request.runtime.context
+        budget.check_deadline()
         if budget.hard_model_limit is not None and budget.model_calls >= budget.hard_model_limit:
             raise ReviewFinalizationError("子图模型调用预算耗尽")
         if budget.tool_calls >= budget.investigation_tool_limit:
@@ -111,6 +119,7 @@ class ReviewBudgetMiddleware(AgentMiddleware[AgentState[Any], ReviewBudget, Any]
         handler: Callable[[ToolCallRequest], Awaitable[ToolMessage | Command[Any]]],
     ) -> ToolMessage | Command[Any]:
         budget = cast(ReviewBudget, request.runtime.context)
+        budget.check_deadline()
         if budget.stop_reason or budget.tool_calls >= budget.investigation_tool_limit:
             budget.stop_reason = budget.stop_reason or "工具调用预算耗尽"
             return ToolMessage(
@@ -126,4 +135,16 @@ class ReviewBudgetMiddleware(AgentMiddleware[AgentState[Any], ReviewBudget, Any]
         # before dispatch. Argument validation is the outer middleware, so rejected
         # inputs do not consume this execution budget. Failed dispatches still count.
         budget.tool_calls += 1
-        return await handler(request)
+        if budget.investigation_deadline is None:
+            return await handler(request)
+        try:
+            remaining = max(0.001, budget.investigation_deadline - monotonic())
+            return await asyncio.wait_for(handler(request), timeout=remaining)
+        except TimeoutError:
+            budget.stop_reason = "本册工具调用达到查证截止时间"
+            return ToolMessage(
+                content=f"{budget.stop_reason}。请根据已有证据提交 {self.assessment_name}。",
+                tool_call_id=request.tool_call["id"],
+                name=request.tool_call["name"],
+                status="error",
+            )
