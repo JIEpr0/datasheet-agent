@@ -1,0 +1,3685 @@
+{
+ "run_name": "tuning-end-7a71d48",
+ "split": "tuning",
+ "model": "RCH_SYS_YJQ_GLM_5",
+ "timestamp": "2026-12-09 13:43:55",
+ "single_results": [
+  {
+   "case_id": "EXT-S01",
+   "split": "tuning",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "full_profile_ldo",
+    "cross_domain_disambiguation",
+    "multi_mpn_filtering",
+    "multi_condition_table"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 600.0,
+   "poll_rounds": 90,
+   "tp": 8,
+   "fp": 0,
+   "fn": 1,
+   "strict_matches": 13,
+   "relaxed_matches": 13,
+   "gold_found_total": 14,
+   "pred_found_total": 22,
+   "gold_found_matched": 13,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "supply_voltage_operating",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "vin_abs_max",
+     "expected": "found",
+     "pred_records": 0,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": []
+    },
+    {
+     "parameter_key": "output_voltage",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "output_current_max",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "min_output_capacitor",
+     "expected": "found",
+     "pred_records": 4,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 2,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "min_input_capacitor",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "operating_temperature",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "dropout_voltage",
+     "expected": "found",
+     "pred_records": 4,
+     "gold_records": 4,
+     "strict_matches": 4,
+     "relaxed_matches": 4,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 2,
+       "pred_index": 2,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 3,
+       "pred_index": 3,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "quiescent_current",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 3,
+     "strict_matches": 3,
+     "relaxed_matches": 3,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 2,
+       "pred_index": 2,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S02",
+   "split": "tuning",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "non_table_supplement",
+    "cross_domain_disambiguation",
+    "ldo_subset"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 316.3,
+   "poll_rounds": 0,
+   "tp": 8,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 8,
+   "relaxed_matches": 9,
+   "gold_found_total": 11,
+   "pred_found_total": 13,
+   "gold_found_matched": 8,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "supply_voltage_operating",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "vin_abs_max",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "output_voltage",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 2,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.75,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.0,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": "0.5",
+         "typ": null,
+         "max": "3.65",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": 0.5,
+         "typ": null,
+         "max": 3.65,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "output_setting_method": "Using voltage setting pins (50mV, 100mV, 200mV, 400mV, 800mV, and 1.6V)",
+         "TJ": "-40°C to 125°C"
+        },
+        "raw_condition": "Using voltage setting pins (50mV, 100mV, 200mV, 400mV, 800mV, and 1.6V)",
+        "warnings": []
+       }
+      }
+     ]
+    },
+    {
+     "parameter_key": "dropout_voltage",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.9167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": null,
+         "typ": "110",
+         "max": "180",
+         "nominal": null,
+         "unit": "mV"
+        },
+        "norm": {
+         "min": null,
+         "typ": 0.11,
+         "max": 0.18,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "VIN": "1.1V to 6.5V",
+         "IOUT": "3A",
+         "VFB": "0.5V - 3%"
+        },
+        "raw_condition": "V_{IN}=1.1V to 6.5V, I_{OUT}=3A, V_{FB}=0.5V-3%",
+        "warnings": []
+       }
+      }
+     ]
+    },
+    {
+     "parameter_key": "quiescent_current",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 3,
+     "strict_matches": 3,
+     "relaxed_matches": 3,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 2,
+       "pred_index": 2,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "min_output_capacitor",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "min_input_capacitor",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "operating_temperature",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.75,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.0,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": "-40",
+         "typ": null,
+         "max": "125",
+         "nominal": null,
+         "unit": "C"
+        },
+        "norm": {
+         "min": -40.0,
+         "typ": null,
+         "max": 125.0,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "C"
+        },
+        "conditions": {
+         "ambient_or_junction": "junction"
+        },
+        "raw_condition": "Junction Temperature Range −40°C to 125°C",
+        "warnings": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S03",
+   "split": "tuning",
+   "difficulty": "easy",
+   "scenario_tags": [
+    "ldo_capacitor",
+    "standard_table"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 96.0,
+   "poll_rounds": 0,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 2,
+   "relaxed_matches": 2,
+   "gold_found_total": 2,
+   "pred_found_total": 7,
+   "gold_found_matched": 2,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "min_output_capacitor",
+     "expected": "found",
+     "pred_records": 4,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "min_input_capacitor",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S04",
+   "split": "tuning",
+   "difficulty": "easy",
+   "scenario_tags": [
+    "ldo_capacitor",
+    "standard_table"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 25.1,
+   "poll_rounds": 0,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 1,
+   "relaxed_matches": 1,
+   "gold_found_total": 1,
+   "pred_found_total": 2,
+   "gold_found_matched": 1,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "min_output_capacitor",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S05",
+   "split": "tuning",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "ldo_capacitor",
+    "intra_doc_discrepancy"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 79.9,
+   "poll_rounds": 0,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 2,
+   "relaxed_matches": 2,
+   "gold_found_total": 2,
+   "pred_found_total": 6,
+   "gold_found_matched": 2,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "min_output_capacitor",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "min_input_capacitor",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S06",
+   "split": "tuning",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "full_profile_mosfet",
+    "multi_condition_table",
+    "unit_conversion"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 133.9,
+   "poll_rounds": 0,
+   "tp": 7,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 9,
+   "relaxed_matches": 10,
+   "gold_found_total": 11,
+   "pred_found_total": 13,
+   "gold_found_matched": 9,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vds_max",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "vgs_max",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "vgs_th",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "rds_on",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 3,
+     "strict_matches": 3,
+     "relaxed_matches": 3,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 2,
+       "pred_index": 2,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "id_continuous",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 3,
+     "strict_matches": 2,
+     "relaxed_matches": 3,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 2,
+       "pred_index": 2,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.9167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "absolute_max_ratings",
+        "raw": {
+         "min": null,
+         "typ": null,
+         "max": "0.95",
+         "nominal": null,
+         "unit": "A"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": 0.95,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "A"
+        },
+        "conditions": {
+         "V_GS": "4.5 V",
+         "T_amb": "25°C",
+         "t": "≤5 s"
+        },
+        "raw_condition": "V_{GS}=4.5 V; T_{amb}=25°C; t≤5 s",
+        "warnings": []
+       }
+      }
+     ]
+    },
+    {
+     "parameter_key": "qg_total",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "operating_temperature",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.75,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.0,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "absolute_max_ratings",
+        "raw": {
+         "min": "-55",
+         "typ": null,
+         "max": "150",
+         "nominal": null,
+         "unit": "°C"
+        },
+        "norm": {
+         "min": -55.0,
+         "typ": null,
+         "max": 150.0,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "C"
+        },
+        "conditions": {
+         "ambient_or_junction": "junction"
+        },
+        "raw_condition": "junction temperature",
+        "warnings": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S07",
+   "split": "tuning",
+   "difficulty": "easy",
+   "scenario_tags": [
+    "mosfet_vgs_th",
+    "standard_table"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 26.5,
+   "poll_rounds": 0,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 1,
+   "gold_found_total": 1,
+   "pred_found_total": 1,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vgs_th",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.9167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": "0.3",
+         "typ": "0.65",
+         "max": "1",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": 0.3,
+         "typ": 0.65,
+         "max": 1.0,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "VDS": "VGS",
+         "IDS": "250 μA",
+         "TA": "25ºC"
+        },
+        "raw_condition": "Gate Threshold Voltage (VDS = VGS, IDS = 250 μA)，表格条件 Ta = 25ºC",
+        "warnings": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S08",
+   "split": "tuning",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "mosfet_vgs_th",
+    "null_qualifier_column"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 32.9,
+   "poll_rounds": 0,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 1,
+   "gold_found_total": 1,
+   "pred_found_total": 1,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vgs_th",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.9,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "other",
+        "raw": {
+         "min": "0.6",
+         "typ": null,
+         "max": "1.5",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": 0.6,
+         "typ": null,
+         "max": 1.5,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "VDS": "VGS (VDS = VGS)",
+         "ID": "250 μA",
+         "TJ": "25 °C"
+        },
+        "raw_condition": "V_{DS} = V_{GS}, I_D = 250 μA；表头条件：SPECIFICATIONS (TJ = 25 °C, unless otherwise noted)",
+        "warnings": [
+         "domain_outside_preferred: got other, expected ['electrical_characteristics']"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S09",
+   "split": "tuning",
+   "difficulty": "easy",
+   "scenario_tags": [
+    "mosfet_vgs_th",
+    "footnote_condition"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 15.4,
+   "poll_rounds": 0,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 1,
+   "gold_found_total": 1,
+   "pred_found_total": 1,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vgs_th",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.9167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": "0.35",
+         "typ": "0.54",
+         "max": "1.1",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": 0.35,
+         "typ": 0.54,
+         "max": 1.1,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "VDS": "V_{GS}",
+         "ID": "250μA",
+         "TA": "25°C"
+        },
+        "raw_condition": "V_{DS}=V_{GS}, I_D=250μA（表头注明 Ta=25°C unless otherwise specified）",
+        "warnings": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S10",
+   "split": "tuning",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "full_profile_logic_interface",
+    "symbol_anti_hijack",
+    "cross_domain_disambiguation",
+    "expression_values",
+    "null_qualifier_column"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 600.0,
+   "poll_rounds": 7,
+   "tp": 8,
+   "fp": 0,
+   "fn": 1,
+   "strict_matches": 3,
+   "relaxed_matches": 15,
+   "gold_found_total": 32,
+   "pred_found_total": 40,
+   "gold_found_matched": 3,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "vin_abs_max",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "supply_voltage_operating",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "operating_temperature",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "voh",
+     "expected": "found",
+     "pred_records": 11,
+     "gold_records": 12,
+     "strict_matches": 0,
+     "relaxed_matches": 10,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 2,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.8167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": "1.2",
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": 1.2,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "IO": "-4 mA",
+         "TA": "-40 °C to +85 °C",
+         "VI": "V_{IH} or V_{IL}",
+         "VCC": "1.65 V"
+        },
+        "raw_condition": "V_I = V_{IH} or V_{IL}; I_O = -4 mA; V_{CC} = 1.65 V",
+        "warnings": [
+         "domain_outside_preferred: got recommended_operating, expected ['electrical_characteristics']"
+        ]
+       }
+      },
+      {
+       "gold_index": 3,
+       "pred_index": 2,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.8167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": "0.95",
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": 0.95,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "IO": "-4 mA",
+         "TA": "-40 °C to +125 °C",
+         "VI": "V_{IH} or V_{IL}",
+         "VCC": "1.65 V"
+        },
+        "raw_condition": "V_I = V_{IH} or V_{IL}; I_O = -4 mA; V_{CC} = 1.65 V",
+        "warnings": [
+         "domain_outside_preferred: got recommended_operating, expected ['electrical_characteristics']"
+        ]
+       }
+      },
+      {
+       "gold_index": 4,
+       "pred_index": 3,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.8167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": "1.9",
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": 1.9,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "IO": "-8 mA",
+         "TA": "-40 °C to +85 °C",
+         "VI": "V_{IH} or V_{IL}",
+         "VCC": "2.3 V"
+        },
+        "raw_condition": "V_I = V_{IH} or V_{IL}; I_O = -8 mA; V_{CC} = 2.3 V",
+        "warnings": [
+         "domain_outside_preferred: got recommended_operating, expected ['electrical_characteristics']"
+        ]
+       }
+      },
+      {
+       "gold_index": 5,
+       "pred_index": 4,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.8167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": "1.7",
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": 1.7,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "IO": "-8 mA",
+         "TA": "-40 °C to +125 °C",
+         "VI": "V_{IH} or V_{IL}",
+         "VCC": "2.3 V"
+        },
+        "raw_condition": "V_I = V_{IH} or V_{IL}; I_O = -8 mA; V_{CC} = 2.3 V",
+        "warnings": [
+         "domain_outside_preferred: got recommended_operating, expected ['electrical_characteristics']"
+        ]
+       }
+      },
+      {
+       "gold_index": 6,
+       "pred_index": 5,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.8167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": "2.2",
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": 2.2,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "IO": "-12 mA",
+         "TA": "-40 °C to +85 °C",
+         "VCC": "2.7 V"
+        },
+        "raw_condition": "I_O=-12 mA; V_{CC}= 2.7 V（Table 7. Static characteristics At recommended operating conditions. Voltages are referenced t",
+        "warnings": [
+         "domain_outside_preferred: got recommended_operating, expected ['electrical_characteristics']"
+        ]
+       }
+      },
+      {
+       "gold_index": 7,
+       "pred_index": 6,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.8167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": "1.9",
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": 1.9,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "IO": "-12 mA",
+         "TA": "-40 °C to +125 °C",
+         "VCC": "2.7 V"
+        },
+        "raw_condition": "I_O=-12 mA; V_{CC}= 2.7 V（Table 7. Static characteristics At recommended operating conditions. Voltages are referenced t",
+        "warnings": [
+         "domain_outside_preferred: got recommended_operating, expected ['electrical_characteristics']"
+        ]
+       }
+      },
+      {
+       "gold_index": 8,
+       "pred_index": 7,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.8167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": "2.3",
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": 2.3,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "IO": "-24 mA",
+         "TA": "-40 °C to +85 °C",
+         "VCC": "3.0 V"
+        },
+        "raw_condition": "I_O=-24 mA; V_{CC}= 3.0 V（Table 7. Static characteristics At recommended operating conditions. Voltages are referenced t",
+        "warnings": [
+         "domain_outside_preferred: got recommended_operating, expected ['electrical_characteristics']"
+        ]
+       }
+      },
+      {
+       "gold_index": 9,
+       "pred_index": 8,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.8167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": "2.0",
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": 2.0,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "IO": "-24 mA",
+         "TA": "-40 °C to +125 °C",
+         "VCC": "3.0 V"
+        },
+        "raw_condition": "I_O=-24 mA; V_{CC}= 3.0 V（Table 7. Static characteristics At recommended operating conditions. Voltages are referenced t",
+        "warnings": [
+         "domain_outside_preferred: got recommended_operating, expected ['electrical_characteristics']"
+        ]
+       }
+      },
+      {
+       "gold_index": 10,
+       "pred_index": 9,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.8167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": "3.8",
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": 3.8,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "IO": "-32 mA",
+         "TA": "-40 °C to +85 °C",
+         "VCC": "4.5 V"
+        },
+        "raw_condition": "I_O=-32 mA; V_{CC}= 4.5 V（Table 7. Static characteristics At recommended operating conditions. Voltages are referenced t",
+        "warnings": [
+         "domain_outside_preferred: got recommended_operating, expected ['electrical_characteristics']"
+        ]
+       }
+      },
+      {
+       "gold_index": 11,
+       "pred_index": 10,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.8167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": "3.4",
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": 3.4,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "IO": "-32 mA",
+         "TA": "-40 °C to +125 °C",
+         "VCC": "4.5 V"
+        },
+        "raw_condition": "I_O=-32 mA; V_{CC}= 4.5 V（Table 7. Static characteristics At recommended operating conditions. Voltages are referenced t",
+        "warnings": [
+         "domain_outside_preferred: got recommended_operating, expected ['electrical_characteristics']"
+        ]
+       }
+      },
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.7333,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.333,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": "V_{CC}-0.1",
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": "VCC - 0.1",
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "IO": "-100 μA",
+         "TA": "-40 °C to +85 °C / -40 °C to +125 °C（两列同值）",
+         "VI": "V_{IH} or V_{IL}",
+         "VCC": "1.65 V to 5.5 V"
+        },
+        "raw_condition": "V_I = V_{IH} or V_{IL}; I_O = -100 μA; V_{CC} = 1.65 V to 5.5 V",
+        "warnings": [
+         "domain_outside_preferred: got recommended_operating, expected ['electrical_characteristics']"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "parameter_key": "vol",
+     "expected": "found",
+     "pred_records": 6,
+     "gold_records": 5,
+     "strict_matches": 0,
+     "relaxed_matches": 2,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 1,
+       "pred_index": 2,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.8167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": null,
+         "typ": null,
+         "max": "0.45",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": 0.45,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "IO": "4 mA",
+         "TA": "-40 °C to +85 °C",
+         "VCC": "1.65 V"
+        },
+        "raw_condition": "I_O= 4 mA; V_{CC}= 1.65 V（Table 7. Static characteristics At recommended operating conditions. Voltages are referenced t",
+        "warnings": [
+         "domain_outside_preferred: got recommended_operating, expected ['electrical_characteristics']"
+        ]
+       }
+      },
+      {
+       "gold_index": 2,
+       "pred_index": 3,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.8167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": null,
+         "typ": null,
+         "max": "0.70",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": 0.7,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "IO": "4 mA",
+         "TA": "-40 °C to +125 °C",
+         "VCC": "1.65 V"
+        },
+        "raw_condition": "I_O= 4 mA; V_{CC}= 1.65 V（Table 7. Static characteristics At recommended operating conditions. Voltages are referenced t",
+        "warnings": [
+         "domain_outside_preferred: got recommended_operating, expected ['electrical_characteristics']"
+        ]
+       }
+      },
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.7333,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.333,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": null,
+         "typ": null,
+         "max": "0.10",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": 0.1,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "IO": "100 μA",
+         "TA": "-40 °C to +85 °C",
+         "VCC": "1.65 V to 5.5 V"
+        },
+        "raw_condition": "I_O= 100 μA; V_{CC}= 1.65 V to 5.5 V（Table 7. Static characteristics At recommended operating conditions. Voltages are r",
+        "warnings": [
+         "domain_outside_preferred: got recommended_operating, expected ['electrical_characteristics']"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "parameter_key": "vih",
+     "expected": "found",
+     "pred_records": 4,
+     "gold_records": 4,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.65,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.0,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": "0.65V_{CC}",
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": "0.65 * V_CC",
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "TA": "-40 °C to +85 °C / -40 °C to +125 °C（两列同值）",
+         "VCC": "1.65 V to 1.95 V"
+        },
+        "raw_condition": "V_{CC} = 1.65 V to 1.95 V",
+        "warnings": []
+       }
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.65,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.0,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": "1.7",
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": 1.7,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "TA": "-40 °C to +85 °C / -40 °C to +125 °C（两列同值）",
+         "VCC": "2.3 V to 2.7 V"
+        },
+        "raw_condition": "V_{CC} = 2.3 V to 2.7 V",
+        "warnings": []
+       }
+      },
+      {
+       "gold_index": 2,
+       "pred_index": 2,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.65,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.0,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": "2.0",
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": 2.0,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "TA": "-40 °C to +85 °C / -40 °C to +125 °C（两列同值）",
+         "VCC": "2.7 V to 3.6 V"
+        },
+        "raw_condition": "V_{CC} = 2.7 V to 3.6 V",
+        "warnings": []
+       }
+      },
+      {
+       "gold_index": 3,
+       "pred_index": 3,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.65,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.0,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": "0.7V_{CC}",
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": "0.7 * V_CC",
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "TA": "-40 °C to +85 °C / -40 °C to +125 °C（两列同值）",
+         "VCC": "4.5 V to 5.5 V"
+        },
+        "raw_condition": "V_{CC} = 4.5 V to 5.5 V",
+        "warnings": []
+       }
+      }
+     ]
+    },
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 4,
+     "gold_records": 4,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.65,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.0,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": null,
+         "typ": null,
+         "max": "0.35V_{CC}",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": "0.35 * V_CC",
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "TA": "-40 °C to +85 °C / -40 °C to +125 °C（两列同值）",
+         "VCC": "1.65 V to 1.95 V"
+        },
+        "raw_condition": "V_{CC} = 1.65 V to 1.95 V",
+        "warnings": []
+       }
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.65,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.0,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": null,
+         "typ": null,
+         "max": "0.7",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": 0.7,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "TA": "-40 °C to +85 °C / -40 °C to +125 °C（两列同值）",
+         "VCC": "2.3 V to 2.7 V"
+        },
+        "raw_condition": "V_{CC} = 2.3 V to 2.7 V",
+        "warnings": []
+       }
+      },
+      {
+       "gold_index": 2,
+       "pred_index": 2,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.65,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.0,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": null,
+         "typ": null,
+         "max": "0.8",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": 0.8,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "TA": "-40 °C to +85 °C / -40 °C to +125 °C（两列同值）",
+         "VCC": "2.7 V to 3.6 V"
+        },
+        "raw_condition": "V_{CC} = 2.7 V to 3.6 V",
+        "warnings": []
+       }
+      },
+      {
+       "gold_index": 3,
+       "pred_index": 3,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.65,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.0,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": null,
+         "typ": null,
+         "max": "0.3V_{CC}",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": "0.3 * V_CC",
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "TA": "-40 °C to +85 °C / -40 °C to +125 °C（两列同值）",
+         "VCC": "4.5 V to 5.5 V"
+        },
+        "raw_condition": "V_{CC} = 4.5 V to 5.5 V",
+        "warnings": []
+       }
+      }
+     ]
+    },
+    {
+     "parameter_key": "quiescent_current",
+     "expected": "found",
+     "pred_records": 0,
+     "gold_records": 2,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": []
+    },
+    {
+     "parameter_key": "propagation_delay",
+     "expected": "found",
+     "pred_records": 10,
+     "gold_records": 2,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 6,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.75,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.0,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "switching_timing",
+        "raw": {
+         "min": "0.5",
+         "typ": "2.1",
+         "max": "4.5",
+         "nominal": null,
+         "unit": "ns"
+        },
+        "norm": {
+         "min": 5e-10,
+         "typ": 2.1e-09,
+         "max": 4.5e-09,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "s"
+        },
+        "conditions": {
+         "TA": "-40 °C to +85 °C",
+         "VCC": "3.0 V to 3.6 V",
+         "signal_path": "A, B to Y"
+        },
+        "raw_condition": "A, B to Y; see Figure 7 [2]; VCC = 3.0 V to 3.6 V; temperature range -40 °C to +85 °C",
+        "warnings": []
+       }
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 7,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.75,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.0,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "switching_timing",
+        "raw": {
+         "min": "0.5",
+         "typ": null,
+         "max": "6.0",
+         "nominal": null,
+         "unit": "ns"
+        },
+        "norm": {
+         "min": 5e-10,
+         "typ": null,
+         "max": 6e-09,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "s"
+        },
+        "conditions": {
+         "TA": "-40 °C to +125 °C",
+         "VCC": "3.0 V to 3.6 V",
+         "signal_path": "A, B to Y"
+        },
+        "raw_condition": "A, B to Y; see Figure 7 [2]; VCC = 3.0 V to 3.6 V; temperature range -40 °C to +125 °C",
+        "warnings": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S11",
+   "split": "tuning",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "expression_values",
+    "dual_temperature_band",
+    "null_qualifier_column"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 98.4,
+   "poll_rounds": 0,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 3,
+   "relaxed_matches": 5,
+   "gold_found_total": 7,
+   "pred_found_total": 12,
+   "gold_found_matched": 3,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "voh",
+     "expected": "found",
+     "pred_records": 12,
+     "gold_records": 7,
+     "strict_matches": 3,
+     "relaxed_matches": 5,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 2,
+       "pred_index": 2,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 3,
+       "pred_index": 4,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 6,
+       "pred_index": 10,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      },
+      {
+       "gold_index": 4,
+       "pred_index": 6,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.875,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.5,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": "2.4",
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": 2.4,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "VCC": "3 V",
+         "IOH": "-16 mA",
+         "TA": "-40°C to 85°C"
+        },
+        "raw_condition": "I_{OH}=-16 mA; V_{CC}=3 V; -40°C to 85°C",
+        "warnings": []
+       }
+      },
+      {
+       "gold_index": 5,
+       "pred_index": 8,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.875,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.5,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": "2.3",
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": 2.3,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "VCC": "3 V",
+         "IOH": "-24 mA",
+         "TA": "-40°C to 85°C"
+        },
+        "raw_condition": "I_{OH}=-24 mA; V_{CC}=3 V; -40°C to 85°C",
+        "warnings": []
+       }
+      },
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.8333,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.333,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": "V_{CC} - 0.1",
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": "VCC - 0.1",
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "VCC": "1.65 V to 5.5 V",
+         "IOH": "-100 µA",
+         "TA": "-40°C to 85°C"
+        },
+        "raw_condition": "I_{OH}=-100 µA; V_{CC}=1.65 V to 5.5 V; -40°C to 85°C (over recommended operating free-air temperature range unless othe",
+        "warnings": []
+       }
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.8333,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.333,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": "V_{CC} - 0.15",
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": "VCC - 0.15",
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "VCC": "1.65 V to 5.5 V",
+         "IOH": "-100 µA",
+         "TA": "-40°C to 125°C (RECOMMENDED)"
+        },
+        "raw_condition": "I_{OH}=-100 µA; V_{CC}=1.65 V to 5.5 V; -40°C to 125°C RECOMMENDED",
+        "warnings": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S12",
+   "split": "tuning",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "expression_values",
+    "null_qualifier_column"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 23.7,
+   "poll_rounds": 0,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 2,
+   "gold_found_total": 3,
+   "pred_found_total": 7,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "voh",
+     "expected": "found",
+     "pred_records": 7,
+     "gold_records": 3,
+     "strict_matches": 0,
+     "relaxed_matches": 2,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 1,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.9167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": "1.2",
+         "typ": "1.55",
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": 1.2,
+         "typ": 1.55,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "VI": "V_{IH} or V_{IL}",
+         "VCC": "1.65V",
+         "IOH": "-4mA",
+         "TEMP": "Full (-40℃ to +125℃)"
+        },
+        "raw_condition": "V_I=V_{IH} or V_{IL}; V_{CC}=1.65V, I_{OH}=-4mA; Full temp range",
+        "warnings": []
+       }
+      },
+      {
+       "gold_index": 2,
+       "pred_index": 6,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.9167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": "3.8",
+         "typ": "4.5",
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": 3.8,
+         "typ": 4.5,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "VI": "V_{IH} or V_{IL}",
+         "VCC": "4.5V",
+         "IOH": "-32mA",
+         "TEMP": "Full (-40℃ to +125℃)"
+        },
+        "raw_condition": "V_I=V_{IH} or V_{IL}; V_{CC}=4.5V, I_{OH}=-32mA; Full temp range",
+        "warnings": []
+       }
+      },
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.8333,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.333,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": "V_{CC}-0.1",
+         "typ": "V_{CC}-0.01",
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": "VCC - 0.1",
+         "expression_typ": "VCC - 0.01",
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "VI": "V_{IH} or V_{IL}",
+         "VCC": "1.65V to 5.5V",
+         "IOH": "-100μA",
+         "TEMP": "Full (-40℃ to +125℃)"
+        },
+        "raw_condition": "V_I=V_{IH} or V_{IL}; V_{CC}=1.65V to 5.5V, I_{OH}=-100μA; Full temp range",
+        "warnings": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S13",
+   "split": "tuning",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "bilingual_unit_and_alias",
+    "chinese_datasheet",
+    "expression_values"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 110.4,
+   "poll_rounds": 0,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 2,
+   "gold_found_total": 4,
+   "pred_found_total": 12,
+   "gold_found_matched": 0,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "voh",
+     "expected": "found",
+     "pred_records": 12,
+     "gold_records": 4,
+     "strict_matches": 0,
+     "relaxed_matches": 2,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 2,
+       "pred_index": 1,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.9167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": "1.2",
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": 1.2,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "V_I": "V_{IH}或V_{IL}",
+         "I_O": "-4mA",
+         "V_DD": "1.65V"
+        },
+        "raw_condition": "V_I=V_{IH}或V_{IL}; I_O=-4mA; V_{DD}=1.65V",
+        "warnings": [
+         "intra_document_conflict_same_condition"
+        ]
+       }
+      },
+      {
+       "gold_index": 3,
+       "pred_index": 2,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.9167,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.667,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": "0.95",
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": 0.95,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "V_I": "V_{IH}或V_{IL}",
+         "I_O": "-4mA",
+         "V_DD": "1.65V"
+        },
+        "raw_condition": "V_I=V_{IH}或V_{IL}; I_O=-4mA; V_{DD}=1.65V",
+        "warnings": [
+         "intra_document_conflict_same_condition"
+        ]
+       }
+      },
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.8333,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.333,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": "V_{DD}-0.1",
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": "VDD - 0.1",
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "V_I": "V_{IH}或V_{IL}",
+         "I_O": "-100uA",
+         "V_DD": "1.65V~5.5V"
+        },
+        "raw_condition": "V_I=V_{IH}或V_{IL}; I_O=-100uA; V_{DD}=1.65V~5.5V",
+        "warnings": []
+       }
+      },
+      {
+       "gold_index": 1,
+       "pred_index": 11,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.8333,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.333,
+       "s_domain": true,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "electrical_characteristics",
+        "raw": {
+         "min": "V_{DD}-0.1",
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": "VDD - 0.1",
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "V_I": "V_{IH}或V_{IL}",
+         "I_O": "-100uA",
+         "V_DD": "1.65V\\sim5.5V"
+        },
+        "raw_condition": "V_I=V_{IH}或V_{IL}; I_O=-100uA; V_{DD}=1.65V\\sim5.5V",
+        "warnings": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S14",
+   "split": "tuning",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "custom_parameters",
+    "hard_negative_zero_hallucination",
+    "symbol_anti_hijack"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 122.2,
+   "poll_rounds": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 0,
+   "relaxed_matches": 0,
+   "gold_found_total": 0,
+   "pred_found_total": 0,
+   "gold_found_matched": 0,
+   "neg_total": 3,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "cpin_xi",
+     "expected": "not_found",
+     "pred_records": 0,
+     "pass_strict": true
+    },
+    {
+     "parameter_key": "cpin_xo",
+     "expected": "not_found",
+     "pred_records": 0,
+     "pass_strict": true
+    },
+    {
+     "parameter_key": "rneg_min",
+     "expected": "not_found",
+     "pred_records": 0,
+     "pass_strict": true
+    }
+   ]
+  },
+  {
+   "case_id": "EXT-S37",
+   "split": "tuning",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "full_profile_generic_ic",
+    "cache_reuse_check"
+   ],
+   "status": "completed",
+   "error": null,
+   "warnings": [],
+   "elapsed": 546.9,
+   "poll_rounds": 0,
+   "tp": 8,
+   "fp": 0,
+   "fn": 0,
+   "strict_matches": 3,
+   "relaxed_matches": 5,
+   "gold_found_total": 8,
+   "pred_found_total": 38,
+   "gold_found_matched": 3,
+   "neg_total": 0,
+   "neg_fp": 0,
+   "param_results": [
+    {
+     "parameter_key": "supply_voltage_operating",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "vin_abs_max",
+     "expected": "found",
+     "pred_records": 1,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": true,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    },
+    {
+     "parameter_key": "voh",
+     "expected": "found",
+     "pred_records": 11,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 6,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.775,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.5,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": "V_{CC}-0.1",
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": "VCC - 0.1",
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "IO": "-100 μA",
+         "VCC": "1.65 V to 5.5 V",
+         "TA": "-40 °C to +125 °C（-40~+85 °C 与 -40~+125 °C 两温度列数值相同）"
+        },
+        "raw_condition": "I_O=-100 μA; V_{CC}= 1.65 V to 5.5 V",
+        "warnings": [
+         "domain_outside_preferred: got recommended_operating, expected ['electrical_characteristics']"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "parameter_key": "vol",
+     "expected": "found",
+     "pred_records": 12,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": true,
+       "similarity": 0.775,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.5,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": null,
+         "typ": null,
+         "max": "0.10",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": 0.1,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "IO": "100 μA",
+         "VCC": "1.65 V to 5.5 V",
+         "TA": "-40 °C to +85 °C"
+        },
+        "raw_condition": "I_O= 100 μA; V_{CC}= 1.65 V to 5.5 V；温度列组：-40 °C to +85 °C",
+        "warnings": [
+         "domain_outside_preferred: got recommended_operating, expected ['electrical_characteristics']"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "parameter_key": "vih",
+     "expected": "found",
+     "pred_records": 4,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.65,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.0,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": "0.65V_{CC}",
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": "0.65 * V_CC",
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "VCC": "1.65 V to 1.95 V",
+         "TA": "-40 °C to +125 °C（-40~+85 °C 与 -40~+125 °C 两温度列数值相同）"
+        },
+        "raw_condition": "V_{CC}= 1.65 V to 1.95 V",
+        "warnings": []
+       }
+      }
+     ]
+    },
+    {
+     "parameter_key": "vil",
+     "expected": "found",
+     "pred_records": 4,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.65,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.0,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": null,
+         "typ": null,
+         "max": "0.35V_{CC}",
+         "nominal": null,
+         "unit": "V"
+        },
+        "norm": {
+         "min": null,
+         "typ": null,
+         "max": null,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": "0.35 * V_CC",
+         "expression_nominal": null,
+         "unit": "V"
+        },
+        "conditions": {
+         "VCC": "1.65 V to 1.95 V",
+         "TA": "-40 °C to +125 °C（-40~+85 °C 与 -40~+125 °C 两温度列数值相同）"
+        },
+        "raw_condition": "V_{CC}= 1.65 V to 1.95 V",
+        "warnings": []
+       }
+      }
+     ]
+    },
+    {
+     "parameter_key": "quiescent_current",
+     "expected": "found",
+     "pred_records": 2,
+     "gold_records": 1,
+     "strict_matches": 0,
+     "relaxed_matches": 0,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": false,
+       "relaxed": false,
+       "similarity": 0.65,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 0.0,
+       "s_domain": false,
+       "s_mpn": true,
+       "pred_snapshot": {
+        "domain": "recommended_operating",
+        "raw": {
+         "min": null,
+         "typ": "0.1",
+         "max": "10",
+         "nominal": null,
+         "unit": "μA"
+        },
+        "norm": {
+         "min": null,
+         "typ": 1e-07,
+         "max": 1e-05,
+         "nominal": null,
+         "expression_min": null,
+         "expression_typ": null,
+         "expression_max": null,
+         "expression_nominal": null,
+         "unit": "A"
+        },
+        "conditions": {
+         "V_I": "5.5 V or GND",
+         "I_O": "0 A",
+         "V_CC": "1.65 V to 5.5 V",
+         "T_amb": "-40 °C to +85 °C"
+        },
+        "raw_condition": "V_I= 5.5 V or GND; I_O= 0 A; V_{CC}= 1.65 V to 5.5 V；温度列: -40 °C to +85 °C",
+        "warnings": [
+         "domain_outside_preferred: got recommended_operating, expected ['electrical_characteristics']"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "parameter_key": "operating_temperature",
+     "expected": "found",
+     "pred_records": 3,
+     "gold_records": 1,
+     "strict_matches": 1,
+     "relaxed_matches": 1,
+     "pass_strict": false,
+     "details": [
+      {
+       "gold_index": 0,
+       "pred_index": 0,
+       "strict": true,
+       "relaxed": true,
+       "similarity": 1.0,
+       "s_val": true,
+       "s_unit": true,
+       "s_cond": 1.0,
+       "s_domain": true,
+       "s_mpn": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "multi_results": [
+  {
+   "case_id": "CMP-M01",
+   "split": "tuning",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "same_component_verify",
+    "true_conflict",
+    "non_table_supplement"
+   ],
+   "status": "completed",
+   "warnings": [],
+   "elapsed": 0.0,
+   "alignment_total": 1,
+   "alignment_correct": 1,
+   "alignment_accuracy": 1.0,
+   "align_results": [
+    {
+     "parameter_key": "min_output_capacitor",
+     "expected": "conflict",
+     "acceptable": [
+      "conflict"
+     ],
+     "actual": "conflict",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "case_id": "CMP-M02",
+   "split": "tuning",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "same_component_verify",
+    "mixed_consistent_and_conflict"
+   ],
+   "status": "completed",
+   "warnings": [],
+   "elapsed": 0.0,
+   "alignment_total": 5,
+   "alignment_correct": 4,
+   "alignment_accuracy": 0.8,
+   "align_results": [
+    {
+     "parameter_key": "supply_voltage_operating",
+     "expected": "consistent",
+     "acceptable": [
+      "consistent"
+     ],
+     "actual": "consistent",
+     "pass": true
+    },
+    {
+     "parameter_key": "vin_abs_max",
+     "expected": "consistent",
+     "acceptable": [
+      "consistent"
+     ],
+     "actual": "conflict",
+     "pass": false,
+     "summary": "检测到 1 处同条件数值冲突。",
+     "cell_summaries": {
+      "doc-10a2307db8c8c6eef63fd628e47737e0": "min=-0.3, max=7 V (over junction temperature range (unless otherwise noted)) ; min=-0.3, max=7.5 V (duty_cycle=5%, pulse_duration=200 μs)",
+      "doc-a244b0f8bd60ac0e28816cc1515c74c0": "min=-0.3, max=7 V (VIN, PGOOD, EN −0.3V to 7V)"
+     }
+    },
+    {
+     "parameter_key": "operating_temperature",
+     "expected": "consistent",
+     "acceptable": [
+      "consistent"
+     ],
+     "actual": "consistent",
+     "pass": true
+    },
+    {
+     "parameter_key": "min_output_capacitor",
+     "expected": "conflict",
+     "acceptable": [
+      "conflict"
+     ],
+     "actual": "conflict",
+     "pass": true
+    },
+    {
+     "parameter_key": "min_input_capacitor",
+     "expected": "conflict",
+     "acceptable": [
+      "conflict"
+     ],
+     "actual": "conflict",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "case_id": "CMP-M03",
+   "split": "tuning",
+   "difficulty": "medium",
+   "scenario_tags": [
+    "same_component_verify",
+    "true_conflict"
+   ],
+   "status": "completed",
+   "warnings": [],
+   "elapsed": 0.0,
+   "alignment_total": 1,
+   "alignment_correct": 1,
+   "alignment_accuracy": 1.0,
+   "align_results": [
+    {
+     "parameter_key": "vgs_th",
+     "expected": "conflict",
+     "acceptable": [
+      "conflict"
+     ],
+     "actual": "conflict",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "case_id": "CMP-M04",
+   "split": "tuning",
+   "difficulty": "hard",
+   "scenario_tags": [
+    "same_component_verify",
+    "true_conflict",
+    "bilingual_unit_and_alias"
+   ],
+   "status": "completed",
+   "warnings": [],
+   "elapsed": 0.0,
+   "alignment_total": 1,
+   "alignment_correct": 1,
+   "alignment_accuracy": 1.0,
+   "align_results": [
+    {
+     "parameter_key": "voh",
+     "expected": "conflict",
+     "acceptable": [
+      "conflict"
+     ],
+     "actual": "conflict",
+     "pass": true
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "presence_precision": 1.0,
+  "presence_recall": 0.9615,
+  "presence_f1": 0.9804,
+  "strict_matches_total": 44,
+  "relaxed_matches_total": 69,
+  "gold_found_total": 98,
+  "pred_found_total": 175,
+  "strict_record_recall": 0.449,
+  "strict_record_f1": 0.3223,
+  "relaxed_record_f1": 0.5055,
+  "intrinsic_hallucination_rate": 0.0,
+  "neg_total": 3,
+  "neg_fp": 0,
+  "alignment_total": 8,
+  "alignment_correct": 7,
+  "alignment_accuracy": 0.875,
+  "by_difficulty": {
+   "easy": {
+    "cases": 4,
+    "strict_matches": 3,
+    "gold_records": 5,
+    "strict_recall": 0.6,
+    "strict_record_f1": 0.375
+   },
+   "medium": {
+    "cases": 6,
+    "strict_matches": 14,
+    "gold_records": 29,
+    "strict_recall": 0.4828,
+    "strict_record_f1": 0.2642
+   },
+   "hard": {
+    "cases": 5,
+    "strict_matches": 27,
+    "gold_records": 64,
+    "strict_recall": 0.4219,
+    "strict_record_f1": 0.3576
+   }
+  }
+ },
+ "gates": [
+  {
+   "门槛": "内在幻觉率 ≤ 1.0%",
+   "实测": "0.0%",
+   "达标": true
+  },
+  {
+   "门槛": "Parameter Presence F1 ≥ 0.94",
+   "实测": "0.9804",
+   "达标": true
+  },
+  {
+   "门槛": "Alignment Status Accuracy ≥ 0.90",
+   "实测": "0.8750",
+   "达标": false
+  }
+ ]
+}
