@@ -799,3 +799,23 @@ DATASHEET_TEST_DATABASE_URL=postgresql://postgres:datasheet-test-only@127.0.0.1:
 uv run ruff check src tests
 uv run mypy
 ```
+
+## 单手册显式chunk ID验证（独立开关）
+
+原外部90题仍使用 `datasheet-agent-evaluate-chat`，不切换其他Agent实现。
+默认 `DATASHEET_REQUIRE_CHUNK_IDS=0` 保留原提示词；启用为1时，仅增加事实结论必须附
+工具原始chunk ID的输出要求，页码/章节不能替代ID；未找到项不附无关引用。
+不调整参数、Min/Typ/Max、工况范围或Gold。
+
+```bash
+DATASHEET_REQUIRE_CHUNK_IDS=1 uv run datasheet-agent-evaluate-chat \
+  --golden dataset/external/datasheet-rag/eval_golden.yaml --split test \
+  --report reports/agent/single90-explicit-ids-new.json
+```
+
+启用时Judge证据只按已存在ID绑定；`chunk_id_contract`单列完整ID、未知ID和缺失情况。
+裁判原始verdict与引用契约验收应分别报告，不能把空引用池的pass当作引用链通过。
+本轮保留旧章名兼容作为关闭开关时的历史复现行为，不扩大页码匹配。
+
+Judge仅补充原有JSON Schema字段类型提示和实际校验错误反馈，不更改评分维度、阈值、参考答案。
+新提示词/代码哈希须单独记录，不能将其分数混入开关关闭的基线。

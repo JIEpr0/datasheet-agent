@@ -9,10 +9,12 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import re
 from collections.abc import Sequence
 from typing import Any, Protocol
 
 import httpx
+from pydantic import ValidationError
 
 from datasheet_agent.config import Settings
 from datasheet_agent.domain import Answer
@@ -54,10 +56,23 @@ Required JSON keys: case_id, verdict, response_correct, semantic_correctness,
 numeric_correctness, unit_correctness, qualifier_correctness, condition_completeness,
 citation_groundedness, errors, rationale, confidence. Each non-null dimension is an object
 with integer score and short reason. Do not copy or wrap the input case object.
+response_correct must be a JSON boolean. confidence must be a JSON number from
+0 to 1, never a label such as low/medium/high or the candidate's confidence label.
+errors must be an array of strings; rationale must be a nonempty string.
 
 Return one JSON object matching the requested schema. Give only concise outcome reasons;
 do not reveal private chain-of-thought or reproduce the full input."""
 JUDGE_RUBRIC_VERSION = "datasheet-answer-judge-v1"
+
+
+def _validation_details(error: Exception) -> str:
+    if isinstance(error, ValidationError):
+        # 不把模型原始输入或异常context回灌；只反馈实际字段、类型与约束错误。
+        return json.dumps(
+            error.errors(include_input=False, include_context=False, include_url=False),
+            ensure_ascii=False,
+        )[:1200]
+    return type(error).__name__
 
 
 class AnswerJudge(Protocol):
@@ -169,6 +184,7 @@ class OpenAICompatibleJudge:
                                 "consistency check. Return a corrected JSON object only. Remember: "
                                 "response_correct=false requires verdict=fail, and verdict=pass "
                                 "requires every applicable dimension score to be at least 3."
+                                f" Validation details: {_validation_details(exc)}"
                             ),
                         },
                     ]
@@ -176,13 +192,26 @@ class OpenAICompatibleJudge:
                 await asyncio.sleep(min(self._retry_base_seconds * 2**attempt, 8))
         assert last_error is not None
         # 保留裁判原始输出与失败类型，供复判/排障；不再只留一个异常类名。
-        from pydantic import ValidationError
-
-        kind = "schema_violation" if isinstance(last_error, ValidationError) else "json_error"
-        raw = (last_content or "")[-2000:]
+        status = ""
+        if isinstance(last_error, httpx.HTTPStatusError):
+            kind = "http_error"
+            status = f"; http_status={last_error.response.status_code}"
+            raw = last_error.response.text
+        elif isinstance(last_error, httpx.TransportError):
+            kind = "transport_error"
+            raw = ""
+        else:
+            kind = "schema_violation" if isinstance(last_error, ValidationError) else "json_error"
+            raw = last_content or ""
+        # 先脱敏再截断，防止HTTP错误中的认证信息泄露或只剩半段凭据。
+        key = self._client.headers.get("Authorization", "").removeprefix("Bearer ")
+        if key:
+            raw = raw.replace(key, "[redacted]")
+        raw = re.sub(r"(?i)(Bearer\s+)\S+", r"\1[redacted]", raw)[-2000:]
         raise RuntimeError(
-            f"judge failed after {self._max_retries + 1} attempt(s): "
-            f"{type(last_error).__name__} ({kind}); raw={raw!r}"
+            f"judge failed after {attempt + 1} attempt(s): "
+            f"{type(last_error).__name__} ({kind}){status}; "
+            f"validation={_validation_details(last_error)}; raw={raw!r}"
         ) from last_error
 
 

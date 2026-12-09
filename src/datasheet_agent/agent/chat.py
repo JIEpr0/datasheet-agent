@@ -31,12 +31,23 @@ STRICT_ANSWER_SUFFIX = (
     "确实需要补充上下文时，补充内容必须逐条给出 chunk_id 或章节号，否则宁可不写。"
 )
 
+# 只明确引用输出协议，不改数值、工况或答案范围；默认关闭以保留原90题提示词。
+ID_CITATION_SUFFIX = (
+    "本次引用要求：上述页码、章节仅作辅助定位，不能替代原始 chunk_id。"
+    "每项有依据的事实结论后必须附工具真实返回的原始ID，如 [chunk-实际ID]；"
+    "只引用支持该结论的片段，不得编造或改写ID。"
+    "未找到所需信息可以明确拒答且不附引用，不得为凑引用附上无关片段。"
+)
+
 
 def system_prompt() -> str:
     """默认启用严格后缀；显式设置 DATASHEET_STRICT_ANSWER=0 可回到旧口径。"""
-    if os.getenv("DATASHEET_STRICT_ANSWER", "1") == "0":
-        return SYSTEM_PROMPT
-    return SYSTEM_PROMPT + STRICT_ANSWER_SUFFIX
+    prompt = SYSTEM_PROMPT
+    if os.getenv("DATASHEET_STRICT_ANSWER", "1") != "0":
+        prompt += STRICT_ANSWER_SUFFIX
+    if os.getenv("DATASHEET_REQUIRE_CHUNK_IDS", "0") == "1":
+        prompt += ID_CITATION_SUFFIX
+    return prompt
 
 
 async def create_graph() -> Any:

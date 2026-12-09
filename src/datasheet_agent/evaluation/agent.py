@@ -186,6 +186,21 @@ def cites_evidence(answer: str, evidence: Evidence) -> bool:
     return False
 
 
+def audit_chunk_ids(answer: str, evidence: list[Evidence], *, requires_id: bool) -> dict[str, Any]:
+    """引用ID必须完整存在于本册工具证据池；拒答不强制配无关引用。"""
+    mentioned = list(dict.fromkeys(re.findall(r"(?<![\w-])chunk-[A-Za-z0-9_-]+", answer)))
+    known = {item.chunk_id for item in evidence}
+    valid = [identity for identity in mentioned if identity in known]
+    unknown = [identity for identity in mentioned if identity not in known]
+    return {
+        "valid": not unknown and (bool(valid) or not requires_id),
+        "valid_ids": valid,
+        "unknown_ids": unknown,
+        "missing_required_ids": requires_id and not valid,
+        "requires_id": requires_id,
+    }
+
+
 async def evaluate_case(
     graph: Any, judge: Any, case: GoldenCase, *, timeout: float, recursion_limit: int
 ) -> dict[str, Any]:
@@ -238,7 +253,18 @@ async def evaluate_case(
     row["retrieved_evidence"] = [e.model_dump(mode="json") for e in available]
     if row["answer"]:
         # Cite only source IDs or chapter names explicitly present in the final answer.
-        cited = [e for e in available if cites_evidence(row["answer"], e)]
+        id_mode = os.getenv("DATASHEET_REQUIRE_CHUNK_IDS", "0") == "1"
+        audit = audit_chunk_ids(
+            row["answer"], available, requires_id=case.expected_response.value == "answer"
+        )
+        row["chunk_id_contract"] = audit
+        row["chunk_id_mode"] = id_mode
+        # 显式启用时只按已存在的ID绑定，不再用标题替缺失/错误ID兜底；旧模式不变。
+        cited = (
+            [e for e in available if e.chunk_id in audit["valid_ids"]]
+            if id_mode
+            else [e for e in available if cites_evidence(row["answer"], e)]
+        )
         cited.sort(key=lambda e: evidence_relevance(row["answer"], e), reverse=True)
         # 报告里分开记录"取到的证据"和"真正送进裁判的证据"，便于审计漏送。
         row["cited_evidence_ids"] = [e.chunk_id for e in cited]
@@ -411,6 +437,7 @@ async def run_evaluation(args: argparse.Namespace) -> None:
         ),
         "code_fingerprint": _code_fingerprint(),
         "strict_answer": os.getenv("DATASHEET_STRICT_ANSWER", "1") != "0",
+        "chunk_id_mode": os.getenv("DATASHEET_REQUIRE_CHUNK_IDS", "0") == "1",
         "judge_evidence_limit": _evidence_limit(),
         "judge_code_sha": _sha256_file(Path("src/datasheet_agent/evaluation/judge.py")),
         "split": args.split,
