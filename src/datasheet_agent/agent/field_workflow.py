@@ -228,6 +228,7 @@ class FieldState(TypedDict, total=False):
     field_budget: dict[str, Any]
     progress: dict[str, Any]
     coalesce_ready: bool
+    assessment_audit: dict[str, Any]
     worker_messages: list[BaseMessage]
     warnings: list[str]
     repair_used: bool
@@ -322,6 +323,7 @@ class FieldRuntime:
         delta: list[BaseMessage] = []
         assessment: FieldAssessment | None = None
         warnings = list(state["warnings"])
+        execution_error: dict[str, Any] | None = None
 
         async def collect() -> None:
             nonlocal assessment
@@ -343,6 +345,14 @@ class FieldRuntime:
             await asyncio.wait_for(collect(), timeout=self.remaining(state))
         except Exception as exc:
             warnings.append(f"本轮查证未完整结束：{type(exc).__name__}")
+            message = str(exc)
+            execution_error = {
+                "type": type(exc).__name__,
+                "http_status": getattr(getattr(exc, "response", None), "status_code", None),
+                "stage": "input_count"
+                if "Unable to count inputs" in message
+                else ("budget_gate" if "Evaluation budget" in message else "execution"),
+            }
         messages = before + delta
         seen, full = evidence_registry(messages, state["document_id"])
         # 复用Review的回填原则：只为真实见过的ID补读，未知ID绝不直接查询后认可。
@@ -417,6 +427,24 @@ class FieldRuntime:
             "field_results": results,
             "field_budget": asdict(budget),
             "warnings": warnings,
+            # 留下校验前的提交和引用集合，以便离线区分未见ID、未补读与空结论。
+            "assessment_audit": {
+                "submitted": assessment.model_dump(mode="json") if assessment else None,
+                "seen_ids": sorted(seen),
+                "full_ids": sorted(full),
+                "execution_error": execution_error,
+                "citations": [
+                    {
+                        "field_id": item.field_id,
+                        "unseen_ids": sorted(set(item.chunk_ids) - seen),
+                        "not_full_ids": sorted(set(item.chunk_ids) - full),
+                        "has_claim": bool((item.fact or item.conclusion).strip()),
+                    }
+                    for item in assessment.items
+                ]
+                if assessment
+                else [],
+            },
         }
 
     async def investigate_fields(self, state: FieldState) -> dict[str, Any]:
@@ -474,7 +502,7 @@ class FieldRuntime:
                     )
                     for f in fields
                 ]
-                return fields, items, [], 0, 0, 0.0, reason, tools, models, 0.0
+                return fields, items, [], 0, 0, 0.0, reason, tools, models, 0.0, {}
             remaining = deadline - started
             # 大依赖层的结构化提交比单字段更长；在同一文档时限内预留输出时间。
             closing = (
@@ -562,6 +590,7 @@ class FieldRuntime:
                 tools,
                 models,
                 closing,
+                child.get("assessment_audit", {}),
             )
 
         publish()
@@ -630,6 +659,7 @@ class FieldRuntime:
                         tl,
                         ml,
                         closing,
+                        audit,
                     ) = await completed
                     for item in items:
                         results[item.field_id] = item
@@ -652,6 +682,7 @@ class FieldRuntime:
                             "tool_limit": tl,
                             "model_limit": ml,
                             "finalization_reserved_seconds": round(closing, 3),
+                            "assessment_audit": audit,
                         }
                     )
                     publish()

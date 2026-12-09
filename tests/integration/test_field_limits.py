@@ -10,6 +10,72 @@ from datasheet_agent.agent.field_workflow import FieldBudget, FieldRuntime
 from datasheet_agent.config import Settings
 
 
+async def test_failed_citation_keeps_raw_submission_and_distinguishes_unseen_from_unread():
+    class Worker:
+        async def astream(self, *args, **kwargs):
+            yield {
+                "tools": {
+                    "messages": [
+                        ToolMessage(
+                            content=json.dumps(
+                                {
+                                    "document_id": "doc-1",
+                                    "results": [
+                                        {
+                                            "evidence": [
+                                                {"chunk_id": "seen", "excerpt": "source excerpt"}
+                                            ]
+                                        }
+                                    ],
+                                }
+                            ),
+                            name="search_evidence",
+                            tool_call_id="search",
+                        )
+                    ]
+                }
+            }
+            yield {
+                "model": {
+                    "structured_response": {
+                        "items": [
+                            {
+                                "field_id": key,
+                                "status": "supported",
+                                "fact": "claimed value",
+                                "conclusion": "",
+                                "conditions": [],
+                                "chunk_ids": [chunk],
+                            }
+                            for key, chunk in [("a", "seen"), ("b", "unknown")]
+                        ]
+                    }
+                }
+            }
+
+    runtime = FieldRuntime(Settings(_env_file=None), None, Worker(), None, {}, "")
+    result = await runtime.investigate(
+        {
+            "document_id": "doc-1",
+            "deadline": monotonic() + 10,
+            "field_plan": QuestionPlan(
+                fields=[{"id": "a", "question": "A"}, {"id": "b", "question": "B"}]
+            ),
+            "field_budget": asdict(
+                FieldBudget(max_tool_calls=0, max_model_calls=4, document_id="doc-1")
+            ),
+            "worker_messages": [HumanMessage(content="q")],
+            "warnings": [],
+        }
+    )
+    assert all(item.status == "failed" and not item.fact for item in result["field_results"])
+    audit = result["assessment_audit"]
+    assert audit["submitted"]["items"][0]["fact"] == "claimed value"
+    assert audit["citations"][0]["unseen_ids"] == []
+    assert audit["citations"][0]["not_full_ids"] == ["seen"]
+    assert audit["citations"][1]["unseen_ids"] == ["unknown"]
+
+
 def packet(doc="doc-1", chunk="chunk-a"):
     return ToolMessage(
         content=json.dumps(
