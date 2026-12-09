@@ -39,6 +39,13 @@ from datasheet_agent.agent.review_models import (
     ReviewResponse,
     ReviewSynthesis,
 )
+from datasheet_agent.agent.review_synthesis import (
+    can_merge,
+    comparison_scope,
+    fact_identity,
+    reference_locations,
+    render_comparison,
+)
 from datasheet_agent.agent.tool_input import (
     ToolInputRecoveryExhaustedError,
     ToolInputRecoveryMiddleware,
@@ -53,6 +60,8 @@ INVESTIGATION_TOOLS = (
     "get_document_outline",
     "read_document_sections",
 )
+SYNTHESIS_MAX_ITEMS = 16
+SYNTHESIS_MAX_SECONDS = 18
 
 SYSTEM_PROMPT = (
     "你是原理图评审的器件手册查证助手。系统已为目标手册完成入库，"
@@ -145,6 +154,7 @@ class State(TypedDict, total=False):
     answer: str
     response: ReviewResponse
     document_trace: list[dict[str, Any]]
+    synthesis_trace: dict[str, Any]
 
 
 class DocumentTaskState(TypedDict, total=False):
@@ -398,13 +408,31 @@ class ReviewRuntime:
     async def aggregate(self, state: State) -> dict[str, Any]:
         items = state.get("items", [])
         supported = [item for item in items if item.status == "supported"]
-        if len(state["documents"]) < 2 or not supported:
+        if len(state["documents"]) < 2 or not items:
             return {}
         warnings = list(state.get("warnings", []))
+        evidence = state.get("evidence", [])
+        started = monotonic()
+        answer = render_comparison(items, evidence, warnings)
+        remaining = state["deadline"] - 5 - monotonic()
+        trace = {
+            "mode": "comparison",
+            "input_items": len(items),
+            "supported_items": len(supported),
+            "input_evidence": len(evidence),
+        }
+        # 先生成可交付的比较。只有小结果集且仍有时间时才交给模型压缩表述。
+        if len(supported) > SYNTHESIS_MAX_ITEMS or remaining < 5 or not supported:
+            reason = "large_result" if len(supported) > SYNTHESIS_MAX_ITEMS else "short_deadline"
+            return {
+                "answer": answer,
+                "synthesis_trace": {
+                    **trace,
+                    "reason": reason if supported else "no_supported_items",
+                    "seconds": round(monotonic() - started, 3),
+                },
+            }
         try:
-            remaining = state["deadline"] - 5 - monotonic()
-            if remaining <= 0:
-                raise TimeoutError("答案合成预算耗尽")
             agent = create_agent(
                 model=self.model,
                 tools=[],
@@ -429,21 +457,26 @@ class ReviewRuntime:
                     },
                     config={"recursion_limit": 4},
                 ),
-                timeout=min(remaining, self.settings.llm_request_timeout_seconds),
+                timeout=min(
+                    remaining, self.settings.llm_request_timeout_seconds, SYNTHESIS_MAX_SECONDS
+                ),
             )
             synthesis = ReviewSynthesis.model_validate(result.get("structured_response"))
-            answer, conflicts = self.render_synthesis(
-                synthesis, supported, state.get("evidence", [])
+            compact, conflicts = self.render_synthesis(synthesis, supported, evidence)
+            trailing = render_comparison(
+                [item for item in items if item.status != "supported"], evidence, warnings
             )
+            answer = "\n\n".join(part for part in (compact, trailing) if part)
             warnings.extend(conflicts)
-        except Exception:
-            logger.warning("Review answer synthesis failed", exc_info=True)
-            warnings.append("多手册答案合成失败，已保留各手册查证结果")
-            return {"warnings": warnings}
-        for item in items:
-            if item.status != "supported":
-                answer += f"\n{item.target}：{self.render_items([item])}"
-        return {"answer": answer, "warnings": warnings}
+            trace["mode"] = "model"
+        except Exception as exc:
+            logger.warning("Review model synthesis fell back to comparison", exc_info=True)
+            trace["reason"] = type(exc).__name__
+        return {
+            "answer": answer,
+            "warnings": warnings,
+            "synthesis_trace": {**trace, "seconds": round(monotonic() - started, 3)},
+        }
 
     @staticmethod
     def render_synthesis(
@@ -458,17 +491,16 @@ class ReviewRuntime:
         warnings: list[str] = []
         for group in synthesis.groups:
             sources = [by_id[ref] for ref in group.item_ids]
+            if group.conflict:
+                if len({item.target for item in sources}) != 1 or (
+                    len({comparison_scope(item) for item in sources}) != 1
+                    or len({fact_identity(item) for item in sources}) < 2
+                ):
+                    raise ValueError("不同型号或工况的记录不能归为同一来源冲突")
+            elif len(sources) > 1 and not can_merge(sources):
+                raise ValueError("不同字段、工况或结论必须分别保留")
             targets = "、".join(dict.fromkeys(item.target for item in sources))
-            locations = []
-            for ref in dict.fromkeys(ref for item in sources for ref in item.evidence_ids):
-                entry = by_evidence[ref]
-                location = entry.file_name
-                if entry.page is not None:
-                    location += f"，第 {entry.page} 页"
-                elif entry.section:
-                    location += f"，{entry.section}"
-                if location not in locations:
-                    locations.append(location)
+            locations = reference_locations(sources, by_evidence)
             lines.append(f"{targets}：{group.text}（来源：{'；'.join(locations)}）")
             if group.conflict:
                 warnings.append(f"{targets}：多手册证据存在冲突，结论未统一")
