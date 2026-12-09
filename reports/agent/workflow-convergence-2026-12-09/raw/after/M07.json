@@ -3,7 +3,7 @@
   "arm": "after",
   "track": "multi",
   "run_type": "rerun_agent",
-  "source_commit": "3cf640d06aa7b2be5c4be8b6a8637ca6002e7266",
+  "source_commit": "f7c174eff22318ca0ec5102d13b89244eb78a766",
   "manifest_sha256": "e368a7f14086c72ce5bc290162db4959adb70cad240b6f14812fbe66c5b30637",
   "model": "gpt-6.2-sol",
   "max_output_tokens": 4096,
@@ -33,7 +33,7 @@
   "error": null,
   "response": {
     "status": "answered",
-    "answer": "### What is the documented total SRAM capacity for STM32F103RB specifically?\n- **STM32F103RB · What is the documented total SRAM capacity for STM32F103RB specifically?** 20 Kbytes of SRAM on the STM32F103RB.；来源 STM32F103RB.pdf，第 10 页；STM32F103RB.pdf，第 1 页\n\n### What is the documented total SRAM capacity for STM32F072RB specifically?\n- **STM32F072RB · What is the documented total SRAM capacity for STM32F072RB specifically?** 16 Kbytes of embedded SRAM (STM32F072RB).；来源 STM32F072RB.pdf，第 13 页；STM32F072RB.pdf，第 1 页\n\n### What is the documented total SRAM capacity for STM32L476RG specifically?\n- **STM32L476RG · What is the documented total SRAM capacity for STM32L476RG specifically?** STM32L476RG: 128 KB total SRAM.；来源 STM32L476RG.pdf，第 15 页\n\n### What is the documented total SRAM capacity for STM32C5A3ZG specifically, including the ECC segment?\n- **STM32C5A3ZG · What is the documented total SRAM capacity for STM32C5A3ZG specifically, including the ECC segment?** STM32C5A3ZG: 256 Kbytes total, including SRAM2.；来源 STM32C5A3ZG.pdf，第 4 页；STM32C5A3ZG.pdf，第 9 页\n\n### What size SRAM segment is documented as ECC-protected within the STM32C5A3ZG total?\n- **STM32C5A3ZG · What size SRAM segment is documented as ECC-protected within the STM32C5A3ZG total?** STM32C5A3ZG: 128 Kbytes (SRAM2).；条件 ECC is optional.；来源 STM32C5A3ZG.pdf，第 9 页",
+    "answer": "### What is the documented total SRAM capacity for STM32F103RB specifically, rather than a family-wide value?\n- **STM32F103RB · What is the documented total SRAM capacity for STM32F103RB specifically, rather than a family-wide value?** 20 Kbytes of total SRAM on the STM32F103RB.；来源 STM32F103RB.pdf，第 10 页；STM32F103RB.pdf，第 1 页\n\n### What is the documented total SRAM capacity for STM32F072RB specifically, rather than a family-wide value?\n- **STM32F072RB · What is the documented total SRAM capacity for STM32F072RB specifically, rather than a family-wide value?** 16 Kbytes of total embedded SRAM for the STM32F072RB.；来源 STM32F072RB.pdf，第 13 页；STM32F072RB.pdf，第 1 页\n\n### What is the documented total SRAM capacity for STM32L476RG specifically, rather than a family-wide value?\n- **STM32L476RG · What is the documented total SRAM capacity for STM32L476RG specifically, rather than a family-wide value?** 128 KB total SRAM for STM32L476RG.；来源 STM32L476RG.pdf，第 15 页；STM32L476RG.pdf，第 2 页\n\n### What is the documented total SRAM capacity for STM32C5A3ZG specifically, rather than a family-wide value?\n- **STM32C5A3ZG · What is the documented total SRAM capacity for STM32C5A3ZG specifically, rather than a family-wide value?** STM32C5A3ZG: 256 Kbytes total SRAM.；来源 STM32C5A3ZG.pdf，第 4 页\n\n### What is the size of the documented ECC-protected segment within the STM32C5A3ZG SRAM total? Report it separately as part of the total, not as additional SRAM.\n- **STM32C5A3ZG · What is the size of the documented ECC-protected segment within the STM32C5A3ZG SRAM total? Report it separately as part of the total, not as additional SRAM.** STM32C5A3ZG: 128 Kbytes of SRAM2 with optional ECC, included in the 256-Kbyte SRAM total.；来源 STM32C5A3ZG.pdf，第 4 页；STM32C5A3ZG.pdf，第 9 页",
     "items": [
       {
         "id": "doc-1e54ce18e6c34c5b4a78986f26e245e1:f103rb_sram",
@@ -41,9 +41,9 @@
         "document_ids": [
           "doc-1e54ce18e6c34c5b4a78986f26e245e1"
         ],
-        "question": "What is the documented total SRAM capacity for STM32F103RB specifically?",
+        "question": "What is the documented total SRAM capacity for STM32F103RB specifically, rather than a family-wide value?",
         "status": "supported",
-        "fact": "20 Kbytes of SRAM on the STM32F103RB.",
+        "fact": "20 Kbytes of total SRAM on the STM32F103RB.",
         "conclusion": "",
         "conditions": [],
         "evidence_ids": [
@@ -57,9 +57,9 @@
         "document_ids": [
           "doc-b01391f094699aeb6a4d952b587c06d1"
         ],
-        "question": "What is the documented total SRAM capacity for STM32F072RB specifically?",
+        "question": "What is the documented total SRAM capacity for STM32F072RB specifically, rather than a family-wide value?",
         "status": "supported",
-        "fact": "16 Kbytes of embedded SRAM (STM32F072RB).",
+        "fact": "16 Kbytes of total embedded SRAM for the STM32F072RB.",
         "conclusion": "",
         "conditions": [],
         "evidence_ids": [
@@ -73,13 +73,14 @@
         "document_ids": [
           "doc-a45a857e3aa75ac166dd532c76d76d5d"
         ],
-        "question": "What is the documented total SRAM capacity for STM32L476RG specifically?",
+        "question": "What is the documented total SRAM capacity for STM32L476RG specifically, rather than a family-wide value?",
         "status": "supported",
-        "fact": "STM32L476RG: 128 KB total SRAM.",
+        "fact": "128 KB total SRAM for STM32L476RG.",
         "conclusion": "",
         "conditions": [],
         "evidence_ids": [
-          "doc-a45a857e3aa75ac166dd532c76d76d5d:chunk-03684a571f3cebe46cd8ef03"
+          "doc-a45a857e3aa75ac166dd532c76d76d5d:chunk-03684a571f3cebe46cd8ef03",
+          "doc-a45a857e3aa75ac166dd532c76d76d5d:chunk-5dc748c44595572674ecd974"
         ]
       },
       {
@@ -88,32 +89,28 @@
         "document_ids": [
           "doc-5de55d687185d23349e83e09e3008a88"
         ],
-        "question": "What is the documented total SRAM capacity for STM32C5A3ZG specifically, including the ECC segment?",
+        "question": "What is the documented total SRAM capacity for STM32C5A3ZG specifically, rather than a family-wide value?",
         "status": "supported",
-        "fact": "STM32C5A3ZG: 256 Kbytes total, including SRAM2.",
+        "fact": "STM32C5A3ZG: 256 Kbytes total SRAM.",
         "conclusion": "",
         "conditions": [],
         "evidence_ids": [
-          "doc-5de55d687185d23349e83e09e3008a88:chunk-5f97ce156d30ccecba38ad86",
-          "doc-5de55d687185d23349e83e09e3008a88:chunk-d57743db26a44ede398204ab",
-          "doc-5de55d687185d23349e83e09e3008a88:chunk-b741624ccd4858a3dbea5973"
+          "doc-5de55d687185d23349e83e09e3008a88:chunk-5f97ce156d30ccecba38ad86"
         ]
       },
       {
-        "id": "doc-5de55d687185d23349e83e09e3008a88:c5a3zg_ecc_segment",
+        "id": "doc-5de55d687185d23349e83e09e3008a88:c5a3zg_sram_ecc",
         "target": "STM32C5A3ZG",
         "document_ids": [
           "doc-5de55d687185d23349e83e09e3008a88"
         ],
-        "question": "What size SRAM segment is documented as ECC-protected within the STM32C5A3ZG total?",
+        "question": "What is the size of the documented ECC-protected segment within the STM32C5A3ZG SRAM total? Report it separately as part of the total, not as additional SRAM.",
         "status": "supported",
-        "fact": "STM32C5A3ZG: 128 Kbytes (SRAM2).",
+        "fact": "STM32C5A3ZG: 128 Kbytes of SRAM2 with optional ECC, included in the 256-Kbyte SRAM total.",
         "conclusion": "",
-        "conditions": [
-          "ECC is optional."
-        ],
+        "conditions": [],
         "evidence_ids": [
-          "doc-5de55d687185d23349e83e09e3008a88:chunk-d57743db26a44ede398204ab",
+          "doc-5de55d687185d23349e83e09e3008a88:chunk-5f97ce156d30ccecba38ad86",
           "doc-5de55d687185d23349e83e09e3008a88:chunk-b741624ccd4858a3dbea5973"
         ]
       }
@@ -138,15 +135,6 @@
         "quote": "Reference: STM32F103xB | Part number: STM32F103RB STM32F103VB,STM32F103CB, STM32F103TB"
       },
       {
-        "id": "doc-b01391f094699aeb6a4d952b587c06d1:chunk-279c9eb34d7d49615dd217b0",
-        "document_id": "doc-b01391f094699aeb6a4d952b587c06d1",
-        "file_name": "STM32F072RB.pdf",
-        "chunk_id": "chunk-279c9eb34d7d49615dd217b0",
-        "page": 13,
-        "section": "3.2 Memories",
-        "quote": "16 Kbytes of embedded SRAM accessed (read/write) at CPU clock speed with 0 wait states and featuring embedded parity checking with exception generation for fail-critical applications. The non-volatile memory is divided into two arrays:"
-      },
-      {
         "id": "doc-b01391f094699aeb6a4d952b587c06d1:chunk-e92b2c5d29a2adb831b9a334",
         "document_id": "doc-b01391f094699aeb6a4d952b587c06d1",
         "file_name": "STM32F072RB.pdf",
@@ -154,6 +142,15 @@
         "page": 1,
         "section": "Features",
         "quote": "Reference: STM32F072x8STM32F072xB | Part number: STM32F072C8, STM32F072R8, STM32F072V8, STM32F072CB, STM32F072RB, STM32F072VB"
+      },
+      {
+        "id": "doc-b01391f094699aeb6a4d952b587c06d1:chunk-279c9eb34d7d49615dd217b0",
+        "document_id": "doc-b01391f094699aeb6a4d952b587c06d1",
+        "file_name": "STM32F072RB.pdf",
+        "chunk_id": "chunk-279c9eb34d7d49615dd217b0",
+        "page": 13,
+        "section": "3.2 Memories",
+        "quote": "16 Kbytes of embedded SRAM accessed (read/write) at CPU clock speed with 0 wait states and featuring embedded parity checking with exception generation for fail-critical applications. The non-volatile memory is divided into two arrays:"
       },
       {
         "id": "doc-a45a857e3aa75ac166dd532c76d76d5d:chunk-03684a571f3cebe46cd8ef03",
@@ -165,6 +162,15 @@
         "quote": "Peripheral: SRAM | Peripheral: SRAM | STM32 L476Rx: 128KB"
       },
       {
+        "id": "doc-a45a857e3aa75ac166dd532c76d76d5d:chunk-5dc748c44595572674ecd974",
+        "document_id": "doc-a45a857e3aa75ac166dd532c76d76d5d",
+        "file_name": "STM32L476RG.pdf",
+        "chunk_id": "chunk-5dc748c44595572674ecd974",
+        "page": 2,
+        "section": "Ultra-low-power Arm® Cortex®-M4 32-bit MCU+FPU, 100DMIPS, up to 1MB flash, 128 KB SRAM, USB OTG FS, LCD, ext. SMPS > Includes ST state-of-the-art patented technology",
+        "quote": "Reference: STM32L476xx | Part numbers: STM32L476RC, STM32L476VC, STM32L476JE, STM32L476ME, STM32L476QE, STM32L476RE, STM32L476VE, STM32L476ZE, STM32L476JG, STM32L476MG, STM32L476QG, STM32L476RG, STM32L476VG, STM32L476ZG"
+      },
+      {
         "id": "doc-5de55d687185d23349e83e09e3008a88:chunk-b741624ccd4858a3dbea5973",
         "document_id": "doc-5de55d687185d23349e83e09e3008a88",
         "file_name": "STM32C5A3ZG.pdf",
@@ -172,15 +178,6 @@
         "page": 9,
         "section": "Arm® Cortex®-M33 32-bit MCU with FPU, at 144 MHz, 593 CoreMark®, 1 Mbyte flash memory, 256-Kbyte RAM, I3C, cryptography > 3.4.2 Embedded SRAMs",
         "quote": "SRAM1: 128 Kbytes SRAM2: 128 Kbytes with optional ECC"
-      },
-      {
-        "id": "doc-5de55d687185d23349e83e09e3008a88:chunk-d57743db26a44ede398204ab",
-        "document_id": "doc-5de55d687185d23349e83e09e3008a88",
-        "file_name": "STM32C5A3ZG.pdf",
-        "chunk_id": "chunk-d57743db26a44ede398204ab",
-        "page": 9,
-        "section": "Arm® Cortex®-M33 32-bit MCU with FPU, at 144 MHz, 593 CoreMark®, 1 Mbyte flash memory, 256-Kbyte RAM, I3C, cryptography > 3.4.2 Embedded SRAMs",
-        "quote": "Two SRAMs are embedded in the STM32C5A3xxx devices."
       },
       {
         "id": "doc-5de55d687185d23349e83e09e3008a88:chunk-5f97ce156d30ccecba38ad86",
@@ -197,7 +194,7 @@
   "document_trace": [
     {
       "document_id": "doc-1e54ce18e6c34c5b4a78986f26e245e1",
-      "seconds": 32.07,
+      "seconds": 27.902,
       "error": null,
       "item_statuses": {
         "supported": 1
@@ -210,19 +207,20 @@
           ],
           "document_id": "doc-1e54ce18e6c34c5b4a78986f26e245e1",
           "status": "supported",
-          "seconds": 31.988,
+          "seconds": 27.82,
           "reason": null,
           "tool_calls": 3,
           "model_calls": 3,
           "tool_limit": 9,
-          "model_limit": 8
+          "model_limit": 8,
+          "finalization_reserved_seconds": 12
         }
       ],
       "plan": {
         "fields": [
           {
             "id": "f103rb_sram",
-            "question": "What is the documented total SRAM capacity for STM32F103RB specifically?",
+            "question": "What is the documented total SRAM capacity for STM32F103RB specifically, rather than a family-wide value?",
             "evidence_group": "sram_capacity",
             "depends_on": [],
             "activation_condition": "",
@@ -244,11 +242,12 @@
         "evidence_reserve": 0,
         "investigation_deadline": null,
         "finalization_deadline": null
-      }
+      },
+      "execution_mode": "dependency_frontiers"
     },
     {
       "document_id": "doc-b01391f094699aeb6a4d952b587c06d1",
-      "seconds": 33.118,
+      "seconds": 58.939,
       "error": null,
       "item_statuses": {
         "supported": 1
@@ -261,19 +260,20 @@
           ],
           "document_id": "doc-b01391f094699aeb6a4d952b587c06d1",
           "status": "supported",
-          "seconds": 33.066,
-          "reason": null,
-          "tool_calls": 4,
-          "model_calls": 3,
+          "seconds": 58.887,
+          "reason": "本册模型调用达到查证截止时间",
+          "tool_calls": 6,
+          "model_calls": 7,
           "tool_limit": 9,
-          "model_limit": 8
+          "model_limit": 8,
+          "finalization_reserved_seconds": 12
         }
       ],
       "plan": {
         "fields": [
           {
             "id": "f072rb_sram",
-            "question": "What is the documented total SRAM capacity for STM32F072RB specifically?",
+            "question": "What is the documented total SRAM capacity for STM32F072RB specifically, rather than a family-wide value?",
             "evidence_group": "sram_capacity",
             "depends_on": [],
             "activation_condition": "",
@@ -286,8 +286,8 @@
       "budget": {
         "max_tool_calls": 9,
         "max_model_calls": 8,
-        "tool_calls": 4,
-        "model_calls": 3,
+        "tool_calls": 6,
+        "model_calls": 7,
         "final_calls": 0,
         "stop_reason": null,
         "document_id": "doc-b01391f094699aeb6a4d952b587c06d1",
@@ -295,11 +295,12 @@
         "evidence_reserve": 0,
         "investigation_deadline": null,
         "finalization_deadline": null
-      }
+      },
+      "execution_mode": "dependency_frontiers"
     },
     {
       "document_id": "doc-a45a857e3aa75ac166dd532c76d76d5d",
-      "seconds": 30.572,
+      "seconds": 26.141,
       "error": null,
       "item_statuses": {
         "supported": 1
@@ -312,19 +313,20 @@
           ],
           "document_id": "doc-a45a857e3aa75ac166dd532c76d76d5d",
           "status": "supported",
-          "seconds": 30.544,
+          "seconds": 26.113,
           "reason": null,
-          "tool_calls": 2,
+          "tool_calls": 3,
           "model_calls": 3,
           "tool_limit": 9,
-          "model_limit": 8
+          "model_limit": 8,
+          "finalization_reserved_seconds": 12
         }
       ],
       "plan": {
         "fields": [
           {
             "id": "l476rg_sram",
-            "question": "What is the documented total SRAM capacity for STM32L476RG specifically?",
+            "question": "What is the documented total SRAM capacity for STM32L476RG specifically, rather than a family-wide value?",
             "evidence_group": "sram_capacity",
             "depends_on": [],
             "activation_condition": "",
@@ -337,7 +339,7 @@
       "budget": {
         "max_tool_calls": 9,
         "max_model_calls": 8,
-        "tool_calls": 2,
+        "tool_calls": 3,
         "model_calls": 3,
         "final_calls": 0,
         "stop_reason": null,
@@ -346,11 +348,12 @@
         "evidence_reserve": 0,
         "investigation_deadline": null,
         "finalization_deadline": null
-      }
+      },
+      "execution_mode": "dependency_frontiers"
     },
     {
       "document_id": "doc-5de55d687185d23349e83e09e3008a88",
-      "seconds": 30.237,
+      "seconds": 25.692,
       "error": null,
       "item_statuses": {
         "supported": 2
@@ -360,31 +363,32 @@
           "field_id": "c5a3zg_sram",
           "field_ids": [
             "c5a3zg_sram",
-            "c5a3zg_ecc_segment"
+            "c5a3zg_sram_ecc"
           ],
           "document_id": "doc-5de55d687185d23349e83e09e3008a88",
           "status": "supported",
-          "seconds": 30.202,
+          "seconds": 25.658,
           "reason": null,
-          "tool_calls": 4,
+          "tool_calls": 3,
           "model_calls": 3,
           "tool_limit": 9,
-          "model_limit": 8
+          "model_limit": 8,
+          "finalization_reserved_seconds": 12
         }
       ],
       "plan": {
         "fields": [
           {
             "id": "c5a3zg_sram",
-            "question": "What is the documented total SRAM capacity for STM32C5A3ZG specifically, including the ECC segment?",
+            "question": "What is the documented total SRAM capacity for STM32C5A3ZG specifically, rather than a family-wide value?",
             "evidence_group": "sram_capacity",
             "depends_on": [],
             "activation_condition": "",
             "accept_not_found_dependency": false
           },
           {
-            "id": "c5a3zg_ecc_segment",
-            "question": "What size SRAM segment is documented as ECC-protected within the STM32C5A3ZG total?",
+            "id": "c5a3zg_sram_ecc",
+            "question": "What is the size of the documented ECC-protected segment within the STM32C5A3ZG SRAM total? Report it separately as part of the total, not as additional SRAM.",
             "evidence_group": "sram_capacity",
             "depends_on": [],
             "activation_condition": "",
@@ -397,7 +401,7 @@
       "budget": {
         "max_tool_calls": 9,
         "max_model_calls": 8,
-        "tool_calls": 4,
+        "tool_calls": 3,
         "model_calls": 3,
         "final_calls": 0,
         "stop_reason": null,
@@ -406,7 +410,8 @@
         "evidence_reserve": 0,
         "investigation_deadline": null,
         "finalization_deadline": null
-      }
+      },
+      "execution_mode": "dependency_frontiers"
     }
   ],
   "synthesis_trace": {
@@ -427,7 +432,7 @@
           "fields": [
             {
               "id": "f103rb_sram",
-              "question": "What is the documented total SRAM capacity for STM32F103RB specifically?",
+              "question": "What is the documented total SRAM capacity for STM32F103RB specifically, rather than a family-wide value?",
               "evidence_group": "sram_capacity",
               "depends_on": [],
               "activation_condition": "",
@@ -444,7 +449,7 @@
           "fields": [
             {
               "id": "f072rb_sram",
-              "question": "What is the documented total SRAM capacity for STM32F072RB specifically?",
+              "question": "What is the documented total SRAM capacity for STM32F072RB specifically, rather than a family-wide value?",
               "evidence_group": "sram_capacity",
               "depends_on": [],
               "activation_condition": "",
@@ -461,7 +466,7 @@
           "fields": [
             {
               "id": "l476rg_sram",
-              "question": "What is the documented total SRAM capacity for STM32L476RG specifically?",
+              "question": "What is the documented total SRAM capacity for STM32L476RG specifically, rather than a family-wide value?",
               "evidence_group": "sram_capacity",
               "depends_on": [],
               "activation_condition": "",
@@ -478,15 +483,15 @@
           "fields": [
             {
               "id": "c5a3zg_sram",
-              "question": "What is the documented total SRAM capacity for STM32C5A3ZG specifically, including the ECC segment?",
+              "question": "What is the documented total SRAM capacity for STM32C5A3ZG specifically, rather than a family-wide value?",
               "evidence_group": "sram_capacity",
               "depends_on": [],
               "activation_condition": "",
               "accept_not_found_dependency": false
             },
             {
-              "id": "c5a3zg_ecc_segment",
-              "question": "What size SRAM segment is documented as ECC-protected within the STM32C5A3ZG total?",
+              "id": "c5a3zg_sram_ecc",
+              "question": "What is the size of the documented ECC-protected segment within the STM32C5A3ZG SRAM total? Report it separately as part of the total, not as additional SRAM.",
               "evidence_group": "sram_capacity",
               "depends_on": [],
               "activation_condition": "",
@@ -498,11 +503,20 @@
         }
       }
     ],
+    "shared_plan": null,
     "comparisons": [],
     "omitted_requests": []
   },
-  "seconds": 74.067,
-  "model_calls": 13,
+  "planning_trace": {
+    "mode": "model",
+    "seconds": 12.752,
+    "budget_seconds": 43.749,
+    "shared_template": false,
+    "shared_fields": 0,
+    "expanded_fields": 5
+  },
+  "seconds": 73.378,
+  "model_calls": 17,
   "mcp_tool_calls": [
     "search_evidence",
     "search_evidence",
@@ -513,6 +527,8 @@
     "get_evidence",
     "get_evidence",
     "get_evidence",
+    "read_document_sections",
+    "search_evidence",
     "search_evidence",
     "get_evidence",
     "get_evidence",

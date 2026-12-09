@@ -3,7 +3,7 @@
   "arm": "after",
   "track": "multi",
   "run_type": "rerun_agent",
-  "source_commit": "3cf640d06aa7b2be5c4be8b6a8637ca6002e7266",
+  "source_commit": "f7c174eff22318ca0ec5102d13b89244eb78a766",
   "manifest_sha256": "e368a7f14086c72ce5bc290162db4959adb70cad240b6f14812fbe66c5b30637",
   "model": "gpt-6.2-sol",
   "max_output_tokens": 4096,
@@ -28,17 +28,17 @@
   "error": null,
   "response": {
     "status": "answered",
-    "answer": "### What is the maximum converter resolution of the ADS1115, in bits?\n- **ADS1115 · What is the maximum converter resolution of the ADS1115, in bits?** 16 bits；来源 ADS1115.pdf，第 3 页\n\n### Which digital interface does the ADS1115 use?\n- **ADS1115 · Which digital interface does the ADS1115 use?** I²C；来源 ADS1115.pdf，第 3 页\n\n### What is the maximum converter resolution of the MCP3008, in bits?\n- **MCP3008 · What is the maximum converter resolution of the MCP3008, in bits?** 10 bits (maximum)；来源 MCP3008.pdf，第 1 页；MCP3008.pdf，第 17 页\n\n### Which digital interface does the MCP3008 use?\n- **MCP3008 · Which digital interface does the MCP3008 use?** 4-wire SPI-compatible serial interface；来源 MCP3008.pdf，第 17 页\n\n### What is the maximum converter resolution of the MCP3421, in bits?\n- **MCP3421 · What is the maximum converter resolution of the MCP3421, in bits?** 18 bits (maximum)；来源 MCP3421.pdf，第 1 页\n\n### Which digital interface does the MCP3421 use?\n- **MCP3421 · Which digital interface does the MCP3421 use?** Two-wire I²C-compatible serial interface；来源 MCP3421.pdf，第 1 页",
+    "answer": "### What is the target device's maximum ADC conversion resolution in bits?\n- **ADS1115 · What is the target device's maximum ADC conversion resolution in bits?** 16 bits (ADS1115 ADC conversion resolution; no separate Max rating in the device comparison table).；来源 ADS1115.pdf，第 3 页\n- **MCP3008 · What is the target device's maximum ADC conversion resolution in bits?** MCP3008: 10 bits (maximum ADC conversion resolution).；来源 MCP3008.pdf，第 1 页\n- **MCP3421 · What is the target device's maximum ADC conversion resolution in bits?** 18 bits (maximum ADC conversion resolution).；条件 MCP3421 configured for 3.75 samples/s (S1:S0 = 11).；来源 MCP3421.pdf，第 1 页；MCP3421.pdf，第 16 页\n\n### What digital interface protocol does the target device use?\n- **ADS1115 · What digital interface protocol does the target device use?** I²C (ADS1115 digital interface).；来源 ADS1115.pdf，第 3 页\n- **MCP3008 · What digital interface protocol does the target device use?** MCP3008: SPI-compatible serial interface.；来源 MCP3008.pdf，第 1 页\n- **MCP3421 · What digital interface protocol does the target device use?** Two-wire I²C-compatible serial interface.；来源 MCP3421.pdf，第 1 页",
     "items": [
       {
-        "id": "doc-eefff4d412ce2dcd7e659f47238edc9b:ads1115_resolution",
+        "id": "doc-eefff4d412ce2dcd7e659f47238edc9b:doc0_f0",
         "target": "ADS1115",
         "document_ids": [
           "doc-eefff4d412ce2dcd7e659f47238edc9b"
         ],
-        "question": "What is the maximum converter resolution of the ADS1115, in bits?",
+        "question": "What is the target device's maximum ADC conversion resolution in bits?",
         "status": "supported",
-        "fact": "16 bits",
+        "fact": "16 bits (ADS1115 ADC conversion resolution; no separate Max rating in the device comparison table).",
         "conclusion": "",
         "conditions": [],
         "evidence_ids": [
@@ -46,14 +46,14 @@
         ]
       },
       {
-        "id": "doc-eefff4d412ce2dcd7e659f47238edc9b:ads1115_interface",
+        "id": "doc-eefff4d412ce2dcd7e659f47238edc9b:doc0_f1",
         "target": "ADS1115",
         "document_ids": [
           "doc-eefff4d412ce2dcd7e659f47238edc9b"
         ],
-        "question": "Which digital interface does the ADS1115 use?",
+        "question": "What digital interface protocol does the target device use?",
         "status": "supported",
-        "fact": "I²C",
+        "fact": "I²C (ADS1115 digital interface).",
         "conclusion": "",
         "conditions": [],
         "evidence_ids": [
@@ -61,60 +61,62 @@
         ]
       },
       {
-        "id": "doc-42f8e09ffc67d500e7f3e2928ee399a3:mcp3008_resolution",
+        "id": "doc-42f8e09ffc67d500e7f3e2928ee399a3:doc1_f0",
         "target": "MCP3008",
         "document_ids": [
           "doc-42f8e09ffc67d500e7f3e2928ee399a3"
         ],
-        "question": "What is the maximum converter resolution of the MCP3008, in bits?",
+        "question": "What is the target device's maximum ADC conversion resolution in bits?",
         "status": "supported",
-        "fact": "10 bits (maximum)",
+        "fact": "MCP3008: 10 bits (maximum ADC conversion resolution).",
         "conclusion": "",
         "conditions": [],
         "evidence_ids": [
-          "doc-42f8e09ffc67d500e7f3e2928ee399a3:chunk-1431e11b1334d8f7f946e5c8",
-          "doc-42f8e09ffc67d500e7f3e2928ee399a3:chunk-fc441e177a3c52bb901e9e43"
+          "doc-42f8e09ffc67d500e7f3e2928ee399a3:chunk-cd460ef33621b83de27cf729"
         ]
       },
       {
-        "id": "doc-42f8e09ffc67d500e7f3e2928ee399a3:mcp3008_interface",
+        "id": "doc-42f8e09ffc67d500e7f3e2928ee399a3:doc1_f1",
         "target": "MCP3008",
         "document_ids": [
           "doc-42f8e09ffc67d500e7f3e2928ee399a3"
         ],
-        "question": "Which digital interface does the MCP3008 use?",
+        "question": "What digital interface protocol does the target device use?",
         "status": "supported",
-        "fact": "4-wire SPI-compatible serial interface",
+        "fact": "MCP3008: SPI-compatible serial interface.",
         "conclusion": "",
         "conditions": [],
         "evidence_ids": [
-          "doc-42f8e09ffc67d500e7f3e2928ee399a3:chunk-fc441e177a3c52bb901e9e43"
+          "doc-42f8e09ffc67d500e7f3e2928ee399a3:chunk-cd460ef33621b83de27cf729"
         ]
       },
       {
-        "id": "doc-4049ea552aa35cf3759e72aed568f44b:mcp3421_resolution",
+        "id": "doc-4049ea552aa35cf3759e72aed568f44b:doc2_f0",
         "target": "MCP3421",
         "document_ids": [
           "doc-4049ea552aa35cf3759e72aed568f44b"
         ],
-        "question": "What is the maximum converter resolution of the MCP3421, in bits?",
+        "question": "What is the target device's maximum ADC conversion resolution in bits?",
         "status": "supported",
-        "fact": "18 bits (maximum)",
+        "fact": "18 bits (maximum ADC conversion resolution).",
         "conclusion": "",
-        "conditions": [],
+        "conditions": [
+          "MCP3421 configured for 3.75 samples/s (S1:S0 = 11)."
+        ],
         "evidence_ids": [
-          "doc-4049ea552aa35cf3759e72aed568f44b:chunk-88344856f14580a1015f2fec"
+          "doc-4049ea552aa35cf3759e72aed568f44b:chunk-88344856f14580a1015f2fec",
+          "doc-4049ea552aa35cf3759e72aed568f44b:chunk-9a8dd5c5f5a7dcbb45266eb6"
         ]
       },
       {
-        "id": "doc-4049ea552aa35cf3759e72aed568f44b:mcp3421_interface",
+        "id": "doc-4049ea552aa35cf3759e72aed568f44b:doc2_f1",
         "target": "MCP3421",
         "document_ids": [
           "doc-4049ea552aa35cf3759e72aed568f44b"
         ],
-        "question": "Which digital interface does the MCP3421 use?",
+        "question": "What digital interface protocol does the target device use?",
         "status": "supported",
-        "fact": "Two-wire I²C-compatible serial interface",
+        "fact": "Two-wire I²C-compatible serial interface.",
         "conclusion": "",
         "conditions": [],
         "evidence_ids": [
@@ -133,22 +135,13 @@
         "quote": "DEVICE: ADS1115 | RESOLUTION (Bits): 16 | MAXIMUM SAMPLE RATE (SPS): 860 | INPUT CHANNELS Differential (Single-Ended): 2 (4) | PGA: Yes | INTERFACE: I2C | SPECIAL FEATURES: Comparator"
       },
       {
-        "id": "doc-42f8e09ffc67d500e7f3e2928ee399a3:chunk-1431e11b1334d8f7f946e5c8",
+        "id": "doc-42f8e09ffc67d500e7f3e2928ee399a3:chunk-cd460ef33621b83de27cf729",
         "document_id": "doc-42f8e09ffc67d500e7f3e2928ee399a3",
         "file_name": "MCP3008.pdf",
-        "chunk_id": "chunk-1431e11b1334d8f7f946e5c8",
+        "chunk_id": "chunk-cd460ef33621b83de27cf729",
         "page": 1,
-        "section": "2.7V 4-Channel/8-Channel 10-Bit A/D Converters with SPI Serial Interface > Features",
-        "quote": "• 10-bit resolution • ± 1 LSB max DNL • ± 1 LSB max INL • 4 (MCP3004) or 8 (MCP3008) input channels • Analog inputs programmable as single-ended or pseudo-differential pairs • On-chip sample and hold • SPI serial interface (modes 0,0 and 1,1) • Single supply operation: 2.7V - 5.5V • Sample Rate: - 200 ksps max. at $V _ { \\mathsf { D D } } = 5 V$ - 75 ksps max. at $V _ { \\mathrm { D D } } = 2 . 7 V$ • Low power CMOS technology • 5 nA typical standby current, 2 µA max. • 500 µA max. active current at 5V • Available in PDIP, SOIC and TSSOP packages • SOIC-14, SOIC-16, TSSOP-14: AEC-Q100 qualified for automotive applications - Temperature Grade $-40^{\\circ}C \\mathrm{t}0+125^{\\circ}C$ • PDIP-14 and PDIP-16: $- 4 0 ^ { \\circ } \\mathbf { C }$ to $+ 8 5 ^ { \\circ } \\mathbf { C }$"
-      },
-      {
-        "id": "doc-42f8e09ffc67d500e7f3e2928ee399a3:chunk-fc441e177a3c52bb901e9e43",
-        "document_id": "doc-42f8e09ffc67d500e7f3e2928ee399a3",
-        "file_name": "MCP3008.pdf",
-        "chunk_id": "chunk-fc441e177a3c52bb901e9e43",
-        "page": 17,
-        "section": "2.7V 4-Channel/8-Channel 10-Bit A/D Converters with SPI Serial Interface > 4.0 DEVICE OPERATION",
-        "quote": "The MCP3004/3008 A/D converters employ a conventional SAR architecture. With this architecture, a sample is acquired on an internal sample/hold capacitor for 1.5 clock cycles starting on the first rising edge of the serial clock once CS has been pulled low. Following this sample time, the device uses the collected charge on the internal sample and hold capacitor to produce a serial 10-bit digital output code. Conversion rates of 200 ksps are possible on the MCP3004/3008. See **Section 6.2 “Maintaining Minimum Clock Speed”**, “Maintaining Minimum Clock Speed”, for information on minimum clock rates. Communication with the device is accomplished using a 4-wire SPI-compatible interface."
+        "section": "2.7V 4-Channel/8-Channel 10-Bit A/D Converters with SPI Serial Interface > Description",
+        "quote": "The Microchip Technology Inc. MCP3004/3008 devices are successive approximation 10-bit Analogto-Digital (A/D) converters with on-board sample and hold circuitry. The MCP3004 is programmable to provide two pseudo-differential input pairs or four single-ended inputs. The MCP3008 is programmable to provide four pseudo-differential input pairs or eight single-ended inputs. Differential Nonlinearity (DNL) and Integral Nonlinearity (INL) are specified at ±1 LSB. Communication with the devices is accomplished using a simple serial interface compatible with the SPI protocol. The devices are capable of conversion rates of up to 200 ksps. The MCP3004/3008 devices operate over a broad voltage range (2.7V - 5.5V). Low-current design permits operation with typical standby currents of only 5 nA and typical active currents of about 300 µA."
       },
       {
         "id": "doc-4049ea552aa35cf3759e72aed568f44b:chunk-88344856f14580a1015f2fec",
@@ -158,6 +151,15 @@
         "page": 1,
         "section": "18-Bit Analog-to-Digital Converter with $\\mathbf { I } ^ { 2 } \\mathbf { C }$ Interface and On-Board Reference > Description",
         "quote": "The MCP3421 is a single channel low-noise, high accuracy ΔΣ A/D converter with differential inputs and up to 18 bits of resolution in a small SOT-23-6 package. The on-board precision 2.048V reference voltage enables an input range of ±2.048V differentially (Δ voltage = 4.096V). The device uses a two-wire I2C compatible serial interface and operates from a single 2.7V to 5.5V power supply."
+      },
+      {
+        "id": "doc-4049ea552aa35cf3759e72aed568f44b:chunk-9a8dd5c5f5a7dcbb45266eb6",
+        "document_id": "doc-4049ea552aa35cf3759e72aed568f44b",
+        "file_name": "MCP3421.pdf",
+        "chunk_id": "chunk-9a8dd5c5f5a7dcbb45266eb6",
+        "page": 16,
+        "section": "18-Bit Analog-to-Digital Converter with $\\mathbf { I } ^ { 2 } \\mathbf { C }$ Interface and On-Board Reference > bit 3-2 S1-S0: Sample Rate Selection Bit",
+        "quote": "00 = 240 SPS (12 bits) **(Default)** 01 = 60 SPS (14 bits) 10 = 15 SPS (16 bits) 11 = 3.75 SPS (18 bits)"
       }
     ],
     "warnings": []
@@ -165,48 +167,51 @@
   "document_trace": [
     {
       "document_id": "doc-eefff4d412ce2dcd7e659f47238edc9b",
-      "seconds": 33.139,
+      "seconds": 29.617,
       "error": null,
       "item_statuses": {
         "supported": 2
       },
       "groups": [
         {
-          "field_id": "ads1115_resolution",
+          "field_id": "doc0_f0",
           "field_ids": [
-            "ads1115_resolution",
-            "ads1115_interface"
+            "doc0_f0",
+            "doc0_f1"
           ],
           "document_id": "doc-eefff4d412ce2dcd7e659f47238edc9b",
           "status": "supported",
-          "seconds": 33.058,
+          "seconds": 29.536,
           "reason": null,
           "tool_calls": 2,
           "model_calls": 3,
           "tool_limit": 9,
-          "model_limit": 8
+          "model_limit": 8,
+          "finalization_reserved_seconds": 12
         }
       ],
       "plan": {
         "fields": [
           {
-            "id": "ads1115_resolution",
-            "question": "What is the maximum converter resolution of the ADS1115, in bits?",
-            "evidence_group": "device_overview",
+            "id": "doc0_f0",
+            "question": "What is the target device's maximum ADC conversion resolution in bits?",
+            "evidence_group": "device_features",
             "depends_on": [],
             "activation_condition": "",
             "accept_not_found_dependency": false
           },
           {
-            "id": "ads1115_interface",
-            "question": "Which digital interface does the ADS1115 use?",
-            "evidence_group": "device_overview",
+            "id": "doc0_f1",
+            "question": "What digital interface protocol does the target device use?",
+            "evidence_group": "device_features",
             "depends_on": [],
             "activation_condition": "",
             "accept_not_found_dependency": false
           }
         ],
-        "scope_notes": [],
+        "scope_notes": [
+          "Record datasheet evidence for each field and present the three devices side by side."
+        ],
         "omitted_requests": []
       },
       "budget": {
@@ -221,112 +226,56 @@
         "evidence_reserve": 0,
         "investigation_deadline": null,
         "finalization_deadline": null
-      }
+      },
+      "execution_mode": "dependency_frontiers"
     },
     {
       "document_id": "doc-42f8e09ffc67d500e7f3e2928ee399a3",
-      "seconds": 33.626,
+      "seconds": 28.677,
       "error": null,
       "item_statuses": {
         "supported": 2
       },
       "groups": [
         {
-          "field_id": "mcp3008_resolution",
+          "field_id": "doc1_f0",
           "field_ids": [
-            "mcp3008_resolution",
-            "mcp3008_interface"
+            "doc1_f0",
+            "doc1_f1"
           ],
           "document_id": "doc-42f8e09ffc67d500e7f3e2928ee399a3",
           "status": "supported",
-          "seconds": 33.575,
-          "reason": null,
-          "tool_calls": 3,
-          "model_calls": 3,
-          "tool_limit": 9,
-          "model_limit": 8
-        }
-      ],
-      "plan": {
-        "fields": [
-          {
-            "id": "mcp3008_resolution",
-            "question": "What is the maximum converter resolution of the MCP3008, in bits?",
-            "evidence_group": "device_overview",
-            "depends_on": [],
-            "activation_condition": "",
-            "accept_not_found_dependency": false
-          },
-          {
-            "id": "mcp3008_interface",
-            "question": "Which digital interface does the MCP3008 use?",
-            "evidence_group": "device_overview",
-            "depends_on": [],
-            "activation_condition": "",
-            "accept_not_found_dependency": false
-          }
-        ],
-        "scope_notes": [],
-        "omitted_requests": []
-      },
-      "budget": {
-        "max_tool_calls": 9,
-        "max_model_calls": 8,
-        "tool_calls": 3,
-        "model_calls": 3,
-        "final_calls": 0,
-        "stop_reason": null,
-        "document_id": "doc-42f8e09ffc67d500e7f3e2928ee399a3",
-        "hard_model_limit": null,
-        "evidence_reserve": 0,
-        "investigation_deadline": null,
-        "finalization_deadline": null
-      }
-    },
-    {
-      "document_id": "doc-4049ea552aa35cf3759e72aed568f44b",
-      "seconds": 33.032,
-      "error": null,
-      "item_statuses": {
-        "supported": 2
-      },
-      "groups": [
-        {
-          "field_id": "mcp3421_resolution",
-          "field_ids": [
-            "mcp3421_resolution",
-            "mcp3421_interface"
-          ],
-          "document_id": "doc-4049ea552aa35cf3759e72aed568f44b",
-          "status": "supported",
-          "seconds": 33.005,
+          "seconds": 28.625,
           "reason": null,
           "tool_calls": 2,
           "model_calls": 3,
           "tool_limit": 9,
-          "model_limit": 8
+          "model_limit": 8,
+          "finalization_reserved_seconds": 12
         }
       ],
       "plan": {
         "fields": [
           {
-            "id": "mcp3421_resolution",
-            "question": "What is the maximum converter resolution of the MCP3421, in bits?",
-            "evidence_group": "device_overview",
+            "id": "doc1_f0",
+            "question": "What is the target device's maximum ADC conversion resolution in bits?",
+            "evidence_group": "device_features",
             "depends_on": [],
             "activation_condition": "",
             "accept_not_found_dependency": false
           },
           {
-            "id": "mcp3421_interface",
-            "question": "Which digital interface does the MCP3421 use?",
-            "evidence_group": "device_overview",
+            "id": "doc1_f1",
+            "question": "What digital interface protocol does the target device use?",
+            "evidence_group": "device_features",
             "depends_on": [],
             "activation_condition": "",
             "accept_not_found_dependency": false
           }
         ],
-        "scope_notes": [],
+        "scope_notes": [
+          "Record datasheet evidence for each field and present the three devices side by side."
+        ],
         "omitted_requests": []
       },
       "budget": {
@@ -336,12 +285,77 @@
         "model_calls": 3,
         "final_calls": 0,
         "stop_reason": null,
+        "document_id": "doc-42f8e09ffc67d500e7f3e2928ee399a3",
+        "hard_model_limit": null,
+        "evidence_reserve": 0,
+        "investigation_deadline": null,
+        "finalization_deadline": null
+      },
+      "execution_mode": "dependency_frontiers"
+    },
+    {
+      "document_id": "doc-4049ea552aa35cf3759e72aed568f44b",
+      "seconds": 31.708,
+      "error": null,
+      "item_statuses": {
+        "supported": 2
+      },
+      "groups": [
+        {
+          "field_id": "doc2_f0",
+          "field_ids": [
+            "doc2_f0",
+            "doc2_f1"
+          ],
+          "document_id": "doc-4049ea552aa35cf3759e72aed568f44b",
+          "status": "supported",
+          "seconds": 31.68,
+          "reason": null,
+          "tool_calls": 3,
+          "model_calls": 3,
+          "tool_limit": 9,
+          "model_limit": 8,
+          "finalization_reserved_seconds": 12
+        }
+      ],
+      "plan": {
+        "fields": [
+          {
+            "id": "doc2_f0",
+            "question": "What is the target device's maximum ADC conversion resolution in bits?",
+            "evidence_group": "device_features",
+            "depends_on": [],
+            "activation_condition": "",
+            "accept_not_found_dependency": false
+          },
+          {
+            "id": "doc2_f1",
+            "question": "What digital interface protocol does the target device use?",
+            "evidence_group": "device_features",
+            "depends_on": [],
+            "activation_condition": "",
+            "accept_not_found_dependency": false
+          }
+        ],
+        "scope_notes": [
+          "Record datasheet evidence for each field and present the three devices side by side."
+        ],
+        "omitted_requests": []
+      },
+      "budget": {
+        "max_tool_calls": 9,
+        "max_model_calls": 8,
+        "tool_calls": 3,
+        "model_calls": 3,
+        "final_calls": 0,
+        "stop_reason": null,
         "document_id": "doc-4049ea552aa35cf3759e72aed568f44b",
         "hard_model_limit": null,
         "evidence_reserve": 0,
         "investigation_deadline": null,
         "finalization_deadline": null
-      }
+      },
+      "execution_mode": "dependency_frontiers"
     }
   ],
   "synthesis_trace": {
@@ -352,7 +366,7 @@
     "derivations": [],
     "derivation_methods": {},
     "derivation_assessments": [],
-    "seconds": 0.0
+    "seconds": 0.001
   },
   "review_plan": {
     "documents": [
@@ -361,23 +375,25 @@
         "plan": {
           "fields": [
             {
-              "id": "ads1115_resolution",
-              "question": "What is the maximum converter resolution of the ADS1115, in bits?",
-              "evidence_group": "device_overview",
+              "id": "doc0_f0",
+              "question": "What is the target device's maximum ADC conversion resolution in bits?",
+              "evidence_group": "device_features",
               "depends_on": [],
               "activation_condition": "",
               "accept_not_found_dependency": false
             },
             {
-              "id": "ads1115_interface",
-              "question": "Which digital interface does the ADS1115 use?",
-              "evidence_group": "device_overview",
+              "id": "doc0_f1",
+              "question": "What digital interface protocol does the target device use?",
+              "evidence_group": "device_features",
               "depends_on": [],
               "activation_condition": "",
               "accept_not_found_dependency": false
             }
           ],
-          "scope_notes": [],
+          "scope_notes": [
+            "Record datasheet evidence for each field and present the three devices side by side."
+          ],
           "omitted_requests": []
         }
       },
@@ -386,23 +402,25 @@
         "plan": {
           "fields": [
             {
-              "id": "mcp3008_resolution",
-              "question": "What is the maximum converter resolution of the MCP3008, in bits?",
-              "evidence_group": "device_overview",
+              "id": "doc1_f0",
+              "question": "What is the target device's maximum ADC conversion resolution in bits?",
+              "evidence_group": "device_features",
               "depends_on": [],
               "activation_condition": "",
               "accept_not_found_dependency": false
             },
             {
-              "id": "mcp3008_interface",
-              "question": "Which digital interface does the MCP3008 use?",
-              "evidence_group": "device_overview",
+              "id": "doc1_f1",
+              "question": "What digital interface protocol does the target device use?",
+              "evidence_group": "device_features",
               "depends_on": [],
               "activation_condition": "",
               "accept_not_found_dependency": false
             }
           ],
-          "scope_notes": [],
+          "scope_notes": [
+            "Record datasheet evidence for each field and present the three devices side by side."
+          ],
           "omitted_requests": []
         }
       },
@@ -411,31 +429,65 @@
         "plan": {
           "fields": [
             {
-              "id": "mcp3421_resolution",
-              "question": "What is the maximum converter resolution of the MCP3421, in bits?",
-              "evidence_group": "device_overview",
+              "id": "doc2_f0",
+              "question": "What is the target device's maximum ADC conversion resolution in bits?",
+              "evidence_group": "device_features",
               "depends_on": [],
               "activation_condition": "",
               "accept_not_found_dependency": false
             },
             {
-              "id": "mcp3421_interface",
-              "question": "Which digital interface does the MCP3421 use?",
-              "evidence_group": "device_overview",
+              "id": "doc2_f1",
+              "question": "What digital interface protocol does the target device use?",
+              "evidence_group": "device_features",
               "depends_on": [],
               "activation_condition": "",
               "accept_not_found_dependency": false
             }
           ],
-          "scope_notes": [],
+          "scope_notes": [
+            "Record datasheet evidence for each field and present the three devices side by side."
+          ],
           "omitted_requests": []
         }
       }
     ],
+    "shared_plan": {
+      "fields": [
+        {
+          "id": "max_resolution",
+          "question": "What is the target device's maximum ADC conversion resolution in bits?",
+          "evidence_group": "device_features",
+          "depends_on": [],
+          "activation_condition": "",
+          "accept_not_found_dependency": false
+        },
+        {
+          "id": "digital_interface",
+          "question": "What digital interface protocol does the target device use?",
+          "evidence_group": "device_features",
+          "depends_on": [],
+          "activation_condition": "",
+          "accept_not_found_dependency": false
+        }
+      ],
+      "scope_notes": [
+        "Record datasheet evidence for each field and present the three devices side by side."
+      ],
+      "omitted_requests": []
+    },
     "comparisons": [],
     "omitted_requests": []
   },
-  "seconds": 47.764,
+  "planning_trace": {
+    "mode": "model",
+    "seconds": 8.958,
+    "budget_seconds": 43.749,
+    "shared_template": true,
+    "shared_fields": 2,
+    "expanded_fields": 6
+  },
+  "seconds": 41.789,
   "model_calls": 10,
   "mcp_tool_calls": [
     "search_evidence",

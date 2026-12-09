@@ -3,7 +3,7 @@
   "arm": "after",
   "track": "multi",
   "run_type": "rerun_agent",
-  "source_commit": "3cf640d06aa7b2be5c4be8b6a8637ca6002e7266",
+  "source_commit": "f7c174eff22318ca0ec5102d13b89244eb78a766",
   "manifest_sha256": "e368a7f14086c72ce5bc290162db4959adb70cad240b6f14812fbe66c5b30637",
   "model": "gpt-6.2-sol",
   "max_output_tokens": 4096,
@@ -28,20 +28,20 @@
   "error": null,
   "response": {
     "status": "partial",
-    "answer": "### What headline slew rate (value and units) does the datasheet state for OPA620? Do not substitute gain bandwidth.\n- **OPA620 · What headline slew rate (value and units) does the datasheet state for OPA620? Do not substitute gain bandwidth.** 190 V/µs (Typ in Electrical Characteristics).；条件 V_S = 5.5 V; G = +1 V/V; 4 V step.；来源 OPA620.pdf，第 1 页；OPA620.pdf，第 7 页\n\n### What test conditions or qualifiers, if any, accompany the cited OPA620 headline slew rate?\n- **OPA620 · What test conditions or qualifiers, if any, accompany the cited OPA620 headline slew rate?** The headline lists no test conditions; the matching Electrical Characteristics entry is typical, not a specified minimum or maximum.；条件 V_S = 5.5 V; G = +1 V/V; 4 V step.；来源 OPA620.pdf，第 1 页；OPA620.pdf，第 7 页\n\n### What headline slew rate (value and units) does the datasheet state for OPA2591? Do not substitute gain bandwidth.\n- **OPA2591 · What headline slew rate (value and units) does the datasheet state for OPA2591? Do not substitute gain bandwidth.** 100 V/µs (Typ)；来源 OPA2591.pdf，第 1 页；OPA2591.pdf，第 6 页\n\n### What test conditions or qualifiers, if any, accompany the cited OPA2591 headline slew rate?\n- **OPA2591 · What test conditions or qualifiers, if any, accompany the cited OPA2591 headline slew rate?** The headline lists no test conditions; the electrical characteristics table specifies the test conditions below.；条件 Gain G = ±1; output step V_O = 70 V.；Table defaults: V_S = 85 V (±42.5 V), T_A = 25 °C, R_L = 10 kΩ to mid-supply, and V_CM = V_OUT = mid-supply.；来源 OPA2591.pdf，第 1 页；OPA2591.pdf，第 6 页\n\n### 尚未核实或不适用\n- **TLV9062 · What headline slew rate (value and units) does the datasheet state for TLV9062? Do not substitute gain bandwidth.** 查证失败；模型未返回唯一的计划查询项，尚未完成查证\n- **TLV9062 · What test conditions or qualifiers, if any, accompany the cited TLV9062 headline slew rate?** 查证失败；模型未返回唯一的计划查询项，尚未完成查证",
+    "answer": "### For the requested model, what slew rate does the datasheet highlight? Label the value with the model designation, include the units, and preserve any test conditions explicitly associated with that value. Do not substitute gain bandwidth for slew rate.\n- **OPA620 · For the requested model, what slew rate does the datasheet highlight? Label the value with the model designation, include the units, and preserve any test conditions explicitly associated with that value. Do not substitute gain bandwidth for slew rate.** OPA620 slew rate: 190 V/µs (Typ).；条件 V_S = 5.5 V, G = +1, 4 V step.；来源 OPA620.pdf，第 1 页；OPA620.pdf，第 7 页\n- **TLV9062 · For the requested model, what slew rate does the datasheet highlight? Label the value with the model designation, include the units, and preserve any test conditions explicitly associated with that value. Do not substitute gain bandwidth for slew rate.** TLV9062 slew rate: 6.5 V/µs (typical).；条件 V_S = 5 V; G = +1 (unity gain).；T_A = 25 °C; R_L = 10 kΩ connected to V_S/2; V_CM = V_OUT = V_S/2.；来源 TLV9061.pdf，第 24 页；TLV9061.pdf，第 13 页\n\n### 尚未核实或不适用\n- **OPA2591 · For the requested model, what slew rate does the datasheet highlight? Label the value with the model designation, include the units, and preserve any test conditions explicitly associated with that value. Do not substitute gain bandwidth for slew rate.** 查证失败；模型未返回唯一的计划查询项，尚未完成查证",
     "items": [
       {
-        "id": "doc-25d64dad417c4cdeb72eb5493ccfc109:opa620_slew_rate",
+        "id": "doc-25d64dad417c4cdeb72eb5493ccfc109:doc0_f0",
         "target": "OPA620",
         "document_ids": [
           "doc-25d64dad417c4cdeb72eb5493ccfc109"
         ],
-        "question": "What headline slew rate (value and units) does the datasheet state for OPA620? Do not substitute gain bandwidth.",
+        "question": "For the requested model, what slew rate does the datasheet highlight? Label the value with the model designation, include the units, and preserve any test conditions explicitly associated with that value. Do not substitute gain bandwidth for slew rate.",
         "status": "supported",
-        "fact": "190 V/µs (Typ in Electrical Characteristics).",
+        "fact": "OPA620 slew rate: 190 V/µs (Typ).",
         "conclusion": "",
         "conditions": [
-          "V_S = 5.5 V; G = +1 V/V; 4 V step."
+          "V_S = 5.5 V, G = +1, 4 V step."
         ],
         "evidence_ids": [
           "doc-25d64dad417c4cdeb72eb5493ccfc109:chunk-1da7fd74ba5522eaa2c1c6ec",
@@ -49,66 +49,12 @@
         ]
       },
       {
-        "id": "doc-25d64dad417c4cdeb72eb5493ccfc109:opa620_slew_context",
-        "target": "OPA620",
-        "document_ids": [
-          "doc-25d64dad417c4cdeb72eb5493ccfc109"
-        ],
-        "question": "What test conditions or qualifiers, if any, accompany the cited OPA620 headline slew rate?",
-        "status": "supported",
-        "fact": "The headline lists no test conditions; the matching Electrical Characteristics entry is typical, not a specified minimum or maximum.",
-        "conclusion": "",
-        "conditions": [
-          "V_S = 5.5 V; G = +1 V/V; 4 V step."
-        ],
-        "evidence_ids": [
-          "doc-25d64dad417c4cdeb72eb5493ccfc109:chunk-1da7fd74ba5522eaa2c1c6ec",
-          "doc-25d64dad417c4cdeb72eb5493ccfc109:chunk-0998d38af2da8ccfb335e0a1"
-        ]
-      },
-      {
-        "id": "doc-827309a37ff4847f27ac898aaee2dbc1:opa2591_slew_rate",
+        "id": "doc-827309a37ff4847f27ac898aaee2dbc1:doc1_f0",
         "target": "OPA2591",
         "document_ids": [
           "doc-827309a37ff4847f27ac898aaee2dbc1"
         ],
-        "question": "What headline slew rate (value and units) does the datasheet state for OPA2591? Do not substitute gain bandwidth.",
-        "status": "supported",
-        "fact": "100 V/µs (Typ)",
-        "conclusion": "",
-        "conditions": [],
-        "evidence_ids": [
-          "doc-827309a37ff4847f27ac898aaee2dbc1:chunk-aa3c5ccca4b7a6b20dc531a3",
-          "doc-827309a37ff4847f27ac898aaee2dbc1:chunk-8118530c0c7784c66b7f0c98"
-        ]
-      },
-      {
-        "id": "doc-827309a37ff4847f27ac898aaee2dbc1:opa2591_slew_context",
-        "target": "OPA2591",
-        "document_ids": [
-          "doc-827309a37ff4847f27ac898aaee2dbc1"
-        ],
-        "question": "What test conditions or qualifiers, if any, accompany the cited OPA2591 headline slew rate?",
-        "status": "supported",
-        "fact": "The headline lists no test conditions; the electrical characteristics table specifies the test conditions below.",
-        "conclusion": "",
-        "conditions": [
-          "Gain G = ±1; output step V_O = 70 V.",
-          "Table defaults: V_S = 85 V (±42.5 V), T_A = 25 °C, R_L = 10 kΩ to mid-supply, and V_CM = V_OUT = mid-supply."
-        ],
-        "evidence_ids": [
-          "doc-827309a37ff4847f27ac898aaee2dbc1:chunk-aa3c5ccca4b7a6b20dc531a3",
-          "doc-827309a37ff4847f27ac898aaee2dbc1:chunk-8118530c0c7784c66b7f0c98",
-          "doc-827309a37ff4847f27ac898aaee2dbc1:chunk-9ffc3a6e9f621d0072d08cd3"
-        ]
-      },
-      {
-        "id": "doc-886beb416b9396aeda7b289a677503ed:tlv9062_slew_rate",
-        "target": "TLV9062",
-        "document_ids": [
-          "doc-886beb416b9396aeda7b289a677503ed"
-        ],
-        "question": "What headline slew rate (value and units) does the datasheet state for TLV9062? Do not substitute gain bandwidth.",
+        "question": "For the requested model, what slew rate does the datasheet highlight? Label the value with the model designation, include the units, and preserve any test conditions explicitly associated with that value. Do not substitute gain bandwidth for slew rate.",
         "status": "failed",
         "fact": "",
         "conclusion": "模型未返回唯一的计划查询项，尚未完成查证。",
@@ -116,17 +62,24 @@
         "evidence_ids": []
       },
       {
-        "id": "doc-886beb416b9396aeda7b289a677503ed:tlv9062_slew_context",
+        "id": "doc-886beb416b9396aeda7b289a677503ed:doc2_f0",
         "target": "TLV9062",
         "document_ids": [
           "doc-886beb416b9396aeda7b289a677503ed"
         ],
-        "question": "What test conditions or qualifiers, if any, accompany the cited TLV9062 headline slew rate?",
-        "status": "failed",
-        "fact": "",
-        "conclusion": "模型未返回唯一的计划查询项，尚未完成查证。",
-        "conditions": [],
-        "evidence_ids": []
+        "question": "For the requested model, what slew rate does the datasheet highlight? Label the value with the model designation, include the units, and preserve any test conditions explicitly associated with that value. Do not substitute gain bandwidth for slew rate.",
+        "status": "supported",
+        "fact": "TLV9062 slew rate: 6.5 V/µs (typical).",
+        "conclusion": "",
+        "conditions": [
+          "V_S = 5 V; G = +1 (unity gain).",
+          "T_A = 25 °C; R_L = 10 kΩ connected to V_S/2; V_CM = V_OUT = V_S/2."
+        ],
+        "evidence_ids": [
+          "doc-886beb416b9396aeda7b289a677503ed:chunk-0fd998d392b89ab4d8be6df2",
+          "doc-886beb416b9396aeda7b289a677503ed:chunk-7563b2b7f81ccea2d1fa3645",
+          "doc-886beb416b9396aeda7b289a677503ed:chunk-6ecdc369fa977e5a57902964"
+        ]
       }
     ],
     "evidence": [
@@ -149,31 +102,31 @@
         "quote": "PARAMETER: SR | PARAMETER: Slew rate | TEST CONDITIONS: V_S=5.5V, G=+1, 4V step | TYP: 190 | UNIT: V/μs"
       },
       {
-        "id": "doc-827309a37ff4847f27ac898aaee2dbc1:chunk-aa3c5ccca4b7a6b20dc531a3",
-        "document_id": "doc-827309a37ff4847f27ac898aaee2dbc1",
-        "file_name": "OPA2591.pdf",
-        "chunk_id": "chunk-aa3c5ccca4b7a6b20dc531a3",
-        "page": 1,
-        "section": "OPAx591 85V, Precision (1µV/°C), Low-Power (450μA), High-Slew Rate (100V/μs) Op Amps With MUX-Friendly Inputs > 3 Description",
-        "quote": "The OPAx591 and OPA2591 (OPAx591) are a family of high precision, 85V CMOS power amplifiers available in small, industry standard packages."
+        "id": "doc-886beb416b9396aeda7b289a677503ed:chunk-0fd998d392b89ab4d8be6df2",
+        "document_id": "doc-886beb416b9396aeda7b289a677503ed",
+        "file_name": "TLV9061.pdf",
+        "chunk_id": "chunk-0fd998d392b89ab4d8be6df2",
+        "page": 24,
+        "section": "8.1 Application Information",
+        "quote": "The TLV906x family features 10MHz bandwidth and 6.5V/µs slew rate with only 538µA of supply current per channel, providing good AC-performance at very low power consumption. DC applications are well served with a very low input noise voltage of 10nV/√ Hz at 10kHz, low input bias current, and a typical input offset voltage of 0.3mV."
       },
       {
-        "id": "doc-827309a37ff4847f27ac898aaee2dbc1:chunk-8118530c0c7784c66b7f0c98",
-        "document_id": "doc-827309a37ff4847f27ac898aaee2dbc1",
-        "file_name": "OPA2591.pdf",
-        "chunk_id": "chunk-8118530c0c7784c66b7f0c98",
-        "page": 6,
-        "section": "OPAx591 85V, Precision (1µV/°C), Low-Power (450μA), High-Slew Rate (100V/μs) Op Amps With MUX-Friendly Inputs > 5.6 Electrical Characteristics",
-        "quote": "PARAMETER: SR | PARAMETER: Slew rate | TEST CONDITIONS: G = ±1, V_O = 70V step | TYP: 100 | UNIT: V/μs"
+        "id": "doc-886beb416b9396aeda7b289a677503ed:chunk-7563b2b7f81ccea2d1fa3645",
+        "document_id": "doc-886beb416b9396aeda7b289a677503ed",
+        "file_name": "TLV9061.pdf",
+        "chunk_id": "chunk-7563b2b7f81ccea2d1fa3645",
+        "page": 13,
+        "section": "6.10 Electrical Characteristics",
+        "quote": "PARAMETER: SR | PARAMETER: Slew rate | TEST CONDITIONS: V_S=5V, G=+1 | TYP: 6.5 | UNIT: V/μs"
       },
       {
-        "id": "doc-827309a37ff4847f27ac898aaee2dbc1:chunk-9ffc3a6e9f621d0072d08cd3",
-        "document_id": "doc-827309a37ff4847f27ac898aaee2dbc1",
-        "file_name": "OPA2591.pdf",
-        "chunk_id": "chunk-9ffc3a6e9f621d0072d08cd3",
-        "page": 6,
-        "section": "OPAx591 85V, Precision (1µV/°C), Low-Power (450μA), High-Slew Rate (100V/μs) Op Amps With MUX-Friendly Inputs > 5.6 Electrical Characteristics",
-        "quote": "at $V _ { S } = 8 5 V$ (±42.5V), $\\mathsf { T } _ { \\mathsf { A } } = 2 5 ^ { \\circ } \\mathsf { C }$ $R _ { L } = 1 0 \\kappa \\Omega$ to mid-supply, and $V _ { \\mathsf { C M } } = V _ { \\mathsf { O U T } }$ = mid-supply (unless otherwise noted)"
+        "id": "doc-886beb416b9396aeda7b289a677503ed:chunk-6ecdc369fa977e5a57902964",
+        "document_id": "doc-886beb416b9396aeda7b289a677503ed",
+        "file_name": "TLV9061.pdf",
+        "chunk_id": "chunk-6ecdc369fa977e5a57902964",
+        "page": 13,
+        "section": "6.10 Electrical Characteristics",
+        "quote": "For $\\nabla _ { \\mathbb { S } }$ (Total Supply Voltage) = (V+) – (V–) = 1.8V to 5.5V at $\\mathsf{T}_{\\mathsf{A}} = 25^{\\circ} \\mathsf{C}, \\mathsf{R}_{\\mathsf{L}} = 10 \\mathsf{k} \\mathsf{\\Omega}$ connected to $V_{\\mathrm{S}} / 2, V_{\\mathrm{CM}} = V_{\\mathrm{S}} / 2,$ and $V _ { \\mathrm { O U T } } = V _ { \\mathrm { S } } / 2$ (unless otherwise noted)"
       }
     ],
     "warnings": []
@@ -181,41 +134,33 @@
   "document_trace": [
     {
       "document_id": "doc-25d64dad417c4cdeb72eb5493ccfc109",
-      "seconds": 32.472,
+      "seconds": 26.754,
       "error": null,
       "item_statuses": {
-        "supported": 2
+        "supported": 1
       },
       "groups": [
         {
-          "field_id": "opa620_slew_rate",
+          "field_id": "doc0_f0",
           "field_ids": [
-            "opa620_slew_rate",
-            "opa620_slew_context"
+            "doc0_f0"
           ],
           "document_id": "doc-25d64dad417c4cdeb72eb5493ccfc109",
           "status": "supported",
-          "seconds": 32.39,
+          "seconds": 26.703,
           "reason": null,
           "tool_calls": 3,
           "model_calls": 3,
           "tool_limit": 9,
-          "model_limit": 8
+          "model_limit": 8,
+          "finalization_reserved_seconds": 12
         }
       ],
       "plan": {
         "fields": [
           {
-            "id": "opa620_slew_rate",
-            "question": "What headline slew rate (value and units) does the datasheet state for OPA620? Do not substitute gain bandwidth.",
-            "evidence_group": "headline_slew_rate",
-            "depends_on": [],
-            "activation_condition": "",
-            "accept_not_found_dependency": false
-          },
-          {
-            "id": "opa620_slew_context",
-            "question": "What test conditions or qualifiers, if any, accompany the cited OPA620 headline slew rate?",
+            "id": "doc0_f0",
+            "question": "For the requested model, what slew rate does the datasheet highlight? Label the value with the model designation, include the units, and preserve any test conditions explicitly associated with that value. Do not substitute gain bandwidth for slew rate.",
             "evidence_group": "headline_slew_rate",
             "depends_on": [],
             "activation_condition": "",
@@ -223,7 +168,7 @@
           }
         ],
         "scope_notes": [
-          "Label the result OPA620. Gain bandwidth is not requested."
+          "If the datasheet covers multiple models, use the value applicable to the requested model. Gain bandwidth is not a requested value."
         ],
         "omitted_requests": []
       },
@@ -239,45 +184,38 @@
         "evidence_reserve": 0,
         "investigation_deadline": null,
         "finalization_deadline": null
-      }
+      },
+      "execution_mode": "dependency_frontiers"
     },
     {
       "document_id": "doc-827309a37ff4847f27ac898aaee2dbc1",
-      "seconds": 40.562,
+      "seconds": 23.503,
       "error": null,
       "item_statuses": {
-        "supported": 2
+        "failed": 1
       },
       "groups": [
         {
-          "field_id": "opa2591_slew_rate",
+          "field_id": "doc1_f0",
           "field_ids": [
-            "opa2591_slew_rate",
-            "opa2591_slew_context"
+            "doc1_f0"
           ],
           "document_id": "doc-827309a37ff4847f27ac898aaee2dbc1",
-          "status": "supported",
-          "seconds": 40.51,
-          "reason": null,
-          "tool_calls": 5,
-          "model_calls": 4,
+          "status": "partial",
+          "seconds": 23.471,
+          "reason": "本轮查证未完整结束：OpenAIAPIError",
+          "tool_calls": 1,
+          "model_calls": 2,
           "tool_limit": 9,
-          "model_limit": 8
+          "model_limit": 8,
+          "finalization_reserved_seconds": 12
         }
       ],
       "plan": {
         "fields": [
           {
-            "id": "opa2591_slew_rate",
-            "question": "What headline slew rate (value and units) does the datasheet state for OPA2591? Do not substitute gain bandwidth.",
-            "evidence_group": "headline_slew_rate",
-            "depends_on": [],
-            "activation_condition": "",
-            "accept_not_found_dependency": false
-          },
-          {
-            "id": "opa2591_slew_context",
-            "question": "What test conditions or qualifiers, if any, accompany the cited OPA2591 headline slew rate?",
+            "id": "doc1_f0",
+            "question": "For the requested model, what slew rate does the datasheet highlight? Label the value with the model designation, include the units, and preserve any test conditions explicitly associated with that value. Do not substitute gain bandwidth for slew rate.",
             "evidence_group": "headline_slew_rate",
             "depends_on": [],
             "activation_condition": "",
@@ -285,7 +223,62 @@
           }
         ],
         "scope_notes": [
-          "Label the result OPA2591. Gain bandwidth is not requested."
+          "If the datasheet covers multiple models, use the value applicable to the requested model. Gain bandwidth is not a requested value."
+        ],
+        "omitted_requests": []
+      },
+      "budget": {
+        "max_tool_calls": 9,
+        "max_model_calls": 8,
+        "tool_calls": 1,
+        "model_calls": 2,
+        "final_calls": 0,
+        "stop_reason": null,
+        "document_id": "doc-827309a37ff4847f27ac898aaee2dbc1",
+        "hard_model_limit": null,
+        "evidence_reserve": 0,
+        "investigation_deadline": null,
+        "finalization_deadline": null
+      },
+      "execution_mode": "dependency_frontiers"
+    },
+    {
+      "document_id": "doc-886beb416b9396aeda7b289a677503ed",
+      "seconds": 35.36,
+      "error": null,
+      "item_statuses": {
+        "supported": 1
+      },
+      "groups": [
+        {
+          "field_id": "doc2_f0",
+          "field_ids": [
+            "doc2_f0"
+          ],
+          "document_id": "doc-886beb416b9396aeda7b289a677503ed",
+          "status": "supported",
+          "seconds": 35.344,
+          "reason": null,
+          "tool_calls": 5,
+          "model_calls": 4,
+          "tool_limit": 9,
+          "model_limit": 8,
+          "finalization_reserved_seconds": 12
+        }
+      ],
+      "plan": {
+        "fields": [
+          {
+            "id": "doc2_f0",
+            "question": "For the requested model, what slew rate does the datasheet highlight? Label the value with the model designation, include the units, and preserve any test conditions explicitly associated with that value. Do not substitute gain bandwidth for slew rate.",
+            "evidence_group": "headline_slew_rate",
+            "depends_on": [],
+            "activation_condition": "",
+            "accept_not_found_dependency": false
+          }
+        ],
+        "scope_notes": [
+          "If the datasheet covers multiple models, use the value applicable to the requested model. Gain bandwidth is not a requested value."
         ],
         "omitted_requests": []
       },
@@ -296,85 +289,24 @@
         "model_calls": 4,
         "final_calls": 0,
         "stop_reason": null,
-        "document_id": "doc-827309a37ff4847f27ac898aaee2dbc1",
-        "hard_model_limit": null,
-        "evidence_reserve": 0,
-        "investigation_deadline": null,
-        "finalization_deadline": null
-      }
-    },
-    {
-      "document_id": "doc-886beb416b9396aeda7b289a677503ed",
-      "seconds": 49.745,
-      "error": null,
-      "item_statuses": {
-        "failed": 2
-      },
-      "groups": [
-        {
-          "field_id": "tlv9062_slew_rate",
-          "field_ids": [
-            "tlv9062_slew_rate",
-            "tlv9062_slew_context"
-          ],
-          "document_id": "doc-886beb416b9396aeda7b289a677503ed",
-          "status": "partial",
-          "seconds": 49.717,
-          "reason": "本轮查证未完整结束：OpenAIAPIError",
-          "tool_calls": 4,
-          "model_calls": 4,
-          "tool_limit": 9,
-          "model_limit": 8
-        }
-      ],
-      "plan": {
-        "fields": [
-          {
-            "id": "tlv9062_slew_rate",
-            "question": "What headline slew rate (value and units) does the datasheet state for TLV9062? Do not substitute gain bandwidth.",
-            "evidence_group": "headline_slew_rate",
-            "depends_on": [],
-            "activation_condition": "",
-            "accept_not_found_dependency": false
-          },
-          {
-            "id": "tlv9062_slew_context",
-            "question": "What test conditions or qualifiers, if any, accompany the cited TLV9062 headline slew rate?",
-            "evidence_group": "headline_slew_rate",
-            "depends_on": [],
-            "activation_condition": "",
-            "accept_not_found_dependency": false
-          }
-        ],
-        "scope_notes": [
-          "Label the result TLV9062. Use shared family specifications only where they apply to TLV9062. Gain bandwidth is not requested."
-        ],
-        "omitted_requests": []
-      },
-      "budget": {
-        "max_tool_calls": 9,
-        "max_model_calls": 8,
-        "tool_calls": 4,
-        "model_calls": 4,
-        "final_calls": 0,
-        "stop_reason": null,
         "document_id": "doc-886beb416b9396aeda7b289a677503ed",
         "hard_model_limit": null,
         "evidence_reserve": 0,
         "investigation_deadline": null,
         "finalization_deadline": null
-      }
+      },
+      "execution_mode": "dependency_frontiers"
     }
   ],
   "synthesis_trace": {
     "mode": "planned_comparison",
     "reason": null,
-    "input_items": 6,
+    "input_items": 3,
     "input_evidence": 5,
     "derivations": [],
     "derivation_methods": {},
     "derivation_assessments": [],
-    "seconds": 0.001
+    "seconds": 0.0
   },
   "review_plan": {
     "documents": [
@@ -383,16 +315,8 @@
         "plan": {
           "fields": [
             {
-              "id": "opa620_slew_rate",
-              "question": "What headline slew rate (value and units) does the datasheet state for OPA620? Do not substitute gain bandwidth.",
-              "evidence_group": "headline_slew_rate",
-              "depends_on": [],
-              "activation_condition": "",
-              "accept_not_found_dependency": false
-            },
-            {
-              "id": "opa620_slew_context",
-              "question": "What test conditions or qualifiers, if any, accompany the cited OPA620 headline slew rate?",
+              "id": "doc0_f0",
+              "question": "For the requested model, what slew rate does the datasheet highlight? Label the value with the model designation, include the units, and preserve any test conditions explicitly associated with that value. Do not substitute gain bandwidth for slew rate.",
               "evidence_group": "headline_slew_rate",
               "depends_on": [],
               "activation_condition": "",
@@ -400,7 +324,7 @@
             }
           ],
           "scope_notes": [
-            "Label the result OPA620. Gain bandwidth is not requested."
+            "If the datasheet covers multiple models, use the value applicable to the requested model. Gain bandwidth is not a requested value."
           ],
           "omitted_requests": []
         }
@@ -410,16 +334,8 @@
         "plan": {
           "fields": [
             {
-              "id": "opa2591_slew_rate",
-              "question": "What headline slew rate (value and units) does the datasheet state for OPA2591? Do not substitute gain bandwidth.",
-              "evidence_group": "headline_slew_rate",
-              "depends_on": [],
-              "activation_condition": "",
-              "accept_not_found_dependency": false
-            },
-            {
-              "id": "opa2591_slew_context",
-              "question": "What test conditions or qualifiers, if any, accompany the cited OPA2591 headline slew rate?",
+              "id": "doc1_f0",
+              "question": "For the requested model, what slew rate does the datasheet highlight? Label the value with the model designation, include the units, and preserve any test conditions explicitly associated with that value. Do not substitute gain bandwidth for slew rate.",
               "evidence_group": "headline_slew_rate",
               "depends_on": [],
               "activation_condition": "",
@@ -427,7 +343,7 @@
             }
           ],
           "scope_notes": [
-            "Label the result OPA2591. Gain bandwidth is not requested."
+            "If the datasheet covers multiple models, use the value applicable to the requested model. Gain bandwidth is not a requested value."
           ],
           "omitted_requests": []
         }
@@ -437,16 +353,8 @@
         "plan": {
           "fields": [
             {
-              "id": "tlv9062_slew_rate",
-              "question": "What headline slew rate (value and units) does the datasheet state for TLV9062? Do not substitute gain bandwidth.",
-              "evidence_group": "headline_slew_rate",
-              "depends_on": [],
-              "activation_condition": "",
-              "accept_not_found_dependency": false
-            },
-            {
-              "id": "tlv9062_slew_context",
-              "question": "What test conditions or qualifiers, if any, accompany the cited TLV9062 headline slew rate?",
+              "id": "doc2_f0",
+              "question": "For the requested model, what slew rate does the datasheet highlight? Label the value with the model designation, include the units, and preserve any test conditions explicitly associated with that value. Do not substitute gain bandwidth for slew rate.",
               "evidence_group": "headline_slew_rate",
               "depends_on": [],
               "activation_condition": "",
@@ -454,17 +362,41 @@
             }
           ],
           "scope_notes": [
-            "Label the result TLV9062. Use shared family specifications only where they apply to TLV9062. Gain bandwidth is not requested."
+            "If the datasheet covers multiple models, use the value applicable to the requested model. Gain bandwidth is not a requested value."
           ],
           "omitted_requests": []
         }
       }
     ],
+    "shared_plan": {
+      "fields": [
+        {
+          "id": "headline_slew_rate",
+          "question": "For the requested model, what slew rate does the datasheet highlight? Label the value with the model designation, include the units, and preserve any test conditions explicitly associated with that value. Do not substitute gain bandwidth for slew rate.",
+          "evidence_group": "headline_slew_rate",
+          "depends_on": [],
+          "activation_condition": "",
+          "accept_not_found_dependency": false
+        }
+      ],
+      "scope_notes": [
+        "If the datasheet covers multiple models, use the value applicable to the requested model. Gain bandwidth is not a requested value."
+      ],
+      "omitted_requests": []
+    },
     "comparisons": [],
     "omitted_requests": []
   },
-  "seconds": 65.587,
-  "model_calls": 12,
+  "planning_trace": {
+    "mode": "model",
+    "seconds": 9.697,
+    "budget_seconds": 43.749,
+    "shared_template": true,
+    "shared_fields": 1,
+    "expanded_fields": 3
+  },
+  "seconds": 46.225,
+  "model_calls": 10,
   "mcp_tool_calls": [
     "search_evidence",
     "search_evidence",
@@ -473,10 +405,7 @@
     "get_evidence",
     "get_evidence",
     "get_evidence",
-    "get_evidence",
-    "get_evidence",
     "read_document_sections",
-    "search_evidence",
     "get_evidence"
   ],
   "usage": []

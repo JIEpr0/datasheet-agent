@@ -3,7 +3,7 @@
   "arm": "after",
   "track": "multi",
   "run_type": "rerun_agent",
-  "source_commit": "3cf640d06aa7b2be5c4be8b6a8637ca6002e7266",
+  "source_commit": "f7c174eff22318ca0ec5102d13b89244eb78a766",
   "manifest_sha256": "e368a7f14086c72ce5bc290162db4959adb70cad240b6f14812fbe66c5b30637",
   "model": "gpt-6.2-sol",
   "max_output_tokens": 4096,
@@ -23,17 +23,17 @@
   "error": null,
   "response": {
     "status": "answered",
-    "answer": "### What is the maximum stated ADC resolution for ADS1115, in bits?\n- **ADS1115 · What is the maximum stated ADC resolution for ADS1115, in bits?** ADS1115: 16 bits (highest stated resolution).；来源 ADS1115.pdf，第 3 页\n\n### What is the fastest listed ADS1115 sampling rate at its maximum stated resolution?\n- **ADS1115 · What is the fastest listed ADS1115 sampling rate at its maximum stated resolution?** ADS1115: 860 samples per second (SPS), maximum.；条件 16-bit ADC resolution；来源 ADS1115.pdf，第 3 页\n\n### What is the maximum stated ADC resolution for MCP3421, in bits?\n- **MCP3421 · What is the maximum stated ADC resolution for MCP3421, in bits?** 18 bits (maximum selectable resolution).；来源 MCP3421.pdf，第 1 页\n\n### What is the fastest listed MCP3421 sampling rate at its maximum stated resolution, excluding rates available only at reduced resolution?\n- **MCP3421 · What is the fastest listed MCP3421 sampling rate at its maximum stated resolution, excluding rates available only at reduced resolution?** 3.75 samples/s (Typ; the only listed rate setting at 18 bits). The specified data-rate maximum for that setting is 5.1 samples/s (Max).；条件 18-bit mode (S1,S0 = 11).；Electrical specifications: TA = −40°C to +85°C, VDD = +5.0 V, VSS = 0 V, VIN+ = VIN− = VREF/2.；来源 MCP3421.pdf，第 13 页；MCP3421.pdf，第 3 页",
+    "answer": "### What is the maximum ADC conversion resolution stated in the manual, in bits?\n- **ADS1115 · What is the maximum ADC conversion resolution stated in the manual, in bits?** 16 bits (ADS1115 maximum ADC conversion resolution).；来源 ADS1115.pdf，第 3 页\n- **MCP3421 · What is the maximum ADC conversion resolution stated in the manual, in bits?** MCP3421: 18 bits (maximum ADC conversion resolution).；来源 MCP3421.pdf，第 1 页\n\n### What is the fastest listed sampling or conversion rate at the maximum stated resolution? Give the rate and its unit, and do not substitute a rate listed for reduced resolution.\n- **ADS1115 · What is the fastest listed sampling or conversion rate at the maximum stated resolution? Give the rate and its unit, and do not substitute a rate listed for reduced resolution.** 860 samples per second (SPS) maximum at 16-bit resolution for the ADS1115.；来源 ADS1115.pdf，第 3 页\n- **MCP3421 · What is the fastest listed sampling or conversion rate at the maximum stated resolution? Give the rate and its unit, and do not substitute a rate listed for reduced resolution.** MCP3421: 5.1 samples per second (SPS), Max, at 18-bit resolution.；条件 18-bit mode (S1,S0 = 11).；T_A = −40°C to +85°C; V_DD = +5.0 V; V_SS = 0 V; V_IN+ = V_IN− = V_REF/2.；来源 MCP3421.pdf，第 3 页",
     "items": [
       {
-        "id": "doc-eefff4d412ce2dcd7e659f47238edc9b:ads1115_max_resolution",
+        "id": "doc-eefff4d412ce2dcd7e659f47238edc9b:doc0_f0",
         "target": "ADS1115",
         "document_ids": [
           "doc-eefff4d412ce2dcd7e659f47238edc9b"
         ],
-        "question": "What is the maximum stated ADC resolution for ADS1115, in bits?",
+        "question": "What is the maximum ADC conversion resolution stated in the manual, in bits?",
         "status": "supported",
-        "fact": "ADS1115: 16 bits (highest stated resolution).",
+        "fact": "16 bits (ADS1115 maximum ADC conversion resolution).",
         "conclusion": "",
         "conditions": [],
         "evidence_ids": [
@@ -41,31 +41,29 @@
         ]
       },
       {
-        "id": "doc-eefff4d412ce2dcd7e659f47238edc9b:ads1115_max_resolution_rate",
+        "id": "doc-eefff4d412ce2dcd7e659f47238edc9b:doc0_f1",
         "target": "ADS1115",
         "document_ids": [
           "doc-eefff4d412ce2dcd7e659f47238edc9b"
         ],
-        "question": "What is the fastest listed ADS1115 sampling rate at its maximum stated resolution?",
+        "question": "What is the fastest listed sampling or conversion rate at the maximum stated resolution? Give the rate and its unit, and do not substitute a rate listed for reduced resolution.",
         "status": "supported",
-        "fact": "ADS1115: 860 samples per second (SPS), maximum.",
+        "fact": "860 samples per second (SPS) maximum at 16-bit resolution for the ADS1115.",
         "conclusion": "",
-        "conditions": [
-          "16-bit ADC resolution"
-        ],
+        "conditions": [],
         "evidence_ids": [
           "doc-eefff4d412ce2dcd7e659f47238edc9b:chunk-8d6ada9b2a0f771750925c83"
         ]
       },
       {
-        "id": "doc-4049ea552aa35cf3759e72aed568f44b:mcp3421_max_resolution",
+        "id": "doc-4049ea552aa35cf3759e72aed568f44b:doc1_f0",
         "target": "MCP3421",
         "document_ids": [
           "doc-4049ea552aa35cf3759e72aed568f44b"
         ],
-        "question": "What is the maximum stated ADC resolution for MCP3421, in bits?",
+        "question": "What is the maximum ADC conversion resolution stated in the manual, in bits?",
         "status": "supported",
-        "fact": "18 bits (maximum selectable resolution).",
+        "fact": "MCP3421: 18 bits (maximum ADC conversion resolution).",
         "conclusion": "",
         "conditions": [],
         "evidence_ids": [
@@ -73,21 +71,20 @@
         ]
       },
       {
-        "id": "doc-4049ea552aa35cf3759e72aed568f44b:mcp3421_max_resolution_rate",
+        "id": "doc-4049ea552aa35cf3759e72aed568f44b:doc1_f1",
         "target": "MCP3421",
         "document_ids": [
           "doc-4049ea552aa35cf3759e72aed568f44b"
         ],
-        "question": "What is the fastest listed MCP3421 sampling rate at its maximum stated resolution, excluding rates available only at reduced resolution?",
+        "question": "What is the fastest listed sampling or conversion rate at the maximum stated resolution? Give the rate and its unit, and do not substitute a rate listed for reduced resolution.",
         "status": "supported",
-        "fact": "3.75 samples/s (Typ; the only listed rate setting at 18 bits). The specified data-rate maximum for that setting is 5.1 samples/s (Max).",
+        "fact": "MCP3421: 5.1 samples per second (SPS), Max, at 18-bit resolution.",
         "conclusion": "",
         "conditions": [
           "18-bit mode (S1,S0 = 11).",
-          "Electrical specifications: TA = −40°C to +85°C, VDD = +5.0 V, VSS = 0 V, VIN+ = VIN− = VREF/2."
+          "T_A = −40°C to +85°C; V_DD = +5.0 V; V_SS = 0 V; V_IN+ = V_IN− = V_REF/2."
         ],
         "evidence_ids": [
-          "doc-4049ea552aa35cf3759e72aed568f44b:chunk-30f52a6b309cffa139e5f5ed",
           "doc-4049ea552aa35cf3759e72aed568f44b:chunk-d43c3209ddb8199f147541a7",
           "doc-4049ea552aa35cf3759e72aed568f44b:chunk-32a54e6315bed5d827c5bcf0",
           "doc-4049ea552aa35cf3759e72aed568f44b:chunk-83b9282dc030005bf33ed741"
@@ -112,15 +109,6 @@
         "page": 1,
         "section": "18-Bit Analog-to-Digital Converter with $\\mathbf { I } ^ { 2 } \\mathbf { C }$ Interface and On-Board Reference > Description",
         "quote": "The MCP3421 is a single channel low-noise, high accuracy ΔΣ A/D converter with differential inputs and up to 18 bits of resolution in a small SOT-23-6 package. The on-board precision 2.048V reference voltage enables an input range of ±2.048V differentially (Δ voltage = 4.096V). The device uses a two-wire I2C compatible serial interface and operates from a single 2.7V to 5.5V power supply."
-      },
-      {
-        "id": "doc-4049ea552aa35cf3759e72aed568f44b:chunk-30f52a6b309cffa139e5f5ed",
-        "document_id": "doc-4049ea552aa35cf3759e72aed568f44b",
-        "file_name": "MCP3421.pdf",
-        "chunk_id": "chunk-30f52a6b309cffa139e5f5ed",
-        "page": 13,
-        "section": "18-Bit Analog-to-Digital Converter with $\\mathbf { I } ^ { 2 } \\mathbf { C }$ Interface and On-Board Reference > EQUATION 4-3:",
-        "quote": "Resolution Setting: 18 | Data Rate: 3.75 SPS | Minimum Code: -131072 | Maximum Code: 131071"
       },
       {
         "id": "doc-4049ea552aa35cf3759e72aed568f44b:chunk-d43c3209ddb8199f147541a7",
@@ -155,48 +143,51 @@
   "document_trace": [
     {
       "document_id": "doc-eefff4d412ce2dcd7e659f47238edc9b",
-      "seconds": 31.157,
+      "seconds": 24.762,
       "error": null,
       "item_statuses": {
         "supported": 2
       },
       "groups": [
         {
-          "field_id": "ads1115_max_resolution",
+          "field_id": "doc0_f0",
           "field_ids": [
-            "ads1115_max_resolution",
-            "ads1115_max_resolution_rate"
+            "doc0_f0",
+            "doc0_f1"
           ],
           "document_id": "doc-eefff4d412ce2dcd7e659f47238edc9b",
           "status": "supported",
-          "seconds": 31.119,
+          "seconds": 24.704,
           "reason": null,
           "tool_calls": 2,
           "model_calls": 3,
           "tool_limit": 9,
-          "model_limit": 8
+          "model_limit": 8,
+          "finalization_reserved_seconds": 12
         }
       ],
       "plan": {
         "fields": [
           {
-            "id": "ads1115_max_resolution",
-            "question": "What is the maximum stated ADC resolution for ADS1115, in bits?",
-            "evidence_group": "ads1115_resolution_and_rate",
+            "id": "doc0_f0",
+            "question": "What is the maximum ADC conversion resolution stated in the manual, in bits?",
+            "evidence_group": "resolution_and_rate",
             "depends_on": [],
             "activation_condition": "",
             "accept_not_found_dependency": false
           },
           {
-            "id": "ads1115_max_resolution_rate",
-            "question": "What is the fastest listed ADS1115 sampling rate at its maximum stated resolution?",
-            "evidence_group": "ads1115_resolution_and_rate",
+            "id": "doc0_f1",
+            "question": "What is the fastest listed sampling or conversion rate at the maximum stated resolution? Give the rate and its unit, and do not substitute a rate listed for reduced resolution.",
+            "evidence_group": "resolution_and_rate",
             "depends_on": [],
             "activation_condition": "",
             "accept_not_found_dependency": false
           }
         ],
-        "scope_notes": [],
+        "scope_notes": [
+          "Present the two devices side by side. Keep each rate paired with its resolution; do not report reduced-resolution rates as maximum-resolution rates."
+        ],
         "omitted_requests": []
       },
       "budget": {
@@ -211,60 +202,62 @@
         "evidence_reserve": 0,
         "investigation_deadline": null,
         "finalization_deadline": null
-      }
+      },
+      "execution_mode": "dependency_frontiers"
     },
     {
       "document_id": "doc-4049ea552aa35cf3759e72aed568f44b",
-      "seconds": 43.1,
+      "seconds": 33.025,
       "error": null,
       "item_statuses": {
         "supported": 2
       },
       "groups": [
         {
-          "field_id": "mcp3421_max_resolution",
+          "field_id": "doc1_f0",
           "field_ids": [
-            "mcp3421_max_resolution",
-            "mcp3421_max_resolution_rate"
+            "doc1_f0",
+            "doc1_f1"
           ],
           "document_id": "doc-4049ea552aa35cf3759e72aed568f44b",
           "status": "supported",
-          "seconds": 43.083,
+          "seconds": 32.998,
           "reason": null,
-          "tool_calls": 7,
+          "tool_calls": 6,
           "model_calls": 4,
           "tool_limit": 9,
-          "model_limit": 8
+          "model_limit": 8,
+          "finalization_reserved_seconds": 12
         }
       ],
       "plan": {
         "fields": [
           {
-            "id": "mcp3421_max_resolution",
-            "question": "What is the maximum stated ADC resolution for MCP3421, in bits?",
-            "evidence_group": "mcp3421_resolution_and_rate",
+            "id": "doc1_f0",
+            "question": "What is the maximum ADC conversion resolution stated in the manual, in bits?",
+            "evidence_group": "resolution_and_rate",
             "depends_on": [],
             "activation_condition": "",
             "accept_not_found_dependency": false
           },
           {
-            "id": "mcp3421_max_resolution_rate",
-            "question": "What is the fastest listed MCP3421 sampling rate at its maximum stated resolution, excluding rates available only at reduced resolution?",
-            "evidence_group": "mcp3421_resolution_and_rate",
+            "id": "doc1_f1",
+            "question": "What is the fastest listed sampling or conversion rate at the maximum stated resolution? Give the rate and its unit, and do not substitute a rate listed for reduced resolution.",
+            "evidence_group": "resolution_and_rate",
             "depends_on": [],
             "activation_condition": "",
             "accept_not_found_dependency": false
           }
         ],
         "scope_notes": [
-          "Present the maximum-resolution rate separately from any mention of reduced-resolution rates; a list of reduced-resolution rates is not requested."
+          "Present the two devices side by side. Keep each rate paired with its resolution; do not report reduced-resolution rates as maximum-resolution rates."
         ],
         "omitted_requests": []
       },
       "budget": {
         "max_tool_calls": 9,
         "max_model_calls": 8,
-        "tool_calls": 7,
+        "tool_calls": 6,
         "model_calls": 4,
         "final_calls": 0,
         "stop_reason": null,
@@ -273,18 +266,19 @@
         "evidence_reserve": 0,
         "investigation_deadline": null,
         "finalization_deadline": null
-      }
+      },
+      "execution_mode": "dependency_frontiers"
     }
   ],
   "synthesis_trace": {
     "mode": "planned_comparison",
     "reason": null,
     "input_items": 4,
-    "input_evidence": 6,
+    "input_evidence": 5,
     "derivations": [],
     "derivation_methods": {},
     "derivation_assessments": [],
-    "seconds": 0.0
+    "seconds": 0.001
   },
   "review_plan": {
     "documents": [
@@ -293,23 +287,25 @@
         "plan": {
           "fields": [
             {
-              "id": "ads1115_max_resolution",
-              "question": "What is the maximum stated ADC resolution for ADS1115, in bits?",
-              "evidence_group": "ads1115_resolution_and_rate",
+              "id": "doc0_f0",
+              "question": "What is the maximum ADC conversion resolution stated in the manual, in bits?",
+              "evidence_group": "resolution_and_rate",
               "depends_on": [],
               "activation_condition": "",
               "accept_not_found_dependency": false
             },
             {
-              "id": "ads1115_max_resolution_rate",
-              "question": "What is the fastest listed ADS1115 sampling rate at its maximum stated resolution?",
-              "evidence_group": "ads1115_resolution_and_rate",
+              "id": "doc0_f1",
+              "question": "What is the fastest listed sampling or conversion rate at the maximum stated resolution? Give the rate and its unit, and do not substitute a rate listed for reduced resolution.",
+              "evidence_group": "resolution_and_rate",
               "depends_on": [],
               "activation_condition": "",
               "accept_not_found_dependency": false
             }
           ],
-          "scope_notes": [],
+          "scope_notes": [
+            "Present the two devices side by side. Keep each rate paired with its resolution; do not report reduced-resolution rates as maximum-resolution rates."
+          ],
           "omitted_requests": []
         }
       },
@@ -318,38 +314,69 @@
         "plan": {
           "fields": [
             {
-              "id": "mcp3421_max_resolution",
-              "question": "What is the maximum stated ADC resolution for MCP3421, in bits?",
-              "evidence_group": "mcp3421_resolution_and_rate",
+              "id": "doc1_f0",
+              "question": "What is the maximum ADC conversion resolution stated in the manual, in bits?",
+              "evidence_group": "resolution_and_rate",
               "depends_on": [],
               "activation_condition": "",
               "accept_not_found_dependency": false
             },
             {
-              "id": "mcp3421_max_resolution_rate",
-              "question": "What is the fastest listed MCP3421 sampling rate at its maximum stated resolution, excluding rates available only at reduced resolution?",
-              "evidence_group": "mcp3421_resolution_and_rate",
+              "id": "doc1_f1",
+              "question": "What is the fastest listed sampling or conversion rate at the maximum stated resolution? Give the rate and its unit, and do not substitute a rate listed for reduced resolution.",
+              "evidence_group": "resolution_and_rate",
               "depends_on": [],
               "activation_condition": "",
               "accept_not_found_dependency": false
             }
           ],
           "scope_notes": [
-            "Present the maximum-resolution rate separately from any mention of reduced-resolution rates; a list of reduced-resolution rates is not requested."
+            "Present the two devices side by side. Keep each rate paired with its resolution; do not report reduced-resolution rates as maximum-resolution rates."
           ],
           "omitted_requests": []
         }
       }
     ],
+    "shared_plan": {
+      "fields": [
+        {
+          "id": "max_resolution",
+          "question": "What is the maximum ADC conversion resolution stated in the manual, in bits?",
+          "evidence_group": "resolution_and_rate",
+          "depends_on": [],
+          "activation_condition": "",
+          "accept_not_found_dependency": false
+        },
+        {
+          "id": "fastest_rate_at_max_resolution",
+          "question": "What is the fastest listed sampling or conversion rate at the maximum stated resolution? Give the rate and its unit, and do not substitute a rate listed for reduced resolution.",
+          "evidence_group": "resolution_and_rate",
+          "depends_on": [],
+          "activation_condition": "",
+          "accept_not_found_dependency": false
+        }
+      ],
+      "scope_notes": [
+        "Present the two devices side by side. Keep each rate paired with its resolution; do not report reduced-resolution rates as maximum-resolution rates."
+      ],
+      "omitted_requests": []
+    },
     "comparisons": [],
     "omitted_requests": []
   },
-  "seconds": 54.887,
+  "planning_trace": {
+    "mode": "model",
+    "seconds": 11.804,
+    "budget_seconds": 43.749,
+    "shared_template": true,
+    "shared_fields": 2,
+    "expanded_fields": 4
+  },
+  "seconds": 46.511,
   "model_calls": 8,
   "mcp_tool_calls": [
     "search_evidence",
     "search_evidence",
-    "get_evidence",
     "get_evidence",
     "get_evidence",
     "get_evidence",

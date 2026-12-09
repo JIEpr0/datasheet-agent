@@ -3,7 +3,7 @@
   "arm": "after",
   "track": "multi",
   "run_type": "rerun_agent",
-  "source_commit": "3cf640d06aa7b2be5c4be8b6a8637ca6002e7266",
+  "source_commit": "f7c174eff22318ca0ec5102d13b89244eb78a766",
   "manifest_sha256": "e368a7f14086c72ce5bc290162db4959adb70cad240b6f14812fbe66c5b30637",
   "model": "gpt-6.2-sol",
   "max_output_tokens": 4096,
@@ -28,68 +28,62 @@
   "error": null,
   "response": {
     "status": "answered",
-    "answer": "### Classify MCP3421 as an ADC, DAC, or standalone EEPROM.\n- **MCP3421 · Classify MCP3421 as an ADC, DAC, or standalone EEPROM.** MCP3421 is a delta-sigma analog-to-digital converter (ADC).；来源 MCP3421.pdf，第 11 页\n\n### What is MCP3421's conversion resolution, in bits?\n- **MCP3421 · What is MCP3421's conversion resolution, in bits?** 18 bits (maximum); selectable: 12, 14, 16, or 18 bits.；条件 S1:S0 = 00: 12 bits at 240 samples/s (default).；S1:S0 = 01: 14 bits at 60 samples/s.；S1:S0 = 10: 16 bits at 15 samples/s.；S1:S0 = 11: 18 bits at 3.75 samples/s.；来源 MCP3421.pdf，第 1 页；MCP3421.pdf，第 16 页\n\n### Classify MCP4725 as an ADC, DAC, or standalone EEPROM.\n- **MCP4725 · Classify MCP4725 as an ADC, DAC, or standalone EEPROM.** 数模转换器（DAC），内置 EEPROM；来源 MCP4725.pdf，第 1 页\n\n### What is MCP4725's conversion resolution, in bits?\n- **MCP4725 · What is MCP4725's conversion resolution, in bits?** 12 位（bits）；来源 MCP4725.pdf，第 1 页\n\n### Classify 24LC256 as an ADC, DAC, or standalone EEPROM.\n- **24LC256 · Classify 24LC256 as an ADC, DAC, or standalone EEPROM.** 24LC256 is a standalone I²C serial EEPROM.；来源 24LC256.pdf，第 1 页\n\n### What is 24LC256's standalone EEPROM capacity? Preserve the stated unit and distinguish bits from bytes.\n- **24LC256 · What is 24LC256's standalone EEPROM capacity? Preserve the stated unit and distinguish bits from bytes.** 256 Kbit (32K × 8 bits): 256 kilobits, not 256 kilobytes.；来源 24LC256.pdf，第 1 页\n\n### 尚未核实或不适用\n- **MCP3421 · What is MCP3421's standalone EEPROM capacity? Preserve the stated unit and distinguish bits from bytes.** 不适用；MCP3421 is a delta-sigma ADC, not a standalone EEPROM, so standalone EEPROM capacity does not apply.；来源 MCP3421.pdf，第 11 页\n- **MCP4725 · What is MCP4725's standalone EEPROM capacity? Preserve the stated unit and distinguish bits from bytes.** 不适用；MCP4725 是内置 EEPROM 的 DAC，不是独立 EEPROM，因此独立 EEPROM 容量不适用；来源 MCP4725.pdf，第 1 页\n- **24LC256 · What is 24LC256's conversion resolution, in bits?** 不适用；24LC256 是独立式 I²C 串行 EEPROM，不是 ADC 或 DAC，因此转换分辨率不适用；来源 24LC256.pdf，第 1 页",
+    "answer": "### Classify the target product as an ADC, a DAC, or a standalone EEPROM based on its primary function.\n- **MCP3421 · Classify the target product as an ADC, a DAC, or a standalone EEPROM based on its primary function.** The MCP3421 is an ADC (single-channel delta-sigma analog-to-digital converter).；来源 MCP3421.pdf，第 1 页\n- **MCP4725 · Classify the target product as an ADC, a DAC, or a standalone EEPROM based on its primary function.** MCP4725 is a digital-to-analog converter (DAC) with integrated EEPROM.；来源 MCP4725.pdf，第 1 页\n- **24LC256 · Classify the target product as an ADC, a DAC, or a standalone EEPROM based on its primary function.** 24LC256 is a standalone I²C serial EEPROM.；来源 24LC256.pdf，第 45 页\n\n### What is the conversion resolution in bits? Include the mode for each resolution if selectable.\n- **MCP3421 · What is the conversion resolution in bits? Include the mode for each resolution if selectable.** Selectable conversion resolution: 12 bits at 240 samples/s (default); 14 bits at 60 samples/s; 16 bits at 15 samples/s; 18 bits at 3.75 samples/s.；来源 MCP3421.pdf，第 16 页\n- **MCP4725 · What is the conversion resolution in bits? Include the mode for each resolution if selectable.** DAC conversion resolution: 12 bits (fixed).；来源 MCP4725.pdf，第 1 页；MCP4725.pdf，第 19 页\n\n### What is the standalone EEPROM storage capacity? Retain the stated capacity unit and distinguish bits from bytes.\n- **24LC256 · What is the standalone EEPROM storage capacity? Retain the stated capacity unit and distinguish bits from bytes.** 256 Kbit (kilobits, not kilobytes).；来源 24LC256.pdf，第 45 页\n\n### 尚未核实或不适用\n- **MCP3421 · What is the standalone EEPROM storage capacity? Retain the stated capacity unit and distinguish bits from bytes.** 不适用；The MCP3421 is an ADC, not a standalone EEPROM, so standalone EEPROM storage capacity does not apply.；来源 MCP3421.pdf，第 1 页\n- **MCP4725 · What is the standalone EEPROM storage capacity? Retain the stated capacity unit and distinguish bits from bytes.** 不适用；The MCP4725 is a DAC with integrated EEPROM, not a standalone EEPROM.；来源 MCP4725.pdf，第 1 页\n- **24LC256 · What is the conversion resolution in bits? Include the mode for each resolution if selectable.** 不适用；The 24LC256 is a standalone I²C serial EEPROM, not an ADC or a DAC, so conversion resolution does not apply.；来源 24LC256.pdf，第 45 页",
     "items": [
       {
-        "id": "doc-4049ea552aa35cf3759e72aed568f44b:mcp3421_class",
+        "id": "doc-4049ea552aa35cf3759e72aed568f44b:doc0_f0",
         "target": "MCP3421",
         "document_ids": [
           "doc-4049ea552aa35cf3759e72aed568f44b"
         ],
-        "question": "Classify MCP3421 as an ADC, DAC, or standalone EEPROM.",
+        "question": "Classify the target product as an ADC, a DAC, or a standalone EEPROM based on its primary function.",
         "status": "supported",
-        "fact": "MCP3421 is a delta-sigma analog-to-digital converter (ADC).",
+        "fact": "The MCP3421 is an ADC (single-channel delta-sigma analog-to-digital converter).",
         "conclusion": "",
         "conditions": [],
         "evidence_ids": [
-          "doc-4049ea552aa35cf3759e72aed568f44b:chunk-52710283d327c2bb20f10937"
+          "doc-4049ea552aa35cf3759e72aed568f44b:chunk-88344856f14580a1015f2fec"
         ]
       },
       {
-        "id": "doc-4049ea552aa35cf3759e72aed568f44b:mcp3421_resolution",
+        "id": "doc-4049ea552aa35cf3759e72aed568f44b:doc0_f1",
         "target": "MCP3421",
         "document_ids": [
           "doc-4049ea552aa35cf3759e72aed568f44b"
         ],
-        "question": "What is MCP3421's conversion resolution, in bits?",
+        "question": "What is the conversion resolution in bits? Include the mode for each resolution if selectable.",
         "status": "supported",
-        "fact": "18 bits (maximum); selectable: 12, 14, 16, or 18 bits.",
+        "fact": "Selectable conversion resolution: 12 bits at 240 samples/s (default); 14 bits at 60 samples/s; 16 bits at 15 samples/s; 18 bits at 3.75 samples/s.",
         "conclusion": "",
-        "conditions": [
-          "S1:S0 = 00: 12 bits at 240 samples/s (default).",
-          "S1:S0 = 01: 14 bits at 60 samples/s.",
-          "S1:S0 = 10: 16 bits at 15 samples/s.",
-          "S1:S0 = 11: 18 bits at 3.75 samples/s."
-        ],
+        "conditions": [],
         "evidence_ids": [
-          "doc-4049ea552aa35cf3759e72aed568f44b:chunk-88344856f14580a1015f2fec",
           "doc-4049ea552aa35cf3759e72aed568f44b:chunk-9a8dd5c5f5a7dcbb45266eb6"
         ]
       },
       {
-        "id": "doc-4049ea552aa35cf3759e72aed568f44b:mcp3421_capacity",
+        "id": "doc-4049ea552aa35cf3759e72aed568f44b:doc0_f2",
         "target": "MCP3421",
         "document_ids": [
           "doc-4049ea552aa35cf3759e72aed568f44b"
         ],
-        "question": "What is MCP3421's standalone EEPROM capacity? Preserve the stated unit and distinguish bits from bytes.",
+        "question": "What is the standalone EEPROM storage capacity? Retain the stated capacity unit and distinguish bits from bytes.",
         "status": "not_applicable",
         "fact": "",
-        "conclusion": "MCP3421 is a delta-sigma ADC, not a standalone EEPROM, so standalone EEPROM capacity does not apply.",
+        "conclusion": "The MCP3421 is an ADC, not a standalone EEPROM, so standalone EEPROM storage capacity does not apply.",
         "conditions": [],
         "evidence_ids": [
-          "doc-4049ea552aa35cf3759e72aed568f44b:chunk-52710283d327c2bb20f10937"
+          "doc-4049ea552aa35cf3759e72aed568f44b:chunk-88344856f14580a1015f2fec"
         ]
       },
       {
-        "id": "doc-489c5517b68a53c3feb968f1650cdf66:mcp4725_class",
+        "id": "doc-489c5517b68a53c3feb968f1650cdf66:doc1_f0",
         "target": "MCP4725",
         "document_ids": [
           "doc-489c5517b68a53c3feb968f1650cdf66"
         ],
-        "question": "Classify MCP4725 as an ADC, DAC, or standalone EEPROM.",
+        "question": "Classify the target product as an ADC, a DAC, or a standalone EEPROM based on its primary function.",
         "status": "supported",
-        "fact": "数模转换器（DAC），内置 EEPROM。",
+        "fact": "MCP4725 is a digital-to-analog converter (DAC) with integrated EEPROM.",
         "conclusion": "",
         "conditions": [],
         "evidence_ids": [
@@ -97,93 +91,91 @@
         ]
       },
       {
-        "id": "doc-489c5517b68a53c3feb968f1650cdf66:mcp4725_resolution",
+        "id": "doc-489c5517b68a53c3feb968f1650cdf66:doc1_f1",
         "target": "MCP4725",
         "document_ids": [
           "doc-489c5517b68a53c3feb968f1650cdf66"
         ],
-        "question": "What is MCP4725's conversion resolution, in bits?",
+        "question": "What is the conversion resolution in bits? Include the mode for each resolution if selectable.",
         "status": "supported",
-        "fact": "12 位（bits）",
+        "fact": "DAC conversion resolution: 12 bits (fixed).",
         "conclusion": "",
         "conditions": [],
         "evidence_ids": [
-          "doc-489c5517b68a53c3feb968f1650cdf66:chunk-2a576c8a45ed195efc4f676d"
+          "doc-489c5517b68a53c3feb968f1650cdf66:chunk-2a576c8a45ed195efc4f676d",
+          "doc-489c5517b68a53c3feb968f1650cdf66:chunk-c96e624444a53a4ebd2a8bf3"
         ]
       },
       {
-        "id": "doc-489c5517b68a53c3feb968f1650cdf66:mcp4725_capacity",
+        "id": "doc-489c5517b68a53c3feb968f1650cdf66:doc1_f2",
         "target": "MCP4725",
         "document_ids": [
           "doc-489c5517b68a53c3feb968f1650cdf66"
         ],
-        "question": "What is MCP4725's standalone EEPROM capacity? Preserve the stated unit and distinguish bits from bytes.",
+        "question": "What is the standalone EEPROM storage capacity? Retain the stated capacity unit and distinguish bits from bytes.",
         "status": "not_applicable",
         "fact": "",
-        "conclusion": "MCP4725 是内置 EEPROM 的 DAC，不是独立 EEPROM，因此独立 EEPROM 容量不适用。",
+        "conclusion": "The MCP4725 is a DAC with integrated EEPROM, not a standalone EEPROM.",
         "conditions": [],
         "evidence_ids": [
           "doc-489c5517b68a53c3feb968f1650cdf66:chunk-2a576c8a45ed195efc4f676d"
         ]
       },
       {
-        "id": "doc-555a2a8f956de2fceffb6c8022513ba7:lc256_class",
+        "id": "doc-555a2a8f956de2fceffb6c8022513ba7:doc2_f0",
         "target": "24LC256",
         "document_ids": [
           "doc-555a2a8f956de2fceffb6c8022513ba7"
         ],
-        "question": "Classify 24LC256 as an ADC, DAC, or standalone EEPROM.",
+        "question": "Classify the target product as an ADC, a DAC, or a standalone EEPROM based on its primary function.",
         "status": "supported",
         "fact": "24LC256 is a standalone I²C serial EEPROM.",
         "conclusion": "",
         "conditions": [],
         "evidence_ids": [
-          "doc-555a2a8f956de2fceffb6c8022513ba7:chunk-ad26ca2d9ec693e375f4467f",
-          "doc-555a2a8f956de2fceffb6c8022513ba7:chunk-a1fc3567e90a2deeaf9ca40b"
+          "doc-555a2a8f956de2fceffb6c8022513ba7:chunk-f3581c1d8fe98ca127afc27d"
         ]
       },
       {
-        "id": "doc-555a2a8f956de2fceffb6c8022513ba7:lc256_resolution",
+        "id": "doc-555a2a8f956de2fceffb6c8022513ba7:doc2_f1",
         "target": "24LC256",
         "document_ids": [
           "doc-555a2a8f956de2fceffb6c8022513ba7"
         ],
-        "question": "What is 24LC256's conversion resolution, in bits?",
+        "question": "What is the conversion resolution in bits? Include the mode for each resolution if selectable.",
         "status": "not_applicable",
         "fact": "",
-        "conclusion": "24LC256 是独立式 I²C 串行 EEPROM，不是 ADC 或 DAC，因此转换分辨率不适用。",
+        "conclusion": "The 24LC256 is a standalone I²C serial EEPROM, not an ADC or a DAC, so conversion resolution does not apply.",
         "conditions": [],
         "evidence_ids": [
-          "doc-555a2a8f956de2fceffb6c8022513ba7:chunk-ad26ca2d9ec693e375f4467f",
-          "doc-555a2a8f956de2fceffb6c8022513ba7:chunk-a1fc3567e90a2deeaf9ca40b"
+          "doc-555a2a8f956de2fceffb6c8022513ba7:chunk-f3581c1d8fe98ca127afc27d"
         ]
       },
       {
-        "id": "doc-555a2a8f956de2fceffb6c8022513ba7:lc256_capacity",
+        "id": "doc-555a2a8f956de2fceffb6c8022513ba7:doc2_f2",
         "target": "24LC256",
         "document_ids": [
           "doc-555a2a8f956de2fceffb6c8022513ba7"
         ],
-        "question": "What is 24LC256's standalone EEPROM capacity? Preserve the stated unit and distinguish bits from bytes.",
+        "question": "What is the standalone EEPROM storage capacity? Retain the stated capacity unit and distinguish bits from bytes.",
         "status": "supported",
-        "fact": "256 Kbit (32K × 8 bits): 256 kilobits, not 256 kilobytes.",
+        "fact": "256 Kbit (kilobits, not kilobytes).",
         "conclusion": "",
         "conditions": [],
         "evidence_ids": [
-          "doc-555a2a8f956de2fceffb6c8022513ba7:chunk-ad26ca2d9ec693e375f4467f",
-          "doc-555a2a8f956de2fceffb6c8022513ba7:chunk-a1fc3567e90a2deeaf9ca40b"
+          "doc-555a2a8f956de2fceffb6c8022513ba7:chunk-f3581c1d8fe98ca127afc27d"
         ]
       }
     ],
     "evidence": [
       {
-        "id": "doc-4049ea552aa35cf3759e72aed568f44b:chunk-52710283d327c2bb20f10937",
+        "id": "doc-4049ea552aa35cf3759e72aed568f44b:chunk-88344856f14580a1015f2fec",
         "document_id": "doc-4049ea552aa35cf3759e72aed568f44b",
         "file_name": "MCP3421.pdf",
-        "chunk_id": "chunk-52710283d327c2bb20f10937",
-        "page": 11,
-        "section": "18-Bit Analog-to-Digital Converter with $\\mathbf { I } ^ { 2 } \\mathbf { C }$ Interface and On-Board Reference > 4.1 General Overview",
-        "quote": "The MCP3421 is a low-power, 18-Bit Delta-Sigma A/D converter with an I2C serial interface. The device contains an on-board voltage reference (2.048V), programmable gain amplifier (PGA), and internal oscillator. When the device powers up (POR is set), it automatically resets the configuration bits to default settings."
+        "chunk_id": "chunk-88344856f14580a1015f2fec",
+        "page": 1,
+        "section": "18-Bit Analog-to-Digital Converter with $\\mathbf { I } ^ { 2 } \\mathbf { C }$ Interface and On-Board Reference > Description",
+        "quote": "The MCP3421 is a single channel low-noise, high accuracy ΔΣ A/D converter with differential inputs and up to 18 bits of resolution in a small SOT-23-6 package. The on-board precision 2.048V reference voltage enables an input range of ±2.048V differentially (Δ voltage = 4.096V). The device uses a two-wire I2C compatible serial interface and operates from a single 2.7V to 5.5V power supply."
       },
       {
         "id": "doc-4049ea552aa35cf3759e72aed568f44b:chunk-9a8dd5c5f5a7dcbb45266eb6",
@@ -195,15 +187,6 @@
         "quote": "00 = 240 SPS (12 bits) **(Default)** 01 = 60 SPS (14 bits) 10 = 15 SPS (16 bits) 11 = 3.75 SPS (18 bits)"
       },
       {
-        "id": "doc-4049ea552aa35cf3759e72aed568f44b:chunk-88344856f14580a1015f2fec",
-        "document_id": "doc-4049ea552aa35cf3759e72aed568f44b",
-        "file_name": "MCP3421.pdf",
-        "chunk_id": "chunk-88344856f14580a1015f2fec",
-        "page": 1,
-        "section": "18-Bit Analog-to-Digital Converter with $\\mathbf { I } ^ { 2 } \\mathbf { C }$ Interface and On-Board Reference > Description",
-        "quote": "The MCP3421 is a single channel low-noise, high accuracy ΔΣ A/D converter with differential inputs and up to 18 bits of resolution in a small SOT-23-6 package. The on-board precision 2.048V reference voltage enables an input range of ±2.048V differentially (Δ voltage = 4.096V). The device uses a two-wire I2C compatible serial interface and operates from a single 2.7V to 5.5V power supply."
-      },
-      {
         "id": "doc-489c5517b68a53c3feb968f1650cdf66:chunk-2a576c8a45ed195efc4f676d",
         "document_id": "doc-489c5517b68a53c3feb968f1650cdf66",
         "file_name": "MCP4725.pdf",
@@ -213,22 +196,22 @@
         "quote": "The MCP4725 is a low-power, high accuracy, single channel, 12-bit buffered voltage output Digital-to-Analog Converter (DAC) with nonvolatile memory (EEPROM). Its on-board precision output amplifier allows it to achieve rail-to-rail analog output swing."
       },
       {
-        "id": "doc-555a2a8f956de2fceffb6c8022513ba7:chunk-ad26ca2d9ec693e375f4467f",
-        "document_id": "doc-555a2a8f956de2fceffb6c8022513ba7",
-        "file_name": "24LC256.pdf",
-        "chunk_id": "chunk-ad26ca2d9ec693e375f4467f",
-        "page": 1,
-        "section": "256-Kbit I²C Serial EEPROM > Description",
-        "quote": "The Microchip Technology Inc. 24XX256 $^{(1)}$ is a 32K x 8 (256-Kbit) Serial Electrically Erasable PROM (EEPROM), capable of operation across a broad voltage range (1.7V to 5.5V). It has been developed for advanced, low-power applications such as personal communications or data acquisition. This device also has a page write capability of up to 64 bytes of data. This device is capable of both random and sequential reads up to the 256K boundary. Functional address lines allow up to eight devices on the same bus, for up to 2 Mbit address space."
+        "id": "doc-489c5517b68a53c3feb968f1650cdf66:chunk-c96e624444a53a4ebd2a8bf3",
+        "document_id": "doc-489c5517b68a53c3feb968f1650cdf66",
+        "file_name": "MCP4725.pdf",
+        "chunk_id": "chunk-c96e624444a53a4ebd2a8bf3",
+        "page": 19,
+        "section": "5.0 GENERAL DESCRIPTION",
+        "quote": "The DAC can be configured to normal or power saving power-down mode by setting the configuration register bits."
       },
       {
-        "id": "doc-555a2a8f956de2fceffb6c8022513ba7:chunk-a1fc3567e90a2deeaf9ca40b",
+        "id": "doc-555a2a8f956de2fceffb6c8022513ba7:chunk-f3581c1d8fe98ca127afc27d",
         "document_id": "doc-555a2a8f956de2fceffb6c8022513ba7",
         "file_name": "24LC256.pdf",
-        "chunk_id": "chunk-a1fc3567e90a2deeaf9ca40b",
-        "page": 1,
-        "section": "256-Kbit I²C Serial EEPROM > Description",
-        "quote": "Note 1: 24XX256 is used in this document as a generic part number for the 24AA256/24LC256/24FC256 devices."
+        "chunk_id": "chunk-f3581c1d8fe98ca127afc27d",
+        "page": 45,
+        "section": "256-Kbit I²C Serial EEPROM > PRODUCT IDENTIFICATION SYSTEM (NON-AUTOMOTIVE)",
+        "quote": "Device:: Device: | 24AA256 = 1.7V, 256-Kbit I2C Serial EEPROM: 24LC256 = 2.5V, 256-Kbit I2C Serial EEPROM"
       }
     ],
     "warnings": []
@@ -236,7 +219,7 @@
   "document_trace": [
     {
       "document_id": "doc-4049ea552aa35cf3759e72aed568f44b",
-      "seconds": 66.694,
+      "seconds": 52.431,
       "error": null,
       "item_statuses": {
         "supported": 2,
@@ -244,89 +227,78 @@
       },
       "groups": [
         {
-          "field_id": "mcp3421_class",
+          "field_id": "doc0_f0",
           "field_ids": [
-            "mcp3421_class"
+            "doc0_f0"
           ],
           "document_id": "doc-4049ea552aa35cf3759e72aed568f44b",
           "status": "supported",
-          "seconds": 24.903,
+          "seconds": 24.993,
           "reason": null,
           "tool_calls": 2,
           "model_calls": 3,
           "tool_limit": 5,
-          "model_limit": 4
+          "model_limit": 4,
+          "finalization_reserved_seconds": 12
         },
         {
-          "field_id": "mcp3421_resolution",
+          "field_id": "doc0_f1",
           "field_ids": [
-            "mcp3421_resolution"
-          ],
-          "document_id": "doc-4049ea552aa35cf3759e72aed568f44b",
-          "status": "supported",
-          "seconds": 32.172,
-          "reason": "模型调用预算耗尽",
-          "tool_calls": 3,
-          "model_calls": 3,
-          "tool_limit": 4,
-          "model_limit": 3
-        },
-        {
-          "field_id": "mcp3421_capacity",
-          "field_ids": [
-            "mcp3421_capacity"
+            "doc0_f1",
+            "doc0_f2"
           ],
           "document_id": "doc-4049ea552aa35cf3759e72aed568f44b",
           "status": "partial",
-          "seconds": 9.534,
+          "seconds": 27.356,
           "reason": null,
-          "tool_calls": 0,
-          "model_calls": 1,
-          "tool_limit": 4,
-          "model_limit": 2
+          "tool_calls": 2,
+          "model_calls": 3,
+          "tool_limit": 7,
+          "model_limit": 5,
+          "finalization_reserved_seconds": 12
         }
       ],
       "plan": {
         "fields": [
           {
-            "id": "mcp3421_class",
-            "question": "Classify MCP3421 as an ADC, DAC, or standalone EEPROM.",
-            "evidence_group": "device_overview",
+            "id": "doc0_f0",
+            "question": "Classify the target product as an ADC, a DAC, or a standalone EEPROM based on its primary function.",
+            "evidence_group": "product_overview",
             "depends_on": [],
             "activation_condition": "",
             "accept_not_found_dependency": false
           },
           {
-            "id": "mcp3421_resolution",
-            "question": "What is MCP3421's conversion resolution, in bits?",
+            "id": "doc0_f1",
+            "question": "What is the conversion resolution in bits? Include the mode for each resolution if selectable.",
             "evidence_group": "conversion_resolution",
             "depends_on": [
-              "mcp3421_class"
+              "doc0_f0"
             ],
-            "activation_condition": "MCP3421 is classified as an ADC or DAC.",
+            "activation_condition": "The product is classified as an ADC or a DAC.",
             "accept_not_found_dependency": false
           },
           {
-            "id": "mcp3421_capacity",
-            "question": "What is MCP3421's standalone EEPROM capacity? Preserve the stated unit and distinguish bits from bytes.",
+            "id": "doc0_f2",
+            "question": "What is the standalone EEPROM storage capacity? Retain the stated capacity unit and distinguish bits from bytes.",
             "evidence_group": "memory_capacity",
             "depends_on": [
-              "mcp3421_class"
+              "doc0_f0"
             ],
-            "activation_condition": "MCP3421 is classified as a standalone EEPROM.",
+            "activation_condition": "The product is classified as a standalone EEPROM.",
             "accept_not_found_dependency": false
           }
         ],
         "scope_notes": [
-          "Report converter resolution separately from standalone memory capacity."
+          "Present classification before the applicable specification. Keep conversion-resolution bits distinct from memory-capacity units; do not report embedded EEPROM capacity for a converter."
         ],
         "omitted_requests": []
       },
       "budget": {
         "max_tool_calls": 9,
         "max_model_calls": 8,
-        "tool_calls": 5,
-        "model_calls": 7,
+        "tool_calls": 4,
+        "model_calls": 6,
         "final_calls": 0,
         "stop_reason": null,
         "document_id": "doc-4049ea552aa35cf3759e72aed568f44b",
@@ -334,11 +306,12 @@
         "evidence_reserve": 0,
         "investigation_deadline": null,
         "finalization_deadline": null
-      }
+      },
+      "execution_mode": "dependency_frontiers"
     },
     {
       "document_id": "doc-489c5517b68a53c3feb968f1650cdf66",
-      "seconds": 63.02,
+      "seconds": 52.192,
       "error": null,
       "item_statuses": {
         "supported": 2,
@@ -346,89 +319,78 @@
       },
       "groups": [
         {
-          "field_id": "mcp4725_class",
+          "field_id": "doc1_f0",
           "field_ids": [
-            "mcp4725_class"
+            "doc1_f0"
           ],
           "document_id": "doc-489c5517b68a53c3feb968f1650cdf66",
           "status": "supported",
-          "seconds": 36.157,
-          "reason": "本册模型调用达到查证截止时间",
+          "seconds": 24.962,
+          "reason": null,
           "tool_calls": 2,
-          "model_calls": 4,
+          "model_calls": 3,
           "tool_limit": 5,
-          "model_limit": 4
+          "model_limit": 4,
+          "finalization_reserved_seconds": 12
         },
         {
-          "field_id": "mcp4725_resolution",
+          "field_id": "doc1_f1",
           "field_ids": [
-            "mcp4725_resolution"
-          ],
-          "document_id": "doc-489c5517b68a53c3feb968f1650cdf66",
-          "status": "supported",
-          "seconds": 18.2,
-          "reason": "模型调用预算耗尽",
-          "tool_calls": 1,
-          "model_calls": 2,
-          "tool_limit": 4,
-          "model_limit": 2
-        },
-        {
-          "field_id": "mcp4725_capacity",
-          "field_ids": [
-            "mcp4725_capacity"
+            "doc1_f1",
+            "doc1_f2"
           ],
           "document_id": "doc-489c5517b68a53c3feb968f1650cdf66",
           "status": "partial",
-          "seconds": 8.611,
+          "seconds": 27.178,
           "reason": null,
-          "tool_calls": 0,
-          "model_calls": 1,
-          "tool_limit": 6,
-          "model_limit": 2
+          "tool_calls": 2,
+          "model_calls": 3,
+          "tool_limit": 7,
+          "model_limit": 5,
+          "finalization_reserved_seconds": 12
         }
       ],
       "plan": {
         "fields": [
           {
-            "id": "mcp4725_class",
-            "question": "Classify MCP4725 as an ADC, DAC, or standalone EEPROM.",
-            "evidence_group": "device_overview",
+            "id": "doc1_f0",
+            "question": "Classify the target product as an ADC, a DAC, or a standalone EEPROM based on its primary function.",
+            "evidence_group": "product_overview",
             "depends_on": [],
             "activation_condition": "",
             "accept_not_found_dependency": false
           },
           {
-            "id": "mcp4725_resolution",
-            "question": "What is MCP4725's conversion resolution, in bits?",
+            "id": "doc1_f1",
+            "question": "What is the conversion resolution in bits? Include the mode for each resolution if selectable.",
             "evidence_group": "conversion_resolution",
             "depends_on": [
-              "mcp4725_class"
+              "doc1_f0"
             ],
-            "activation_condition": "MCP4725 is classified as an ADC or DAC.",
+            "activation_condition": "The product is classified as an ADC or a DAC.",
             "accept_not_found_dependency": false
           },
           {
-            "id": "mcp4725_capacity",
-            "question": "What is MCP4725's standalone EEPROM capacity? Preserve the stated unit and distinguish bits from bytes.",
+            "id": "doc1_f2",
+            "question": "What is the standalone EEPROM storage capacity? Retain the stated capacity unit and distinguish bits from bytes.",
             "evidence_group": "memory_capacity",
             "depends_on": [
-              "mcp4725_class"
+              "doc1_f0"
             ],
-            "activation_condition": "MCP4725 is classified as a standalone EEPROM.",
+            "activation_condition": "The product is classified as a standalone EEPROM.",
             "accept_not_found_dependency": false
           }
         ],
         "scope_notes": [
-          "Report converter resolution separately from standalone memory capacity; embedded memory does not count as standalone capacity."
+          "Present classification before the applicable specification. Keep conversion-resolution bits distinct from memory-capacity units; do not report embedded EEPROM capacity for a converter."
         ],
         "omitted_requests": []
       },
       "budget": {
         "max_tool_calls": 9,
         "max_model_calls": 8,
-        "tool_calls": 3,
-        "model_calls": 7,
+        "tool_calls": 4,
+        "model_calls": 6,
         "final_calls": 0,
         "stop_reason": null,
         "document_id": "doc-489c5517b68a53c3feb968f1650cdf66",
@@ -436,11 +398,12 @@
         "evidence_reserve": 0,
         "investigation_deadline": null,
         "finalization_deadline": null
-      }
+      },
+      "execution_mode": "dependency_frontiers"
     },
     {
       "document_id": "doc-555a2a8f956de2fceffb6c8022513ba7",
-      "seconds": 54.059,
+      "seconds": 36.129,
       "error": null,
       "item_statuses": {
         "supported": 2,
@@ -448,89 +411,78 @@
       },
       "groups": [
         {
-          "field_id": "lc256_class",
+          "field_id": "doc2_f0",
           "field_ids": [
-            "lc256_class"
+            "doc2_f0"
           ],
           "document_id": "doc-555a2a8f956de2fceffb6c8022513ba7",
           "status": "supported",
-          "seconds": 36.356,
-          "reason": "本册模型调用达到查证截止时间",
-          "tool_calls": 3,
-          "model_calls": 4,
+          "seconds": 25.609,
+          "reason": null,
+          "tool_calls": 2,
+          "model_calls": 3,
           "tool_limit": 5,
-          "model_limit": 4
+          "model_limit": 4,
+          "finalization_reserved_seconds": 12
         },
         {
-          "field_id": "lc256_resolution",
+          "field_id": "doc2_f1",
           "field_ids": [
-            "lc256_resolution"
+            "doc2_f1",
+            "doc2_f2"
           ],
           "document_id": "doc-555a2a8f956de2fceffb6c8022513ba7",
           "status": "partial",
-          "seconds": 9.069,
+          "seconds": 10.492,
           "reason": null,
           "tool_calls": 0,
           "model_calls": 1,
-          "tool_limit": 3,
-          "model_limit": 2
-        },
-        {
-          "field_id": "lc256_capacity",
-          "field_ids": [
-            "lc256_capacity"
-          ],
-          "document_id": "doc-555a2a8f956de2fceffb6c8022513ba7",
-          "status": "supported",
-          "seconds": 8.606,
-          "reason": null,
-          "tool_calls": 0,
-          "model_calls": 1,
-          "tool_limit": 6,
-          "model_limit": 3
+          "tool_limit": 7,
+          "model_limit": 5,
+          "finalization_reserved_seconds": 12
         }
       ],
       "plan": {
         "fields": [
           {
-            "id": "lc256_class",
-            "question": "Classify 24LC256 as an ADC, DAC, or standalone EEPROM.",
-            "evidence_group": "device_overview",
+            "id": "doc2_f0",
+            "question": "Classify the target product as an ADC, a DAC, or a standalone EEPROM based on its primary function.",
+            "evidence_group": "product_overview",
             "depends_on": [],
             "activation_condition": "",
             "accept_not_found_dependency": false
           },
           {
-            "id": "lc256_resolution",
-            "question": "What is 24LC256's conversion resolution, in bits?",
+            "id": "doc2_f1",
+            "question": "What is the conversion resolution in bits? Include the mode for each resolution if selectable.",
             "evidence_group": "conversion_resolution",
             "depends_on": [
-              "lc256_class"
+              "doc2_f0"
             ],
-            "activation_condition": "24LC256 is classified as an ADC or DAC.",
+            "activation_condition": "The product is classified as an ADC or a DAC.",
             "accept_not_found_dependency": false
           },
           {
-            "id": "lc256_capacity",
-            "question": "What is 24LC256's standalone EEPROM capacity? Preserve the stated unit and distinguish bits from bytes.",
+            "id": "doc2_f2",
+            "question": "What is the standalone EEPROM storage capacity? Retain the stated capacity unit and distinguish bits from bytes.",
             "evidence_group": "memory_capacity",
             "depends_on": [
-              "lc256_class"
+              "doc2_f0"
             ],
-            "activation_condition": "24LC256 is classified as a standalone EEPROM.",
+            "activation_condition": "The product is classified as a standalone EEPROM.",
             "accept_not_found_dependency": false
           }
         ],
         "scope_notes": [
-          "Report converter resolution separately from standalone memory capacity."
+          "Present classification before the applicable specification. Keep conversion-resolution bits distinct from memory-capacity units; do not report embedded EEPROM capacity for a converter."
         ],
         "omitted_requests": []
       },
       "budget": {
         "max_tool_calls": 9,
         "max_model_calls": 8,
-        "tool_calls": 3,
-        "model_calls": 6,
+        "tool_calls": 2,
+        "model_calls": 4,
         "final_calls": 0,
         "stop_reason": null,
         "document_id": "doc-555a2a8f956de2fceffb6c8022513ba7",
@@ -538,14 +490,15 @@
         "evidence_reserve": 0,
         "investigation_deadline": null,
         "finalization_deadline": null
-      }
+      },
+      "execution_mode": "dependency_frontiers"
     }
   ],
   "synthesis_trace": {
     "mode": "planned_comparison",
     "reason": null,
     "input_items": 9,
-    "input_evidence": 6,
+    "input_evidence": 5,
     "derivations": [],
     "derivation_methods": {},
     "derivation_assessments": [],
@@ -558,36 +511,36 @@
         "plan": {
           "fields": [
             {
-              "id": "mcp3421_class",
-              "question": "Classify MCP3421 as an ADC, DAC, or standalone EEPROM.",
-              "evidence_group": "device_overview",
+              "id": "doc0_f0",
+              "question": "Classify the target product as an ADC, a DAC, or a standalone EEPROM based on its primary function.",
+              "evidence_group": "product_overview",
               "depends_on": [],
               "activation_condition": "",
               "accept_not_found_dependency": false
             },
             {
-              "id": "mcp3421_resolution",
-              "question": "What is MCP3421's conversion resolution, in bits?",
+              "id": "doc0_f1",
+              "question": "What is the conversion resolution in bits? Include the mode for each resolution if selectable.",
               "evidence_group": "conversion_resolution",
               "depends_on": [
-                "mcp3421_class"
+                "doc0_f0"
               ],
-              "activation_condition": "MCP3421 is classified as an ADC or DAC.",
+              "activation_condition": "The product is classified as an ADC or a DAC.",
               "accept_not_found_dependency": false
             },
             {
-              "id": "mcp3421_capacity",
-              "question": "What is MCP3421's standalone EEPROM capacity? Preserve the stated unit and distinguish bits from bytes.",
+              "id": "doc0_f2",
+              "question": "What is the standalone EEPROM storage capacity? Retain the stated capacity unit and distinguish bits from bytes.",
               "evidence_group": "memory_capacity",
               "depends_on": [
-                "mcp3421_class"
+                "doc0_f0"
               ],
-              "activation_condition": "MCP3421 is classified as a standalone EEPROM.",
+              "activation_condition": "The product is classified as a standalone EEPROM.",
               "accept_not_found_dependency": false
             }
           ],
           "scope_notes": [
-            "Report converter resolution separately from standalone memory capacity."
+            "Present classification before the applicable specification. Keep conversion-resolution bits distinct from memory-capacity units; do not report embedded EEPROM capacity for a converter."
           ],
           "omitted_requests": []
         }
@@ -597,36 +550,36 @@
         "plan": {
           "fields": [
             {
-              "id": "mcp4725_class",
-              "question": "Classify MCP4725 as an ADC, DAC, or standalone EEPROM.",
-              "evidence_group": "device_overview",
+              "id": "doc1_f0",
+              "question": "Classify the target product as an ADC, a DAC, or a standalone EEPROM based on its primary function.",
+              "evidence_group": "product_overview",
               "depends_on": [],
               "activation_condition": "",
               "accept_not_found_dependency": false
             },
             {
-              "id": "mcp4725_resolution",
-              "question": "What is MCP4725's conversion resolution, in bits?",
+              "id": "doc1_f1",
+              "question": "What is the conversion resolution in bits? Include the mode for each resolution if selectable.",
               "evidence_group": "conversion_resolution",
               "depends_on": [
-                "mcp4725_class"
+                "doc1_f0"
               ],
-              "activation_condition": "MCP4725 is classified as an ADC or DAC.",
+              "activation_condition": "The product is classified as an ADC or a DAC.",
               "accept_not_found_dependency": false
             },
             {
-              "id": "mcp4725_capacity",
-              "question": "What is MCP4725's standalone EEPROM capacity? Preserve the stated unit and distinguish bits from bytes.",
+              "id": "doc1_f2",
+              "question": "What is the standalone EEPROM storage capacity? Retain the stated capacity unit and distinguish bits from bytes.",
               "evidence_group": "memory_capacity",
               "depends_on": [
-                "mcp4725_class"
+                "doc1_f0"
               ],
-              "activation_condition": "MCP4725 is classified as a standalone EEPROM.",
+              "activation_condition": "The product is classified as a standalone EEPROM.",
               "accept_not_found_dependency": false
             }
           ],
           "scope_notes": [
-            "Report converter resolution separately from standalone memory capacity; embedded memory does not count as standalone capacity."
+            "Present classification before the applicable specification. Keep conversion-resolution bits distinct from memory-capacity units; do not report embedded EEPROM capacity for a converter."
           ],
           "omitted_requests": []
         }
@@ -636,51 +589,94 @@
         "plan": {
           "fields": [
             {
-              "id": "lc256_class",
-              "question": "Classify 24LC256 as an ADC, DAC, or standalone EEPROM.",
-              "evidence_group": "device_overview",
+              "id": "doc2_f0",
+              "question": "Classify the target product as an ADC, a DAC, or a standalone EEPROM based on its primary function.",
+              "evidence_group": "product_overview",
               "depends_on": [],
               "activation_condition": "",
               "accept_not_found_dependency": false
             },
             {
-              "id": "lc256_resolution",
-              "question": "What is 24LC256's conversion resolution, in bits?",
+              "id": "doc2_f1",
+              "question": "What is the conversion resolution in bits? Include the mode for each resolution if selectable.",
               "evidence_group": "conversion_resolution",
               "depends_on": [
-                "lc256_class"
+                "doc2_f0"
               ],
-              "activation_condition": "24LC256 is classified as an ADC or DAC.",
+              "activation_condition": "The product is classified as an ADC or a DAC.",
               "accept_not_found_dependency": false
             },
             {
-              "id": "lc256_capacity",
-              "question": "What is 24LC256's standalone EEPROM capacity? Preserve the stated unit and distinguish bits from bytes.",
+              "id": "doc2_f2",
+              "question": "What is the standalone EEPROM storage capacity? Retain the stated capacity unit and distinguish bits from bytes.",
               "evidence_group": "memory_capacity",
               "depends_on": [
-                "lc256_class"
+                "doc2_f0"
               ],
-              "activation_condition": "24LC256 is classified as a standalone EEPROM.",
+              "activation_condition": "The product is classified as a standalone EEPROM.",
               "accept_not_found_dependency": false
             }
           ],
           "scope_notes": [
-            "Report converter resolution separately from standalone memory capacity."
+            "Present classification before the applicable specification. Keep conversion-resolution bits distinct from memory-capacity units; do not report embedded EEPROM capacity for a converter."
           ],
           "omitted_requests": []
         }
       }
     ],
+    "shared_plan": {
+      "fields": [
+        {
+          "id": "product_class",
+          "question": "Classify the target product as an ADC, a DAC, or a standalone EEPROM based on its primary function.",
+          "evidence_group": "product_overview",
+          "depends_on": [],
+          "activation_condition": "",
+          "accept_not_found_dependency": false
+        },
+        {
+          "id": "resolution",
+          "question": "What is the conversion resolution in bits? Include the mode for each resolution if selectable.",
+          "evidence_group": "conversion_resolution",
+          "depends_on": [
+            "product_class"
+          ],
+          "activation_condition": "The product is classified as an ADC or a DAC.",
+          "accept_not_found_dependency": false
+        },
+        {
+          "id": "memory_capacity",
+          "question": "What is the standalone EEPROM storage capacity? Retain the stated capacity unit and distinguish bits from bytes.",
+          "evidence_group": "memory_capacity",
+          "depends_on": [
+            "product_class"
+          ],
+          "activation_condition": "The product is classified as a standalone EEPROM.",
+          "accept_not_found_dependency": false
+        }
+      ],
+      "scope_notes": [
+        "Present classification before the applicable specification. Keep conversion-resolution bits distinct from memory-capacity units; do not report embedded EEPROM capacity for a converter."
+      ],
+      "omitted_requests": []
+    },
     "comparisons": [],
     "omitted_requests": []
   },
-  "seconds": 87.525,
-  "model_calls": 21,
+  "planning_trace": {
+    "mode": "model",
+    "seconds": 10.729,
+    "budget_seconds": 43.749,
+    "shared_template": true,
+    "shared_fields": 3,
+    "expanded_fields": 9
+  },
+  "seconds": 64.528,
+  "model_calls": 17,
   "mcp_tool_calls": [
     "search_evidence",
     "search_evidence",
     "search_evidence",
-    "get_evidence",
     "get_evidence",
     "get_evidence",
     "get_evidence",

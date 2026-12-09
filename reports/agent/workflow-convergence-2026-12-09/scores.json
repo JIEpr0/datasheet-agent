@@ -464,6 +464,57 @@
     "total": 3
   },
   {
+    "id": "C12",
+    "arm": "before",
+    "track": "complex",
+    "seconds": 145.594,
+    "status": "partial",
+    "error": null,
+    "model_calls": 17,
+    "mcp_calls": 14,
+    "checks": [
+      {
+        "field": "total_sram",
+        "matched": true
+      },
+      {
+        "field": "ecc_sram",
+        "matched": true
+      },
+      {
+        "field": "ratio",
+        "matched": true
+      },
+      {
+        "field": "flash_size",
+        "matched": true
+      },
+      {
+        "field": "banks",
+        "matched": false
+      }
+    ],
+    "cross": [],
+    "cite_contract": {
+      "valid": true,
+      "valid_ids": [
+        "chunk-90d4577adcbe13294fc79136",
+        "chunk-e4a113d784d7e08df591e55b",
+        "chunk-5f97ce156d30ccecba38ad86",
+        "chunk-b741624ccd4858a3dbea5973"
+      ],
+      "unknown_ids": [],
+      "missing_required_ids": false,
+      "requires_id": true
+    },
+    "model_api_error": false,
+    "stop_reasons": [
+      "本轮查证未完整结束：TimeoutError"
+    ],
+    "matched": 4,
+    "total": 5
+  },
+  {
     "id": "M01",
     "arm": "before",
     "track": "multi",
@@ -1054,14 +1105,95 @@
     "total": 4
   },
   {
+    "id": "M12",
+    "arm": "before",
+    "track": "multi",
+    "seconds": 34.145,
+    "status": "partial",
+    "error": null,
+    "model_calls": 5,
+    "mcp_calls": 5,
+    "checks": [
+      {
+        "part": "TMP117",
+        "field": "min",
+        "matched": true,
+        "answer_visible": true
+      },
+      {
+        "part": "TMP117",
+        "field": "max",
+        "matched": true,
+        "answer_visible": true
+      },
+      {
+        "part": "24LC256",
+        "field": "min",
+        "matched": true,
+        "answer_visible": true
+      },
+      {
+        "part": "24LC256",
+        "field": "max",
+        "matched": true,
+        "answer_visible": true
+      }
+    ],
+    "cross": [],
+    "docs_supported": 2,
+    "docs_total": 2,
+    "docs_timeout": 0,
+    "failed_items": 0,
+    "item_statuses": {
+      "supported": 3,
+      "not_found": 2
+    },
+    "synthesis_seconds": 8.004,
+    "model_api_error": false,
+    "stop_reasons": [],
+    "matched": 4,
+    "total": 4
+  },
+  {
+    "id": "q017",
+    "arm": "before",
+    "track": "q017",
+    "seconds": 206.69,
+    "status": "partial",
+    "error": null,
+    "model_calls": 34,
+    "mcp_calls": 88,
+    "checks": [],
+    "cross": [],
+    "docs_supported": 3,
+    "docs_total": 6,
+    "docs_timeout": 3,
+    "failed_items": 3,
+    "item_statuses": {
+      "failed": 3,
+      "supported": 53,
+      "not_applicable": 8,
+      "not_found": 4
+    },
+    "synthesis_seconds": 0.002,
+    "model_api_error": false,
+    "stop_reasons": [
+      "查证超时",
+      "查证超时",
+      "查证超时"
+    ],
+    "matched": 0,
+    "total": 0
+  },
+  {
     "id": "C01",
     "arm": "after",
     "track": "complex",
-    "seconds": 65.307,
+    "seconds": 62.053,
     "status": "answered",
     "error": null,
     "model_calls": 9,
-    "mcp_calls": 10,
+    "mcp_calls": 9,
     "checks": [
       {
         "field": "resolution",
@@ -1082,10 +1214,9 @@
       "valid_ids": [
         "chunk-9a8dd5c5f5a7dcbb45266eb6",
         "chunk-dffa0622076b12ea3cdd2574",
-        "chunk-b96549e4ec825461c9c0a2d4",
-        "chunk-83b9282dc030005bf33ed741",
-        "chunk-9f51bf5a6c49c1a803ab2dd3",
-        "chunk-88344856f14580a1015f2fec"
+        "chunk-47c8b96a80ba64d9cf2a6e12",
+        "chunk-88344856f14580a1015f2fec",
+        "chunk-3abf86e65610945fc18ab82f"
       ],
       "unknown_ids": [],
       "missing_required_ids": false,
@@ -1100,11 +1231,11 @@
     "id": "C02",
     "arm": "after",
     "track": "complex",
-    "seconds": 55.347,
+    "seconds": 47.189,
     "status": "answered",
     "error": null,
     "model_calls": 8,
-    "mcp_calls": 7,
+    "mcp_calls": 9,
     "checks": [
       {
         "field": "at25",
@@ -1134,7 +1265,7 @@
     },
     "model_api_error": false,
     "stop_reasons": [
-      "No board package or operating conditions beyond the two temperatures are specified; if the document makes accuracy conditional on such details, report the applicable limits with their conditions rather than assuming the board meets them."
+      "The board's package and operating conditions are unspecified; if the document makes the maximum accuracy contingent on those details, report the applicable specifications conditionally."
     ],
     "matched": 3,
     "total": 3
@@ -1143,7 +1274,7 @@
     "id": "C03",
     "arm": "after",
     "track": "complex",
-    "seconds": 49.471,
+    "seconds": 40.888,
     "status": "answered",
     "error": null,
     "model_calls": 5,
@@ -1175,7 +1306,9 @@
       "requires_id": true
     },
     "model_api_error": false,
-    "stop_reasons": [],
+    "stop_reasons": [
+      "Treat unqualified TJA1051T as the unsuffixed variant, not as a family label covering TJA1051T/E and TJA1051T/3."
+    ],
     "matched": 3,
     "total": 3
   },
@@ -1183,11 +1316,11 @@
     "id": "C04",
     "arm": "after",
     "track": "complex",
-    "seconds": 65.254,
+    "seconds": 57.467,
     "status": "answered",
     "error": null,
-    "model_calls": 7,
-    "mcp_calls": 4,
+    "model_calls": 6,
+    "mcp_calls": 6,
     "checks": [
       {
         "field": "boost_ceiling",
@@ -1207,6 +1340,7 @@
       "valid": true,
       "valid_ids": [
         "chunk-f3ce398a6fbe1fd84e71f384",
+        "chunk-1e7e07e21fe6430393187cee",
         "chunk-771979bd82b223a501bf1015"
       ],
       "unknown_ids": [],
@@ -1214,9 +1348,7 @@
       "requires_id": true
     },
     "model_api_error": false,
-    "stop_reasons": [
-      "No single operating mode is selected for the 160 MHz check, so evaluate it separately in all three named modes."
-    ],
+    "stop_reasons": [],
     "matched": 3,
     "total": 3
   },
@@ -1224,10 +1356,10 @@
     "id": "C05",
     "arm": "after",
     "track": "complex",
-    "seconds": 82.6,
+    "seconds": 58.225,
     "status": "answered",
     "error": null,
-    "model_calls": 7,
+    "model_calls": 6,
     "mcp_calls": 5,
     "checks": [
       {
@@ -1266,11 +1398,11 @@
     "id": "C06",
     "arm": "after",
     "track": "complex",
-    "seconds": 61.707,
+    "seconds": 43.457,
     "status": "answered",
     "error": null,
-    "model_calls": 9,
-    "mcp_calls": 4,
+    "model_calls": 4,
+    "mcp_calls": 3,
     "checks": [
       {
         "field": "operating_min",
@@ -1294,7 +1426,7 @@
     },
     "model_api_error": false,
     "stop_reasons": [
-      "模型返回计划外字段，未计入完整性或最终答案。"
+      "Apply the document’s supply-voltage convention when comparing 2.6 V with each threshold; flag any total-supply versus per-rail ambiguity if it changes the conclusion."
     ],
     "matched": 2,
     "total": 2
@@ -1303,10 +1435,10 @@
     "id": "C07",
     "arm": "after",
     "track": "complex",
-    "seconds": 53.481,
+    "seconds": 37.391,
     "status": "answered",
     "error": null,
-    "model_calls": 8,
+    "model_calls": 7,
     "mcp_calls": 4,
     "checks": [
       {
@@ -1326,7 +1458,7 @@
     "cite_contract": {
       "valid": true,
       "valid_ids": [
-        "chunk-14afb8f1ed0217416adde44c",
+        "chunk-9668c145ef734a14c5a7cf40",
         "chunk-8d6ada9b2a0f771750925c83"
       ],
       "unknown_ids": [],
@@ -1342,11 +1474,11 @@
     "id": "C08",
     "arm": "after",
     "track": "complex",
-    "seconds": 91.187,
+    "seconds": 37.572,
     "status": "answered",
     "error": null,
-    "model_calls": 13,
-    "mcp_calls": 8,
+    "model_calls": 7,
+    "mcp_calls": 4,
     "checks": [
       {
         "field": "single_ended",
@@ -1365,7 +1497,6 @@
     "cite_contract": {
       "valid": true,
       "valid_ids": [
-        "chunk-cd460ef33621b83de27cf729",
         "chunk-15a81dbb806948dab4f58e34",
         "chunk-274d7beb65b06255081cc3af"
       ],
@@ -1382,10 +1513,10 @@
     "id": "C09",
     "arm": "after",
     "track": "complex",
-    "seconds": 89.35,
+    "seconds": 40.146,
     "status": "answered",
     "error": null,
-    "model_calls": 11,
+    "model_calls": 8,
     "mcp_calls": 7,
     "checks": [
       {
@@ -1406,8 +1537,9 @@
       "valid": true,
       "valid_ids": [
         "chunk-7c00d81cf50e616962aba054",
+        "chunk-6847c05e66e2446c75be5639",
         "chunk-ba076e3452d90d75e5222728",
-        "chunk-a441b9cfa262e3a4afd56df4"
+        "chunk-a19dae3e448c74ba876baacd"
       ],
       "unknown_ids": [],
       "missing_required_ids": false,
@@ -1422,10 +1554,10 @@
     "id": "C10",
     "arm": "after",
     "track": "complex",
-    "seconds": 112.887,
+    "seconds": 61.214,
     "status": "answered",
     "error": null,
-    "model_calls": 13,
+    "model_calls": 10,
     "mcp_calls": 12,
     "checks": [
       {
@@ -1455,17 +1587,104 @@
       "requires_id": true
     },
     "model_api_error": false,
-    "stop_reasons": [
-      "工具调用预算耗尽"
-    ],
+    "stop_reasons": [],
     "matched": 3,
     "total": 3
+  },
+  {
+    "id": "C11",
+    "arm": "after",
+    "track": "complex",
+    "seconds": 49.733,
+    "status": "answered",
+    "error": null,
+    "model_calls": 6,
+    "mcp_calls": 3,
+    "checks": [
+      {
+        "field": "page_size",
+        "matched": true
+      },
+      {
+        "field": "first_page",
+        "matched": true
+      },
+      {
+        "field": "next_page",
+        "matched": true
+      }
+    ],
+    "cross": [],
+    "cite_contract": {
+      "valid": true,
+      "valid_ids": [
+        "chunk-ad0ed428f3e51ba87c370846",
+        "chunk-0002b1df2f4de8dc4b2c9c77"
+      ],
+      "unknown_ids": [],
+      "missing_required_ids": false,
+      "requires_id": true
+    },
+    "model_api_error": false,
+    "stop_reasons": [],
+    "matched": 3,
+    "total": 3
+  },
+  {
+    "id": "C12",
+    "arm": "after",
+    "track": "complex",
+    "seconds": 50.831,
+    "status": "answered",
+    "error": null,
+    "model_calls": 9,
+    "mcp_calls": 8,
+    "checks": [
+      {
+        "field": "total_sram",
+        "matched": true
+      },
+      {
+        "field": "ecc_sram",
+        "matched": true
+      },
+      {
+        "field": "ratio",
+        "matched": true
+      },
+      {
+        "field": "flash_size",
+        "matched": true
+      },
+      {
+        "field": "banks",
+        "matched": false
+      }
+    ],
+    "cross": [],
+    "cite_contract": {
+      "valid": true,
+      "valid_ids": [
+        "chunk-5f97ce156d30ccecba38ad86",
+        "chunk-b741624ccd4858a3dbea5973",
+        "chunk-e4a113d784d7e08df591e55b",
+        "chunk-57352b47dc8180ebfab055da",
+        "chunk-4036ce2ee6607a3a3dc4f1b0"
+      ],
+      "unknown_ids": [],
+      "missing_required_ids": false,
+      "requires_id": true
+    },
+    "model_api_error": false,
+    "stop_reasons": [],
+    "matched": 4,
+    "total": 5
   },
   {
     "id": "M01",
     "arm": "after",
     "track": "multi",
-    "seconds": 47.764,
+    "seconds": 41.789,
     "status": "answered",
     "error": null,
     "model_calls": 10,
@@ -1516,7 +1735,7 @@
     "item_statuses": {
       "supported": 6
     },
-    "synthesis_seconds": 0.0,
+    "synthesis_seconds": 0.001,
     "model_api_error": false,
     "stop_reasons": [],
     "matched": 6,
@@ -1526,11 +1745,11 @@
     "id": "M02",
     "arm": "after",
     "track": "multi",
-    "seconds": 63.351,
+    "seconds": 46.043,
     "status": "answered",
     "error": null,
-    "model_calls": 11,
-    "mcp_calls": 10,
+    "model_calls": 10,
+    "mcp_calls": 11,
     "checks": [
       {
         "part": "TMP117",
@@ -1563,9 +1782,9 @@
     "docs_timeout": 0,
     "failed_items": 0,
     "item_statuses": {
-      "supported": 5
+      "supported": 7
     },
-    "synthesis_seconds": 10.185,
+    "synthesis_seconds": 0.001,
     "model_api_error": false,
     "stop_reasons": [],
     "matched": 4,
@@ -1575,10 +1794,10 @@
     "id": "M03",
     "arm": "after",
     "track": "multi",
-    "seconds": 60.565,
-    "status": "partial",
+    "seconds": 41.654,
+    "status": "answered",
     "error": null,
-    "model_calls": 8,
+    "model_calls": 7,
     "mcp_calls": 7,
     "checks": [
       {
@@ -1596,47 +1815,44 @@
       {
         "part": "OPA211",
         "field": "lower",
-        "matched": false,
-        "answer_visible": false
+        "matched": true,
+        "answer_visible": true
       },
       {
         "part": "OPA211",
         "field": "upper",
-        "matched": false,
-        "answer_visible": false
+        "matched": true,
+        "answer_visible": true
       }
     ],
     "cross": [
       {
         "field": "overlap",
-        "matched": false
+        "matched": true
       }
     ],
-    "docs_supported": 1,
+    "docs_supported": 2,
     "docs_total": 2,
     "docs_timeout": 0,
-    "failed_items": 3,
+    "failed_items": 0,
     "item_statuses": {
-      "supported": 2,
-      "failed": 3
+      "supported": 5
     },
-    "synthesis_seconds": 9.242,
-    "model_api_error": true,
-    "stop_reasons": [
-      "本轮查证未完整结束：OpenAIAPIError"
-    ],
-    "matched": 2,
+    "synthesis_seconds": 0.006,
+    "model_api_error": false,
+    "stop_reasons": [],
+    "matched": 4,
     "total": 4
   },
   {
     "id": "M04",
     "arm": "after",
     "track": "multi",
-    "seconds": 65.587,
+    "seconds": 46.225,
     "status": "partial",
     "error": null,
-    "model_calls": 12,
-    "mcp_calls": 12,
+    "model_calls": 10,
+    "mcp_calls": 9,
     "checks": [
       {
         "part": "OPA620",
@@ -1647,26 +1863,26 @@
       {
         "part": "OPA2591",
         "field": "slew",
-        "matched": true,
-        "answer_visible": true
+        "matched": false,
+        "answer_visible": false
       },
       {
         "part": "TLV9061",
         "field": "slew",
-        "matched": false,
-        "answer_visible": false
+        "matched": true,
+        "answer_visible": true
       }
     ],
     "cross": [],
     "docs_supported": 2,
     "docs_total": 3,
     "docs_timeout": 0,
-    "failed_items": 2,
+    "failed_items": 1,
     "item_statuses": {
-      "supported": 4,
-      "failed": 2
+      "supported": 2,
+      "failed": 1
     },
-    "synthesis_seconds": 0.001,
+    "synthesis_seconds": 0.0,
     "model_api_error": true,
     "stop_reasons": [
       "本轮查证未完整结束：OpenAIAPIError"
@@ -1678,11 +1894,11 @@
     "id": "M05",
     "arm": "after",
     "track": "multi",
-    "seconds": 56.675,
-    "status": "answered",
+    "seconds": 79.1,
+    "status": "partial",
     "error": null,
-    "model_calls": 8,
-    "mcp_calls": 10,
+    "model_calls": 10,
+    "mcp_calls": 15,
     "checks": [
       {
         "part": "LM2596",
@@ -1693,8 +1909,8 @@
       {
         "part": "LM2596",
         "field": "load",
-        "matched": true,
-        "answer_visible": true
+        "matched": false,
+        "answer_visible": false
       },
       {
         "part": "TPS63020",
@@ -1719,22 +1935,25 @@
     "docs_supported": 2,
     "docs_total": 2,
     "docs_timeout": 0,
-    "failed_items": 0,
+    "failed_items": 1,
     "item_statuses": {
-      "supported": 5
+      "supported": 4,
+      "failed": 1
     },
-    "synthesis_seconds": 0.0,
+    "synthesis_seconds": 0.001,
     "model_api_error": false,
-    "stop_reasons": [],
-    "matched": 5,
+    "stop_reasons": [
+      "工具调用预算耗尽"
+    ],
+    "matched": 4,
     "total": 5
   },
   {
     "id": "M06",
     "arm": "after",
     "track": "multi",
-    "seconds": 65.568,
-    "status": "partial",
+    "seconds": 62.052,
+    "status": "answered",
     "error": null,
     "model_calls": 13,
     "mcp_calls": 12,
@@ -1754,14 +1973,14 @@
       {
         "part": "STM32G474RE",
         "field": "clock",
-        "matched": false,
-        "answer_visible": false
+        "matched": true,
+        "answer_visible": true
       },
       {
         "part": "STM32G474RE",
         "field": "mode",
-        "matched": false,
-        "answer_visible": false
+        "matched": true,
+        "answer_visible": true
       },
       {
         "part": "STM32C5A3ZG",
@@ -1771,31 +1990,28 @@
       }
     ],
     "cross": [],
-    "docs_supported": 3,
+    "docs_supported": 4,
     "docs_total": 4,
     "docs_timeout": 0,
-    "failed_items": 2,
+    "failed_items": 0,
     "item_statuses": {
-      "supported": 3,
-      "failed": 2
+      "supported": 5
     },
-    "synthesis_seconds": 0.0,
-    "model_api_error": true,
-    "stop_reasons": [
-      "本轮查证未完整结束：OpenAIAPIError"
-    ],
-    "matched": 3,
+    "synthesis_seconds": 0.001,
+    "model_api_error": false,
+    "stop_reasons": [],
+    "matched": 5,
     "total": 5
   },
   {
     "id": "M07",
     "arm": "after",
     "track": "multi",
-    "seconds": 74.067,
+    "seconds": 73.378,
     "status": "answered",
     "error": null,
-    "model_calls": 13,
-    "mcp_calls": 13,
+    "model_calls": 17,
+    "mcp_calls": 15,
     "checks": [
       {
         "part": "STM32F103RB",
@@ -1838,7 +2054,9 @@
     },
     "synthesis_seconds": 0.001,
     "model_api_error": false,
-    "stop_reasons": [],
+    "stop_reasons": [
+      "本册模型调用达到查证截止时间"
+    ],
     "matched": 5,
     "total": 5
   },
@@ -1846,11 +2064,11 @@
     "id": "M08",
     "arm": "after",
     "track": "multi",
-    "seconds": 87.525,
+    "seconds": 64.528,
     "status": "answered",
     "error": null,
-    "model_calls": 21,
-    "mcp_calls": 11,
+    "model_calls": 17,
+    "mcp_calls": 10,
     "checks": [
       {
         "part": "MCP3421",
@@ -1900,12 +2118,7 @@
     },
     "synthesis_seconds": 0.001,
     "model_api_error": false,
-    "stop_reasons": [
-      "模型调用预算耗尽",
-      "本册模型调用达到查证截止时间",
-      "模型调用预算耗尽",
-      "本册模型调用达到查证截止时间"
-    ],
+    "stop_reasons": [],
     "matched": 6,
     "total": 6
   },
@@ -1913,11 +2126,11 @@
     "id": "M09",
     "arm": "after",
     "track": "multi",
-    "seconds": 68.123,
+    "seconds": 73.646,
     "status": "answered",
     "error": null,
-    "model_calls": 10,
-    "mcp_calls": 9,
+    "model_calls": 12,
+    "mcp_calls": 10,
     "checks": [
       {
         "part": "OPA188",
@@ -1950,11 +2163,11 @@
     "id": "M10",
     "arm": "after",
     "track": "multi",
-    "seconds": 57.656,
+    "seconds": 60.001,
     "status": "answered",
     "error": null,
-    "model_calls": 11,
-    "mcp_calls": 9,
+    "model_calls": 12,
+    "mcp_calls": 13,
     "checks": [
       {
         "part": "SN65HVD230",
@@ -2000,7 +2213,7 @@
     "item_statuses": {
       "supported": 6
     },
-    "synthesis_seconds": 10.89,
+    "synthesis_seconds": 7.758,
     "model_api_error": false,
     "stop_reasons": [],
     "matched": 5,
@@ -2010,11 +2223,11 @@
     "id": "M11",
     "arm": "after",
     "track": "multi",
-    "seconds": 54.887,
+    "seconds": 46.511,
     "status": "answered",
     "error": null,
     "model_calls": 8,
-    "mcp_calls": 9,
+    "mcp_calls": 8,
     "checks": [
       {
         "part": "ADS1115",
@@ -2037,8 +2250,8 @@
       {
         "part": "MCP3421",
         "field": "rate",
-        "matched": true,
-        "answer_visible": true
+        "matched": false,
+        "answer_visible": false
       }
     ],
     "cross": [],
@@ -2049,59 +2262,96 @@
     "item_statuses": {
       "supported": 4
     },
-    "synthesis_seconds": 0.0,
+    "synthesis_seconds": 0.001,
     "model_api_error": false,
     "stop_reasons": [],
-    "matched": 4,
+    "matched": 3,
     "total": 4
   },
   {
     "id": "M12",
     "arm": "after",
     "track": "multi",
-    "seconds": 3.851,
-    "status": "failed",
+    "seconds": 49.119,
+    "status": "answered",
     "error": null,
-    "model_calls": 1,
-    "mcp_calls": 0,
+    "model_calls": 8,
+    "mcp_calls": 6,
     "checks": [
       {
         "part": "TMP117",
         "field": "min",
-        "matched": false,
-        "answer_visible": false
+        "matched": true,
+        "answer_visible": true
       },
       {
         "part": "TMP117",
         "field": "max",
-        "matched": false,
-        "answer_visible": false
+        "matched": true,
+        "answer_visible": true
       },
       {
         "part": "24LC256",
         "field": "min",
-        "matched": false,
-        "answer_visible": false
+        "matched": true,
+        "answer_visible": true
       },
       {
         "part": "24LC256",
         "field": "max",
-        "matched": false,
-        "answer_visible": false
+        "matched": true,
+        "answer_visible": true
       }
     ],
     "cross": [],
-    "docs_supported": 0,
+    "docs_supported": 2,
     "docs_total": 2,
     "docs_timeout": 0,
-    "failed_items": 2,
+    "failed_items": 0,
     "item_statuses": {
-      "failed": 2
+      "supported": 5
     },
-    "synthesis_seconds": 0.0,
+    "synthesis_seconds": 8.621,
     "model_api_error": false,
     "stop_reasons": [],
-    "matched": 0,
+    "matched": 4,
     "total": 4
+  },
+  {
+    "id": "q017",
+    "arm": "after",
+    "track": "q017",
+    "seconds": 204.27,
+    "status": "partial",
+    "error": null,
+    "model_calls": 34,
+    "mcp_calls": 49,
+    "checks": [],
+    "cross": [],
+    "docs_supported": 5,
+    "docs_total": 6,
+    "docs_timeout": 0,
+    "failed_items": 26,
+    "item_statuses": {
+      "supported": 24,
+      "failed": 26,
+      "ambiguous": 10
+    },
+    "synthesis_seconds": 0.001,
+    "model_api_error": false,
+    "stop_reasons": [
+      "本册模型调用达到查证截止时间",
+      "本册模型调用达到查证截止时间",
+      "工具调用预算耗尽",
+      "本轮查证未完整结束：TimeoutError；本册模型调用达到查证截止时间",
+      "工具调用预算耗尽",
+      "本册模型调用达到查证截止时间",
+      "工具调用预算耗尽",
+      "本册模型调用达到查证截止时间",
+      "工具调用预算耗尽",
+      "dependency_unresolved"
+    ],
+    "matched": 0,
+    "total": 0
   }
 ]

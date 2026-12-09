@@ -43,8 +43,8 @@ uv run python deployment/evaluate_workflow_case.py \
 复杂题两侧均启用字段路径，M题两侧均重新查证；它与历史“固定查证结果仅比较合成”的实验口径不同。
 原理图评审场景的验证、逐册结果及料号来源复核见
 [场景验证报告](reports/agent/schematic-review-followup/README.md)。
-[本轮阶段性对照](reports/agent/workflow-convergence-2026-12-09/README.md)记录按册任务与证据组改造，
-已完成21题前后配对；完整24题及q017因预算守门中断，尚未全部验收。
+[本轮完整对照](reports/agent/workflow-convergence-2026-12-09/README.md)已完成24题与q017的50条记录。
+复杂单册字段图有明确收益；多册仍有读取缺口，q017电气覆盖未达标，因此新多册计划保持显式启用。
 当前同6题第二版为3 pass / 1 partial / 2 fail，存在适用性阻断和耗时开销，质量准入未通过。
 
 ## 代码架构

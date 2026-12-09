@@ -2,7 +2,7 @@
   "run_type": "rerun_agent",
   "commits": {
     "before": "04cb34356ff7d28b5cc658a5c14ef803437f3a19",
-    "after": "3cf640d06aa7b2be5c4be8b6a8637ca6002e7266"
+    "after": "f7c174eff22318ca0ec5102d13b89244eb78a766"
   },
   "source_hashes": {
     "before": {
@@ -97,13 +97,13 @@
       "src/datasheet_agent/adapters/__init__.py": "1ea0da7e62fb0948eb0004ba1f1301cc3a15a2ae94d76d679a6c9665b1aa5b55",
       "src/datasheet_agent/agent/chat.py": "ac97d42073d4d260b2f8a6bbbff6b1bd8f689e11eb4ddd90265f57890b5cc5e2",
       "src/datasheet_agent/agent/evidence_cache.py": "7b04d9aef6df60aaef04e570c87629ffdd3d1d0643460f723a3a0b2cab8c35fd",
-      "src/datasheet_agent/agent/field_models.py": "d43904f5ddc01dad1d49de066a2c9a416f62d306de5335e8ee01a9696c1674e6",
-      "src/datasheet_agent/agent/field_workflow.py": "88e007ee53a5588326b9f930d34b111a9efc7dcf862f40f464dc79e6e504c105",
-      "src/datasheet_agent/agent/review.py": "5487d68ea7757775c97e61ce8f4f007a66ae274b34e39d05aed176e46da52486",
+      "src/datasheet_agent/agent/field_models.py": "a9f97e4c01c04859bf22487868f51c9146d0c23bd7fb5d65e3aa6ca7edb4eb22",
+      "src/datasheet_agent/agent/field_workflow.py": "b376fe797a9c2424f447f10bfffed50677bb21128902e96e9f033321970ddc85",
+      "src/datasheet_agent/agent/review.py": "58f69522c7a6b9436bafa1509265972293a653a433576bd3cf1bf2466a1fa284",
       "src/datasheet_agent/agent/review_budget.py": "858fba42dce4ed0470d22a3d7402f625fe2b321da8366907bf932fd47f1ea54b",
-      "src/datasheet_agent/agent/review_derivation.py": "b36e2e964726f3fa43dfa6b31daf3f0e609cbab33e8d9d2e00a358d9b7f0f264",
+      "src/datasheet_agent/agent/review_derivation.py": "f8f2d52b8493325fc7743c01cf640a5e6863bfa3bf95ca31d1708c540d5962d9",
       "src/datasheet_agent/agent/review_models.py": "286905e4a15b47f789b80db9686a6c9022eabac6abcb7cdd9f1730779417a300",
-      "src/datasheet_agent/agent/review_planning.py": "950588bdbd70b42c167c7265ed718af3382cc04ffafe6aa73f7009819323db87",
+      "src/datasheet_agent/agent/review_planning.py": "9934de26db2980218e85894d059ea57fc6a831ff0377dd6ba3837568130865c1",
       "src/datasheet_agent/agent/review_synthesis.py": "244aaf84dc31aaca2ed8df0e4ab1042da98560e2776e536600c6b082edaa1595",
       "src/datasheet_agent/agent/tool_input.py": "b236d0fc8e79c1fe2b7c0e44a505f82b95b378fe63441c6a5e7a8c13ac099f67",
       "src/datasheet_agent/agent/__init__.py": "96fab0cb3486443d18efd4c24fe1850e015b79bddd73e465b20eaaaae62aa689",
@@ -184,15 +184,11 @@
     "reason": "M03 needed model operand transcription and timed out; direct program path added. All intermediate after results excluded from final score."
   },
   "baseline_policy": "Reuse completed before cases only when source commit, input, settings and corpus match; complete missing before cases. After cases all fresh under one final commit.",
-  "reused_before_ids": [
-    "C01",
-    "C02",
-    "C03",
-    "C04",
-    "M01",
-    "M02",
-    "M03",
-    "M04",
-    "M05"
+  "protocol": "Reuse the entire frozen04cb343 before arm; execute all25 after cases once under one final code version. q017 first, then fixed24; no source/gold/model/case/cap changes.",
+  "prior_after_runs_not_merged": [
+    "9dd9bdf",
+    "3cf640d",
+    "e9e0c00",
+    "0eadedc"
   ]
 }
