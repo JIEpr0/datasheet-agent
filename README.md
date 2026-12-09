@@ -16,6 +16,8 @@
 `DATASHEET_FIELD_WORKFLOW_CONCURRENCY=2` 使用独立字段子图。
 原理图评审入口支持 `DATASHEET_REVIEW_DOCUMENT_CONCURRENCY=2`，每册独立查证后汇总。两个并发配置均默认1。
 首轮开发小样及退步记录见[字段工作流试验报告](reports/agent/internal-fields-pilot-2026-12-09/README.md)。
+原理图评审场景的验证、逐册结果及料号来源复核见
+[场景验证报告](reports/agent/schematic-review-followup/README.md)。
 当前同6题第二版为3 pass / 1 partial / 2 fail，存在适用性阻断和耗时开销，质量准入未通过。
 
 ## 代码架构
