@@ -289,6 +289,18 @@ class DatasheetNormalizer:
 
     @staticmethod
     def _append_heading(headings: list[tuple[int, str]], level: int, text: str) -> None:
+        # 同主题的相邻编号章节可能因字体差异被MinerU分别识别成doc_title/paragraph_title。
+        # 仅对有明确证据的平级版本章节校正层级，避免新版本继承旧版本祖先；不猜版本或补文本。
+        incoming = re.match(r"^(\d{1,2})\s+(.+)$", text)
+        if incoming:
+            stem = re.sub(r"[（(][^）)]*[）)]", "", incoming[2]).strip().casefold()
+            for parent_level, parent_text in headings:
+                parent = re.match(r"^(\d{1,2})\s+(.+)$", parent_text)
+                if parent and int(incoming[1]) == int(parent[1]) + 1:
+                    parent_stem = re.sub(r"[（(][^）)]*[）)]", "", parent[2]).strip().casefold()
+                    if stem == parent_stem:
+                        level = min(level, parent_level)
+                        break
         while headings and headings[-1][0] >= level:
             headings.pop()
         headings.append((level, text))
