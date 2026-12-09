@@ -15,6 +15,9 @@
 复用原Chat入口和既有MCP，提供原文回填及缺项展示。明确单册ID且启用字段工作流时，可设置
 `DATASHEET_FIELD_WORKFLOW_CONCURRENCY=2` 使用独立字段子图。
 原理图评审入口支持 `DATASHEET_REVIEW_DOCUMENT_CONCURRENCY=2`，每册独立查证后汇总。两个并发配置均默认1。
+多册Review默认先规划各册必答项，再按共用证据组查证；完成组立即保存，后续超时保留已完成项及引用。
+请求内复用完整原文，模型与工具调用分别受查证/收尾截止时间约束。
+`DATASHEET_REVIEW_PLANNING_ENABLED=0` 可回退到原逐册查证，便于固定输入对照；不影响原Chat入口。
 首轮开发小样及退步记录见[字段工作流试验报告](reports/agent/internal-fields-pilot-2026-12-09/README.md)。
 原理图评审场景的验证、逐册结果及料号来源复核见
 [场景验证报告](reports/agent/schematic-review-followup/README.md)。

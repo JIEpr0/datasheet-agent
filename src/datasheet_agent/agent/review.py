@@ -24,6 +24,7 @@ from langchain_core.messages import HumanMessage, ToolMessage
 from langgraph.errors import GraphRecursionError
 from langgraph.graph import END, START, StateGraph
 
+from datasheet_agent.agent.field_models import FieldResult, QuestionPlan
 from datasheet_agent.agent.review_budget import (
     REVIEW_GRAPH_RECURSION_LIMIT,
     DocumentScope,
@@ -39,6 +40,7 @@ from datasheet_agent.agent.review_models import (
     ReviewResponse,
     ReviewSynthesis,
 )
+from datasheet_agent.agent.review_planning import REVIEW_PLAN_PROMPT, ReviewPlan
 from datasheet_agent.agent.review_synthesis import (
     can_merge,
     comparison_scope,
@@ -155,6 +157,7 @@ class State(TypedDict, total=False):
     response: ReviewResponse
     document_trace: list[dict[str, Any]]
     synthesis_trace: dict[str, Any]
+    review_plan: ReviewPlan
 
 
 class DocumentTaskState(TypedDict, total=False):
@@ -165,6 +168,7 @@ class DocumentTaskState(TypedDict, total=False):
     evidence: list[Evidence]
     warnings: list[str]
     trace: dict[str, Any]
+    plan: QuestionPlan
 
 
 def decode_tool_result(result: Any) -> dict[str, Any]:
@@ -206,6 +210,7 @@ class ReviewRuntime:
         self.model = model
         self.tools = tools
         self.agent: Any = None
+        self.planner: Any = None
         document_graph = StateGraph(DocumentTaskState)
         document_graph.add_node("check_document", self.check_document)
         document_graph.add_edge(START, "check_document")
@@ -304,6 +309,8 @@ class ReviewRuntime:
         }
 
     async def check_document(self, state: DocumentTaskState) -> DocumentTaskState:
+        if "plan" in state:
+            return await self.check_planned_document(state)
         document = state["document"]
         question = state["question"]
         started = monotonic()
@@ -350,6 +357,110 @@ class ReviewRuntime:
             },
         }
 
+    async def check_planned_document(self, state: DocumentTaskState) -> DocumentTaskState:
+        # 延迟导入以复用字段查证器：其MCP解码器来自本模块，不另造第二套读取链路。
+        from datasheet_agent.agent.field_workflow import make_field_runtime
+
+        document, plan = state["document"], state["plan"]
+        started = monotonic()
+        progress: dict[str, Any] = {}
+        error: str | None = None
+        settings = self.settings.model_copy(update={"field_workflow_concurrency": 1})
+        worker = make_field_runtime(
+            settings,
+            self.model,
+            list(self.tools.values()),
+            SYSTEM_PROMPT.replace("DocumentAssessment", "FieldAssessment"),
+        )
+        budget = ReviewBudget(
+            max_tool_calls=self.settings.review_max_tool_calls,
+            max_model_calls=self.settings.review_max_model_calls,
+            document_id=document["document_id"],
+        )
+        from dataclasses import asdict
+
+        # 本册只看已分派字段及原题判断规则，不再将其他型号的任务当成本册缺项。
+        question = json.dumps(
+            {
+                "target": document_target(document),
+                "source_mapping": document.get("sources", []),
+                "requests": [field.question for field in plan.fields],
+                "scope_notes": plan.scope_notes,
+            },
+            ensure_ascii=False,
+        )
+        try:
+            result = await asyncio.wait_for(
+                worker.investigate_fields(
+                    {
+                        "document_id": document["document_id"],
+                        "question": question,
+                        "deadline": state["deadline"] - 0.2,
+                        "field_plan": plan,
+                        "field_budget": asdict(budget),
+                        "warnings": [],
+                        "progress": progress,
+                    }
+                ),
+                timeout=max(0.001, state["deadline"] - started),
+            )
+            progress.update(result)
+        except Exception as exc:
+            error = f"查证未完整结束：{type(exc).__name__}"
+            logger.warning("Grouped document investigation stopped", exc_info=True)
+        registry: dict[str, Evidence] = {}
+        for message in progress.get("messages", []):
+            if not isinstance(message, ToolMessage) or message.name != "get_evidence":
+                continue
+            try:
+                payload = decode_tool_result(message)
+                if payload.get("document_id") == document["document_id"]:
+                    self.register_evidence(payload, document, registry)
+            except (TypeError, ValueError):
+                continue
+        completed = {r.field_id: r for r in progress.get("field_results", [])}
+        items = []
+        for field in plan.fields:
+            finding = completed.get(field.id) or FieldResult(
+                field_id=field.id,
+                question=field.question,
+                status="failed",
+                conclusion=error or "本字段尚未完成查证。",
+            )
+            refs = [f"{document['document_id']}:{key}" for key in finding.chunk_ids]
+            invalid = set(refs) - registry.keys()
+            items.append(
+                Item(
+                    id=f"{document['document_id']}:{field.id}",
+                    target=document_target(document),
+                    document_ids=[document["document_id"]],
+                    question=field.question,
+                    status="failed" if invalid else finding.status,
+                    fact="" if invalid else finding.fact,
+                    conclusion="结果缺少可回溯原文" if invalid else finding.conclusion,
+                    conditions=[] if invalid else finding.conditions,
+                    evidence_ids=[] if invalid else refs,
+                )
+            )
+        used = {key for item in items for key in item.evidence_ids}
+        warnings = [f"{document['file_name']}：计划未覆盖请求：{q}" for q in plan.omitted_requests]
+        if error:
+            warnings.append(f"{document['file_name']}：{error}，已保留完成项")
+        return {
+            "items": items,
+            "evidence": [registry[key] for key in registry if key in used],
+            "warnings": warnings,
+            "trace": {
+                "document_id": document["document_id"],
+                "seconds": round(monotonic() - started, 3),
+                "error": error,
+                "item_statuses": dict(Counter(i.status for i in items)),
+                "groups": progress.get("task_trace", []),
+                "plan": plan.model_dump(),
+                "budget": progress.get("field_budget", asdict(budget)),
+            },
+        }
+
     async def investigate(self, state: State) -> dict[str, Any]:
         items: list[Item] = []
         evidence: list[Evidence] = []
@@ -357,6 +468,53 @@ class ReviewRuntime:
         answers: list[tuple[str, str]] = []
         traces: list[dict[str, Any]] = []
         documents = state["documents"]
+        plan = state.get("review_plan")
+        if plan is None and len(documents) > 1 and self.settings.review_planning_enabled:
+            try:
+                if self.planner is None:
+                    self.planner = create_agent(
+                        model=self.model,
+                        tools=[],
+                        system_prompt=REVIEW_PLAN_PROMPT,
+                        response_format=ToolStrategy(ReviewPlan, handle_errors=False),
+                    )
+                result = await asyncio.wait_for(
+                    self.planner.ainvoke(
+                        {
+                            "messages": [
+                                HumanMessage(
+                                    content=json.dumps(
+                                        {
+                                            "question": state["question"],
+                                            "documents": documents,
+                                        },
+                                        ensure_ascii=False,
+                                    )
+                                )
+                            ]
+                        },
+                        {"recursion_limit": 4},
+                    ),
+                    timeout=max(0.001, min(25, (state["deadline"] - monotonic()) / 4)),
+                )
+                plan = ReviewPlan.model_validate(result.get("structured_response"))
+                if {d.document_id for d in plan.documents} != {d["document_id"] for d in documents}:
+                    raise ValueError("计划未覆盖指定手册或包含范围外手册")
+            except Exception as exc:
+                logger.warning("Review planning failed", exc_info=True)
+                items = [self.item(d, state["question"], status="failed") for d in documents]
+                for item in items:
+                    item.conclusion = "按册任务规划未完成，尚未开始查证。"
+                return {
+                    "items": items,
+                    "evidence": [],
+                    "document_trace": [],
+                    "warnings": [*warnings, f"任务规划失败：{type(exc).__name__}"],
+                    "answer": self.render_items(items),
+                }
+        plans = {entry.document_id: entry.plan for entry in plan.documents} if plan else {}
+        if plan:
+            warnings.extend(f"计划未覆盖请求：{q}" for q in plan.omitted_requests)
         concurrency = self.settings.review_document_concurrency
         investigation_end = state["deadline"] - 5
         if len(documents) > 1:
@@ -369,13 +527,14 @@ class ReviewRuntime:
                 # 将剩余时间按并发批次分配，防止前几册独占预算，给合成预留时间。
                 waves = (len(documents) - 1) // concurrency - index // concurrency + 1
                 deadline = started + max(0, investigation_end - started) / waves
-                return await self.document_graph.ainvoke(
-                    {
-                        "document": document,
-                        "question": state["question"],
-                        "deadline": deadline,
-                    }
-                )
+                task: DocumentTaskState = {
+                    "document": document,
+                    "question": state["question"],
+                    "deadline": deadline,
+                }
+                if document["document_id"] in plans:
+                    task["plan"] = plans[document["document_id"]]
+                return await self.document_graph.ainvoke(task)
 
         results = await asyncio.gather(*(run_document(i, doc) for i, doc in enumerate(documents)))
         for document, result in zip(documents, results, strict=True):
@@ -403,6 +562,7 @@ class ReviewRuntime:
             "warnings": warnings,
             "answer": answer,
             "document_trace": traces,
+            **({"review_plan": plan} if plan else {}),
         }
 
     async def aggregate(self, state: State) -> dict[str, Any]:
@@ -564,6 +724,7 @@ class ReviewRuntime:
             document_id=document["document_id"],
             # 合成预留属于主图。本册另留一段时间给结构化提交和引用回填。
             investigation_deadline=state["deadline"] - 5 - min(25, remaining / 3),
+            finalization_deadline=state["deadline"] - 5,
         )
         try:
             result = await asyncio.wait_for(

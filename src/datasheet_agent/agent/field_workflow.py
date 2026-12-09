@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 from dataclasses import asdict
+from functools import partial
 from time import monotonic
 from typing import Annotated, Any, TypedDict
 from uuid import uuid4
@@ -14,6 +15,7 @@ from langchain.agents.structured_output import ToolStrategy
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, ToolMessage
 from langgraph.graph import END, START, StateGraph, add_messages
 
+from datasheet_agent.agent.evidence_cache import read_once, request_reads
 from datasheet_agent.agent.field_models import (
     FieldAssessment,
     FieldFinding,
@@ -218,6 +220,7 @@ class FieldState(TypedDict, total=False):
     field_plan: QuestionPlan
     field_results: list[FieldResult]
     field_budget: dict[str, Any]
+    progress: dict[str, Any]
     worker_messages: list[BaseMessage]
     warnings: list[str]
     repair_used: bool
@@ -357,7 +360,8 @@ class FieldRuntime:
                 budget.tool_calls += 1
                 delta.append(AIMessage(content="", tool_calls=[call]))
                 response = await asyncio.wait_for(
-                    self.tools["get_evidence"].ainvoke(call), timeout=remaining
+                    read_once(call, partial(self.tools["get_evidence"].ainvoke, call)),
+                    timeout=remaining,
                 )
                 if not isinstance(response, ToolMessage):
                     response = ToolMessage(
@@ -409,6 +413,11 @@ class FieldRuntime:
         }
 
     async def investigate_fields(self, state: FieldState) -> dict[str, Any]:
+        # 同请求的兄弟子图复用完整原文；各自消息、字段状态与额度仍独立。
+        with request_reads():
+            return await self._investigate_groups(state)
+
+    async def _investigate_groups(self, state: FieldState) -> dict[str, Any]:
         plan = state["field_plan"]
         pending = {field.id: field for field in plan.fields}
         results: dict[str, FieldResult] = {}
@@ -416,127 +425,204 @@ class FieldRuntime:
         traces: list[dict[str, Any]] = []
         budget = FieldBudget(**state["field_budget"])
         concurrency = self.settings.field_workflow_concurrency
+        progress = state.get("progress", {})
 
-        async def run_field(field: QuestionField, tools: int, models: int) -> Any:
+        def publish() -> None:
+            # 父图即使取消当前等待，也能交付已经校验完的组，绝不将摘要升级为事实。
+            progress.update(
+                field_results=list(results.values()),
+                messages=list(messages),
+                task_trace=list(traces),
+                field_budget=asdict(budget),
+            )
+
+        async def run_group(
+            fields: list[QuestionField], tools: int, models: int, deadline: float
+        ) -> tuple[Any, ...]:
             started = monotonic()
-            dependencies = {key: results[key] for key in field.depends_on}
+            dependencies = {key: results[key] for f in fields for key in f.depends_on}
             ready = all(
                 result.status == "supported"
-                or (field.accept_not_found_dependency and result.status == "not_found")
+                or (
+                    all(f.accept_not_found_dependency for f in fields)
+                    and result.status == "not_found"
+                )
                 for result in dependencies.values()
             )
+            reason = None
             if not ready:
-                item = FieldResult(
-                    field_id=field.id,
-                    question=field.question,
-                    status="ambiguous",
-                    conclusion="前置查证未确认，本字段待确认。",
-                )
-                return item, [], 0, 0, 0.0, "dependency_unresolved"
-            if min(tools, models) <= 0 or state["deadline"] - started <= 1:
-                item = FieldResult(
-                    field_id=field.id,
-                    question=field.question,
-                    status="failed",
-                    conclusion="请求预算耗尽，本字段未启动。",
-                )
-                return item, [], 0, 0, 0.0, "budget_exhausted"
+                reason = "dependency_unresolved"
+            elif min(tools, models) <= 0 or deadline - started <= 1:
+                reason = "budget_exhausted"
+            if reason:
+                items = [
+                    FieldResult(
+                        field_id=f.id,
+                        question=f.question,
+                        status="ambiguous" if not ready else "failed",
+                        conclusion="前置查证未确认，本字段待确认。"
+                        if not ready
+                        else "请求预算耗尽，本字段未启动。",
+                    )
+                    for f in fields
+                ]
+                return fields, items, [], 0, 0, 0.0, reason, tools, models
+            remaining = deadline - started
             child_budget = FieldBudget(
                 max_tool_calls=tools,
                 max_model_calls=max(1, models - 1),
                 hard_model_limit=models,
                 document_id=state["document_id"],
                 evidence_reserve=min(2, tools // 4),
+                investigation_deadline=deadline - 1 - min(12, remaining / 3),
+                finalization_deadline=deadline - 1,
             )
-            # 保留原依赖关系作结果校验。子图只接收本字段和已查证的前置结果。
-            child_plan = QuestionPlan.model_construct(fields=[field])
+            child_plan = QuestionPlan.model_construct(fields=fields)
             payload = {
                 "document_id": state["document_id"],
                 "question": state["question"],
-                "field": field.model_dump(),
+                "fields": [f.model_dump() for f in fields],
                 "dependencies": [item.model_dump() for item in dependencies.values()],
-                "instruction": "只查并提交本字段。先用已有前置结论判断激活条件，"
-                "不满足时直接提交not_applicable，条件无法判断时提交ambiguous。"
-                "每项仅引用直接支撑本字段的最少证据，后续字段的证据留给各自子图。",
+                "instruction": "只查并提交本组全部field_id，共用同一表的项一起读取。"
+                "先判断真实分支条件；前置不成立才not_applicable。"
+                "原文测试条件随事实返回，不为不相关封装问题阻断独立字段。"
+                "一轮批量检索后定向读取，证据足够立即提交，缺项至多定向补查一轮。",
             }
+            # 仅带入已经完整读取的原文及对应工具调用，不共享兄弟模型的自由结论。
+            shared: list[BaseMessage] = []
+            for message in messages:
+                if isinstance(message, ToolMessage) and message.name == "get_evidence":
+                    if message.status == "error":
+                        continue
+                    try:
+                        payload_read = decode_tool_result(message)
+                        row = payload_read.get("evidence", {})
+                        if payload_read.get("document_id") != state["document_id"]:
+                            continue
+                        if not row.get("content"):
+                            continue
+                        shared.extend(
+                            [
+                                AIMessage(
+                                    content="",
+                                    tool_calls=[
+                                        {
+                                            "name": "get_evidence",
+                                            "id": message.tool_call_id,
+                                            "args": {
+                                                "chunk_id": row["chunk_id"],
+                                                "expected_document_id": state["document_id"],
+                                            },
+                                            "type": "tool_call",
+                                        }
+                                    ],
+                                ),
+                                message,
+                            ]
+                        )
+                    except (ValueError, KeyError, TypeError):
+                        continue
             child = await self.field_graph.ainvoke(
                 {
                     "document_id": state["document_id"],
-                    "deadline": state["deadline"],
+                    "deadline": deadline,
                     "field_plan": child_plan,
                     "dependencies": dependencies,
                     "field_budget": asdict(child_budget),
                     "warnings": [],
                     "worker_messages": [
-                        HumanMessage(content=json.dumps(payload, ensure_ascii=False))
+                        HumanMessage(content=json.dumps(payload, ensure_ascii=False)),
+                        *shared,
                     ],
                 }
             )
             used = child["field_budget"]
             return (
-                child["field_results"][0],
+                fields,
+                child["field_results"],
                 child["messages"],
                 used["tool_calls"],
                 used["model_calls"],
                 round(monotonic() - started, 3),
                 "；".join(child["warnings"]) or None,
+                tools,
+                models,
             )
 
+        publish()
         while pending:
-            batch = [field for field in pending.values() if results.keys() >= set(field.depends_on)]
-            batch = batch[:concurrency]
-            # 前置项阻断多个后续字段，多给一份额度。各子图的额度之和仍受请求上限约束。
-            prerequisites = {parent for field in pending.values() for parent in field.depends_on}
-            weights = {field: 1 + int(field in prerequisites) for field in pending}
+            grouped: dict[tuple[Any, ...], list[QuestionField]] = {}
+            for field in pending.values():
+                if results.keys() >= set(field.depends_on):
+                    key = (
+                        field.evidence_group or field.id,
+                        tuple(sorted(field.depends_on)),
+                        field.activation_condition,
+                        field.accept_not_found_dependency,
+                    )
+                    grouped.setdefault(key, []).append(field)
+            batch = list(grouped.values())[:concurrency]
+            if not batch:
+                raise ValueError("字段计划中存在未解决的依赖环或未知依赖")
+            prerequisites = {parent for f in pending.values() for parent in f.depends_on}
+            weights = {key: 1 + int(key in prerequisites) for key in pending}
             total_weight = sum(weights.values())
             tool_quota = max(0, budget.max_tool_calls - budget.tool_calls)
             model_quota = max(0, budget.max_model_calls - budget.model_calls)
-            tool_allocated = model_allocated = 0
-            allocations: list[tuple[QuestionField, int, int]] = []
-            for field in batch:
-                weight = weights[field.id]
+            allocated_tools = allocated_models = 0
+            calls = []
+            # 按剩余证据组分配时间，保留后续组机会；同表字段只消耗一个查证循环。
+            group_count = len({f.evidence_group or f.id for f in pending.values()})
+            waves = max(1, (group_count + concurrency - 1) // concurrency)
+            for fields in batch:
+                weight = sum(weights[f.id] for f in fields)
                 tools = min(
-                    tool_quota - tool_allocated,
+                    tool_quota - allocated_tools,
                     (tool_quota * weight + total_weight - 1) // total_weight,
                 )
                 models = min(
-                    model_quota - model_allocated,
+                    model_quota - allocated_models,
                     (model_quota * weight + total_weight - 1) // total_weight,
                 )
-                allocations.append((field, tools, models))
-                tool_allocated += tools
-                model_allocated += models
-            outputs = await asyncio.gather(
-                *(run_field(field, tools, models) for field, tools, models in allocations)
-            )
-            for (field, tool_limit, model_limit), (
-                item,
-                delta,
-                tools,
-                models,
-                seconds,
-                reason,
-            ) in zip(allocations, outputs, strict=True):
-                results[field.id] = item
-                pending.pop(field.id)
-                messages.extend(delta)
-                budget.tool_calls += tools
-                budget.model_calls += models
-                traces.append(
-                    {
-                        "field_id": field.id,
-                        "document_id": state["document_id"],
-                        "status": item.status,
-                        "seconds": seconds,
-                        "reason": reason,
-                        "tool_calls": tools,
-                        "model_calls": models,
-                        "tool_limit": tool_limit,
-                        "model_limit": model_limit,
-                    }
-                )
+                allocated_tools += tools
+                allocated_models += models
+                now = monotonic()
+                deadline = now + max(0, state["deadline"] - now) / waves
+                calls.append(asyncio.create_task(run_group(fields, tools, models, deadline)))
+            try:
+                # 按完成顺序收集，慢组不会阻止快组进入可交付状态。
+                for completed in asyncio.as_completed(calls):
+                    fields, items, delta, tools, models, seconds, reason, tl, ml = await completed
+                    for item in items:
+                        results[item.field_id] = item
+                        pending.pop(item.field_id)
+                    messages.extend(delta)
+                    budget.tool_calls += tools
+                    budget.model_calls += models
+                    traces.append(
+                        {
+                            "field_id": fields[0].id,
+                            "field_ids": [f.id for f in fields],
+                            "document_id": state["document_id"],
+                            "status": "supported"
+                            if all(i.status == "supported" for i in items)
+                            else "partial",
+                            "seconds": seconds,
+                            "reason": reason,
+                            "tool_calls": tools,
+                            "model_calls": models,
+                            "tool_limit": tl,
+                            "model_limit": ml,
+                        }
+                    )
+                    publish()
+            finally:
+                for call in calls:
+                    if not call.done():
+                        call.cancel()
+                await asyncio.gather(*calls, return_exceptions=True)
         return {
-            "field_results": [results[field.id] for field in plan.fields],
+            "field_results": [results[f.id] for f in plan.fields],
             "field_budget": asdict(budget),
             "messages": messages,
             "task_trace": traces,
@@ -640,6 +726,12 @@ class FieldRuntime:
 def build_field_graph(
     settings: Settings, model: Any, tools: list[Any], base_prompt: str, direct: Any
 ) -> Any:
+    return make_field_runtime(settings, model, tools, base_prompt, direct).graph()
+
+
+def make_field_runtime(
+    settings: Settings, model: Any, tools: list[Any], base_prompt: str, direct: Any = None
+) -> FieldRuntime:
     selected = [tool for tool in tools if tool.name in INVESTIGATION_TOOLS]
     if "get_evidence" not in {tool.name for tool in selected}:
         raise ValueError("字段工作流需要get_evidence完整原文工具")
@@ -665,4 +757,4 @@ def build_field_graph(
     )
     return FieldRuntime(
         settings, planner, worker, direct, {t.name: t for t in selected}, base_prompt
-    ).graph()
+    )

@@ -10,6 +10,11 @@ from datasheet_agent.agent.review_models import Finding, ReviewModel
 class QuestionField(ReviewModel):
     id: str = Field(min_length=1, max_length=32, pattern=r"^[a-z][a-z0-9_]*$")
     question: str = Field(min_length=1, max_length=800)
+    evidence_group: str = Field(
+        default="",
+        max_length=80,
+        description="共用同一表或章节的字段使用同一组名；每个字段仍保留独立ID",
+    )
     depends_on: list[str] = Field(default_factory=list)
     activation_condition: str = Field(default="", max_length=500)
     accept_not_found_dependency: bool = Field(

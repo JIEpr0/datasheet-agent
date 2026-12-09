@@ -13,8 +13,10 @@ from langchain.agents.middleware import (
     ModelResponse,
     ToolCallRequest,
 )
-from langchain_core.messages import HumanMessage, ToolMessage
+from langchain_core.messages import HumanMessage, ToolCall, ToolMessage
 from langgraph.types import Command
+
+from datasheet_agent.agent.evidence_cache import read_once
 
 # Graph steps include middleware and routing, not just model or tool calls.
 # Actual work is bounded below; this is only a final safety guard.
@@ -38,6 +40,7 @@ class ReviewBudget:
     hard_model_limit: int | None = None
     evidence_reserve: int = 0
     investigation_deadline: float | None = None
+    finalization_deadline: float | None = None
 
     @property
     def investigation_tool_limit(self) -> int:
@@ -70,7 +73,9 @@ class DocumentScope(AgentMiddleware[AgentState[Any], ReviewBudget, Any]):
                 status="error",
             )
         args[key] = document_id
-        return await handler(request.override(tool_call={**call, "args": args}))
+        scoped = cast(ToolCall, {**call, "args": args})
+        result = await read_once(dict(scoped), lambda: handler(request.override(tool_call=scoped)))
+        return cast(ToolMessage | Command[Any], result)
 
 
 class ReviewBudgetMiddleware(AgentMiddleware[AgentState[Any], ReviewBudget, Any]):
@@ -111,7 +116,21 @@ class ReviewBudgetMiddleware(AgentMiddleware[AgentState[Any], ReviewBudget, Any]
                 ],
             )
         budget.model_calls += 1
-        return await handler(request)
+        deadline = (
+            budget.finalization_deadline if budget.stop_reason else budget.investigation_deadline
+        )
+        if deadline is None:
+            return await handler(request)
+        try:
+            return await asyncio.wait_for(
+                handler(request), timeout=max(0.001, deadline - monotonic())
+            )
+        except TimeoutError:
+            if budget.stop_reason:
+                raise ReviewFinalizationError("结果提交超时，保留此前完成项") from None
+            # 在途模型也受查证时限约束；取消慢调用后仍使用独立的收尾时限。
+            budget.stop_reason = "本册模型调用达到查证截止时间"
+            return await self.awrap_model_call(request, handler)
 
     async def awrap_tool_call(
         self,
