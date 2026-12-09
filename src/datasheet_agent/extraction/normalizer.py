@@ -428,6 +428,20 @@ def _expand_symmetric_slot(
     return unit
 
 
+def _preferred_bound_slot(spec: ParameterSpec) -> str | None:
+    """Choose the primary bound slot when MinerU colspan duplicates one value across columns."""
+    quals = set(spec.expected_qualifiers)
+    if "min" in quals and "max" not in quals:
+        return "min"
+    if "max" in quals and "min" not in quals:
+        return "max"
+    if spec.key.endswith("_max") or spec.key in {"vol", "vil"}:
+        return "max"
+    if spec.key.endswith("_min") or spec.key in {"voh", "vih"}:
+        return "min"
+    return "typ" if "typ" in quals else None
+
+
 def parse_and_normalize_values(
     raw: RawParameterValues,
     spec: ParameterSpec,
@@ -504,13 +518,20 @@ def parse_and_normalize_values(
             slots["max"] = range_match.group(2)
             slots["nominal"] = None
 
-    # Expand symmetric plus/minus in nominal, max, or min (e.g. "±20" -> min=-20, max=+20).
+    # Expand symmetric plus/minus in nominal, max, min, or duplicated min==max ("±20" -> -20..+20).
     if slots["nominal"] and slots["min"] is None and slots["max"] is None:
         unit = _expand_symmetric_slot(slots, "nominal", unit, effective_dimension)
     elif slots["max"] and slots["min"] is None:
         unit = _expand_symmetric_slot(slots, "max", unit, effective_dimension)
     elif slots["min"] and slots["max"] is None:
         unit = _expand_symmetric_slot(slots, "min", unit, effective_dimension)
+    elif (
+        slots["min"]
+        and slots["max"]
+        and _strip_numeric_formatting(slots["min"]) == _strip_numeric_formatting(slots["max"])
+        and _SYMMETRIC_TOL_RE.match(_strip_numeric_formatting(slots["max"]))
+    ):
+        unit = _expand_symmetric_slot(slots, "max", unit, effective_dimension)
 
     # Expand tolerance written inside nominal (e.g. "3.3 ± 2%") into min/nom/max.
     if slots["nominal"]:
@@ -563,6 +584,37 @@ def parse_and_normalize_values(
         warnings.append(
             f"raw unit '{unit}' could not be matched to dimension '{effective_dimension.value}'"
         )
+
+    # Clean MinerU HTML colspan duplication where one single bound value was replicated into
+    # min == typ == max (e.g. VOH 1.2 / 1.2 / 1.2) or min == max on a one-sided bound (e.g. VDS).
+    preferred_slot = _preferred_bound_slot(spec)
+    if preferred_slot is not None:
+        n_min_c, n_typ_c, n_max_c = norm_nums["min"], norm_nums["typ"], norm_nums["max"]
+        if (
+            n_min_c is not None
+            and n_typ_c is not None
+            and n_max_c is not None
+            and math.isclose(n_min_c, n_typ_c, rel_tol=1e-6, abs_tol=1e-15)
+            and math.isclose(n_typ_c, n_max_c, rel_tol=1e-6, abs_tol=1e-15)
+        ):
+            for s_key in ("min", "typ", "max"):
+                if s_key != preferred_slot:
+                    norm_nums[s_key] = None
+        elif (
+            n_min_c is not None
+            and n_max_c is not None
+            and n_typ_c is None
+            and math.isclose(n_min_c, n_max_c, rel_tol=1e-6, abs_tol=1e-15)
+            and preferred_slot in {"min", "max"}
+        ):
+            other_slot = "max" if preferred_slot == "min" else "min"
+            norm_nums[other_slot] = None
+
+        e_min_c, e_typ_c, e_max_c = norm_exprs["min"], norm_exprs["typ"], norm_exprs["max"]
+        if e_min_c and e_typ_c and e_max_c and e_min_c == e_typ_c == e_max_c:
+            for s_key in ("min", "typ", "max"):
+                if s_key != preferred_slot:
+                    norm_exprs[s_key] = None
 
     # Ordering check: min <= typ <= max, allowing P-channel magnitude-ordered negative specs
     # (e.g. VGS(th) min=-1.0 V, typ=-1.5 V, max=-2.5 V where all present bounds are <= 0).
@@ -693,11 +745,35 @@ def _detect_side_scope(conditions: dict[str, str], raw_condition_text: str) -> s
     ).upper()
     has_a = any(
         tok in text
-        for tok in ("A-SIDE", "A SIDE", "SIDE A", "SDA_A", "SCL_A", "SDAA", "SCLA", "VCCA", "VREF1")
+        for tok in (
+            "A-SIDE",
+            "A SIDE",
+            "SIDE A",
+            "SDA_A",
+            "SCL_A",
+            "SDAA",
+            "SCLA",
+            "SDA1",
+            "SCL1",
+            "VCCA",
+            "VREF1",
+        )
     )
     has_b = any(
         tok in text
-        for tok in ("B-SIDE", "B SIDE", "SIDE B", "SDA_B", "SCL_B", "SDAB", "SCLB", "VCCB", "VREF2")
+        for tok in (
+            "B-SIDE",
+            "B SIDE",
+            "SIDE B",
+            "SDA_B",
+            "SCL_B",
+            "SDAB",
+            "SCLB",
+            "SDA2",
+            "SCL2",
+            "VCCB",
+            "VREF2",
+        )
     )
     if has_a and not has_b:
         return "A"

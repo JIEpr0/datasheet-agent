@@ -184,13 +184,21 @@ def classify_section_domain(
     )
 
     # Rescue cross-page Electrical Characteristics tables mistakenly nested under an earlier
-    # Absolute Maximum Ratings or Recommended Operating Conditions heading (e.g. when MinerU
-    # drops a main heading): Abs Max / ROC tables rarely have a 'Typ' column alongside Min/Max.
+    # Absolute Maximum Ratings heading (Abs Max tables rarely have a 'Typ' column) or under
+    # Recommended Operating Conditions (only when electrical 'Test Conditions' + 'Typ' appear
+    # without an ROC 'Nom' column, avoiding misclassifying true ROC tables).
     if (
-        heading_domain
-        in {SectionDomain.ABSOLUTE_MAX_RATINGS, SectionDomain.RECOMMENDED_OPERATING}
+        heading_domain is SectionDomain.ABSOLUTE_MAX_RATINGS
         and "typ" in lower_headers
         and bool(lower_headers & {"min", "max"})
+    ):
+        return SectionDomain.ELECTRICAL_CHARACTERISTICS
+    if (
+        heading_domain is SectionDomain.RECOMMENDED_OPERATING
+        and "typ" in lower_headers
+        and "nom" not in lower_headers
+        and bool(lower_headers & {"min", "max"})
+        and bool(lower_headers & {"test conditions", "test condition", "conditions", "condition"})
     ):
         return SectionDomain.ELECTRICAL_CHARACTERISTICS
 
@@ -486,7 +494,21 @@ class CandidateLocator:
             raw_blocks = self._read_section_blocks(
                 document_id, section, sec_domain, ["table", "text"]
             )
+            unseen_table_indices = [
+                idx
+                for idx, b in enumerate(raw_blocks)
+                if b.chunk_id not in exclude_chunk_ids
+                and b.element_type == ElementType.TABLE_ROW.value
+            ]
+            # Keep compact misfiled spec tables (<= 40 rows) under APPLICATION_NOTES / OTHER
+            # whole so OCR-garbled or unconventional parameter symbols are not dropped.
             keep_indices: set[int] = set()
+            if (
+                sec_domain in {SectionDomain.APPLICATION_NOTES, SectionDomain.OTHER}
+                and 1 <= len(unseen_table_indices) <= 40
+            ):
+                keep_indices.update(unseen_table_indices)
+
             for idx, block in enumerate(raw_blocks):
                 if block.chunk_id in exclude_chunk_ids:
                     continue
@@ -666,16 +688,62 @@ class CandidateLocator:
             return list(domain_blocks)
         terms = _spec_search_terms(eligible_specs)
         if not terms:
-            return list(domain_blocks)
-        keep_indices: set[int] = set()
-        for idx, block in enumerate(domain_blocks):
-            if block.source_path == "hybrid_retrieval" or _block_matches_terms(block, terms):
-                for neighbor in range(max(0, idx - 2), min(len(domain_blocks), idx + 3)):
-                    if domain_blocks[neighbor].section_id == block.section_id:
-                        keep_indices.add(neighbor)
-        if not keep_indices:
-            return list(domain_blocks)
-        return [domain_blocks[idx] for idx in sorted(keep_indices)]
+            pruned = list(domain_blocks)
+        else:
+            keep_indices: set[int] = set()
+            for idx, block in enumerate(domain_blocks):
+                if block.source_path == "hybrid_retrieval" or _block_matches_terms(block, terms):
+                    for neighbor in range(max(0, idx - 2), min(len(domain_blocks), idx + 3)):
+                        if domain_blocks[neighbor].section_id == block.section_id:
+                            keep_indices.add(neighbor)
+            pruned = [domain_blocks[idx] for idx in sorted(keep_indices)] if keep_indices else list(
+                domain_blocks
+            )
+
+        # Hard cap APPLICATION_NOTES prose to at most 2 batches so dense mentions of common terms
+        # (e.g. COUT/CIN across 20 pages of layout/design text) never explode LLM latency.
+        max_app_chars = self.batch_max_chars * 2
+        if (
+            pruned
+            and pruned[0].section_domain is SectionDomain.APPLICATION_NOTES
+            and sum(len(b.text) + sum(len(h) for h in b.column_headers) + 120 for b in pruned)
+            > max_app_chars
+        ):
+            scored: list[tuple[int, int, int]] = []
+            for idx, block in enumerate(pruned):
+                block_chars = len(block.text) + sum(len(h) for h in block.column_headers) + 120
+                if block.element_type == ElementType.TABLE_ROW.value:
+                    tier = 0
+                elif block.source_path == "hybrid_retrieval":
+                    tier = 1
+                else:
+                    title_block = CandidateBlock(
+                        chunk_id=block.chunk_id,
+                        page=block.page,
+                        section_id=block.section_id,
+                        section_title=block.section_title,
+                        section_domain=block.section_domain,
+                        element_type=block.element_type,
+                        text=block.section_title or "",
+                    )
+                    direct_hit = _block_matches_terms(block, terms)
+                    if direct_hit and _block_matches_terms(title_block, terms):
+                        tier = 2
+                    elif direct_hit:
+                        tier = 3
+                    else:
+                        tier = 4
+                scored.append((tier, idx, block_chars))
+            scored.sort(key=lambda item: (item[0], item[1]))
+            selected_indices: list[int] = []
+            used_chars = 0
+            for _, idx, block_chars in scored:
+                if selected_indices and used_chars + block_chars > max_app_chars:
+                    continue
+                selected_indices.append(idx)
+                used_chars += block_chars
+            return [pruned[idx] for idx in sorted(selected_indices)]
+        return pruned
 
     def _build_batches(
         self,

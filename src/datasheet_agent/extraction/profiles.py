@@ -139,7 +139,6 @@ _COMMON_SPECS: dict[str, ParameterSpec] = {
             SectionDomain.RECOMMENDED_OPERATING,
             SectionDomain.ELECTRICAL_CHARACTERISTICS,
             SectionDomain.PIN_FUNCTIONS,
-            SectionDomain.APPLICATION_NOTES,
         ],
         excluded_domains=[SectionDomain.ABSOLUTE_MAX_RATINGS],
         dimension=ParameterDimension.CAPACITANCE,
@@ -157,7 +156,6 @@ _COMMON_SPECS: dict[str, ParameterSpec] = {
             SectionDomain.RECOMMENDED_OPERATING,
             SectionDomain.ELECTRICAL_CHARACTERISTICS,
             SectionDomain.PIN_FUNCTIONS,
-            SectionDomain.APPLICATION_NOTES,
         ],
         excluded_domains=[SectionDomain.ABSOLUTE_MAX_RATINGS],
         dimension=ParameterDimension.CAPACITANCE,
@@ -409,7 +407,6 @@ _COMMON_SPECS: dict[str, ParameterSpec] = {
         aliases=["Resonance mode", "Parallel / Series", "晶体类型", "并联谐振", "串联谐振"],
         allowed_domains=[
             SectionDomain.ELECTRICAL_CHARACTERISTICS,
-            SectionDomain.APPLICATION_NOTES,
             SectionDomain.OTHER,
         ],
         dimension=ParameterDimension.ENUM,

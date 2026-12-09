@@ -778,3 +778,104 @@ def test_simplified_parameter_names_resolution_and_auto_unit_normalization() -> 
     assert text_type is ValueType.TEXT
     assert text_norm.expression_nominal == "Ceramic"
     assert text_warn == []
+
+
+def test_app_notes_cap_roc_guard_colspan_cleanup_and_sda12_sides() -> None:
+    from datasheet_agent.extraction.locator import CandidateBlock, CandidateLocator
+    from datasheet_agent.extraction.normalizer import comparison_condition_map
+
+    registry = ProfileRegistry()
+    # 1. Stage-1 APPLICATION_NOTES removed from LDO capacitors and crystal_type.
+    for key in ("min_output_capacitor", "min_input_capacitor", "crystal_type"):
+        spec = registry.get_spec(key)
+        assert spec is not None
+        assert SectionDomain.APPLICATION_NOTES not in spec.allowed_domains
+    body_spec = registry.get_spec("body_material")
+    assert body_spec is not None
+    assert SectionDomain.APPLICATION_NOTES in body_spec.allowed_domains
+
+    # 2. ROC table with Min/Typ/Max but NO Test Conditions remains RECOMMENDED_OPERATING.
+    assert (
+        classify_section_domain(
+            ["6.3 Recommended Operating Conditions"],
+            column_headers=["Parameter", "Min", "Typ", "Max", "Unit"],
+        )
+        is SectionDomain.RECOMMENDED_OPERATING
+    )
+
+    # 3. APPLICATION_NOTES prose is capped at 2 * batch_max_chars while keeping table/retrieval.
+    cout_spec = registry.get_spec("min_output_capacitor")
+    assert cout_spec is not None
+    locator = CandidateLocator(
+        reading=object(),  # type: ignore[arg-type]
+        retrieval=None,
+        batch_max_chars=1000,
+    )
+    prose_blocks = [
+        CandidateBlock(
+            chunk_id=f"app-{i}",
+            page=10 + i // 4,
+            section_id="sec-app",
+            section_title="Application and Implementation",
+            section_domain=SectionDomain.APPLICATION_NOTES,
+            element_type="paragraph",
+            text=f"COUT output capacitor design note {i}: " + ("x" * 350),
+            sequence=i,
+        )
+        for i in range(15)
+    ]
+    table_hit = CandidateBlock(
+        chunk_id="app-table",
+        page=12,
+        section_id="sec-cap",
+        section_title="Capacitor Selection",
+        section_domain=SectionDomain.APPLICATION_NOTES,
+        element_type="table_row",
+        text="COUT | Minimum output capacitor | 47 uF",
+        sequence=20,
+    )
+    retrieval_hit = CandidateBlock(
+        chunk_id="app-ret",
+        page=13,
+        section_id="sec-cap",
+        section_title="Capacitor Selection",
+        section_domain=SectionDomain.APPLICATION_NOTES,
+        element_type="paragraph",
+        text="Use at least 22 uF effective COUT for stability.",
+        source_path="hybrid_retrieval",
+        sequence=21,
+    )
+    pruned = locator._prune_oversized_domain_blocks(
+        [*prose_blocks, table_hit, retrieval_hit], [cout_spec]
+    )
+    pruned_ids = {b.chunk_id for b in pruned}
+    assert "app-table" in pruned_ids
+    assert "app-ret" in pruned_ids
+    total_pruned_chars = sum(len(b.text) + 120 for b in pruned)
+    assert total_pruned_chars <= 2000
+
+    # 4. Duplicated min==max=="±20", colspan min==typ==max, and one-sided min==max cleanup.
+    vgs_spec = registry.get_spec("vgs_max")
+    vds_spec = registry.get_spec("vds_max")
+    voh_spec = registry.get_spec("voh")
+    vol_spec = registry.get_spec("vol")
+    assert vgs_spec and vds_spec and voh_spec and vol_spec
+
+    _, vgs_norm, _ = parse_and_normalize_values(
+        RawParameterValues(min="±20", max="±20", unit="V"), vgs_spec
+    )
+    assert (vgs_norm.min, vgs_norm.max) == (-20.0, 20.0)
+
+    _, voh_norm, _ = parse_and_normalize_values(
+        RawParameterValues(min="1.2", typ="1.2", max="1.2", unit="V"), voh_spec
+    )
+    assert (voh_norm.min, voh_norm.typ, voh_norm.max) == (1.2, None, None)
+
+    _, vds_norm, _ = parse_and_normalize_values(
+        RawParameterValues(min="-30", max="-30", unit="V"), vds_spec
+    )
+    assert (vds_norm.min, vds_norm.max) == (None, -30.0)
+
+    # 5. SDA1/SCL1 -> SIDE=A and SDA2/SCL2 -> SIDE=B.
+    assert comparison_condition_map(vol_spec, {"pins": "SDA1, SCL1"}, "")["SIDE"] == "A"
+    assert comparison_condition_map(vol_spec, {"pins": "SDA2, SCL2"}, "")["SIDE"] == "B"
