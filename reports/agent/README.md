@@ -5,6 +5,7 @@
 [原理图评审场景复测](schematic-review-followup/README.md)记录 q011 的子图预算修复、q017 的并发3容量对照及固定答案重判，
 并附17题的资料覆盖清单。
 [多手册合成验证](multi-manual-comparison-validation/README.md)记录 q017 合成超时复现、固定逐册结果回放和真实复测。
+[24题工作流对照](workflow-comparison-24/README.md)包含12道多册、12道复杂单册的新题和3个长合成压力场景。
 
 ## 字段工作流开发试验
 
