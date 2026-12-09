@@ -2,6 +2,7 @@ import pytest
 
 from datasheet_agent.agent.review_derivation import (
     DerivedFinding,
+    IntervalOperand,
     derived_item,
     direct_intersection,
     intersection,
@@ -119,3 +120,75 @@ def test_direct_interval_keeps_unicode_negative_sign():
     finding = direct_intersection(task, sources)
     assert finding is not None
     assert "-20–85 V" in derived_item(task, sources, finding).conclusion
+
+
+def threshold_case():
+    sources = [
+        Item(
+            id=ident,
+            target=doc,
+            document_ids=[doc],
+            question="supply",
+            status="supported",
+            fact=fact,
+            evidence_ids=[ident + ":chunk"],
+        )
+        for ident, doc, fact in [
+            ("a_min", "TMP117", "1.8 V"),
+            ("a_max", "TMP117", "5.5 V"),
+            ("b_min", "24LC256", "2.5 V"),
+            ("b_max", "24LC256", "5.5 V"),
+        ]
+    ]
+    task = ComparisonTask(
+        id="at2v",
+        question="Which model operates at 2.0 V?",
+        field_ids=[item.id for item in sources],
+    )
+    finding = DerivedFinding(
+        task_id="at2v",
+        status="supported",
+        operation="qualitative",
+        source_item_ids=["a_min", "a_max", "b_min"],
+        conclusion="TMP117 fits; 24LC256 does not because 2.0 V is below its 2.5 V minimum.",
+        conditions=[],
+    )
+    return task, sources, finding
+
+
+def test_threshold_rejection_needs_lower_bound_but_not_irrelevant_upper_bound():
+    task, sources, finding = threshold_case()
+    result = derived_item(task, sources, finding)
+    assert result.status == "supported"
+    assert result.evidence_ids == ["a_min:chunk", "a_max:chunk", "b_min:chunk"]
+
+
+@pytest.mark.parametrize("refs", [[], ["a_min", "a_max"], ["a_min", "foreign"]])
+def test_selective_citations_still_require_known_sources_and_all_compared_targets(refs):
+    task, sources, finding = threshold_case()
+    finding.source_item_ids = refs
+    assert derived_item(task, sources, finding).status != "supported"
+
+
+def test_selected_unverified_premise_does_not_become_supported():
+    task, sources, finding = threshold_case()
+    sources[2].status = "ambiguous"
+    assert derived_item(task, sources, finding).status == "ambiguous"
+
+
+def test_interval_intersection_still_requires_citing_every_bound():
+    task, sources, finding = threshold_case()
+    finding.operation = "interval_intersection"
+    finding.intervals = [
+        IntervalOperand.model_validate(
+            {
+                "lower": {"item_id": f"{doc}_min", "value": low, "quote": f"{low} V"},
+                "upper": {"item_id": f"{doc}_max", "value": "5.5", "quote": "5.5 V"},
+                "unit": "V",
+                "scope": "operating supply",
+            }
+        )
+        for doc, low in [("a", "1.8"), ("b", "2.5")]
+    ]
+    # 即使两个目标都已有引用，交集也不能省略任一端点的来源。
+    assert derived_item(task, sources, finding).status == "ambiguous"

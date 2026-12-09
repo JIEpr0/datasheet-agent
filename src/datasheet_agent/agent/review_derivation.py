@@ -197,12 +197,23 @@ def derived_item(task: ComparisonTask, sources: list[Item], finding: DerivedFind
     )
     if finding is None:
         return result
-    if not finding.source_item_ids or set(finding.source_item_ids) != set(by_id):
-        result.conclusion = "跨册结论未完整绑定指定的前提任务。"
+    if not finding.source_item_ids or set(finding.source_item_ids) - by_id.keys():
+        result.conclusion = "跨册结论缺少指定范围内的前提引用。"
         return result
-    if finding.status != "supported" or any(i.status != "supported" for i in sources):
+    selected = [by_id[key] for key in dict.fromkeys(finding.source_item_ids)]
+    if finding.status != "supported" or any(i.status != "supported" for i in selected):
         result.status = "ambiguous"
         result.conclusion = finding.conclusion or "跨册比较的必要前提尚未确认。"
+        return result
+
+    # 低于下限即可判不满足，无须再引用无关上限。允许删去非决定性前提，
+    # 但不能漏掉参与比较的文档/目标，也不能引用计划外事实；数值交集仍要求全部端点。
+    def owners(records: list[Item]) -> set[tuple[str, tuple[str, ...]]]:
+        return {(i.target, tuple(sorted(i.document_ids))) for i in records}
+
+    if owners(selected) != owners(sources):
+        result.status = "ambiguous"
+        result.conclusion = "跨册结论没有覆盖全部参与比较的文档和目标。"
         return result
     try:
         if finding.operation == "interval_intersection":
@@ -211,7 +222,7 @@ def derived_item(task: ComparisonTask, sources: list[Item], finding: DerivedFind
                 for interval in finding.intervals
                 for op in (interval.lower, interval.upper)
             }
-            if operands != set(by_id):
+            if operands != set(by_id) or set(finding.source_item_ids) != set(by_id):
                 raise ValueError("交集未使用全部指定区间前提")
             conclusion = intersection(finding.intervals, by_id)
         else:
@@ -226,8 +237,11 @@ def derived_item(task: ComparisonTask, sources: list[Item], finding: DerivedFind
     result.conclusion = conclusion
     result.conditions = list(
         dict.fromkeys(
-            [*finding.conditions, *(condition for item in sources for condition in item.conditions)]
+            [
+                *finding.conditions,
+                *(condition for item in selected for condition in item.conditions),
+            ]
         )
     )
-    result.evidence_ids = list(dict.fromkeys(ref for item in sources for ref in item.evidence_ids))
+    result.evidence_ids = list(dict.fromkeys(ref for item in selected for ref in item.evidence_ids))
     return result
