@@ -32,6 +32,33 @@ class ReviewBudget:
     model_calls: int = 0
     final_calls: int = 0
     stop_reason: str | None = None
+    document_id: str = ""
+    hard_model_limit: int | None = None
+
+
+class DocumentScope(AgentMiddleware[AgentState[Any], ReviewBudget, Any]):
+    """Keep every knowledge-base call inside the resolved document."""
+
+    async def awrap_tool_call(
+        self,
+        request: ToolCallRequest,
+        handler: Callable[[ToolCallRequest], Awaitable[ToolMessage | Command[Any]]],
+    ) -> ToolMessage | Command[Any]:
+        document_id = cast(ReviewBudget, request.runtime.context).document_id
+        if not document_id:
+            return await handler(request)
+        call = request.tool_call
+        args = dict(call["args"])
+        key = "expected_document_id" if call["name"] == "get_evidence" else "document_id"
+        if args.get(key) not in (None, document_id):
+            return ToolMessage(
+                content="工具参数越出本次指定手册范围，请使用当前 document_id。",
+                tool_call_id=call["id"],
+                name=call["name"],
+                status="error",
+            )
+        args[key] = document_id
+        return await handler(request.override(tool_call={**call, "args": args}))
 
 
 class ReviewBudgetMiddleware(AgentMiddleware[AgentState[Any], ReviewBudget, Any]):
@@ -46,6 +73,8 @@ class ReviewBudgetMiddleware(AgentMiddleware[AgentState[Any], ReviewBudget, Any]
         handler: Callable[[ModelRequest[ReviewBudget]], Awaitable[ModelResponse[Any]]],
     ) -> ModelResponse[Any]:
         budget = request.runtime.context
+        if budget.hard_model_limit is not None and budget.model_calls >= budget.hard_model_limit:
+            raise ReviewFinalizationError("子图模型调用预算耗尽")
         if budget.tool_calls >= budget.max_tool_calls:
             budget.stop_reason = budget.stop_reason or "工具调用预算耗尽"
         if budget.model_calls >= budget.max_model_calls:

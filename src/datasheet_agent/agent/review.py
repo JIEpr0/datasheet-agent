@@ -26,6 +26,7 @@ from langgraph.graph import END, START, StateGraph
 
 from datasheet_agent.agent.review_budget import (
     REVIEW_GRAPH_RECURSION_LIMIT,
+    DocumentScope,
     ReviewBudget,
     ReviewBudgetMiddleware,
     ReviewFinalizationError,
@@ -80,9 +81,9 @@ SYSTEM_PROMPT = (
     "测试条件集中写入 conditions，不在 fact、conclusion 中重复。来源由 chunk_ids 关联，"
     "不在事实和结论中重复文件名、页码或章节。"
     "证据冲突或信息不足时明确说明，不要强行下结论。"
-    "分类题不得把手册未描述当作不具备；输入级结构或内部上拉/下拉未文档化时，"
-    "不要归入 b/c 等具体类别，应按题目分类口径归入兜底类别（如 e/其他输入）或 ambiguous，"
-    "并说明未文档化。数值项必须严格按表格列头绑定 Min/Typ/Max；DIR 等条件分支必须逐条件提交，"
+    "分类题不得把手册未描述当作不具备。若确认目标引脚是输入而结构或上下拉未知，"
+    "按题设其他输入（如e类）兜底并注明结构未知。型号、封装或方向未确认时标为ambiguous。"
+    "数值项必须严格按表格列头绑定 Min/Typ/Max；DIR 等条件分支必须逐条件提交，"
     "不得交换或合并。穷举题必须逐型号、逐管脚、逐条件覆盖，未找到标 not_found，"
     "不能只提交已找到项。"
     "最终使用 DocumentAssessment 工具逐项提交结果，覆盖用户要求的每个引脚、参数及条件分支，"
@@ -140,6 +141,17 @@ class State(TypedDict, total=False):
     evidence: list[Evidence]
     answer: str
     response: ReviewResponse
+    document_trace: list[dict[str, Any]]
+
+
+class DocumentTaskState(TypedDict, total=False):
+    document: ReviewDocument
+    question: str
+    deadline: float
+    items: list[Item]
+    evidence: list[Evidence]
+    warnings: list[str]
+    trace: dict[str, Any]
 
 
 def decode_tool_result(result: Any) -> dict[str, Any]:
@@ -181,6 +193,11 @@ class ReviewRuntime:
         self.model = model
         self.tools = tools
         self.agent: Any = None
+        document_graph = StateGraph(DocumentTaskState)
+        document_graph.add_node("check_document", self.check_document)
+        document_graph.add_edge(START, "check_document")
+        document_graph.add_edge("check_document", END)
+        self.document_graph = document_graph.compile()
 
     def build_agent(self) -> Any:
         tools = [self.tools[name] for name in INVESTIGATION_TOOLS if name in self.tools]
@@ -194,6 +211,7 @@ class ReviewRuntime:
                 ToolInputRecoveryMiddleware(
                     tools, max_corrections=self.settings.tool_input_max_corrections
                 ),
+                DocumentScope(),
                 ReviewBudgetMiddleware(),
             ],
         )
@@ -272,35 +290,92 @@ class ReviewRuntime:
             "preparation_failed": failed,
         }
 
+    async def check_document(self, state: DocumentTaskState) -> DocumentTaskState:
+        document = state["document"]
+        question = state["question"]
+        started = monotonic()
+        reason: str | None = None
+        try:
+            remaining = state["deadline"] - started
+            if remaining <= 0:
+                raise TimeoutError("本册尚未启动，请求预算已耗尽")
+            # 旧查证器内部预留5秒。这里由子图独立约束真正的本册截止时间。
+            items, registry, warnings = await asyncio.wait_for(
+                self.investigate_document(
+                    document,
+                    {
+                        "question": question,
+                        "deadline": state["deadline"] + 5,
+                    },
+                ),
+                timeout=remaining,
+            )
+        except Exception as exc:
+            reason = "查证失败"
+            if isinstance(exc, TimeoutError):
+                reason = "查证超时"
+            elif isinstance(exc, GraphRecursionError):
+                reason = "查证循环达到图安全上限"
+            elif isinstance(exc, (ReviewFinalizationError, ToolInputRecoveryExhaustedError)):
+                reason = str(exc)
+            logger.warning(
+                "Review investigation failed for %s", document["document_id"], exc_info=True
+            )
+            item = self.item(document, question, status="failed")
+            item.conclusion = reason
+            items, registry = [item], {}
+            warnings = [f"{document['file_name']}：{reason}"]
+        return {
+            "items": items,
+            "evidence": list(registry.values()),
+            "warnings": warnings,
+            "trace": {
+                "document_id": document["document_id"],
+                "seconds": round(monotonic() - started, 3),
+                "error": reason,
+                "item_statuses": dict(Counter(item.status for item in items)),
+            },
+        }
+
     async def investigate(self, state: State) -> dict[str, Any]:
         items: list[Item] = []
         evidence: list[Evidence] = []
         warnings = list(state.get("warnings", []))
         answers: list[tuple[str, str]] = []
-        for document in state["documents"]:
-            try:
-                document_items, registry, item_warnings = await self.investigate_document(
-                    document, state
+        traces: list[dict[str, Any]] = []
+        documents = state["documents"]
+        concurrency = self.settings.review_document_concurrency
+        investigation_end = state["deadline"] - 5
+        if len(documents) > 1:
+            investigation_end -= min(30, max(0, investigation_end - monotonic()) / 4)
+        slots = asyncio.Semaphore(concurrency)
+
+        async def run_document(index: int, document: ReviewDocument) -> Any:
+            async with slots:
+                started = monotonic()
+                # 将剩余时间按并发批次分配，防止前几册独占预算，给合成预留时间。
+                waves = (len(documents) - 1) // concurrency - index // concurrency + 1
+                deadline = started + max(0, investigation_end - started) / waves
+                return await self.document_graph.ainvoke(
+                    {
+                        "document": document,
+                        "question": state["question"],
+                        "deadline": deadline,
+                    }
                 )
-            except Exception as exc:
-                logger.warning("Review investigation failed", exc_info=True)
-                reason = "查证失败"
-                if isinstance(exc, TimeoutError):
-                    reason = "查证超时"
-                elif isinstance(exc, GraphRecursionError):
-                    reason = "查证循环达到图安全上限"
-                elif isinstance(exc, (ReviewFinalizationError, ToolInputRecoveryExhaustedError)):
-                    reason = str(exc)
-                warnings.append(f"{document['file_name']}：{reason}")
-                items.append(self.item(document, state["question"], status="failed"))
-                continue
+
+        results = await asyncio.gather(*(run_document(i, doc) for i, doc in enumerate(documents)))
+        for document, result in zip(documents, results, strict=True):
+            document_items = result["items"]
             label = document_target(document)
             if label != document["file_name"]:
                 label += f"（{document['file_name']}）"
-            answers.append((label, self.render_items(document_items)))
+            if len(documents) > 1 or result["trace"]["error"] is None:
+                answers.append((label, self.render_items(document_items)))
             items.extend(document_items)
-            evidence.extend(registry.values())
-            warnings.extend(item_warnings)
+            evidence.extend(result["evidence"])
+            warnings.extend(result["warnings"])
+            traces.append(result["trace"])
         if len(answers) == 1:
             answer = answers[0][1]
             if any(document_target(d) != d["file_name"] for d in state["documents"]):
@@ -314,6 +389,7 @@ class ReviewRuntime:
             "evidence": evidence,
             "warnings": warnings,
             "answer": answer,
+            "document_trace": traces,
         }
 
     async def aggregate(self, state: State) -> dict[str, Any]:
@@ -450,6 +526,7 @@ class ReviewRuntime:
         budget = ReviewBudget(
             max_tool_calls=self.settings.review_max_tool_calls,
             max_model_calls=self.settings.review_max_model_calls,
+            document_id=document["document_id"],
         )
         try:
             result = await asyncio.wait_for(

@@ -4,12 +4,12 @@ import asyncio
 import hashlib
 import json
 import re
-from dataclasses import asdict, dataclass
+from dataclasses import asdict
 from time import monotonic
-from typing import Annotated, Any, TypedDict, cast
+from typing import Annotated, Any, TypedDict
+from uuid import uuid4
 
 from langchain.agents import create_agent
-from langchain.agents.middleware import AgentMiddleware, AgentState, ToolCallRequest
 from langchain.agents.structured_output import ToolStrategy
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, ToolMessage
 from langgraph.graph import END, START, StateGraph, add_messages
@@ -18,11 +18,13 @@ from datasheet_agent.agent.field_models import (
     FieldAssessment,
     FieldFinding,
     FieldResult,
+    QuestionField,
     QuestionPlan,
 )
 from datasheet_agent.agent.review import INVESTIGATION_TOOLS, decode_tool_result
 from datasheet_agent.agent.review_budget import (
     REVIEW_GRAPH_RECURSION_LIMIT,
+    DocumentScope,
     ReviewBudget,
     ReviewBudgetMiddleware,
 )
@@ -71,27 +73,7 @@ def prompt_fingerprints(base_prompt: str) -> dict[str, str]:
     }
 
 
-@dataclass
-class FieldBudget(ReviewBudget):
-    document_id: str = ""
-
-
-class DocumentScope(AgentMiddleware[AgentState[Any], FieldBudget, Any]):
-    async def awrap_tool_call(self, request: ToolCallRequest, handler: Any) -> Any:
-        document_id = cast(FieldBudget, request.runtime.context).document_id
-        args = dict(request.tool_call["args"])
-        key = (
-            "expected_document_id" if request.tool_call["name"] == "get_evidence" else "document_id"
-        )
-        if args.get(key) not in (None, document_id):
-            return ToolMessage(
-                content="工具参数越出本次指定手册范围，请使用当前 document_id。",
-                tool_call_id=request.tool_call["id"],
-                name=request.tool_call["name"],
-                status="error",
-            )
-        args[key] = document_id
-        return await handler(request.override(tool_call={**request.tool_call, "args": args}))
+FieldBudget = ReviewBudget
 
 
 def evidence_registry(messages: list[BaseMessage], document_id: str) -> tuple[set[str], set[str]]:
@@ -127,6 +109,7 @@ def normalize_results(
     assessment: FieldAssessment | None,
     full: set[str],
     previous: list[FieldResult] | None = None,
+    dependencies: dict[str, FieldResult] | None = None,
 ) -> list[FieldResult]:
     items = assessment.items if assessment else []
     by_id: dict[str, FieldFinding | FieldResult] = {
@@ -142,7 +125,7 @@ def normalize_results(
     duplicates = {
         item.field_id for item in items if sum(x.field_id == item.field_id for x in items) > 1
     }
-    results: dict[str, FieldResult] = {}
+    results = dict(dependencies or {})
     # 依赖的逻辑真假仍由查证模型判断；程序仅要求前置项存在且具有完整来源。
     pending = list(plan.fields)
     while pending:
@@ -239,6 +222,8 @@ class FieldState(TypedDict, total=False):
     warnings: list[str]
     repair_used: bool
     field_trace: dict[str, Any]
+    dependencies: dict[str, FieldResult]
+    task_trace: list[dict[str, Any]]
 
 
 class FieldRuntime:
@@ -254,6 +239,11 @@ class FieldRuntime:
         self.settings, self.planner, self.worker, self.direct = settings, planner, worker, direct
         self.tools = tools
         self.fingerprints = prompt_fingerprints(base_prompt)
+        child = StateGraph(FieldState)
+        child.add_node("check_field", self.investigate)
+        child.add_edge(START, "check_field")
+        child.add_edge("check_field", END)
+        self.field_graph = child.compile()
 
     @staticmethod
     def remaining(state: FieldState) -> float:
@@ -292,6 +282,7 @@ class FieldRuntime:
             "field_results": [],
             "field_budget": asdict(budget),
             "repair_used": False,
+            "task_trace": [],
             "warnings": [
                 *plan.scope_notes,
                 *[f"未纳入本轮查证：{q}" for q in plan.omitted_requests],
@@ -358,7 +349,7 @@ class FieldRuntime:
             call = {
                 "name": "get_evidence",
                 "args": {"chunk_id": chunk_id, "expected_document_id": state["document_id"]},
-                "id": f"hydrate-{len(before) + len(delta)}",
+                "id": f"hydrate-{uuid4().hex}",
                 "type": "tool_call",
             }
             try:
@@ -388,7 +379,11 @@ class FieldRuntime:
                     )
         _, full = evidence_registry(before + delta, state["document_id"])
         results = normalize_results(
-            state["field_plan"], assessment, full, state.get("field_results")
+            state["field_plan"],
+            assessment,
+            full,
+            state.get("field_results"),
+            state.get("dependencies"),
         )
         old = {item.field_id: item for item in state.get("field_results", [])}
         # 补查不能删除或用失败结果覆盖已经完成的字段。
@@ -411,6 +406,121 @@ class FieldRuntime:
             "field_results": results,
             "field_budget": asdict(budget),
             "warnings": warnings,
+        }
+
+    async def investigate_fields(self, state: FieldState) -> dict[str, Any]:
+        plan = state["field_plan"]
+        pending = {field.id: field for field in plan.fields}
+        results: dict[str, FieldResult] = {}
+        messages: list[BaseMessage] = []
+        traces: list[dict[str, Any]] = []
+        budget = FieldBudget(**state["field_budget"])
+        concurrency = self.settings.field_workflow_concurrency
+
+        async def run_field(field: QuestionField, tools: int, models: int) -> Any:
+            started = monotonic()
+            dependencies = {key: results[key] for key in field.depends_on}
+            ready = all(
+                result.status == "supported"
+                or (field.accept_not_found_dependency and result.status == "not_found")
+                for result in dependencies.values()
+            )
+            if not ready:
+                item = FieldResult(
+                    field_id=field.id,
+                    question=field.question,
+                    status="ambiguous",
+                    conclusion="前置查证未确认，本字段待确认。",
+                )
+                return item, [], 0, 0, 0.0, "dependency_unresolved"
+            if min(tools, models) <= 0 or state["deadline"] - started <= 1:
+                item = FieldResult(
+                    field_id=field.id,
+                    question=field.question,
+                    status="failed",
+                    conclusion="请求预算耗尽，本字段未启动。",
+                )
+                return item, [], 0, 0, 0.0, "budget_exhausted"
+            child_budget = FieldBudget(
+                max_tool_calls=tools,
+                max_model_calls=max(1, models - 1),
+                hard_model_limit=models,
+                document_id=state["document_id"],
+            )
+            # 保留原依赖关系作结果校验。子图只接收本字段和已查证的前置结果。
+            child_plan = QuestionPlan.model_construct(fields=[field])
+            payload = {
+                "document_id": state["document_id"],
+                "question": state["question"],
+                "field": field.model_dump(),
+                "dependencies": [item.model_dump() for item in dependencies.values()],
+                "instruction": "只查并提交本字段。先用已有前置结论判断激活条件，"
+                "不满足时直接提交not_applicable，条件无法判断时提交ambiguous。",
+            }
+            child = await self.field_graph.ainvoke(
+                {
+                    "document_id": state["document_id"],
+                    "deadline": state["deadline"],
+                    "field_plan": child_plan,
+                    "dependencies": dependencies,
+                    "field_budget": asdict(child_budget),
+                    "warnings": [],
+                    "worker_messages": [
+                        HumanMessage(content=json.dumps(payload, ensure_ascii=False))
+                    ],
+                }
+            )
+            used = child["field_budget"]
+            return (
+                child["field_results"][0],
+                child["messages"],
+                used["tool_calls"],
+                used["model_calls"],
+                round(monotonic() - started, 3),
+                "；".join(child["warnings"]) or None,
+            )
+
+        while pending:
+            batch = [field for field in pending.values() if results.keys() >= set(field.depends_on)]
+            batch = batch[:concurrency]
+            # 额度在发起并行调用前分配，未用完的份额由后续字段继续使用。
+            tool_quota = max(0, budget.max_tool_calls - budget.tool_calls)
+            model_quota = max(0, budget.max_model_calls - budget.model_calls)
+            size = len(pending)
+            outputs = await asyncio.gather(
+                *(
+                    run_field(
+                        field,
+                        tool_quota // size + int(i < tool_quota % size),
+                        model_quota // size + int(i < model_quota % size),
+                    )
+                    for i, field in enumerate(batch)
+                )
+            )
+            for field, (item, delta, tools, models, seconds, reason) in zip(
+                batch, outputs, strict=True
+            ):
+                results[field.id] = item
+                pending.pop(field.id)
+                messages.extend(delta)
+                budget.tool_calls += tools
+                budget.model_calls += models
+                traces.append(
+                    {
+                        "field_id": field.id,
+                        "document_id": state["document_id"],
+                        "status": item.status,
+                        "seconds": seconds,
+                        "reason": reason,
+                        "tool_calls": tools,
+                        "model_calls": models,
+                    }
+                )
+        return {
+            "field_results": [results[field.id] for field in plan.fields],
+            "field_budget": asdict(budget),
+            "messages": messages,
+            "task_trace": traces,
         }
 
     async def repair(self, state: FieldState) -> dict[str, Any]:
@@ -469,6 +579,8 @@ class FieldRuntime:
             "warnings": state["warnings"],
             "coverage_basis": "模型生成的计划；不等于已核验的真实需求召回率",
         }
+        if state.get("task_trace"):
+            trace["subgraphs"] = state["task_trace"]
         return {
             "messages": [AIMessage(content=render_results(results, state["warnings"]))],
             "field_trace": trace,
@@ -476,19 +588,34 @@ class FieldRuntime:
 
     def graph(self) -> Any:
         graph = StateGraph(FieldState)
-        for name in ["plan", "investigate", "repair", "finish", "direct_call"]:
+        for name in [
+            "plan",
+            "investigate",
+            "investigate_fields",
+            "repair",
+            "finish",
+            "direct_call",
+        ]:
             graph.add_node(name, getattr(self, name))
         graph.add_edge(START, "plan")
         graph.add_conditional_edges(
             "plan",
-            lambda s: "investigate" if s["document_id"] else "direct_call",
-            ["investigate", "direct_call"],
+            self.route_plan,
+            ["investigate", "investigate_fields", "direct_call"],
         )
         graph.add_conditional_edges("investigate", self.route, ["repair", "finish"])
         graph.add_edge("repair", "investigate")
+        graph.add_edge("investigate_fields", "finish")
         graph.add_edge("finish", END)
         graph.add_edge("direct_call", END)
         return graph.compile()
+
+    def route_plan(self, state: FieldState) -> str:
+        if not state["document_id"]:
+            return "direct_call"
+        if self.settings.field_workflow_concurrency > 1 and len(state["field_plan"].fields) > 1:
+            return "investigate_fields"
+        return "investigate"
 
 
 def build_field_graph(

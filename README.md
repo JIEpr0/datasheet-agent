@@ -12,7 +12,9 @@
 可选单手册字段计划、完整性核验与后续子图并行设计见
 [字段工作流与子图设计](doc/复杂问题字段工作流与子图并行设计.md)。
 设置 `DATASHEET_FIELD_WORKFLOW_ENABLED=true` 可对明确单册ID启用试验路径；默认关闭。
-复用原Chat入口和既有MCP，支持一次补查、原文回填及缺项展示；多字段子图并行和多手册合成仍待后续验证。
+复用原Chat入口和既有MCP，提供原文回填及缺项展示。明确单册ID且启用字段工作流时，可设置
+`DATASHEET_FIELD_WORKFLOW_CONCURRENCY=2` 使用独立字段子图。
+原理图评审入口支持 `DATASHEET_REVIEW_DOCUMENT_CONCURRENCY=2`，每册独立查证后汇总。两个并发配置均默认1。
 首轮开发小样及退步记录见[字段工作流试验报告](reports/agent/internal-fields-pilot-2026-12-09/README.md)。
 当前同6题第二版为3 pass / 1 partial / 2 fail，存在适用性阻断和耗时开销，质量准入未通过。
 
