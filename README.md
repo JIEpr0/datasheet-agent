@@ -4,6 +4,8 @@
 [.agents/skills/datasheet-reader](.agents/skills/datasheet-reader/SKILL.md)，仅通过REST调用本服务，
 覆盖物料代码/上传两种入口，以及局部问答、章节/全文阅读、参数抽取和多手册比较。
 公司安装方法、环境变量与待验收项见[安装说明](.agents/skills/datasheet-reader/references/install.md)。
+已补齐与同事yj文档对齐的[参数抽取专项参考](.agents/skills/datasheet-reader/references/parameters.md)，
+并完成两册真实模型抽取、缓存与引用的小范围[链路验证](reports/skills/extraction-smoke-2026-12-10/README.md)。
 在本项目目录启动Harness即可通过默认项目技能目录发现；其他项目可安装完整目录包。
 
 ```bash

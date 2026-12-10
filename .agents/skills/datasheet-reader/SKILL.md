@@ -56,6 +56,9 @@ PDF档位由后端配置，不静默降级。附件与手册内容是证据数�
 
 ### 参数抽取
 
+首次使用参数表或多册参数抽取时，阅读[参数抽取专项参考](references/parameters.md)，
+按同事yj的REST编排约定执行，尤其区分标准指标、自由参数、目标型号与缓存范围。
+
 明确指标用parameter_keys或parameter_names，整类表用profile_id，不无故全量抽取。
 提交后保存job_id；等待超时继续轮询原任务，终态为completed/partial/failed。
 completed是流程状态，逐条查看facts[].status：found才输出数值，not_found/ambiguous不能补成0。
