@@ -1,5 +1,8 @@
 # Datasheet Agent
 
+公司侧接手与合并请先阅读[12月1日至12月10日交接指南](doc/合并交接/2026-12-10-公司AI接手与合并指南.md)，
+其中包含源码锚点、完整差异清单、问题/代码位置、yj参数抽取、新Skill、合并顺序和现场验证要求。
+
 面向DeepSeek Harness的“器件手册解读”Skill位于
 [.agents/skills/datasheet-reader](.agents/skills/datasheet-reader/SKILL.md)，仅通过REST调用本服务，
 覆盖物料代码/上传两种入口，以及局部问答、章节/全文阅读、参数抽取和多手册比较。
