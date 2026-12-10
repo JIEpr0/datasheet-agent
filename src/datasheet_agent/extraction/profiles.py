@@ -506,6 +506,267 @@ _COMMON_SPECS: dict[str, ParameterSpec] = {
             "优先取推荐工作条件表，分立器件如 MOSFET 可取极限表中的工作结温 TJ）。"
         ),
     ),
+    "package_type": ParameterSpec(
+        key="package_type",
+        display_name="封装类型 (Package Type)",
+        symbols=[],
+        aliases=[
+            "Package",
+            "Package type",
+            "Package name",
+            "Package outline",
+            "封装",
+            "封装类型",
+            "封装形式",
+        ],
+        allowed_domains=[
+            SectionDomain.PACKAGE_ORDERING,
+            SectionDomain.OTHER,
+        ],
+        dimension=ParameterDimension.TEXT,
+        canonical_unit=None,
+        expected_qualifiers=["nominal"],
+        key_conditions=["part_number"],
+        description="器件的封装名称或封装代码（如 VQFN-20、LGA 4x6、FCBGA676、BGA484 等）。",
+    ),
+    "package_length": ParameterSpec(
+        key="package_length",
+        display_name="封装长度 (Package Length)",
+        symbols=[],
+        aliases=[
+            "Package length",
+            "Body length",
+            "Outline length",
+            "Package dimensions",
+            "Outline dimensions",
+            "封装长度",
+            "外形长度",
+            "器件长度",
+        ],
+        allowed_domains=[SectionDomain.PACKAGE_ORDERING],
+        dimension=ParameterDimension.LENGTH,
+        canonical_unit="mm",
+        expected_qualifiers=["min", "typ", "max", "nominal"],
+        key_conditions=["package"],
+        description=(
+            "封装本体外形长度（机械尺寸表中常对应 D 或 L，单位通常为 mm；"
+            "优先提取主本体尺寸而非引脚跨距或焊盘尺寸）。"
+        ),
+    ),
+    "package_width": ParameterSpec(
+        key="package_width",
+        display_name="封装宽度 (Package Width)",
+        symbols=[],
+        aliases=[
+            "Package width",
+            "Body width",
+            "Outline width",
+            "Package dimensions",
+            "Outline dimensions",
+            "封装宽度",
+            "外形宽度",
+            "器件宽度",
+        ],
+        allowed_domains=[SectionDomain.PACKAGE_ORDERING],
+        dimension=ParameterDimension.LENGTH,
+        canonical_unit="mm",
+        expected_qualifiers=["min", "typ", "max", "nominal"],
+        key_conditions=["package"],
+        description=(
+            "封装本体外形宽度（机械尺寸表中常对应 E 或 W，单位通常为 mm；"
+            "优先提取主本体尺寸而非引脚跨距或焊盘尺寸）。"
+        ),
+    ),
+    "package_height": ParameterSpec(
+        key="package_height",
+        display_name="封装高度 (Package Height)",
+        symbols=[],
+        aliases=[
+            "Package height",
+            "Total height",
+            "Overall height",
+            "Seated height",
+            "Package thickness",
+            "封装高度",
+            "外形高度",
+            "器件高度",
+        ],
+        allowed_domains=[SectionDomain.PACKAGE_ORDERING],
+        dimension=ParameterDimension.LENGTH,
+        canonical_unit="mm",
+        expected_qualifiers=["min", "typ", "max", "nominal"],
+        key_conditions=["package"],
+        description=(
+            "封装总高度/厚度（机械尺寸表中常对应 A，单位通常为 mm；"
+            "注意区分总高 A 与离板高度 A1、塑封体厚度 A2）。"
+        ),
+    ),
+    "package_height_tolerance": ParameterSpec(
+        key="package_height_tolerance",
+        display_name="封装高度公差 (Package Height Tolerance)",
+        symbols=[],
+        aliases=[
+            "Height tolerance",
+            "Package height tolerance",
+            "高度公差",
+            "封装高度公差",
+        ],
+        allowed_domains=[SectionDomain.PACKAGE_ORDERING],
+        dimension=ParameterDimension.TEXT,
+        canonical_unit=None,
+        expected_qualifiers=["min", "max", "nominal"],
+        key_conditions=["package"],
+        description=(
+            "封装高度公差（如 ±0.06 mm、+0.10/-0.05 mm，或高度仅给上限时标注为 MAX）。"
+        ),
+    ),
+    "tc_max": ParameterSpec(
+        key="tc_max",
+        display_name="最高壳温 (Maximum Case Temperature)",
+        symbols=["TC_MAX", "TC(max)", "Tc.max", "TCMAX", "TC"],
+        aliases=[
+            "Maximum case temperature",
+            "Case temperature maximum",
+            "Operating case temperature",
+            "最高壳温",
+            "最大壳温",
+            "壳温上限",
+        ],
+        allowed_domains=[
+            SectionDomain.ABSOLUTE_MAX_RATINGS,
+            SectionDomain.RECOMMENDED_OPERATING,
+            SectionDomain.THERMAL_CHARACTERISTICS,
+        ],
+        dimension=ParameterDimension.TEMPERATURE,
+        canonical_unit="C",
+        expected_qualifiers=["max"],
+        key_conditions=["package"],
+        description="器件允许的最高壳温 Tc,max（注意与工作环境温度 TA 和结温 TJ 区分）。",
+    ),
+    "tj_max": ParameterSpec(
+        key="tj_max",
+        display_name="最高结温 (Maximum Junction Temperature)",
+        symbols=["TJ_MAX", "TJ(max)", "Tj.max", "TJMAX", "TJ"],
+        aliases=[
+            "Maximum junction temperature",
+            "Junction temperature maximum",
+            "Maximum operating junction temperature",
+            "最高结温",
+            "最大结温",
+            "结温上限",
+        ],
+        allowed_domains=[
+            SectionDomain.ABSOLUTE_MAX_RATINGS,
+            SectionDomain.RECOMMENDED_OPERATING,
+            SectionDomain.THERMAL_CHARACTERISTICS,
+        ],
+        dimension=ParameterDimension.TEMPERATURE,
+        canonical_unit="C",
+        expected_qualifiers=["max"],
+        key_conditions=["grade"],
+        description=(
+            "器件允许的最高结温 Tj,max（优先区分推荐工作结温上限与绝对最大结温上限，"
+            "不含存储温度 Tstg）。"
+        ),
+    ),
+    "r_theta_jt": ParameterSpec(
+        key="r_theta_jt",
+        display_name="结到顶部热特征参数/热阻 (Junction-to-Top Thermal Parameter)",
+        symbols=["ΨJT", "ψJT", "Psi_JT", "RθJT", "θJT", "Rjt"],
+        aliases=[
+            "Rtheta_JT",
+            "Junction-to-top characterization parameter",
+            "Junction-to-top thermal resistance",
+            "Thermal characterization parameter top",
+            "结到顶部热阻",
+            "结到顶面热特征参数",
+            "热阻 RjT",
+        ],
+        allowed_domains=[
+            SectionDomain.THERMAL_CHARACTERISTICS,
+            SectionDomain.ABSOLUTE_MAX_RATINGS,
+            SectionDomain.PACKAGE_ORDERING,
+        ],
+        dimension=ParameterDimension.THERMAL_RESISTANCE,
+        canonical_unit="C/W",
+        expected_qualifiers=["typ", "max", "nominal"],
+        key_conditions=["package"],
+        description="结到封装顶面的热特征参数 ΨJT 或热阻 RθJT（单位 °C/W 或 K/W）。",
+    ),
+    "r_theta_jc": ParameterSpec(
+        key="r_theta_jc",
+        display_name="结到壳热阻 (Junction-to-Case Thermal Resistance)",
+        symbols=["RθJC", "θJC", "Rjc", "RθJC(top)", "RθJC(bot)", "RthJC", "Rth(j-c)"],
+        aliases=[
+            "Rtheta_JC",
+            "Junction-to-case thermal resistance",
+            "Junction-to-case (top) thermal resistance",
+            "Junction-to-case (bottom) thermal resistance",
+            "Junction-to-exposed-pad thermal resistance",
+            "结到壳热阻",
+            "结壳热阻",
+            "热阻 Rjc",
+        ],
+        allowed_domains=[
+            SectionDomain.THERMAL_CHARACTERISTICS,
+            SectionDomain.ABSOLUTE_MAX_RATINGS,
+            SectionDomain.PACKAGE_ORDERING,
+        ],
+        dimension=ParameterDimension.THERMAL_RESISTANCE,
+        canonical_unit="C/W",
+        expected_qualifiers=["typ", "max", "nominal"],
+        key_conditions=["package", "top_or_bottom"],
+        description=(
+            "结到外壳热阻 RθJC（单位 °C/W 或 K/W；若手册同时给出 top 和 bottom / exposed pad，"
+            "必须拆成两条独立记录并在条件中注明 top / bottom）。"
+        ),
+    ),
+    "r_theta_jb": ParameterSpec(
+        key="r_theta_jb",
+        display_name="结到板热阻 (Junction-to-Board Thermal Resistance)",
+        symbols=["RθJB", "θJB", "Rjb", "RthJB", "Rth(j-b)"],
+        aliases=[
+            "Rtheta_JB",
+            "Junction-to-board thermal resistance",
+            "Junction-to-board characterization parameter",
+            "结到板热阻",
+            "结板热阻",
+            "热阻 Rjb",
+        ],
+        allowed_domains=[
+            SectionDomain.THERMAL_CHARACTERISTICS,
+            SectionDomain.ABSOLUTE_MAX_RATINGS,
+            SectionDomain.PACKAGE_ORDERING,
+        ],
+        dimension=ParameterDimension.THERMAL_RESISTANCE,
+        canonical_unit="C/W",
+        expected_qualifiers=["typ", "max", "nominal"],
+        key_conditions=["package"],
+        description="结到 PCB 电路板热阻 RθJB（单位 °C/W 或 K/W）。",
+    ),
+    "r_theta_ja": ParameterSpec(
+        key="r_theta_ja",
+        display_name="结到环境热阻 (Junction-to-Ambient Thermal Resistance)",
+        symbols=["RθJA", "θJA", "Rja", "RthJA", "Rth(j-a)"],
+        aliases=[
+            "Rtheta_JA",
+            "Junction-to-ambient thermal resistance",
+            "Thermal resistance junction to ambient",
+            "结到环境热阻",
+            "结环境热阻",
+            "热阻 Rja",
+        ],
+        allowed_domains=[
+            SectionDomain.THERMAL_CHARACTERISTICS,
+            SectionDomain.ABSOLUTE_MAX_RATINGS,
+            SectionDomain.PACKAGE_ORDERING,
+        ],
+        dimension=ParameterDimension.THERMAL_RESISTANCE,
+        canonical_unit="C/W",
+        expected_qualifiers=["typ", "max", "nominal"],
+        key_conditions=["package", "board_type", "airflow"],
+        description="结到环境空气热阻 RθJA（单位 °C/W 或 K/W，注意保留测试板层数或风速条件）。",
+    ),
 }
 
 
@@ -669,6 +930,33 @@ def _build_builtin_profiles() -> dict[str, ParameterProfile]:
                     "vih",
                     "vil",
                     "operating_temperature",
+                )
+            ],
+        ),
+        ParameterProfile(
+            profile_id="thermal_package",
+            device_type="thermal_package",
+            display_name="热特性与封装外形模板",
+            description=(
+                "覆盖封装类型、外形长宽高及高度公差、工作温度、最高壳温 Tc.max、"
+                "最高结温 Tj.max 及热阻 RjT/Rjc/Rjb/Rja，适用于单板热设计器件信息表提取。"
+            ),
+            schema_version=DEFAULT_SCHEMA_VERSION,
+            parameters=[
+                _COMMON_SPECS[key]
+                for key in (
+                    "package_type",
+                    "package_length",
+                    "package_width",
+                    "package_height",
+                    "package_height_tolerance",
+                    "operating_temperature",
+                    "tc_max",
+                    "tj_max",
+                    "r_theta_jt",
+                    "r_theta_jc",
+                    "r_theta_jb",
+                    "r_theta_ja",
                 )
             ],
         ),

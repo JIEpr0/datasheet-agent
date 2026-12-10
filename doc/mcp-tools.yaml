@@ -1157,6 +1157,8 @@ tools:
               - power
               - charge
               - ratio
+              - thermal_resistance
+              - length
               - enum
               - text
               type: string

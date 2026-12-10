@@ -75,6 +75,8 @@ class CustomParameterInput(BaseModel):
         "power",
         "charge",
         "ratio",
+        "thermal_resistance",
+        "length",
         "enum",
         "text",
     ] = "text"

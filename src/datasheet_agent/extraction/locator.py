@@ -61,7 +61,8 @@ _DOMAIN_RULES: list[tuple[SectionDomain, re.Pattern[str]]] = [
         SectionDomain.THERMAL_CHARACTERISTICS,
         re.compile(
             r"thermal\s+information|thermal\s+characteristics?|thermal\s+resistance|"
-            r"热特性|热阻",
+            r"thermal\s+metrics?|thermal\s+data|thermal\s+parameters?|package\s+thermal|"
+            r"热特性|热阻|热信息|热参数",
             re.IGNORECASE,
         ),
     ),
@@ -76,8 +77,10 @@ _DOMAIN_RULES: list[tuple[SectionDomain, re.Pattern[str]]] = [
     (
         SectionDomain.PACKAGE_ORDERING,
         re.compile(
-            r"ordering\s+information|package\s+information|mechanical\s+data|dimensions|"
-            r"封装信息|订购信息|订货信息|外形尺寸|材质",
+            r"ordering\s+information|package\s+information|package\s+outline|"
+            r"package\s+mechanical|mechanical\s+data|mechanical\s+drawings?|"
+            r"mechanical\s+specifications?|outline\s+dimensions?|package\s+dimensions?|"
+            r"dimensions|封装信息|封装尺寸|封装外形|订购信息|订货信息|外形尺寸|机械尺寸|材质",
             re.IGNORECASE,
         ),
     ),
@@ -206,6 +209,8 @@ def classify_section_domain(
         return heading_domain
 
     # 3. Secondary heuristic from normalized table column headers (handles 'MIN.'/'TYP.'/'MAX.').
+    if any("thermal" in h for h in lower_headers):
+        return SectionDomain.THERMAL_CHARACTERISTICS
     if len(lower_headers & _ELEC_HEADER_HINTS) >= 2 and bool(lower_headers & _ELEC_VALUE_HINTS):
         return SectionDomain.ELECTRICAL_CHARACTERISTICS
     if bool(lower_headers & _ABS_MAX_HEADER_HINTS) and bool(
@@ -373,6 +378,7 @@ class CandidateLocator:
                     SectionDomain.APPLICATION_NOTES,
                     SectionDomain.PIN_FUNCTIONS,
                     SectionDomain.PACKAGE_ORDERING,
+                    SectionDomain.THERMAL_CHARACTERISTICS,
                 }:
                     el_types = ["table", "text"]
                 else:

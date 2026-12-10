@@ -199,4 +199,4 @@ async def test_lifespan_exposes_profiles_without_llm_or_mineru(database, monkeyp
             transport=httpx.ASGITransport(app), base_url="http://test"
         ) as client:
             result = await client.get("/v1/parameter-profiles")
-            assert result.status_code == 200 and result.json()["total_count"] == 6
+            assert result.status_code == 200 and result.json()["total_count"] == 7

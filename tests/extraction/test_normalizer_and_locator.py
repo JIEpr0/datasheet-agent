@@ -986,3 +986,105 @@ async def test_client_fail_fast_truncation_and_split_depth_cap() -> None:
     assert split_client.calls == 7
     assert len(recovered) == 1
     assert recovered[0].value_min == "3.0"
+
+
+def test_thermal_package_profile_unit_normalization_and_domain_classification() -> None:
+    registry = ProfileRegistry()
+    profile = registry.get_profile("thermal_package")
+    assert profile is not None
+    assert len(registry.list_profiles()) == 7
+    assert {spec.key for spec in profile.parameters} == {
+        "package_type",
+        "package_length",
+        "package_width",
+        "package_height",
+        "package_height_tolerance",
+        "operating_temperature",
+        "tc_max",
+        "tj_max",
+        "r_theta_jt",
+        "r_theta_jc",
+        "r_theta_jb",
+        "r_theta_ja",
+    }
+
+    # Free-form Chinese/symbol aliases map cleanly to the built-in thermal & package specs.
+    assert registry.resolve_parameter_name("热阻 Rjc (Rtheta_JC)").key == "r_theta_jc"
+    assert registry.resolve_parameter_name("热阻 Rja").key == "r_theta_ja"
+    assert registry.resolve_parameter_name("ΨJT").key == "r_theta_jt"
+    assert registry.resolve_parameter_name("Tj.max").key == "tj_max"
+    assert registry.resolve_parameter_name("Tc.max").key == "tc_max"
+    assert registry.resolve_parameter_name("封装高度").key == "package_height"
+    assert registry.resolve_parameter_name("高度公差").key == "package_height_tolerance"
+
+    # Thermal resistance units (°C/W, K/W, inline °C/W) normalize to canonical C/W.
+    rjc_spec = registry.get_spec("r_theta_jc")
+    assert rjc_spec is not None
+    vtype, norm, warnings = parse_and_normalize_values(
+        RawParameterValues(typ="3.7", unit="K/W"), rjc_spec
+    )
+    assert vtype is ValueType.NUMERIC and norm.typ == pytest.approx(3.7) and norm.unit == "C/W"
+    assert not warnings
+
+    _, norm_inline, warnings_inline = parse_and_normalize_values(
+        RawParameterValues(typ="2.1 °C/W"), rjc_spec
+    )
+    assert norm_inline.typ == pytest.approx(2.1) and norm_inline.unit == "C/W"
+    assert not warnings_inline
+
+    # Length units (mm, mil, inch) normalize to canonical mm.
+    len_spec = registry.get_spec("package_length")
+    assert len_spec is not None
+    _, norm_in, warnings_in = parse_and_normalize_values(
+        RawParameterValues(nominal="1.0", unit="inch"), len_spec
+    )
+    assert norm_in.nominal == pytest.approx(25.4) and norm_in.unit == "mm"
+    assert not warnings_in
+
+    # Height tolerance supports both numeric ±mm and qualitative "MAX".
+    tol_spec = registry.get_spec("package_height_tolerance")
+    assert tol_spec is not None
+    v_tol, n_tol, w_tol = parse_and_normalize_values(
+        RawParameterValues(nominal="±0.06", unit="mm"), tol_spec
+    )
+    assert v_tol is ValueType.RANGE
+    assert n_tol.min == pytest.approx(-0.06) and n_tol.max == pytest.approx(0.06)
+    assert n_tol.unit == "mm" and not w_tol
+
+    v_max, n_max, w_max = parse_and_normalize_values(
+        RawParameterValues(nominal="MAX"), tol_spec
+    )
+    assert v_max is ValueType.TEXT and n_max.expression_nominal == "MAX" and not w_max
+
+    # LaTeX \times expression and redundant symmetric nominal cleanup.
+    vil_spec = registry.get_spec("vil")
+    assert vil_spec is not None
+    _, norm_expr, _ = parse_and_normalize_values(
+        RawParameterValues(max=r"0.3 \times V_{CC}", unit="V"), vil_spec
+    )
+    assert norm_expr.expression_max == "0.3 * VCC"
+
+    vgs_spec = registry.get_spec("vgs_max")
+    assert vgs_spec is not None
+    _, norm_vgs, _ = parse_and_normalize_values(
+        RawParameterValues(min="-20", max="20", nominal="±20", unit="V"), vgs_spec
+    )
+    assert norm_vgs.min == pytest.approx(-20.0) and norm_vgs.max == pytest.approx(20.0)
+    assert norm_vgs.nominal is None
+
+    # Thermal and package outline heading/header classification.
+    assert (
+        classify_section_domain(["6.4 Thermal Metrics"])
+        is SectionDomain.THERMAL_CHARACTERISTICS
+    )
+    assert (
+        classify_section_domain(["10 Package Outline and Mechanical Drawings"])
+        is SectionDomain.PACKAGE_ORDERING
+    )
+    assert (
+        classify_section_domain(
+            ["Overview"],
+            column_headers=["Thermal Metric", "RGY (VQFN)", "Unit"],
+        )
+        is SectionDomain.THERMAL_CHARACTERISTICS
+    )

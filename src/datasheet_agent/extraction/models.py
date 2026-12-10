@@ -42,6 +42,8 @@ class ParameterDimension(str, Enum):
     POWER = "power"
     CHARGE = "charge"
     RATIO = "ratio"
+    THERMAL_RESISTANCE = "thermal_resistance"
+    LENGTH = "length"
     ENUM = "enum"
     TEXT = "text"
 

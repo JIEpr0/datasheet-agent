@@ -17,13 +17,14 @@
 | 用户需要 | 建议 |
 |---|---|
 | 明确若干指标 | parameter_keys精确指定，避免无谓全表抽取 |
-| 一整类器件参数 | profile_id：ldo、mosfet、logic_interface、crystal、fuse、generic_ic |
+| 一整类器件参数 | profile_id：ldo、mosfet、logic_interface、crystal、fuse、generic_ic、thermal_package |
 | 中文/符号或标准模板以外指标 | parameter_names，后端优先查别名，未命中则自由参数抽取 |
 | 需要约束语义域、量纲、别名或条件 | custom_parameters，按OpenAPI中的ParameterSpec填写 |
 
 关键标准key例：supply_voltage_operating（推荐工作供电）、vin_abs_max（输入极限）、
-voh/vol/vih/vil、quiescent_current、dropout_voltage、min_output_capacitor、vgs_th、rds_on。
-完整定义请GET /v1/parameter-profiles；总共29个标准key，不能凭空猜key。
+voh/vol/vih/vil、quiescent_current、dropout_voltage、min_output_capacitor、vgs_th、rds_on、
+package_type/package_length/package_width/package_height/tc_max/tj_max/r_theta_ja/r_theta_jc/r_theta_jb/r_theta_jt（热设计与封装信息表）。
+完整定义请GET /v1/parameter-profiles；总共40个标准key，不能凭空猜key。
 自由参数名不是无限完备词典：例如“工作电压”当前映射为supply_voltage_operating，
 “工作电源电压”可能成为custom_键，缓存语义不同。只在确定定义时用标准key，不替用户偷换指标。
 

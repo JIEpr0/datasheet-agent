@@ -124,6 +124,30 @@ _UNIT_FACTORS: dict[ParameterDimension, dict[str, tuple[float, str]]] = {
         "ppm": (1e-4, "%"),
         "db": (1.0, "dB"),
     },
+    ParameterDimension.THERMAL_RESISTANCE: {
+        "c/w": (1.0, "C/W"),
+        "°c/w": (1.0, "C/W"),
+        "℃/w": (1.0, "C/W"),
+        "degc/w": (1.0, "C/W"),
+        "k/w": (1.0, "C/W"),
+        "c/mw": (1e3, "C/W"),
+        "°c/mw": (1e3, "C/W"),
+        "℃/mw": (1e3, "C/W"),
+        "k/mw": (1e3, "C/W"),
+    },
+    ParameterDimension.LENGTH: {
+        "mm": (1.0, "mm"),
+        "um": (1e-3, "mm"),
+        "µm": (1e-3, "mm"),
+        "μm": (1e-3, "mm"),
+        "cm": (10.0, "mm"),
+        "m": (1000.0, "mm"),
+        "mil": (0.0254, "mm"),
+        "mils": (0.0254, "mm"),
+        "in": (25.4, "mm"),
+        "inch": (25.4, "mm"),
+        "inches": (25.4, "mm"),
+    },
 }
 
 _TEMPERATURE_UNITS = {"c", "°c", "℃", "degc", "deg c", "k"}
@@ -281,6 +305,7 @@ def _convert_numeric(
 def normalize_expression(expr: str) -> str:
     """Canonicalize whitespace, multiplication signs, implicit products, and supply casing."""
     text = expr.strip()
+    text = re.sub(r"\\(?:times|cdot)\b", "*", text)
     text = text.replace("×", "*").replace("·", "*").replace("−", "-").replace("–", "-")
     text = text.replace("—", "-").replace("\\", "").replace("{", "").replace("}", "")
     text = re.sub(r"\bV_([A-Za-z0-9()]+)", lambda m: f"V{m.group(1).upper()}", text)
@@ -350,11 +375,11 @@ def expressions_equivalent(
 def _split_value_and_inline_unit(
     text: str, default_unit: str | None, dimension: ParameterDimension
 ) -> tuple[str, str | None]:
-    """Extract an inline unit suffix such as '3300 mV' or '47 uF' when present."""
+    """Extract an inline unit suffix such as '3300 mV', '3.7 °C/W', or '47 uF' when present."""
     stripped = _strip_numeric_formatting(text)
     match = re.match(
         r"^([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?)\s*"
-        r"([a-zA-Z°℃µμΩω%]+)$",
+        r"([a-zA-Z°℃µμΩω%/]+)$",
         stripped,
     )
     if match:
@@ -396,12 +421,17 @@ def _looks_numeric_slot(text: str | None) -> bool:
         return True
     if _INEQ_UPPER_RE.match(stripped) or _INEQ_LOWER_RE.match(stripped):
         return True
-    # Inline numeric with unit suffix (e.g. "1.5 uA", "2000 V") or simple numeric range.
+    # Inline numeric with unit suffix (e.g. "1.5 uA", "3.7 °C/W") or simple numeric range.
     if re.match(
-        r"^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?\s*[a-zA-Z°℃µμΩω%]+$", stripped
+        r"^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?\s*[a-zA-Z°℃µμΩω%/]+$", stripped
     ):
         return True
-    stripped_units = re.sub(r"\s*(?:°C|℃|C|V|mV|A|mA|uA|µA|Ω|Ohm)\b", "", stripped, flags=re.I)
+    stripped_units = re.sub(
+        r"\s*(?:°C/W|℃/W|C/W|K/W|°C|℃|C|mm|mil|in|V|mV|A|mA|uA|µA|Ω|Ohm)\b",
+        "",
+        stripped,
+        flags=re.I,
+    )
     return bool(_RANGE_RE.match(stripped_units))
 
 
@@ -464,7 +494,7 @@ def parse_and_normalize_values(
             for slot_val in slots.values():
                 if not slot_val:
                     continue
-                m = re.search(r"([a-zA-Z°℃µμΩω%]+)\s*$", slot_val.strip())
+                m = re.search(r"([a-zA-Z°℃µμΩω%/]+)\s*$", slot_val.strip())
                 if m:
                     candidate_dim = _infer_dimension_from_unit(m.group(1))
                     if candidate_dim is not None:
@@ -511,7 +541,12 @@ def parse_and_normalize_values(
     if slots["nominal"] and slots["min"] is None and slots["max"] is None:
         nom_clean = _strip_numeric_formatting(slots["nominal"])
         # Strip inline temperature/unit markers around range endpoints before matching.
-        nom_for_range = re.sub(r"\s*(?:°C|℃|C|V|mV|A|mA)\b", "", nom_clean, flags=re.IGNORECASE)
+        nom_for_range = re.sub(
+            r"\s*(?:°C/W|℃/W|C/W|K/W|°C|℃|C|mm|mil|in|V|mV|A|mA)\b",
+            "",
+            nom_clean,
+            flags=re.IGNORECASE,
+        )
         range_match = _RANGE_RE.match(nom_for_range)
         if range_match:
             slots["min"] = range_match.group(1)
@@ -532,6 +567,13 @@ def parse_and_normalize_values(
         and _SYMMETRIC_TOL_RE.match(_strip_numeric_formatting(slots["max"]))
     ):
         unit = _expand_symmetric_slot(slots, "max", unit, effective_dimension)
+    if (
+        slots["nominal"]
+        and slots["min"] is not None
+        and slots["max"] is not None
+        and _SYMMETRIC_TOL_RE.match(_strip_numeric_formatting(slots["nominal"]))
+    ):
+        slots["nominal"] = None
 
     # Expand tolerance written inside nominal (e.g. "3.3 ± 2%") into min/nom/max.
     if slots["nominal"]:

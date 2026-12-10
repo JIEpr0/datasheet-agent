@@ -83,7 +83,7 @@ element_types和limit并传cursor，不得在分页中途换过滤条件。下�
 {"document_ids":["doc-example"],"parameter_keys":["voh","vol","vih","vil"],"target_mpn":"EXACT-MPN","wait":false}
 ```
 document_ids或component_code至少一项；profile_id/parameter_keys/parameter_names/custom_parameters至少一项。
-一次document_ids最多20份。profile_id可为ldo、mosfet、logic_interface、crystal、fuse、generic_ic。
+一次document_ids最多20份。profile_id可为ldo、mosfet、logic_interface、crystal、fuse、generic_ic、thermal_package。
 不确定标准key时先查模板；自由参数用parameter_names，例如`["关断电流 (ISD)"]`。
 force_refresh默认false，wait_timeout_seconds仅在需要同步等待时设置，最大600秒。
 
