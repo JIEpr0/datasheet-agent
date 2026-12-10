@@ -1,5 +1,19 @@
 # Datasheet Agent
 
+面向DeepSeek Harness的“器件手册解读”Skill位于
+[.agents/skills/datasheet-reader](.agents/skills/datasheet-reader/SKILL.md)，仅通过REST调用本服务，
+覆盖物料代码/上传两种入口，以及局部问答、章节/全文阅读、参数抽取和多手册比较。
+公司安装方法、环境变量与待验收项见[安装说明](.agents/skills/datasheet-reader/references/install.md)。
+在本项目目录启动Harness即可通过默认项目技能目录发现；其他项目可安装完整目录包。
+
+```bash
+uv run python deployment/export_skill_openapi.py --check
+uv run python deployment/package_datasheet_skill.py /tmp/datasheet-reader.zip
+```
+
+包内脚本仅需Python3.10+标准库，无需安装项目依赖；配置应用地址后按Skill文档执行。
+Skill包完成及REST验证不等同于130服务器部署或公司Harness触发已验收。
+
 已集成同事 yj 的[参数抽取模块](doc/参数抽取实现合入说明--yj.md)，来源
 `JIEpr0/datasheet-agent@64912d9`（抽取实现至`7a71d48`）。提供6套模板、29个标准参数、
 自由参数名抽取、条件/单位归一化、原文证据及版本缓存。集成范围和兼容修复见
