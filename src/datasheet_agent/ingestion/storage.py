@@ -121,7 +121,11 @@ class DocumentStorage:
         try:
             reader = PdfReader(staged_path)
             if reader.is_encrypted:
-                raise UploadValidationError("encrypted PDFs are not supported")
+                # Only reject PDFs requiring a user password to open; owner-password
+                # (permissions-only) PDFs are readable and should be accepted.
+                result = reader.decrypt("")
+                if not result or result < 1:
+                    raise UploadValidationError("encrypted PDFs are not supported")
             page_count = len(reader.pages)
         except PdfReadError as exc:
             raise UploadValidationError("invalid PDF structure") from exc
