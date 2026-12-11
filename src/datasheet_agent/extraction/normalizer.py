@@ -729,6 +729,29 @@ def _normalize_symbol_token(symbol: str) -> str:
     return re.sub(r"[\s_]+", "", symbol).upper()
 
 
+def _quote_tokens(text: str) -> list[str]:
+    """Extract normalized alphanumeric/CJK tokens, stripping MinerU table/LaTeX markup."""
+    cleaned = re.sub(r"\bcolumn_\d+\s*:", " ", text, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\\(?:mathrm|mathsf|text|mathbf|mathit|operatorname|rm)\b", "", cleaned)
+    cleaned = re.sub(r"[\\{}$_]+", "", cleaned)
+    cleaned = re.sub(r"[|`~*]+", " ", cleaned).lower()
+    return [tok for tok in re.findall(r"[a-z0-9.]+|[\u4e00-\u9fff]+", cleaned) if len(tok) >= 2]
+
+
+def _quote_matches_chunk(quote: str, chunk_text: str) -> bool:
+    """Return True when ``quote`` is grounded in ``chunk_text`` ignoring table/LaTeX markup."""
+    if not quote:
+        return False
+    if quote in chunk_text:
+        return True
+    q_tokens = _quote_tokens(quote)
+    if not q_tokens:
+        return False
+    c_tokens = set(_quote_tokens(chunk_text))
+    matched = sum(1 for tok in q_tokens if tok in c_tokens)
+    return matched >= 2 and (matched / len(q_tokens)) >= 0.6
+
+
 def _evidence_grounding_ok(raw_values: RawParameterValues, chunks: Sequence[Chunk]) -> bool:
     """Verify at least one primary numeric/expression token appears in cited chunk text."""
     combined = " ".join(f"{chunk.text} {chunk.row_text or ''}" for chunk in chunks).lower()
@@ -1135,10 +1158,10 @@ def validate_and_merge_candidates(
                 if chunk.bbox is not None
                 else None
             )
-            # 引用必须来自当前块；模型摘录不匹配时回填真实原文，不能发布伪造引文。
+            # 引用必须来自当前块；模型摘录非原文子串时统一回填真实原文，仅对无依据编造记告警。
             quote = (candidate.evidence_quote or "").strip()
             if not quote or quote not in chunk.text:
-                if quote:
+                if quote and not _quote_matches_chunk(quote, chunk.text):
                     warnings.append("evidence_quote_replaced_with_source")
                 quote = chunk.text[:240].strip()
             evidence_items.append(

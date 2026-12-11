@@ -1088,3 +1088,70 @@ def test_thermal_package_profile_unit_normalization_and_domain_classification() 
         )
         is SectionDomain.THERMAL_CHARACTERISTICS
     )
+
+
+def test_quote_grounding_suppresses_table_markup_noise_but_flags_invented_quote(
+    tmp_path: Path,
+) -> None:
+    registry = ProfileRegistry()
+    spec = registry.get_spec("supply_voltage_operating")
+    assert spec is not None
+    chunk = Chunk(
+        chunk_id="c-vin",
+        document_id="doc-ldo",
+        element_type=ElementType.TABLE_ROW,
+        page=5,
+        heading_path=["Recommended Operating Conditions"],
+        text=(
+            "column_1: V_{IN} | column_2: Input supply voltage range | "
+            "MIN: 1.1 | MAX: 6.5 | UNIT: V"
+        ),
+        retrieval_text="VIN Input supply voltage range 1.1 6.5 V",
+    )
+    document, catalog = _build_catalog(tmp_path, [chunk])
+
+    grounded = validate_and_merge_candidates(
+        document=document,
+        catalog=catalog,
+        specs=[spec],
+        candidates=[
+            RawCandidateFact(
+                parameter_key="supply_voltage_operating",
+                raw_name="Input supply voltage range",
+                raw_symbol="VIN",
+                section_domain=SectionDomain.RECOMMENDED_OPERATING,
+                status=ExtractionStatus.FOUND,
+                value_min="1.1",
+                value_max="6.5",
+                raw_unit="V",
+                evidence_chunk_ids=["c-vin"],
+                evidence_quote="VIN Input supply voltage range 1.1 to 6.5 V",
+            )
+        ],
+        known_symbols=registry.all_known_symbols(),
+    )
+    assert grounded[0].evidence[0].quote == chunk.text
+    assert "evidence_quote_replaced_with_source" not in grounded[0].warnings
+
+    invented = validate_and_merge_candidates(
+        document=document,
+        catalog=catalog,
+        specs=[spec],
+        candidates=[
+            RawCandidateFact(
+                parameter_key="supply_voltage_operating",
+                raw_name="Input supply voltage range",
+                raw_symbol="VIN",
+                section_domain=SectionDomain.RECOMMENDED_OPERATING,
+                status=ExtractionStatus.FOUND,
+                value_min="1.1",
+                value_max="6.5",
+                raw_unit="V",
+                evidence_chunk_ids=["c-vin"],
+                evidence_quote="invented quote is not source",
+            )
+        ],
+        known_symbols=registry.all_known_symbols(),
+    )
+    assert invented[0].evidence[0].quote == chunk.text
+    assert "evidence_quote_replaced_with_source" in invented[0].warnings
