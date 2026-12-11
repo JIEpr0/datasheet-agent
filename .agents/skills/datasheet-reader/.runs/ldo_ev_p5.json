@@ -1,0 +1,156 @@
+{
+  "http_status": 200,
+  "elapsed_seconds": 0.01,
+  "request_id": "23eb1da3980a4fd29f0624ebbb3ded63",
+  "payload": {
+    "document": {
+      "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+      "source_name": "TPS7A8401-ldo.pdf",
+      "source_type": "application/pdf",
+      "status": "ready",
+      "is_legacy": false,
+      "page_count": 61,
+      "manufacturer": null,
+      "mpn": [],
+      "document_type": null,
+      "revision": null,
+      "sha256": "10a2307db8c8c6eef63fd628e47737e054388240ef0cdb4712a7fd8bc0e115bf"
+    },
+    "artifact_version": "3be756fea1ebc1e1",
+    "evidence": {
+      "chunk_id": "chunk-b778b86d1d8f124befe15c45",
+      "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+      "element_type": "table_row",
+      "text": "column_1: C_{OUT} | column_2: Output capacitor | MIN: 47 | NOM: 47 || 10 || 10^{(3)} | UNIT: μF",
+      "retrieval_text": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator\n6.3 Recommended Operating Conditions\nTable: over junction temperature range (unless otherwise noted)\nColumns: MIN | NOM | MAX | UNIT\ncolumn_1: C_{OUT} | column_2: Output capacitor | MIN: 47 | NOM: 47 || 10 || 10^{(3)} | UNIT: μF\nNotes: (1) BIAS supply is required when the $\\nabla _ { \\mathbb { M } }$ supply is below 1.4 V. Conversely, no BIAS supply is required when the $\\nabla _ { \\mathbb { M } }$ supply is higher than or equal to 1.4 V. A BIAS supply helps improve dc and ac performance for $V _ { | \\mathsf { N } } \\leq 2 . 2 \\mathsf { V } .$ (2) This output voltage range does not include device accuracy or accuracy of the feedback resistors. (3) The recommended output capacitors are selected to optimize PSRR for the frequency range of 400 kHz to 700 kHz. This frequency range is a typical value for dc-dc supplies. (4) The 12.1-kΩ resistor is selected to optimize PSRR and noise by matching the internal $\\mathsf { R } _ { 1 }$ value. (5) The upper limit for the $\\mathsf { R } _ { 2 }$ resistor is to ensure accuracy by making the current through the feedback network much larger than the leakage current into the feedback node.\nSearch aliases: uV | microvolt | 微伏 | uF | microfarad | 微法 | 2.2 | 1 | 2",
+      "heading_path": [
+        "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+        "6.3 Recommended Operating Conditions"
+      ],
+      "section_id": "sec-9af0da5bab455f0fcfa8",
+      "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.3 Recommended Operating Conditions",
+      "page": 5,
+      "bbox": {
+        "x0": 54.467999999999996,
+        "y0": 99.0,
+        "x1": 556.308,
+        "y1": 321.552,
+        "page_width": 612.0,
+        "page_height": 792.0,
+        "coordinate_system": "pdf_points_top_left"
+      },
+      "conditions": [],
+      "footnotes": [
+        "(1) BIAS supply is required when the $\\nabla _ { \\mathbb { M } }$ supply is below 1.4 V. Conversely, no BIAS supply is required when the $\\nabla _ { \\mathbb { M } }$ supply is higher than or equal to 1.4 V. A BIAS supply helps improve dc and ac performance for $V _ { | \\mathsf { N } } \\leq 2 . 2 \\mathsf { V } .$",
+        "(2) This output voltage range does not include device accuracy or accuracy of the feedback resistors.",
+        "(3) The recommended output capacitors are selected to optimize PSRR for the frequency range of 400 kHz to 700 kHz. This frequency range is a typical value for dc-dc supplies.",
+        "(4) The 12.1-kΩ resistor is selected to optimize PSRR and noise by matching the internal $\\mathsf { R } _ { 1 }$ value.",
+        "(5) The upper limit for the $\\mathsf { R } _ { 2 }$ resistor is to ensure accuracy by making the current through the feedback network much larger than the leakage current into the feedback node."
+      ],
+      "symbols": [],
+      "applicable_mpn": [],
+      "neighbor_ids": [
+        "chunk-5dae638a960d539a15e13207",
+        "chunk-6cc2cc2853589f2e455f8a38"
+      ],
+      "table": {
+        "table_title": "over junction temperature range (unless otherwise noted)",
+        "column_headers": [
+          "column_1",
+          "column_2",
+          "MIN",
+          "NOM",
+          "MAX",
+          "UNIT"
+        ],
+        "footnotes": [
+          "(1) BIAS supply is required when the $\\nabla _ { \\mathbb { M } }$ supply is below 1.4 V. Conversely, no BIAS supply is required when the $\\nabla _ { \\mathbb { M } }$ supply is higher than or equal to 1.4 V. A BIAS supply helps improve dc and ac performance for $V _ { | \\mathsf { N } } \\leq 2 . 2 \\mathsf { V } .$",
+          "(2) This output voltage range does not include device accuracy or accuracy of the feedback resistors.",
+          "(3) The recommended output capacitors are selected to optimize PSRR for the frequency range of 400 kHz to 700 kHz. This frequency range is a typical value for dc-dc supplies.",
+          "(4) The 12.1-kΩ resistor is selected to optimize PSRR and noise by matching the internal $\\mathsf { R } _ { 1 }$ value.",
+          "(5) The upper limit for the $\\mathsf { R } _ { 2 }$ resistor is to ensure accuracy by making the current through the feedback network much larger than the leakage current into the feedback node."
+        ],
+        "row_index": 7,
+        "row_count": 15,
+        "rows": [
+          {
+            "chunk_id": "chunk-ee0c4e1646fe3d3cf1e72be9",
+            "page": 5,
+            "row_text": "column_1: V_{IN} | column_2: Input supply voltage range | MIN: 1.1 | MAX: 6.5 | UNIT: V"
+          },
+          {
+            "chunk_id": "chunk-830080b841ef6fc46e3cba3b",
+            "page": 5,
+            "row_text": "column_1: V_{BIAS} | column_2: Bias supply voltage range(1) | MIN: 3.0 | MAX: 6.5 | UNIT: V"
+          },
+          {
+            "chunk_id": "chunk-9c5477574b92436f79587786",
+            "page": 5,
+            "row_text": "column_1: V_{OUT} | column_2: Output voltage range (TPS7A8400A)(2) | MIN: 0.8 | MAX: 5.15 | UNIT: V"
+          },
+          {
+            "chunk_id": "chunk-53641db6f3fdaecd26e0e11f",
+            "page": 5,
+            "row_text": "column_1: V_{OUT} | column_2: Output voltage range (TPS7A8401A)(2) | MIN: 0.5 | MAX: 5.15 | UNIT: V"
+          },
+          {
+            "chunk_id": "chunk-757796df81379b96929b6f82",
+            "page": 5,
+            "row_text": "column_1: V_{EN} | column_2: Enable voltage range | MIN: 0 | MAX: V_{IN} | UNIT: V"
+          },
+          {
+            "chunk_id": "chunk-b4fa4cc595c625c2aa3df9ed",
+            "page": 5,
+            "row_text": "column_1: I_{OUT} | column_2: Output current | MIN: 0 | MAX: 3 | UNIT: A"
+          },
+          {
+            "chunk_id": "chunk-5dae638a960d539a15e13207",
+            "page": 5,
+            "row_text": "column_1: C_{IN} | column_2: Input capacitor | MIN: 10 | NOM: 47 | UNIT: μF"
+          },
+          {
+            "chunk_id": "chunk-b778b86d1d8f124befe15c45",
+            "page": 5,
+            "row_text": "column_1: C_{OUT} | column_2: Output capacitor | MIN: 47 | NOM: 47 || 10 || 10^{(3)} | UNIT: μF"
+          },
+          {
+            "chunk_id": "chunk-6cc2cc2853589f2e455f8a38",
+            "page": 5,
+            "row_text": "column_1: C_{BIAS} | column_2: Bias pin capacitor | MIN: 1 | NOM: 10 | UNIT: μF"
+          },
+          {
+            "chunk_id": "chunk-ec135978b27b40d69610a914",
+            "page": 5,
+            "row_text": "column_1: R_{PG} | column_2: Power-good pullup resistance | MIN: 10 | MAX: 100 | UNIT: kΩ"
+          },
+          {
+            "chunk_id": "chunk-5e93440cdb13a3136ceed4d4",
+            "page": 5,
+            "row_text": "column_1: C_{NR/SS} | column_2: NR/SS capacitor | NOM: 10 | UNIT: nF"
+          },
+          {
+            "chunk_id": "chunk-c2da24fd0727b6403a5b1930",
+            "page": 5,
+            "row_text": "column_1: C_{FF} | column_2: Feed-forward capacitor | NOM: 10 | UNIT: nF"
+          },
+          {
+            "chunk_id": "chunk-8d3ad2363ea3943b592e4fd3",
+            "page": 5,
+            "row_text": "column_1: R_1 | column_2: Top resistor value in feedback network for adjustable operation | NOM: 12.1^{(4)} | UNIT: kΩ"
+          },
+          {
+            "chunk_id": "chunk-0e8071fd5010d743f6708420",
+            "page": 5,
+            "row_text": "column_1: R_2 | column_2: Bottom resistor value in feedback network for adjustable operation | MAX: 160^{(5)} | UNIT: kΩ"
+          },
+          {
+            "chunk_id": "chunk-3ff56d8211b62fc8e3773b9b",
+            "page": 5,
+            "row_text": "column_1: T_J | column_2: Operating junction temperature | MIN: -40 | MAX: 125 | UNIT: °C"
+          }
+        ],
+        "truncated": false
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "http_status": 202,
+  "elapsed_seconds": 0.021,
+  "request_id": "e477be818549411a94d01e6e9d6efd90",
+  "payload": {
+    "job_id": "ext-3af626a5fc7f4785",
+    "request_fingerprint": "c86ba8816cc4daf2",
+    "document_ids": [
+      "doc-70f97f78f6633aaf6bcadf446cb2969e"
+    ],
+    "profile_id": null,
+    "parameter_keys": [
+      "vds_max",
+      "vgs_max",
+      "vgs_th",
+      "rds_on",
+      "id_continuous",
+      "qg_total",
+      "operating_temperature"
+    ],
+    "target_mpn": null,
+    "status": "pending",
+    "results": [],
+    "warnings": [],
+    "error": null,
+    "schema_version": "1.0.0",
+    "extractor_version": "1.0.0",
+    "created_at": "2026-12-10T03:41:52.565955Z",
+    "updated_at": "2026-12-10T03:41:52.565955Z"
+  }
+}

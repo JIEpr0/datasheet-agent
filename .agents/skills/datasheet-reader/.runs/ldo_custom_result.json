@@ -1,0 +1,174 @@
+{
+  "http_status": 200,
+  "elapsed_seconds": 0.007,
+  "request_id": "b04da3676c184270a6efe08739cc93a3",
+  "payload": {
+    "job_id": "ext-ab74fe20d54c4937",
+    "request_fingerprint": "832208eac6dc895b",
+    "document_ids": [
+      "doc-10a2307db8c8c6eef63fd628e47737e0"
+    ],
+    "profile_id": null,
+    "parameter_keys": [
+      "min_output_capacitor"
+    ],
+    "target_mpn": null,
+    "status": "completed",
+    "results": [
+      {
+        "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+        "source_name": "TPS7A8401-ldo.pdf",
+        "component_code": null,
+        "revision": null,
+        "artifact_version": "3be756fea1ebc1e1",
+        "status": "completed",
+        "cached": false,
+        "facts": [
+          {
+            "fact_id": "fact-69ecbc955642e1d2",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "min_output_capacitor",
+            "parameter_name": "最小输出电容要求 (Minimum Output Capacitor)",
+            "raw_name": "Output capacitor",
+            "raw_symbol": "C_OUT",
+            "section_domain": "recommended_operating",
+            "status": "found",
+            "value_type": "numeric",
+            "raw_values": {
+              "min": "47",
+              "typ": "47 || 10 || 10^(3)",
+              "max": null,
+              "nominal": null,
+              "unit": "uF"
+            },
+            "normalized_values": {
+              "min": 4.7e-05,
+              "typ": null,
+              "max": null,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": "47 || 10 || 10^(3)",
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "F"
+            },
+            "conditions": {
+              "ESR": "not specified",
+              "capacitor_type": "not specified",
+              "effective_vs_nominal": "not specified"
+            },
+            "raw_condition_text": "Output capacitor",
+            "applicable_mpn": [
+              "TPS7A8401"
+            ],
+            "package": null,
+            "footnotes": [
+              "(3) The recommended output capacitors are selected to optimize PSRR for the frequency range of 400 kHz to 700 kHz. This frequency range is a typical value for dc-dc supplies.",
+              "(1) BIAS supply is required when the $\\nabla _ { \\mathbb { M } }$ supply is below 1.4 V. Conversely, no BIAS supply is required when the $\\nabla _ { \\mathbb { M } }$ supply is higher than or equal to 1.4 V. A BIAS supply helps improve dc and ac performance for $V _ { | \\mathsf { N } } \\leq 2 . 2 \\mathsf { V } .$",
+              "(2) This output voltage range does not include device accuracy or accuracy of the feedback resistors.",
+              "(4) The 12.1-kΩ resistor is selected to optimize PSRR and noise by matching the internal $\\mathsf { R } _ { 1 }$ value.",
+              "(5) The upper limit for the $\\mathsf { R } _ { 2 }$ resistor is to ensure accuracy by making the current through the feedback network much larger than the leakage current into the feedback node."
+            ],
+            "evidence": [
+              {
+                "chunk_id": "chunk-b778b86d1d8f124befe15c45",
+                "page": 5,
+                "bbox": [
+                  54.467999999999996,
+                  99.0,
+                  556.308,
+                  321.552
+                ],
+                "section_id": "sec-9af0da5bab455f0fcfa8",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.3 Recommended Operating Conditions",
+                "quote": "column_1: C_{OUT} | column_2: Output capacitor | MIN: 47 | NOM: 47 || 10 || 10^{(3)} | UNIT: μF"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:15:38.930590Z",
+            "updated_at": "2026-12-11T01:15:38.930590Z"
+          },
+          {
+            "fact_id": "fact-0d082b701557c018",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "min_output_capacitor",
+            "parameter_name": "最小输出电容要求 (Minimum Output Capacitor)",
+            "raw_name": null,
+            "raw_symbol": "OUT",
+            "section_domain": "pin_functions",
+            "status": "found",
+            "value_type": "expression",
+            "raw_values": {
+              "min": null,
+              "typ": null,
+              "max": null,
+              "nominal": "47 µF or larger (25 µF capacitance or greater)",
+              "unit": "µF"
+            },
+            "normalized_values": {
+              "min": null,
+              "typ": null,
+              "max": null,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": "47 µF or larger (25 µF capacitance or greater)",
+              "unit": "F"
+            },
+            "conditions": {
+              "capacitor_type": "ceramic"
+            },
+            "raw_condition_text": "A 47-μF or larger ceramic capacitor (25 μF of capacitance or greater) from OUT to ground is required for stability",
+            "applicable_mpn": [
+              "TPS7A8400A",
+              "TPS7A8401A"
+            ],
+            "package": null,
+            "footnotes": [],
+            "evidence": [
+              {
+                "chunk_id": "chunk-5469c5df9c35bd3120c15493",
+                "page": 4,
+                "bbox": [
+                  54.467999999999996,
+                  83.16,
+                  556.9200000000001,
+                  260.568
+                ],
+                "section_id": "sec-d0799a918498c0275b74",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 5 Pin Configuration and Functions",
+                "quote": "A 47-μF or larger ceramic capacitor (25 μF of capacitance or greater) from OUT to ground is required for stability"
+              }
+            ],
+            "conflict": false,
+            "warnings": [],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:15:38.930590Z",
+            "updated_at": "2026-12-11T01:15:38.930590Z"
+          }
+        ],
+        "warnings": [],
+        "error": null
+      }
+    ],
+    "warnings": [],
+    "error": null,
+    "schema_version": "1.0.0",
+    "extractor_version": "1.0.0",
+    "created_at": "2026-12-11T01:15:20.772079Z",
+    "updated_at": "2026-12-11T01:15:38.940208Z"
+  }
+}

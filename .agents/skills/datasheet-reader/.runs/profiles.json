@@ -1,0 +1,242 @@
+{
+  "http_status": 200,
+  "elapsed_seconds": 0.004,
+  "request_id": "fb71ad3db9654f3597ec83e0b592312a",
+  "payload": {
+    "total_count": 1,
+    "profiles": [
+      {
+        "profile_id": "mosfet",
+        "device_type": "mosfet",
+        "display_name": "MOSFET 核心参数模板",
+        "description": "覆盖耐压 VDS/VGS、栅源阈值电压 VGS(th)、导通电阻 RDS(on)、持续电流、总栅电荷与温度。",
+        "schema_version": "1.0.0",
+        "parameters": [
+          {
+            "key": "vds_max",
+            "display_name": "漏源耐压 (Drain-Source Breakdown / Max Voltage)",
+            "symbols": [
+              "VDSS",
+              "VDS",
+              "V(BR)DSS",
+              "BVDSS"
+            ],
+            "aliases": [
+              "Drain-to-source voltage",
+              "Drain-source breakdown voltage",
+              "漏源击穿电压"
+            ],
+            "allowed_domains": [
+              "absolute_max_ratings",
+              "electrical_characteristics"
+            ],
+            "excluded_domains": [],
+            "dimension": "voltage",
+            "canonical_unit": "V",
+            "expected_qualifiers": [
+              "min",
+              "max"
+            ],
+            "key_conditions": [
+              "VGS",
+              "ID",
+              "TJ"
+            ],
+            "description": "MOSFET 漏源最大耐压或击穿电压。"
+          },
+          {
+            "key": "vgs_max",
+            "display_name": "栅源最大电压 (Gate-Source Max Voltage)",
+            "symbols": [
+              "VGSS",
+              "VGS"
+            ],
+            "aliases": [
+              "Gate-to-source voltage",
+              "Gate-source voltage maximum",
+              "栅源最大电压"
+            ],
+            "allowed_domains": [
+              "absolute_max_ratings"
+            ],
+            "excluded_domains": [],
+            "dimension": "voltage",
+            "canonical_unit": "V",
+            "expected_qualifiers": [
+              "min",
+              "max"
+            ],
+            "key_conditions": [
+              "TJ"
+            ],
+            "description": "MOSFET 绝对最大栅源电压。"
+          },
+          {
+            "key": "vgs_th",
+            "display_name": "栅源阈值电压 (Gate-Source Threshold Voltage)",
+            "symbols": [
+              "VGS(th)",
+              "VTH",
+              "VGS_TH"
+            ],
+            "aliases": [
+              "Gate threshold voltage",
+              "Gate-source threshold voltage",
+              "栅源阈值电压",
+              "开启电压"
+            ],
+            "allowed_domains": [
+              "electrical_characteristics"
+            ],
+            "excluded_domains": [
+              "absolute_max_ratings"
+            ],
+            "dimension": "voltage",
+            "canonical_unit": "V",
+            "expected_qualifiers": [
+              "min",
+              "typ",
+              "max"
+            ],
+            "key_conditions": [
+              "VDS",
+              "ID",
+              "TJ",
+              "TA"
+            ],
+            "description": "MOSFET 栅源开启阈值电压。"
+          },
+          {
+            "key": "rds_on",
+            "display_name": "导通电阻 (Drain-Source On-Resistance)",
+            "symbols": [
+              "RDS(on)",
+              "RDS_ON",
+              "Rds(on)"
+            ],
+            "aliases": [
+              "Static drain-source on-resistance",
+              "Drain-source on-state resistance",
+              "导通电阻"
+            ],
+            "allowed_domains": [
+              "electrical_characteristics"
+            ],
+            "excluded_domains": [
+              "absolute_max_ratings"
+            ],
+            "dimension": "resistance",
+            "canonical_unit": "Ohm",
+            "expected_qualifiers": [
+              "typ",
+              "max"
+            ],
+            "key_conditions": [
+              "VGS",
+              "ID",
+              "TJ",
+              "TA"
+            ],
+            "description": "MOSFET 在指定 VGS 和 ID 下的漏源导通电阻。"
+          },
+          {
+            "key": "id_continuous",
+            "display_name": "持续漏极电流 (Continuous Drain Current)",
+            "symbols": [
+              "ID",
+              "I_D"
+            ],
+            "aliases": [
+              "Continuous drain current",
+              "Drain current",
+              "持续漏极电流"
+            ],
+            "allowed_domains": [
+              "absolute_max_ratings"
+            ],
+            "excluded_domains": [],
+            "dimension": "current",
+            "canonical_unit": "A",
+            "expected_qualifiers": [
+              "max"
+            ],
+            "key_conditions": [
+              "TC",
+              "TA",
+              "VGS"
+            ],
+            "description": "MOSFET 允许的持续漏极电流。"
+          },
+          {
+            "key": "qg_total",
+            "display_name": "总栅极电荷 (Total Gate Charge)",
+            "symbols": [
+              "Qg",
+              "Q_g",
+              "QG"
+            ],
+            "aliases": [
+              "Total gate charge",
+              "总栅极电荷"
+            ],
+            "allowed_domains": [
+              "electrical_characteristics",
+              "switching_timing"
+            ],
+            "excluded_domains": [
+              "absolute_max_ratings"
+            ],
+            "dimension": "charge",
+            "canonical_unit": "C",
+            "expected_qualifiers": [
+              "typ",
+              "max"
+            ],
+            "key_conditions": [
+              "VDS",
+              "VGS",
+              "ID"
+            ],
+            "description": "MOSFET 总栅极电荷。"
+          },
+          {
+            "key": "operating_temperature",
+            "display_name": "工作温度范围 (Operating Temperature Range)",
+            "symbols": [
+              "TA",
+              "TJ",
+              "TOPR",
+              "Top"
+            ],
+            "aliases": [
+              "Operating ambient temperature",
+              "Operating junction temperature",
+              "Operating temperature range",
+              "工作温度",
+              "工作环境温度",
+              "工作结温"
+            ],
+            "allowed_domains": [
+              "recommended_operating",
+              "electrical_characteristics",
+              "thermal_characteristics",
+              "absolute_max_ratings",
+              "other"
+            ],
+            "excluded_domains": [],
+            "dimension": "temperature",
+            "canonical_unit": "C",
+            "expected_qualifiers": [
+              "min",
+              "max"
+            ],
+            "key_conditions": [
+              "ambient_or_junction"
+            ],
+            "description": "器件正常工作环境温度 TA 或工作结温 TJ 范围（不含单纯的存储温度 Tstg；优先取推荐工作条件表，分立器件如 MOSFET 可取极限表中的工作结温 TJ）。"
+          }
+        ]
+      }
+    ]
+  }
+}

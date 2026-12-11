@@ -1,0 +1,51 @@
+{
+  "wait_status": "finished",
+  "kind": "extraction",
+  "id": "ext-3af626a5fc7f4785",
+  "polls": 1,
+  "elapsed_seconds": 0.007,
+  "response": {
+    "http_status": 200,
+    "elapsed_seconds": 0.007,
+    "request_id": "7d16eca3969e4ba69837dbfc1095c260",
+    "payload": {
+      "job_id": "ext-3af626a5fc7f4785",
+      "request_fingerprint": "c86ba8816cc4daf2",
+      "document_ids": [
+        "doc-70f97f78f6633aaf6bcadf446cb2969e"
+      ],
+      "profile_id": null,
+      "parameter_keys": [
+        "vds_max",
+        "vgs_max",
+        "vgs_th",
+        "rds_on",
+        "id_continuous",
+        "qg_total",
+        "operating_temperature"
+      ],
+      "target_mpn": null,
+      "status": "failed",
+      "results": [
+        {
+          "document_id": "doc-70f97f78f6633aaf6bcadf446cb2969e",
+          "source_name": "SPT202005217652414.pdf",
+          "component_code": null,
+          "revision": null,
+          "artifact_version": null,
+          "status": "failed",
+          "cached": false,
+          "facts": [],
+          "warnings": [],
+          "error": "document has no readable chunks artifact yet"
+        }
+      ],
+      "warnings": [],
+      "error": "doc-70f97f78f6633aaf6bcadf446cb2969e: document has no readable chunks artifact yet",
+      "schema_version": "1.0.0",
+      "extractor_version": "1.0.0",
+      "created_at": "2026-12-10T03:41:52.565955Z",
+      "updated_at": "2026-12-10T03:41:52.591221Z"
+    }
+  }
+}

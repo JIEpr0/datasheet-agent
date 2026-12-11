@@ -1,0 +1,31 @@
+{
+  "http_status": 200,
+  "elapsed_seconds": 0.007,
+  "request_id": "0d9b5b57bd574d69b7ab747b36dcd07f",
+  "payload": {
+    "document_id": "doc-70f97f78f6633aaf6bcadf446cb2969e",
+    "component_code": null,
+    "source_name": "SPT202005217652414.pdf",
+    "source_type": "application/pdf",
+    "sha256": "70f97f78f6633aaf6bcadf446cb2969e95a611be5aedcb23ed52cd36027f3cf0",
+    "page_count": 16,
+    "status": "ready",
+    "reused": false,
+    "is_legacy": false,
+    "artifacts": {
+      "markdown": true,
+      "result_package": true,
+      "middle_json": true,
+      "structured_content": true,
+      "images": true,
+      "chunks": true
+    },
+    "mineru_task_id": "job_6e95d7f8e985f330a0b0424c",
+    "remote_status": "completed",
+    "attempts": 1,
+    "chunk_count": 164,
+    "error": null,
+    "created_at": "2026-12-02T08:04:59.134100Z",
+    "updated_at": "2026-12-02T08:05:30.023540Z"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "http_status": 200,
+  "elapsed_seconds": 0.007,
+  "request_id": "7093fb67faa84eef82120f7dc0eedeae",
+  "payload": {
+    "document": {
+      "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+      "source_name": "TPS7A8401-ldo.pdf",
+      "source_type": "application/pdf",
+      "status": "ready",
+      "is_legacy": false,
+      "page_count": 61,
+      "manufacturer": null,
+      "mpn": [],
+      "document_type": null,
+      "revision": null,
+      "sha256": "10a2307db8c8c6eef63fd628e47737e054388240ef0cdb4712a7fd8bc0e115bf"
+    },
+    "artifact_version": "3be756fea1ebc1e1",
+    "evidence": {
+      "chunk_id": "chunk-5469c5df9c35bd3120c15493",
+      "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+      "element_type": "table_row",
+      "text": "PIN: OUT | TPS7A8400A: 1, 19, 20 | TPS7A8401A: 1, 19, 20 | I/O: O | DESCRIPTION: Regulated output pin. A 47-μF or larger ceramic capacitor (25 μF of capacitance or greater) from OUT to ground is required for stability and must be placed as close as possible to the output. Minimize the impedance from the OUT pin to the load. See the Input and Output Capacitor Requirements sections for more details.",
+      "retrieval_text": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator\n5 Pin Configuration and Functions\nTable: Table 5-1. Pin Functions (continued)\nColumns: PIN | TPS7A8400A | TPS7A8401A | I/O | DESCRIPTION\nPIN: OUT | TPS7A8400A: 1, 19, 20 | TPS7A8401A: 1, 19, 20 | I/O: O | DESCRIPTION: Regulated output pin. A 47-μF or larger ceramic capacitor (25 μF of capacitance or greater) from OUT to ground is required for stability and must be placed as close as possible to the output. Minimize the impedance from the OUT pin to the load. See the Input and Output Capacitor Requirements sections for more details.\nSearch aliases: uV | microvolt | 微伏 | uF | microfarad | 微法",
+      "heading_path": [
+        "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+        "5 Pin Configuration and Functions"
+      ],
+      "section_id": "sec-d0799a918498c0275b74",
+      "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 5 Pin Configuration and Functions",
+      "page": 4,
+      "bbox": {
+        "x0": 54.467999999999996,
+        "y0": 83.16,
+        "x1": 556.9200000000001,
+        "y1": 260.568,
+        "page_width": 612.0,
+        "page_height": 792.0,
+        "coordinate_system": "pdf_points_top_left"
+      },
+      "conditions": [],
+      "footnotes": [],
+      "symbols": [],
+      "applicable_mpn": [],
+      "neighbor_ids": [
+        "chunk-be6243a1b15fc16d939a5a90",
+        "chunk-3f9a34fa0adfed73d36ffbba"
+      ],
+      "table": {
+        "table_title": "Table 5-1. Pin Functions (continued)",
+        "column_headers": [
+          "PIN",
+          "TPS7A8400A",
+          "TPS7A8401A",
+          "I/O",
+          "DESCRIPTION"
+        ],
+        "footnotes": [],
+        "row_index": 0,
+        "row_count": 4,
+        "rows": [
+          {
+            "chunk_id": "chunk-5469c5df9c35bd3120c15493",
+            "page": 4,
+            "row_text": "PIN: OUT | TPS7A8400A: 1, 19, 20 | TPS7A8401A: 1, 19, 20 | I/O: O | DESCRIPTION: Regulated output pin. A 47-μF or larger ceramic capacitor (25 μF of capacitance or greater) from OUT to ground is required for stability and must be placed as close as possible to the output. Minimize the impedance from the OUT pin to the load. See the Input and Output Capacitor Requirements sections for more details."
+          },
+          {
+            "chunk_id": "chunk-3f9a34fa0adfed73d36ffbba",
+            "page": 4,
+            "row_text": "PIN: PG | TPS7A8400A: 4 | TPS7A8401A: 4 | I/O: O | DESCRIPTION: Active-high, PG pin. An open-drain output indicates when the output voltage reaches V_{IT(PG)} of the target. The use of a feed-forward capacitor may disrupt PG functionality. See the Input and Output Capacitor Requirements sections for more details."
+          },
+          {
+            "chunk_id": "chunk-c0feeb9a2cf345927eaeff5e",
+            "page": 4,
+            "row_text": "PIN: SNS | TPS7A8400A: 2 | TPS7A8401A: 2 | I/O: I | DESCRIPTION: Output voltage sense input pin. This pin connects the internal R1 resistor to the output. Connect this pin to the load side of the output trace only if the ANY-OUT feature is used. If the ANY-OUT feature is not used, leave this pin floating. See the ANY-OUT Programmable Output Voltage and Adjustable Operation sections for more details."
+          },
+          {
+            "chunk_id": "chunk-489791f142f3a7648a142179",
+            "page": 4,
+            "row_text": "PIN: Thermal pad | TPS7A8400A: Thermal pad | TPS7A8401A: Thermal pad | I/O: — | DESCRIPTION: Connect the thermal pad to a large-area ground plane. The thermal pad is internally connected to GND."
+          }
+        ],
+        "truncated": false
+      }
+    }
+  }
+}

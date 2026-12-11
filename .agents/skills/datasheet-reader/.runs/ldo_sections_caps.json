@@ -1,0 +1,159 @@
+{
+  "http_status": 200,
+  "elapsed_seconds": 0.008,
+  "request_id": "d488e837560746b890b7ec91967c23bf",
+  "payload": {
+    "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+    "revision": null,
+    "artifact_version": "3be756fea1ebc1e1",
+    "blocks": [
+      {
+        "block_id": "chunk-d26d4a610ced9f8176b7d0dc",
+        "chunk_id": "chunk-d26d4a610ced9f8176b7d0dc",
+        "section_id": "sec-1393f8da01a31a0a21e2",
+        "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 8.1.1.6 Recommended Capacitor Types",
+        "sequence": 528,
+        "element_type": "text",
+        "element_subtype": "paragraph",
+        "content": "The TPS7A84A is designed to be stable using low equivalent series resistance (ESR) ceramic capacitors at the input, output, and noise-reduction pin (NR/SS). Multilayer ceramic capacitors have become the industry standard for these types of applications and are recommended, but must be used with good judgment. Ceramic capacitors that employ X7R-, X5R-, and COG-rated dielectric materials provide relatively good capacitive stability across temperature, whereas the use of Y5V-rated capacitors is discouraged because of large variations in capacitance.",
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.1.6 Recommended Capacitor Types"
+        ],
+        "page": 36,
+        "bbox": {
+          "x0": 52.632,
+          "y0": 387.288,
+          "x1": 556.9200000000001,
+          "y1": 460.152,
+          "page_width": 612.0,
+          "page_height": 792.0,
+          "coordinate_system": "pdf_points_top_left"
+        },
+        "table_title": null,
+        "column_headers": [],
+        "footnotes": [],
+        "row_index": null,
+        "row_count": null
+      },
+      {
+        "block_id": "chunk-7a483e9719c9fad8a6dc3c07",
+        "chunk_id": "chunk-7a483e9719c9fad8a6dc3c07",
+        "section_id": "sec-1393f8da01a31a0a21e2",
+        "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 8.1.1.6 Recommended Capacitor Types",
+        "sequence": 529,
+        "element_type": "text",
+        "element_subtype": "paragraph",
+        "content": "Regardless of the ceramic capacitor type selected, ceramic capacitance varies with operating voltage and temperature; derate ceramic capacitors by at least 50%. The input and output capacitors recommended herein account for a capacitance derating of approximately 50%, but at high $\\nabla _ { \\mathbb { M } }$ and $\\mathsf { V _ { O U T } }$ conditions (for example, $\\nabla _ { \\mathbb { M } }$ = 5.6 V to $V_{\\mathrm{OUT}} = 5.15 V$ the derating can be greater than 50% and must be taken into consideration.",
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.1.6 Recommended Capacitor Types"
+        ],
+        "page": 36,
+        "bbox": {
+          "x0": 52.632,
+          "y0": 465.69599999999997,
+          "x1": 556.9200000000001,
+          "y1": 514.8000000000001,
+          "page_width": 612.0,
+          "page_height": 792.0,
+          "coordinate_system": "pdf_points_top_left"
+        },
+        "table_title": null,
+        "column_headers": [],
+        "footnotes": [],
+        "row_index": null,
+        "row_count": null
+      },
+      {
+        "block_id": "chunk-a243fc7a368588a995cca221",
+        "chunk_id": "chunk-a243fc7a368588a995cca221",
+        "section_id": "sec-7a4e853c0847bf07fa26",
+        "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 8.1.1.7 Input and Output Capacitor Requirements $\\langle C _ { I N }$ and C<sub>OUT</sub>)",
+        "sequence": 531,
+        "element_type": "text",
+        "element_subtype": "paragraph",
+        "content": "The TPS7A84A is designed and characterized for operation with ceramic capacitors of 47 µF or greater (22 μF or greater of capacitance) at the output and 10 µF or greater (5 μF or greater of capacitance) at the input. Using at least a 47-µF capacitor is highly recommended at the input to minimize input impedance. Place the input and output capacitors as near as practical to the respective input and output pins to minimize trace parasitic. If the trace inductance from the input supply to the TPS7A84A is high, a fast current transient can cause $\\nabla _ { \\mathbb { M } }$ to ring above the absolute maximum voltage rating and damage the device. This situation can be mitigated by additional input capacitors to dampen the ringing and to keep it below the device absolute maximum ratings.",
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.1.7 Input and Output Capacitor Requirements $\\langle C _ { I N }$ and C<sub>OUT</sub>)"
+        ],
+        "page": 36,
+        "bbox": {
+          "x0": 52.632,
+          "y0": 536.976,
+          "x1": 558.144,
+          "y1": 622.5120000000001,
+          "page_width": 612.0,
+          "page_height": 792.0,
+          "coordinate_system": "pdf_points_top_left"
+        },
+        "table_title": null,
+        "column_headers": [],
+        "footnotes": [],
+        "row_index": null,
+        "row_count": null
+      },
+      {
+        "block_id": "chunk-4ca9ae3d7d15ae86055e9315",
+        "chunk_id": "chunk-4ca9ae3d7d15ae86055e9315",
+        "section_id": "sec-7a4e853c0847bf07fa26",
+        "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 8.1.1.7 Input and Output Capacitor Requirements $\\langle C _ { I N }$ and C<sub>OUT</sub>)",
+        "sequence": 532,
+        "element_type": "text",
+        "element_subtype": "paragraph",
+        "content": "A combination of multiple output capacitors boosts the high-frequency PSRR as shown in several of the PSRR curves. The combination of one 0805-sized, 47-µF ceramic capacitor in parallel with two 0805-sized,",
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.1.7 Input and Output Capacitor Requirements $\\langle C _ { I N }$ and C<sub>OUT</sub>)"
+        ],
+        "page": 36,
+        "bbox": {
+          "x0": 52.632,
+          "y0": 627.264,
+          "x1": 556.9200000000001,
+          "y1": 651.024,
+          "page_width": 612.0,
+          "page_height": 792.0,
+          "coordinate_system": "pdf_points_top_left"
+        },
+        "table_title": null,
+        "column_headers": [],
+        "footnotes": [],
+        "row_index": null,
+        "row_count": null
+      },
+      {
+        "block_id": "chunk-eba1442fa8a524248617e445",
+        "chunk_id": "chunk-eba1442fa8a524248617e445",
+        "section_id": "sec-7a4e853c0847bf07fa26",
+        "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 8.1.1.7 Input and Output Capacitor Requirements $\\langle C _ { I N }$ and C<sub>OUT</sub>)",
+        "sequence": 533,
+        "element_type": "text",
+        "element_subtype": "paragraph",
+        "content": "10-µF ceramic capacitors with a sufficient voltage rating in conjunction with the PSRR boost circuit optimizes PSRR for the frequency range of 400 kHz to 700 kHz, a typical range for dc-dc supply switching frequency. This 47-µF || 10-µF || 10-µF combination also ensures that at high input voltage and high output voltage configurations, the minimum effective capacitance is met. Many 0805-sized, 47-µF ceramic capacitors have a voltage derating of approximately 60% to 80% at 5.15 V, so the addition of the two 10-µF capacitors ensures that the capacitance is at or above 25 µF.",
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.1.7 Input and Output Capacitor Requirements $\\langle C _ { I N }$ and C<sub>OUT</sub>)"
+        ],
+        "page": 36,
+        "bbox": {
+          "x0": 52.632,
+          "y0": 651.8159999999999,
+          "x1": 556.9200000000001,
+          "y1": 723.888,
+          "page_width": 612.0,
+          "page_height": 792.0,
+          "coordinate_system": "pdf_points_top_left"
+        },
+        "table_title": null,
+        "column_headers": [],
+        "footnotes": [],
+        "row_index": null,
+        "row_count": null
+      }
+    ],
+    "truncated": false,
+    "next_cursor": null
+  }
+}

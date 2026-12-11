@@ -1,0 +1,113 @@
+{
+  "http_status": 200,
+  "elapsed_seconds": 0.009,
+  "request_id": "d4cf3529bfce4449bed33fe363290b22",
+  "payload": {
+    "document": {
+      "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+      "source_name": "TPS7A8401-ldo.pdf",
+      "source_type": "application/pdf",
+      "status": "ready",
+      "is_legacy": false,
+      "page_count": 61,
+      "manufacturer": null,
+      "mpn": [],
+      "document_type": null,
+      "revision": null,
+      "sha256": "10a2307db8c8c6eef63fd628e47737e054388240ef0cdb4712a7fd8bc0e115bf"
+    },
+    "artifact_version": "3be756fea1ebc1e1",
+    "evidence": {
+      "chunk_id": "chunk-1e15c538ae45ff5c433922ff",
+      "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+      "element_type": "table_row",
+      "text": "column_1: Voltage | column_2: IN, BIAS, PG, EN | MIN: -0.3 | MAX: 7.0 | UNIT: V",
+      "retrieval_text": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator\n6.1 Absolute Maximum Ratings\nTable: 6.1 Absolute Maximum Ratings\nColumns: MIN | MAX | UNIT\ncolumn_1: Voltage | column_2: IN, BIAS, PG, EN | MIN: -0.3 | MAX: 7.0 | UNIT: V\nSearch aliases: uV | microvolt | 微伏",
+      "heading_path": [
+        "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+        "6.1 Absolute Maximum Ratings"
+      ],
+      "section_id": "sec-05c0e55c1ea985c171d7",
+      "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.1 Absolute Maximum Ratings",
+      "page": 4,
+      "bbox": {
+        "x0": 55.08,
+        "y0": 313.632,
+        "x1": 556.9200000000001,
+        "y1": 464.904,
+        "page_width": 612.0,
+        "page_height": 792.0,
+        "coordinate_system": "pdf_points_top_left"
+      },
+      "conditions": [],
+      "footnotes": [],
+      "symbols": [],
+      "applicable_mpn": [],
+      "neighbor_ids": [
+        "chunk-87a6f470a7954cdd053b73a2",
+        "chunk-6f85476df48b2dc913d81ddd"
+      ],
+      "table": {
+        "table_title": "6.1 Absolute Maximum Ratings",
+        "column_headers": [
+          "column_1",
+          "column_2",
+          "MIN",
+          "MAX",
+          "UNIT"
+        ],
+        "footnotes": [],
+        "row_index": 0,
+        "row_count": 9,
+        "rows": [
+          {
+            "chunk_id": "chunk-1e15c538ae45ff5c433922ff",
+            "page": 4,
+            "row_text": "column_1: Voltage | column_2: IN, BIAS, PG, EN | MIN: -0.3 | MAX: 7.0 | UNIT: V"
+          },
+          {
+            "chunk_id": "chunk-6f85476df48b2dc913d81ddd",
+            "page": 4,
+            "row_text": "column_1: Voltage | column_2: IN, BIAS, PG, EN (5% duty cycle, pulse duration = 200 μs) | MIN: -0.3 | MAX: 7.5 | UNIT: V"
+          },
+          {
+            "chunk_id": "chunk-679ac7a80b29e2bfdff85f5d",
+            "page": 4,
+            "row_text": "column_1: Voltage | column_2: SNS, OUT | MIN: -0.3 | MAX: V_{IN} + 0.3^{(2)} | UNIT: V"
+          },
+          {
+            "chunk_id": "chunk-6425fec84d2145148e27c19e",
+            "page": 4,
+            "row_text": "column_1: Voltage | column_2: NR/SS, FB | MIN: -0.3 | MAX: 3.6 | UNIT: V"
+          },
+          {
+            "chunk_id": "chunk-a15175ff4891dbe094929ecd",
+            "page": 4,
+            "row_text": "column_1: Voltage | column_2: 50mV, 100mV, 200mV, 400mV, 800mV, 1.6V | MIN: -0.3 | MAX: V_{OUT} + 0.3 | UNIT: V"
+          },
+          {
+            "chunk_id": "chunk-b736ab080570ee9e71521821",
+            "page": 4,
+            "row_text": "column_1: Current | column_2: OUT | MIN: Internally limited | MAX: Internally limited | UNIT: A"
+          },
+          {
+            "chunk_id": "chunk-681d54105ff32adfe3fd12b6",
+            "page": 4,
+            "row_text": "column_1: Current | column_2: PG (sink current into device) | MAX: 5 | UNIT: mA"
+          },
+          {
+            "chunk_id": "chunk-6c1c5d3f4c12198805654b82",
+            "page": 4,
+            "row_text": "column_1: Temperature | column_2: Operating junction, T_J | MIN: -55 | MAX: 150 | UNIT: °C"
+          },
+          {
+            "chunk_id": "chunk-5303c9d6ed17d6e73086e790",
+            "page": 4,
+            "row_text": "column_1: Temperature | column_2: Storage, T_{stg} | MIN: -55 | MAX: 150 | UNIT: °C"
+          }
+        ],
+        "truncated": false
+      }
+    }
+  }
+}

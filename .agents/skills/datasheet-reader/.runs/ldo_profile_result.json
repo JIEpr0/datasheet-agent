@@ -1,0 +1,2613 @@
+{
+  "http_status": 200,
+  "elapsed_seconds": 0.014,
+  "request_id": "825a73754cbc4ea391dbd2daba010c64",
+  "payload": {
+    "job_id": "ext-c522ee0b20884184",
+    "request_fingerprint": "a852c2ab1accb521",
+    "document_ids": [
+      "doc-10a2307db8c8c6eef63fd628e47737e0"
+    ],
+    "profile_id": "ldo",
+    "parameter_keys": [
+      "supply_voltage_operating",
+      "vin_abs_max",
+      "output_voltage",
+      "dropout_voltage",
+      "quiescent_current",
+      "output_current_max",
+      "min_output_capacitor",
+      "min_input_capacitor",
+      "operating_temperature"
+    ],
+    "target_mpn": null,
+    "status": "completed",
+    "results": [
+      {
+        "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+        "source_name": "TPS7A8401-ldo.pdf",
+        "component_code": null,
+        "revision": null,
+        "artifact_version": "3be756fea1ebc1e1",
+        "status": "completed",
+        "cached": false,
+        "facts": [
+          {
+            "fact_id": "fact-97eaafdaea7f1187",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "supply_voltage_operating",
+            "parameter_name": "推荐工作供电电压 (Operating Supply Voltage)",
+            "raw_name": "Input supply voltage range",
+            "raw_symbol": "V_IN",
+            "section_domain": "recommended_operating",
+            "status": "found",
+            "value_type": "range",
+            "raw_values": {
+              "min": "1.1",
+              "typ": null,
+              "max": "6.5",
+              "nominal": null,
+              "unit": "V"
+            },
+            "normalized_values": {
+              "min": 1.1,
+              "typ": null,
+              "max": 6.5,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "V"
+            },
+            "conditions": {},
+            "raw_condition_text": "over junction temperature range (unless otherwise noted)",
+            "applicable_mpn": [],
+            "package": null,
+            "footnotes": [
+              "(1) BIAS supply is required when the $\\nabla _ { \\mathbb { M } }$ supply is below 1.4 V. Conversely, no BIAS supply is required when the $\\nabla _ { \\mathbb { M } }$ supply is higher than or equal to 1.4 V. A BIAS supply helps improve dc and ac performance for $V _ { | \\mathsf { N } } \\leq 2 . 2 \\mathsf { V } .$",
+              "(2) This output voltage range does not include device accuracy or accuracy of the feedback resistors.",
+              "(3) The recommended output capacitors are selected to optimize PSRR for the frequency range of 400 kHz to 700 kHz. This frequency range is a typical value for dc-dc supplies.",
+              "(4) The 12.1-kΩ resistor is selected to optimize PSRR and noise by matching the internal $\\mathsf { R } _ { 1 }$ value.",
+              "(5) The upper limit for the $\\mathsf { R } _ { 2 }$ resistor is to ensure accuracy by making the current through the feedback network much larger than the leakage current into the feedback node."
+            ],
+            "evidence": [
+              {
+                "chunk_id": "chunk-ee0c4e1646fe3d3cf1e72be9",
+                "page": 5,
+                "bbox": [
+                  54.467999999999996,
+                  99.0,
+                  556.308,
+                  321.552
+                ],
+                "section_id": "sec-9af0da5bab455f0fcfa8",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.3 Recommended Operating Conditions",
+                "quote": "column_1: V_{IN} | column_2: Input supply voltage range | MIN: 1.1 | MAX: 6.5 | UNIT: V"
+              }
+            ],
+            "conflict": true,
+            "warnings": [
+              "evidence_quote_replaced_with_source",
+              "intra_document_conflict_same_condition"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-ca06ecba1e6eb5de",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "supply_voltage_operating",
+            "parameter_name": "推荐工作供电电压 (Operating Supply Voltage)",
+            "raw_name": "Bias supply voltage range",
+            "raw_symbol": "V_BIAS",
+            "section_domain": "recommended_operating",
+            "status": "found",
+            "value_type": "range",
+            "raw_values": {
+              "min": "3.0",
+              "typ": null,
+              "max": "6.5",
+              "nominal": null,
+              "unit": "V"
+            },
+            "normalized_values": {
+              "min": 3.0,
+              "typ": null,
+              "max": 6.5,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "V"
+            },
+            "conditions": {},
+            "raw_condition_text": "over junction temperature range (unless otherwise noted)",
+            "applicable_mpn": [],
+            "package": null,
+            "footnotes": [
+              "BIAS supply is required when the supply is below 1.4 V. Conversely, no BIAS supply is required when the supply is higher than or equal to 1.4 V. A BIAS supply helps improve dc and ac performance for V_IN <= 2.2 V.",
+              "(1) BIAS supply is required when the $\\nabla _ { \\mathbb { M } }$ supply is below 1.4 V. Conversely, no BIAS supply is required when the $\\nabla _ { \\mathbb { M } }$ supply is higher than or equal to 1.4 V. A BIAS supply helps improve dc and ac performance for $V _ { | \\mathsf { N } } \\leq 2 . 2 \\mathsf { V } .$",
+              "(2) This output voltage range does not include device accuracy or accuracy of the feedback resistors.",
+              "(3) The recommended output capacitors are selected to optimize PSRR for the frequency range of 400 kHz to 700 kHz. This frequency range is a typical value for dc-dc supplies.",
+              "(4) The 12.1-kΩ resistor is selected to optimize PSRR and noise by matching the internal $\\mathsf { R } _ { 1 }$ value.",
+              "(5) The upper limit for the $\\mathsf { R } _ { 2 }$ resistor is to ensure accuracy by making the current through the feedback network much larger than the leakage current into the feedback node."
+            ],
+            "evidence": [
+              {
+                "chunk_id": "chunk-830080b841ef6fc46e3cba3b",
+                "page": 5,
+                "bbox": [
+                  54.467999999999996,
+                  99.0,
+                  556.308,
+                  321.552
+                ],
+                "section_id": "sec-9af0da5bab455f0fcfa8",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.3 Recommended Operating Conditions",
+                "quote": "column_1: V_{BIAS} | column_2: Bias supply voltage range(1) | MIN: 3.0 | MAX: 6.5 | UNIT: V"
+              }
+            ],
+            "conflict": true,
+            "warnings": [
+              "evidence_quote_replaced_with_source",
+              "intra_document_conflict_same_condition"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-eeab77909850c36d",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "supply_voltage_operating",
+            "parameter_name": "推荐工作供电电压 (Operating Supply Voltage)",
+            "raw_name": null,
+            "raw_symbol": "VIN",
+            "section_domain": "electrical_characteristics",
+            "status": "found",
+            "value_type": "numeric",
+            "raw_values": {
+              "min": "1.4",
+              "typ": null,
+              "max": null,
+              "nominal": "VIN = 1.4 V or VIN = VOUT(norm) + 0.4V (whichever is greater)",
+              "unit": "V"
+            },
+            "normalized_values": {
+              "min": 1.4,
+              "typ": null,
+              "max": null,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": "VIN = 1.4 * V or VIN = VOUT(norm) + 0.4 * V (whichever is greater)",
+              "unit": "V"
+            },
+            "conditions": {
+              "EN": "V_EN = 1.1 V",
+              "TJ": "-40 °C to +125 °C",
+              "VIN": "1.4 V or VIN = VOUT(norm) + 0.4V (whichever is greater)",
+              "VBIAS": "open"
+            },
+            "raw_condition_text": "Over operating junction temperature range (TJ = -40°C to +125°C), VIN = 1.4 V or VIN = VOUT(norm) + 0.4V (whichever is greater), VBIAS = open VOUT(norm) = 0.8V(1), OUT connected to 50 Ω to GND(2), V_EN=1.1 V, CIN=10 μF, COUT=47 μF, CNR/SS=0 NF without CFF, and PG pin pulled up to VIN with 100 kΩ, unless otherwise noted. Typical values are at TJ = 25°C.",
+            "applicable_mpn": [],
+            "package": null,
+            "footnotes": [
+              "(1) VOUT(nom) is the calculated VOUT target value from the ANY-OUT in a fixed configuration. In an adjustable configuration, VOUT(nom) is the expected VOUT value set by the external feedback resistors.",
+              "(2) This 50-Ω load is disconnected when the test conditions specify an IOUT value."
+            ],
+            "evidence": [
+              {
+                "chunk_id": "chunk-fb998a0fce7ae3a8958d764e",
+                "page": 6,
+                "bbox": [
+                  53.244,
+                  91.872,
+                  550.188,
+                  125.136
+                ],
+                "section_id": "sec-13b1c6d7cbc05921fae3",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.5 Electrical Characteristics: General",
+                "quote": "Over operating junction temperature range $( \\mathsf{T}_{\\mathsf{J}} = - 40^{\\circ} \\mathsf{C}$ to +125°C), $V _ { \\mathrm { { I N } } } = 1 . 4 V$ or $V_{IN} = V_{OUT(norm)} + 0.4V$ (whichever is greater), $V _ { \\mathrm { B I A S } } = \\m"
+              },
+              {
+                "chunk_id": "chunk-146865046578453edb67176e",
+                "page": 7,
+                "bbox": [
+                  53.244,
+                  91.872,
+                  550.188,
+                  125.136
+                ],
+                "section_id": "sec-a090030ab73b5856ae0e",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.6 Electrical Characteristics: TPS7A8400A",
+                "quote": "Over operating junction temperature range (TJ = –40°C to +125°C), $V _ { \\mathrm { { I N } } } = 1 . 4 V$ or $V _ { \\mathsf { I N } } = V _ { \\mathsf { O U T ( n o m ) } } + 0 . 4 \\; \\mathsf { V }$ (whichever is greater), $\\mathrm{V}_{\\math"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source",
+              "value_not_verbatim_in_cited_chunk"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-ef5dbf8c5263db56",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "vin_abs_max",
+            "parameter_name": "输入/供电绝对最大额定电压 (Absolute Maximum Supply Voltage)",
+            "raw_name": "Voltage",
+            "raw_symbol": "IN, BIAS, PG, EN",
+            "section_domain": "absolute_max_ratings",
+            "status": "found",
+            "value_type": "range",
+            "raw_values": {
+              "min": "-0.3",
+              "typ": null,
+              "max": "7.0",
+              "nominal": null,
+              "unit": "V"
+            },
+            "normalized_values": {
+              "min": -0.3,
+              "typ": null,
+              "max": 7.0,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "V"
+            },
+            "conditions": {},
+            "raw_condition_text": "",
+            "applicable_mpn": [],
+            "package": null,
+            "footnotes": [],
+            "evidence": [
+              {
+                "chunk_id": "chunk-1e15c538ae45ff5c433922ff",
+                "page": 4,
+                "bbox": [
+                  55.08,
+                  313.632,
+                  556.9200000000001,
+                  464.904
+                ],
+                "section_id": "sec-05c0e55c1ea985c171d7",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.1 Absolute Maximum Ratings",
+                "quote": "column_1: Voltage | column_2: IN, BIAS, PG, EN | MIN: -0.3 | MAX: 7.0 | UNIT: V"
+              }
+            ],
+            "conflict": false,
+            "warnings": [],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-fd450ae42dc3a19e",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "vin_abs_max",
+            "parameter_name": "输入/供电绝对最大额定电压 (Absolute Maximum Supply Voltage)",
+            "raw_name": "Voltage",
+            "raw_symbol": "IN, BIAS, PG, EN (5% duty cycle, pulse duration = 200 μs)",
+            "section_domain": "absolute_max_ratings",
+            "status": "found",
+            "value_type": "range",
+            "raw_values": {
+              "min": "-0.3",
+              "typ": null,
+              "max": "7.5",
+              "nominal": null,
+              "unit": "V"
+            },
+            "normalized_values": {
+              "min": -0.3,
+              "typ": null,
+              "max": 7.5,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "V"
+            },
+            "conditions": {
+              "duty_cycle": "5%",
+              "pulse_duration": "200 μs"
+            },
+            "raw_condition_text": "5% duty cycle, pulse duration = 200 μs",
+            "applicable_mpn": [],
+            "package": null,
+            "footnotes": [],
+            "evidence": [
+              {
+                "chunk_id": "chunk-6f85476df48b2dc913d81ddd",
+                "page": 4,
+                "bbox": [
+                  55.08,
+                  313.632,
+                  556.9200000000001,
+                  464.904
+                ],
+                "section_id": "sec-05c0e55c1ea985c171d7",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.1 Absolute Maximum Ratings",
+                "quote": "column_1: Voltage | column_2: IN, BIAS, PG, EN (5% duty cycle, pulse duration = 200 μs) | MIN: -0.3 | MAX: 7.5 | UNIT: V"
+              }
+            ],
+            "conflict": false,
+            "warnings": [],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-928b5eb447116d24",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "output_voltage",
+            "parameter_name": "输出电压 (Output Voltage)",
+            "raw_name": "Output voltage range (TPS7A8400A)",
+            "raw_symbol": "V_OUT",
+            "section_domain": "recommended_operating",
+            "status": "found",
+            "value_type": "range",
+            "raw_values": {
+              "min": "0.8",
+              "typ": null,
+              "max": "5.15",
+              "nominal": null,
+              "unit": "V"
+            },
+            "normalized_values": {
+              "min": 0.8,
+              "typ": null,
+              "max": 5.15,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "V"
+            },
+            "conditions": {},
+            "raw_condition_text": "over junction temperature range (unless otherwise noted)",
+            "applicable_mpn": [
+              "TPS7A8400A"
+            ],
+            "package": null,
+            "footnotes": [
+              "This output voltage range does not include device accuracy or accuracy of the feedback resistors.",
+              "(1) BIAS supply is required when the $\\nabla _ { \\mathbb { M } }$ supply is below 1.4 V. Conversely, no BIAS supply is required when the $\\nabla _ { \\mathbb { M } }$ supply is higher than or equal to 1.4 V. A BIAS supply helps improve dc and ac performance for $V _ { | \\mathsf { N } } \\leq 2 . 2 \\mathsf { V } .$",
+              "(2) This output voltage range does not include device accuracy or accuracy of the feedback resistors.",
+              "(3) The recommended output capacitors are selected to optimize PSRR for the frequency range of 400 kHz to 700 kHz. This frequency range is a typical value for dc-dc supplies.",
+              "(4) The 12.1-kΩ resistor is selected to optimize PSRR and noise by matching the internal $\\mathsf { R } _ { 1 }$ value.",
+              "(5) The upper limit for the $\\mathsf { R } _ { 2 }$ resistor is to ensure accuracy by making the current through the feedback network much larger than the leakage current into the feedback node."
+            ],
+            "evidence": [
+              {
+                "chunk_id": "chunk-9c5477574b92436f79587786",
+                "page": 5,
+                "bbox": [
+                  54.467999999999996,
+                  99.0,
+                  556.308,
+                  321.552
+                ],
+                "section_id": "sec-9af0da5bab455f0fcfa8",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.3 Recommended Operating Conditions",
+                "quote": "column_1: V_{OUT} | column_2: Output voltage range (TPS7A8400A)(2) | MIN: 0.8 | MAX: 5.15 | UNIT: V"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-d358569ad072ef5d",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "output_voltage",
+            "parameter_name": "输出电压 (Output Voltage)",
+            "raw_name": "Output voltage range (TPS7A8401A)",
+            "raw_symbol": "V_OUT",
+            "section_domain": "recommended_operating",
+            "status": "found",
+            "value_type": "range",
+            "raw_values": {
+              "min": "0.5",
+              "typ": null,
+              "max": "5.15",
+              "nominal": null,
+              "unit": "V"
+            },
+            "normalized_values": {
+              "min": 0.5,
+              "typ": null,
+              "max": 5.15,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "V"
+            },
+            "conditions": {},
+            "raw_condition_text": "over junction temperature range (unless otherwise noted)",
+            "applicable_mpn": [
+              "TPS7A8401A"
+            ],
+            "package": null,
+            "footnotes": [
+              "This output voltage range does not include device accuracy or accuracy of the feedback resistors.",
+              "(1) BIAS supply is required when the $\\nabla _ { \\mathbb { M } }$ supply is below 1.4 V. Conversely, no BIAS supply is required when the $\\nabla _ { \\mathbb { M } }$ supply is higher than or equal to 1.4 V. A BIAS supply helps improve dc and ac performance for $V _ { | \\mathsf { N } } \\leq 2 . 2 \\mathsf { V } .$",
+              "(2) This output voltage range does not include device accuracy or accuracy of the feedback resistors.",
+              "(3) The recommended output capacitors are selected to optimize PSRR for the frequency range of 400 kHz to 700 kHz. This frequency range is a typical value for dc-dc supplies.",
+              "(4) The 12.1-kΩ resistor is selected to optimize PSRR and noise by matching the internal $\\mathsf { R } _ { 1 }$ value.",
+              "(5) The upper limit for the $\\mathsf { R } _ { 2 }$ resistor is to ensure accuracy by making the current through the feedback network much larger than the leakage current into the feedback node.",
+              "(3) When the device is connected to external feedback resistors at the FB pin, external resistor tolerances are not included.",
+              "(1) $\\mathsf { V _ { O U T ( n o m ) } }$ is the calculated $\\mathsf { V } _ { \\mathsf { O U T } }$ target value from the ANY-OUT in a fixed configuration. In an adjustable configuration, $\\mathsf { V _ { O U T ( n o m ) } }$ is the expected $\\mathsf { V _ { O U T } }$ value set by the external feedback resistors.",
+              "(2) This 50-Ω load is disconnected when the test conditions specify an $\\mathsf { I _ { O U T } }$ value.",
+              "(4) The device is not tested under conditions where $V _ { \\mathrm { I N } } > V _ { \\mathrm { O U T } } + 1 . 7 V$ and $\\mathsf { I } _ { \\mathsf { O U T } } = 3 \\mathsf { A } ,$ because the power dissipation is higher than the maximum rating of the package.",
+              "(5) For $V_{\\mathrm{OUT}} \\leq 5V, V_{\\mathrm{IN}} = V_{\\mathrm{OUT}} + 0.4V;$ For $V_{\\mathrm{OUT}}>5V,V_{\\mathrm{IN}}=V_{\\mathrm{OUT}}+0.45V$"
+            ],
+            "evidence": [
+              {
+                "chunk_id": "chunk-53641db6f3fdaecd26e0e11f",
+                "page": 5,
+                "bbox": [
+                  54.467999999999996,
+                  99.0,
+                  556.308,
+                  321.552
+                ],
+                "section_id": "sec-9af0da5bab455f0fcfa8",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.3 Recommended Operating Conditions",
+                "quote": "column_1: V_{OUT} | column_2: Output voltage range (TPS7A8401A)(2) | MIN: 0.5 | MAX: 5.15 | UNIT: V"
+              },
+              {
+                "chunk_id": "chunk-28c81e9030b851eaac8abb30",
+                "page": 8,
+                "bbox": [
+                  54.467999999999996,
+                  125.928,
+                  556.308,
+                  635.1840000000001
+                ],
+                "section_id": "sec-97e1c453c804c5c8fde3",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.7 Electrical Characteristics: TPS7A8401A",
+                "quote": "PARAMETER: V_{OUT} | PARAMETER: Output voltage | PARAMETER: Range | TEST CONDITIONS: Using external resistors(3) | TYP: 0.5 - 1.2% | MAX: 5.15 + 1.0% | UNIT: V"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-bb2e8850aadd347b",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "output_voltage",
+            "parameter_name": "输出电压 (Output Voltage)",
+            "raw_name": "Output voltage",
+            "raw_symbol": "VOUT",
+            "section_domain": "electrical_characteristics",
+            "status": "found",
+            "value_type": "expression",
+            "raw_values": {
+              "min": null,
+              "typ": "0.8 - 1.0%",
+              "max": "3.95 + 1.0%",
+              "nominal": null,
+              "unit": "V"
+            },
+            "normalized_values": {
+              "min": null,
+              "typ": null,
+              "max": null,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": "0.8 - 1.0%",
+              "expression_max": "3.95 + 1.0%",
+              "expression_nominal": null,
+              "unit": "V"
+            },
+            "conditions": {
+              "configuration": "Using the ANY-OUT pins"
+            },
+            "raw_condition_text": "VOUT | Output voltage | Range | TEST CONDITIONS: Using the ANY-OUT pins | TYP: 0.8 - 1.0% | MAX: 3.95 + 1.0% | UNIT: V",
+            "applicable_mpn": [
+              "TPS7A8400A"
+            ],
+            "package": null,
+            "footnotes": [],
+            "evidence": [
+              {
+                "chunk_id": "chunk-a86b665ac5afd180f23fa271",
+                "page": 7,
+                "bbox": [
+                  54.467999999999996,
+                  125.928,
+                  556.308,
+                  626.472
+                ],
+                "section_id": "sec-a090030ab73b5856ae0e",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.6 Electrical Characteristics: TPS7A8400A",
+                "quote": "PARAMETER: V_{OUT} | PARAMETER: Output voltage | PARAMETER: Range | TEST CONDITIONS: Using the ANY-OUT pins | TEST CONDITIONS: Using the ANY-OUT pins | TYP: 0.8 - 1.0% | MAX: 3.95 + 1.0% | UNIT: V"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-11b0f0b50c025b10",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "output_voltage",
+            "parameter_name": "输出电压 (Output Voltage)",
+            "raw_name": "Output voltage",
+            "raw_symbol": "VOUT",
+            "section_domain": "electrical_characteristics",
+            "status": "found",
+            "value_type": "expression",
+            "raw_values": {
+              "min": null,
+              "typ": "0.8 - 1.0%",
+              "max": "5.15 + 1.0%",
+              "nominal": null,
+              "unit": "V"
+            },
+            "normalized_values": {
+              "min": null,
+              "typ": null,
+              "max": null,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": "0.8 - 1.0%",
+              "expression_max": "5.15 + 1.0%",
+              "expression_nominal": null,
+              "unit": "V"
+            },
+            "conditions": {
+              "configuration": "Using external resistors(3)"
+            },
+            "raw_condition_text": "VOUT | Output voltage | Range | TEST CONDITIONS: Using external resistors(3) | TYP: 0.8 - 1.0% | MAX: 5.15 + 1.0% | UNIT: V",
+            "applicable_mpn": [
+              "TPS7A8400A"
+            ],
+            "package": null,
+            "footnotes": [
+              "(3) 引用标记存在于原文，本批次证据未提供该脚注正文。"
+            ],
+            "evidence": [
+              {
+                "chunk_id": "chunk-120c591df9ebb1bddfdae544",
+                "page": 7,
+                "bbox": [
+                  54.467999999999996,
+                  125.928,
+                  556.308,
+                  626.472
+                ],
+                "section_id": "sec-a090030ab73b5856ae0e",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.6 Electrical Characteristics: TPS7A8400A",
+                "quote": "PARAMETER: V_{OUT} | PARAMETER: Output voltage | PARAMETER: Range | TEST CONDITIONS: Using external resistors(3) | TYP: 0.8 - 1.0% | MAX: 5.15 + 1.0% | UNIT: V"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-83b643aadbfa7a6a",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "output_voltage",
+            "parameter_name": "输出电压 (Output Voltage)",
+            "raw_name": "Output voltage",
+            "raw_symbol": "V_OUT",
+            "section_domain": "electrical_characteristics",
+            "status": "found",
+            "value_type": "expression",
+            "raw_values": {
+              "min": null,
+              "typ": "0.5 - 1.2%",
+              "max": "2.075 + 1.0%",
+              "nominal": null,
+              "unit": "V"
+            },
+            "normalized_values": {
+              "min": null,
+              "typ": null,
+              "max": null,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": "0.5 - 1.2%",
+              "expression_max": "2.075 + 1.0%",
+              "expression_nominal": null,
+              "unit": "V"
+            },
+            "conditions": {
+              "configuration": "Using the ANY-OUT pins"
+            },
+            "raw_condition_text": "Using the ANY-OUT pins",
+            "applicable_mpn": [
+              "TPS7A8401A"
+            ],
+            "package": null,
+            "footnotes": [
+              "(1) $\\mathsf { V _ { O U T ( n o m ) } }$ is the calculated $\\mathsf { V } _ { \\mathsf { O U T } }$ target value from the ANY-OUT in a fixed configuration. In an adjustable configuration, $\\mathsf { V _ { O U T ( n o m ) } }$ is the expected $\\mathsf { V _ { O U T } }$ value set by the external feedback resistors.",
+              "(2) This 50-Ω load is disconnected when the test conditions specify an $\\mathsf { I _ { O U T } }$ value.",
+              "(3) When the device is connected to external feedback resistors at the FB pin, external resistor tolerances are not included.",
+              "(4) The device is not tested under conditions where $V _ { \\mathrm { I N } } > V _ { \\mathrm { O U T } } + 1 . 7 V$ and $\\mathsf { I } _ { \\mathsf { O U T } } = 3 \\mathsf { A } ,$ because the power dissipation is higher than the maximum rating of the package.",
+              "(5) For $V_{\\mathrm{OUT}} \\leq 5V, V_{\\mathrm{IN}} = V_{\\mathrm{OUT}} + 0.4V;$ For $V_{\\mathrm{OUT}}>5V,V_{\\mathrm{IN}}=V_{\\mathrm{OUT}}+0.45V$"
+            ],
+            "evidence": [
+              {
+                "chunk_id": "chunk-3f03935e5b1f77751b3fad2a",
+                "page": 8,
+                "bbox": [
+                  54.467999999999996,
+                  125.928,
+                  556.308,
+                  635.1840000000001
+                ],
+                "section_id": "sec-97e1c453c804c5c8fde3",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.7 Electrical Characteristics: TPS7A8401A",
+                "quote": "PARAMETER: V_{OUT} | PARAMETER: Output voltage | PARAMETER: Range | TEST CONDITIONS: Using the ANY-OUT pins | TEST CONDITIONS: Using the ANY-OUT pins | TYP: 0.5 - 1.2% | MAX: 2.075 + 1.0% | UNIT: V"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-867a477efe7dc1db",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "output_voltage",
+            "parameter_name": "输出电压 (Output Voltage)",
+            "raw_name": "Output voltage",
+            "raw_symbol": "V_{OUT}",
+            "section_domain": "electrical_characteristics",
+            "status": "found",
+            "value_type": "numeric",
+            "raw_values": {
+              "min": "0.8",
+              "typ": null,
+              "max": "5.15(5)",
+              "nominal": null,
+              "unit": "V"
+            },
+            "normalized_values": {
+              "min": 0.8,
+              "typ": null,
+              "max": null,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": "5.15(5)",
+              "expression_nominal": null,
+              "unit": "V"
+            },
+            "conditions": {
+              "IOUT": "5 mA ≤ I_{OUT} ≤ 3 A"
+            },
+            "raw_condition_text": "0.8 V ≤ V_{OUT} ≤ 5.15(5)V, 5 mA ≤ I_{OUT} ≤ 3 A, over V_{IN}",
+            "applicable_mpn": [
+              "TPS7A8400A"
+            ],
+            "package": null,
+            "footnotes": [],
+            "evidence": [
+              {
+                "chunk_id": "chunk-2d401b5766b0a466ab112bf3",
+                "page": 7,
+                "bbox": [
+                  54.467999999999996,
+                  125.928,
+                  556.308,
+                  626.472
+                ],
+                "section_id": "sec-a090030ab73b5856ae0e",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.6 Electrical Characteristics: TPS7A8400A",
+                "quote": "0.8 V ≤ V_{OUT} ≤ 5.15(5)V, 5 mA ≤ I_{OUT} ≤ 3 A, over V_{IN}"
+              }
+            ],
+            "conflict": false,
+            "warnings": [],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-1d7d3d580bf96da1",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "output_voltage",
+            "parameter_name": "输出电压 (Output Voltage)",
+            "raw_name": null,
+            "raw_symbol": "V_OUT(norm)",
+            "section_domain": "electrical_characteristics",
+            "status": "found",
+            "value_type": "numeric",
+            "raw_values": {
+              "min": null,
+              "typ": null,
+              "max": null,
+              "nominal": "0.5",
+              "unit": "V"
+            },
+            "normalized_values": {
+              "min": null,
+              "typ": null,
+              "max": null,
+              "nominal": 0.5,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "V"
+            },
+            "conditions": {
+              "TJ": "-40°C to +125°C",
+              "CIN": "10 μF",
+              "VEN": "1.1 V",
+              "VIN": "1.4 V or V_OUT(nom) + 0.4 V (whichever is greater)",
+              "COUT": "47 μF",
+              "load": "OUT connected to 50 Ω to GND",
+              "VBIAS": "open",
+              "VOUT(nom)": "0.5 V"
+            },
+            "raw_condition_text": "Over operating junction temperature range (T_J = -40°C to +125°C), V_IN = 1.4 V or V_IN = V_OUT(nom) + 0.4 V (whichever is greater), V_BIAS = open, V_OUT(norm) = 0.5 V(1), OUT connected to 50 Ω to GND(2), V_EN = 1.1 V, C_IN = 10 μF, C_OUT = 47 μF, C_NR/SS = 0下, without C_FF, and PG pin pulled up to ∇_M with 100 kΩ, unless otherwise noted. Typical values are at T_J = 25°C.",
+            "applicable_mpn": [
+              "TPS7A8400A"
+            ],
+            "package": null,
+            "footnotes": [
+              "(1) V_OUT(nom) is the calculated V_OUT target value from the ANY-OUT in a fixed configuration. In an adjustable configuration, V_OUT(nom) is the expected V_OUT value set by the external feedback resistors."
+            ],
+            "evidence": [
+              {
+                "chunk_id": "chunk-d7f29a041087c21aefafdb26",
+                "page": 8,
+                "bbox": [
+                  53.244,
+                  91.872,
+                  550.188,
+                  125.136
+                ],
+                "section_id": "sec-97e1c453c804c5c8fde3",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.7 Electrical Characteristics: TPS7A8401A",
+                "quote": "Over operating junction temperature range $( \\mathsf{T}_{\\mathsf{J}} = - 40^{\\circ} \\mathsf{C}$ to +125°C), $V _ { \\mathrm { { I N } } } = 1 . 4 V$ or $V _ { \\mathsf { I N } } = V _ { \\mathsf { O U T ( n o m ) } } + 0 . 4 V$ (whichever is g"
+              },
+              {
+                "chunk_id": "chunk-74dbb7daf10e60d8b7041915",
+                "page": 7,
+                "bbox": [
+                  53.855999999999995,
+                  632.0160000000001,
+                  555.696,
+                  706.464
+                ],
+                "section_id": "sec-a090030ab73b5856ae0e",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.6 Electrical Characteristics: TPS7A8400A",
+                "quote": "(1) $\\mathsf { V _ { O U T ( n o m ) } }$ is the calculated $\\mathsf { V } _ { \\mathsf { O U T } }$ target value from the ANY-OUT in a fixed configuration. In an adjustable configuration, $\\mathsf { V _ { O U T ( n o m ) } }$ is the expecte"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-ad4db577381ef11c",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "dropout_voltage",
+            "parameter_name": "压差 (Dropout Voltage)",
+            "raw_name": "Dropout voltage",
+            "raw_symbol": "V_{DO}",
+            "section_domain": "electrical_characteristics",
+            "status": "found",
+            "value_type": "numeric",
+            "raw_values": {
+              "min": null,
+              "typ": "155",
+              "max": "250",
+              "nominal": null,
+              "unit": "mV"
+            },
+            "normalized_values": {
+              "min": null,
+              "typ": 0.155,
+              "max": 0.25,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "V"
+            },
+            "conditions": {
+              "VFB": "0.8 V - 3%",
+              "VIN": "1.4 V",
+              "IOUT": "3 A"
+            },
+            "raw_condition_text": "V_{IN} = 1.4 V, I_{OUT} = 3 A, V_{FB} = 0.8 V - 3%",
+            "applicable_mpn": [
+              "TPS7A8400A"
+            ],
+            "package": null,
+            "footnotes": [],
+            "evidence": [
+              {
+                "chunk_id": "chunk-00015bfab92dafa97280c6c3",
+                "page": 7,
+                "bbox": [
+                  54.467999999999996,
+                  125.928,
+                  556.308,
+                  626.472
+                ],
+                "section_id": "sec-a090030ab73b5856ae0e",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.6 Electrical Characteristics: TPS7A8400A",
+                "quote": "PARAMETER: V_{DO} | PARAMETER: Dropout voltage | PARAMETER: Dropout voltage | TEST CONDITIONS: V_{IN} = 1.4 V, I_{OUT} = 3 A, V_{FB} = 0.8 V - 3% | TYP: 155 | MAX: 250 | UNIT: mV"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-b6a6d19551310e19",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "dropout_voltage",
+            "parameter_name": "压差 (Dropout Voltage)",
+            "raw_name": "Dropout voltage",
+            "raw_symbol": "V_{DO}",
+            "section_domain": "electrical_characteristics",
+            "status": "found",
+            "value_type": "numeric",
+            "raw_values": {
+              "min": null,
+              "typ": "225",
+              "max": "340",
+              "nominal": null,
+              "unit": "mV"
+            },
+            "normalized_values": {
+              "min": null,
+              "typ": 0.225,
+              "max": 0.34,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "V"
+            },
+            "conditions": {
+              "VFB": "0.8 V - 3%",
+              "VIN": "5.4 V",
+              "IOUT": "3 A"
+            },
+            "raw_condition_text": "V_{IN} = 5.4 V, I_{OUT} = 3 A, V_{FB} = 0.8 V - 3%",
+            "applicable_mpn": [
+              "TPS7A8400A"
+            ],
+            "package": null,
+            "footnotes": [],
+            "evidence": [
+              {
+                "chunk_id": "chunk-f93e73f7e8ba4e7f14dea8a2",
+                "page": 7,
+                "bbox": [
+                  54.467999999999996,
+                  125.928,
+                  556.308,
+                  626.472
+                ],
+                "section_id": "sec-a090030ab73b5856ae0e",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.6 Electrical Characteristics: TPS7A8400A",
+                "quote": "PARAMETER: V_{DO} | PARAMETER: Dropout voltage | PARAMETER: Dropout voltage | TEST CONDITIONS: V_{IN} = 5.4 V, I_{OUT} = 3 A, V_{FB} = 0.8 V - 3% | TYP: 225 | MAX: 340 | UNIT: mV"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-1115438adb41d46b",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "dropout_voltage",
+            "parameter_name": "压差 (Dropout Voltage)",
+            "raw_name": "Dropout voltage",
+            "raw_symbol": "V_{DO}",
+            "section_domain": "electrical_characteristics",
+            "status": "found",
+            "value_type": "numeric",
+            "raw_values": {
+              "min": null,
+              "typ": "270",
+              "max": "450",
+              "nominal": null,
+              "unit": "mV"
+            },
+            "normalized_values": {
+              "min": null,
+              "typ": 0.27,
+              "max": 0.45,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "V"
+            },
+            "conditions": {
+              "VFB": "0.8 V - 3%",
+              "VIN": "5.6 V",
+              "IOUT": "3 A"
+            },
+            "raw_condition_text": "V_{IN} = 5.6 V, I_{OUT} = 3 A, V_{FB} = 0.8 V - 3%",
+            "applicable_mpn": [
+              "TPS7A8400A"
+            ],
+            "package": null,
+            "footnotes": [],
+            "evidence": [
+              {
+                "chunk_id": "chunk-6535add37f2ca43add3f512f",
+                "page": 7,
+                "bbox": [
+                  54.467999999999996,
+                  125.928,
+                  556.308,
+                  626.472
+                ],
+                "section_id": "sec-a090030ab73b5856ae0e",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.6 Electrical Characteristics: TPS7A8400A",
+                "quote": "PARAMETER: V_{DO} | PARAMETER: Dropout voltage | PARAMETER: Dropout voltage | TEST CONDITIONS: V_{IN} = 5.6 V, I_{OUT} = 3 A, V_{FB} = 0.8 V - 3% | TYP: 270 | MAX: 450 | UNIT: mV"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-e15a0cdd77fcff7d",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "dropout_voltage",
+            "parameter_name": "压差 (Dropout Voltage)",
+            "raw_name": "Dropout voltage",
+            "raw_symbol": "V_{DO}",
+            "section_domain": "electrical_characteristics",
+            "status": "found",
+            "value_type": "numeric",
+            "raw_values": {
+              "min": null,
+              "typ": "110",
+              "max": "180",
+              "nominal": null,
+              "unit": "mV"
+            },
+            "normalized_values": {
+              "min": null,
+              "typ": 0.11,
+              "max": 0.18,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "V"
+            },
+            "conditions": {
+              "VFB": "0.8 V - 3%",
+              "VIN": "1.1 V",
+              "IOUT": "3 A",
+              "VBIAS": "5 V"
+            },
+            "raw_condition_text": "V_{IN} = 1.1 V, V_{BIAS} = 5 V, I_{OUT} = 3 A, V_{FB} = 0.8 V - 3%",
+            "applicable_mpn": [
+              "TPS7A8400A"
+            ],
+            "package": null,
+            "footnotes": [],
+            "evidence": [
+              {
+                "chunk_id": "chunk-a38c04366155b804fb7079f0",
+                "page": 7,
+                "bbox": [
+                  54.467999999999996,
+                  125.928,
+                  556.308,
+                  626.472
+                ],
+                "section_id": "sec-a090030ab73b5856ae0e",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.6 Electrical Characteristics: TPS7A8400A",
+                "quote": "PARAMETER: V_{DO} | PARAMETER: Dropout voltage | PARAMETER: Dropout voltage | TEST CONDITIONS: V_{IN} = 1.1 V, V_{BIAS} = 5 V, I_{OUT} = 3 A, V_{FB} = 0.8 V - 3% | TYP: 110 | MAX: 180 | UNIT: mV"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-c19cc8a56ed86e7d",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "dropout_voltage",
+            "parameter_name": "压差 (Dropout Voltage)",
+            "raw_name": "Dropout voltage",
+            "raw_symbol": "V_{DO}",
+            "section_domain": "electrical_characteristics",
+            "status": "found",
+            "value_type": "numeric",
+            "raw_values": {
+              "min": null,
+              "typ": "155",
+              "max": "260",
+              "nominal": null,
+              "unit": "mV"
+            },
+            "normalized_values": {
+              "min": null,
+              "typ": 0.155,
+              "max": 0.26,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "V"
+            },
+            "conditions": {
+              "VFB": "0.5 V - 3%",
+              "VIN": "1.4 V",
+              "IOUT": "3 A"
+            },
+            "raw_condition_text": "V_{IN} = 1.4 V, I_{OUT} = 3 A, V_{FB} = 0.5 V - 3%",
+            "applicable_mpn": [
+              "TPS7A8401A"
+            ],
+            "package": null,
+            "footnotes": [
+              "(1) $\\mathsf { V _ { O U T ( n o m ) } }$ is the calculated $\\mathsf { V } _ { \\mathsf { O U T } }$ target value from the ANY-OUT in a fixed configuration. In an adjustable configuration, $\\mathsf { V _ { O U T ( n o m ) } }$ is the expected $\\mathsf { V _ { O U T } }$ value set by the external feedback resistors.",
+              "(2) This 50-Ω load is disconnected when the test conditions specify an $\\mathsf { I _ { O U T } }$ value.",
+              "(3) When the device is connected to external feedback resistors at the FB pin, external resistor tolerances are not included.",
+              "(4) The device is not tested under conditions where $V _ { \\mathrm { I N } } > V _ { \\mathrm { O U T } } + 1 . 7 V$ and $\\mathsf { I } _ { \\mathsf { O U T } } = 3 \\mathsf { A } ,$ because the power dissipation is higher than the maximum rating of the package.",
+              "(5) For $V_{\\mathrm{OUT}} \\leq 5V, V_{\\mathrm{IN}} = V_{\\mathrm{OUT}} + 0.4V;$ For $V_{\\mathrm{OUT}}>5V,V_{\\mathrm{IN}}=V_{\\mathrm{OUT}}+0.45V$"
+            ],
+            "evidence": [
+              {
+                "chunk_id": "chunk-e88ffbf145dd91264779a013",
+                "page": 8,
+                "bbox": [
+                  54.467999999999996,
+                  125.928,
+                  556.308,
+                  635.1840000000001
+                ],
+                "section_id": "sec-97e1c453c804c5c8fde3",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.7 Electrical Characteristics: TPS7A8401A",
+                "quote": "PARAMETER: V_{DO} | PARAMETER: Dropout voltage | PARAMETER: Dropout voltage | TEST CONDITIONS: V_{IN} = 1.4 V, I_{OUT} = 3 A, V_{FB} = 0.5 V - 3% | TYP: 155 | MAX: 260 | UNIT: mV"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-6e388a790a48a667",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "dropout_voltage",
+            "parameter_name": "压差 (Dropout Voltage)",
+            "raw_name": "Dropout voltage",
+            "raw_symbol": "V_{DO}",
+            "section_domain": "electrical_characteristics",
+            "status": "found",
+            "value_type": "numeric",
+            "raw_values": {
+              "min": null,
+              "typ": "225",
+              "max": "375",
+              "nominal": null,
+              "unit": "mV"
+            },
+            "normalized_values": {
+              "min": null,
+              "typ": 0.225,
+              "max": 0.375,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "V"
+            },
+            "conditions": {
+              "VFB": "0.5 V - 3%",
+              "VIN": "5.4 V",
+              "IOUT": "3 A"
+            },
+            "raw_condition_text": "V_{IN} = 5.4 V, I_{OUT} = 3 A, V_{FB} = 0.5 V - 3%",
+            "applicable_mpn": [
+              "TPS7A8401A"
+            ],
+            "package": null,
+            "footnotes": [
+              "(1) $\\mathsf { V _ { O U T ( n o m ) } }$ is the calculated $\\mathsf { V } _ { \\mathsf { O U T } }$ target value from the ANY-OUT in a fixed configuration. In an adjustable configuration, $\\mathsf { V _ { O U T ( n o m ) } }$ is the expected $\\mathsf { V _ { O U T } }$ value set by the external feedback resistors.",
+              "(2) This 50-Ω load is disconnected when the test conditions specify an $\\mathsf { I _ { O U T } }$ value.",
+              "(3) When the device is connected to external feedback resistors at the FB pin, external resistor tolerances are not included.",
+              "(4) The device is not tested under conditions where $V _ { \\mathrm { I N } } > V _ { \\mathrm { O U T } } + 1 . 7 V$ and $\\mathsf { I } _ { \\mathsf { O U T } } = 3 \\mathsf { A } ,$ because the power dissipation is higher than the maximum rating of the package.",
+              "(5) For $V_{\\mathrm{OUT}} \\leq 5V, V_{\\mathrm{IN}} = V_{\\mathrm{OUT}} + 0.4V;$ For $V_{\\mathrm{OUT}}>5V,V_{\\mathrm{IN}}=V_{\\mathrm{OUT}}+0.45V$"
+            ],
+            "evidence": [
+              {
+                "chunk_id": "chunk-93da3b16c5a2ed548a55c766",
+                "page": 8,
+                "bbox": [
+                  54.467999999999996,
+                  125.928,
+                  556.308,
+                  635.1840000000001
+                ],
+                "section_id": "sec-97e1c453c804c5c8fde3",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.7 Electrical Characteristics: TPS7A8401A",
+                "quote": "PARAMETER: V_{DO} | PARAMETER: Dropout voltage | PARAMETER: Dropout voltage | TEST CONDITIONS: V_{IN} = 5.4 V, I_{OUT} = 3 A, V_{FB} = 0.5 V - 3% | TYP: 225 | MAX: 375 | UNIT: mV"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-717607131dcd24b2",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "dropout_voltage",
+            "parameter_name": "压差 (Dropout Voltage)",
+            "raw_name": "Dropout voltage",
+            "raw_symbol": "V_{DO}",
+            "section_domain": "electrical_characteristics",
+            "status": "found",
+            "value_type": "numeric",
+            "raw_values": {
+              "min": null,
+              "typ": "270",
+              "max": "490",
+              "nominal": null,
+              "unit": "mV"
+            },
+            "normalized_values": {
+              "min": null,
+              "typ": 0.27,
+              "max": 0.49,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "V"
+            },
+            "conditions": {
+              "VFB": "0.5 V - 3%",
+              "VIN": "5.6 V",
+              "IOUT": "3 A"
+            },
+            "raw_condition_text": "V_{IN} = 5.6 V, I_{OUT} = 3 A, V_{FB} = 0.5 V - 3%",
+            "applicable_mpn": [
+              "TPS7A8401A"
+            ],
+            "package": null,
+            "footnotes": [
+              "(1) $\\mathsf { V _ { O U T ( n o m ) } }$ is the calculated $\\mathsf { V } _ { \\mathsf { O U T } }$ target value from the ANY-OUT in a fixed configuration. In an adjustable configuration, $\\mathsf { V _ { O U T ( n o m ) } }$ is the expected $\\mathsf { V _ { O U T } }$ value set by the external feedback resistors.",
+              "(2) This 50-Ω load is disconnected when the test conditions specify an $\\mathsf { I _ { O U T } }$ value.",
+              "(3) When the device is connected to external feedback resistors at the FB pin, external resistor tolerances are not included.",
+              "(4) The device is not tested under conditions where $V _ { \\mathrm { I N } } > V _ { \\mathrm { O U T } } + 1 . 7 V$ and $\\mathsf { I } _ { \\mathsf { O U T } } = 3 \\mathsf { A } ,$ because the power dissipation is higher than the maximum rating of the package.",
+              "(5) For $V_{\\mathrm{OUT}} \\leq 5V, V_{\\mathrm{IN}} = V_{\\mathrm{OUT}} + 0.4V;$ For $V_{\\mathrm{OUT}}>5V,V_{\\mathrm{IN}}=V_{\\mathrm{OUT}}+0.45V$"
+            ],
+            "evidence": [
+              {
+                "chunk_id": "chunk-f1116466e13bcf69a967f35d",
+                "page": 8,
+                "bbox": [
+                  54.467999999999996,
+                  125.928,
+                  556.308,
+                  635.1840000000001
+                ],
+                "section_id": "sec-97e1c453c804c5c8fde3",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.7 Electrical Characteristics: TPS7A8401A",
+                "quote": "PARAMETER: V_{DO} | PARAMETER: Dropout voltage | PARAMETER: Dropout voltage | TEST CONDITIONS: V_{IN} = 5.6 V, I_{OUT} = 3 A, V_{FB} = 0.5 V - 3% | TYP: 270 | MAX: 490 | UNIT: mV"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-cb3c9b79b05a78e7",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "dropout_voltage",
+            "parameter_name": "压差 (Dropout Voltage)",
+            "raw_name": "Dropout voltage",
+            "raw_symbol": "V_{DO}",
+            "section_domain": "electrical_characteristics",
+            "status": "found",
+            "value_type": "numeric",
+            "raw_values": {
+              "min": null,
+              "typ": "110",
+              "max": "180",
+              "nominal": null,
+              "unit": "mV"
+            },
+            "normalized_values": {
+              "min": null,
+              "typ": 0.11,
+              "max": 0.18,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "V"
+            },
+            "conditions": {
+              "VFB": "0.5 V - 3%",
+              "VIN": "1.1 V",
+              "IOUT": "3 A",
+              "VBIAS": "5 V"
+            },
+            "raw_condition_text": "V_{IN} = 1.1 V, V_{BIAS} = 5 V, I_{OUT} = 3 A, V_{FB} = 0.5 V - 3%",
+            "applicable_mpn": [
+              "TPS7A8401A"
+            ],
+            "package": null,
+            "footnotes": [
+              "(1) $\\mathsf { V _ { O U T ( n o m ) } }$ is the calculated $\\mathsf { V } _ { \\mathsf { O U T } }$ target value from the ANY-OUT in a fixed configuration. In an adjustable configuration, $\\mathsf { V _ { O U T ( n o m ) } }$ is the expected $\\mathsf { V _ { O U T } }$ value set by the external feedback resistors.",
+              "(2) This 50-Ω load is disconnected when the test conditions specify an $\\mathsf { I _ { O U T } }$ value.",
+              "(3) When the device is connected to external feedback resistors at the FB pin, external resistor tolerances are not included.",
+              "(4) The device is not tested under conditions where $V _ { \\mathrm { I N } } > V _ { \\mathrm { O U T } } + 1 . 7 V$ and $\\mathsf { I } _ { \\mathsf { O U T } } = 3 \\mathsf { A } ,$ because the power dissipation is higher than the maximum rating of the package.",
+              "(5) For $V_{\\mathrm{OUT}} \\leq 5V, V_{\\mathrm{IN}} = V_{\\mathrm{OUT}} + 0.4V;$ For $V_{\\mathrm{OUT}}>5V,V_{\\mathrm{IN}}=V_{\\mathrm{OUT}}+0.45V$"
+            ],
+            "evidence": [
+              {
+                "chunk_id": "chunk-019e6e0f254c317ffb890a56",
+                "page": 8,
+                "bbox": [
+                  54.467999999999996,
+                  125.928,
+                  556.308,
+                  635.1840000000001
+                ],
+                "section_id": "sec-97e1c453c804c5c8fde3",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.7 Electrical Characteristics: TPS7A8401A",
+                "quote": "PARAMETER: V_{DO} | PARAMETER: Dropout voltage | PARAMETER: Dropout voltage | TEST CONDITIONS: V_{IN} = 1.1 V, V_{BIAS} = 5 V, I_{OUT} = 3 A, V_{FB} = 0.5 V - 3% | TYP: 110 | MAX: 180 | UNIT: mV"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-4f423078245a7a3b",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "quiescent_current",
+            "parameter_name": "静态电流 (Quiescent Current)",
+            "raw_name": "GND pin current",
+            "raw_symbol": "I_GND",
+            "section_domain": "electrical_characteristics",
+            "status": "found",
+            "value_type": "numeric",
+            "raw_values": {
+              "min": null,
+              "typ": "4.3",
+              "max": "5.5",
+              "nominal": null,
+              "unit": "mA"
+            },
+            "normalized_values": {
+              "min": null,
+              "typ": 0.0043,
+              "max": 0.0055,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "A"
+            },
+            "conditions": {
+              "VIN": "1.4 V",
+              "IOUT": "3A"
+            },
+            "raw_condition_text": "V_IN = 1.4 V, I_OUT = 3A",
+            "applicable_mpn": [
+              "TPS7A8400A"
+            ],
+            "package": null,
+            "footnotes": [],
+            "evidence": [
+              {
+                "chunk_id": "chunk-ac34ab6034e42af4dd8fd672",
+                "page": 7,
+                "bbox": [
+                  54.467999999999996,
+                  125.928,
+                  556.308,
+                  626.472
+                ],
+                "section_id": "sec-a090030ab73b5856ae0e",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.6 Electrical Characteristics: TPS7A8400A",
+                "quote": "PARAMETER: I_{GND} | PARAMETER: GND pin current | PARAMETER: GND pin current | TEST CONDITIONS: V_{IN} = 1.4 V, I_{OUT} = 3A | TYP: 4.3 | MAX: 5.5 | UNIT: mA"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-83ee4a2b07eeab8b",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "quiescent_current",
+            "parameter_name": "静态电流 (Quiescent Current)",
+            "raw_name": "GND pin current",
+            "raw_symbol": "I_GND",
+            "section_domain": "electrical_characteristics",
+            "status": "found",
+            "value_type": "numeric",
+            "raw_values": {
+              "min": null,
+              "typ": "1.2",
+              "max": "25",
+              "nominal": null,
+              "unit": "μA"
+            },
+            "normalized_values": {
+              "min": null,
+              "typ": 1.2e-06,
+              "max": 2.5e-05,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "A"
+            },
+            "conditions": {
+              "PG": "open",
+              "VEN": "0.5 V",
+              "VIN": "6.5 V",
+              "mode": "Shutdown"
+            },
+            "raw_condition_text": "Shutdown, PG = open, V_IN = 6.5 V, V_EN = 0.5 V",
+            "applicable_mpn": [
+              "TPS7A8400A"
+            ],
+            "package": null,
+            "footnotes": [],
+            "evidence": [
+              {
+                "chunk_id": "chunk-3ea01bba116cc64328534529",
+                "page": 7,
+                "bbox": [
+                  54.467999999999996,
+                  125.928,
+                  556.308,
+                  626.472
+                ],
+                "section_id": "sec-a090030ab73b5856ae0e",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.6 Electrical Characteristics: TPS7A8400A",
+                "quote": "PARAMETER: I_{GND} | PARAMETER: GND pin current | PARAMETER: GND pin current | TEST CONDITIONS: Shutdown, PG = open, V_{IN} = 6.5 V, V_{EN} = 0.5 V | TYP: 1.2 | MAX: 25 | UNIT: μA"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-44ebf1bb2e4e087d",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "quiescent_current",
+            "parameter_name": "静态电流 (Quiescent Current)",
+            "raw_name": "GND pin current",
+            "raw_symbol": "I_{GND}",
+            "section_domain": "electrical_characteristics",
+            "status": "found",
+            "value_type": "numeric",
+            "raw_values": {
+              "min": null,
+              "typ": "3",
+              "max": "4",
+              "nominal": null,
+              "unit": "mA"
+            },
+            "normalized_values": {
+              "min": null,
+              "typ": 0.003,
+              "max": 0.004,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "A"
+            },
+            "conditions": {
+              "VIN": "6.5 V",
+              "IOUT": "5mA"
+            },
+            "raw_condition_text": "V_{IN} = 6.5 V, I_{OUT} = 5mA",
+            "applicable_mpn": [
+              "TPS7A8400A"
+            ],
+            "package": null,
+            "footnotes": [],
+            "evidence": [
+              {
+                "chunk_id": "chunk-29af79bbe881cfbf3f968d3a",
+                "page": 7,
+                "bbox": [
+                  54.467999999999996,
+                  125.928,
+                  556.308,
+                  626.472
+                ],
+                "section_id": "sec-a090030ab73b5856ae0e",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.6 Electrical Characteristics: TPS7A8400A",
+                "quote": "PARAMETER: I_{GND} | PARAMETER: GND pin current | PARAMETER: GND pin current | TEST CONDITIONS: V_{IN} = 6.5 V, I_{OUT} = 5mA | TYP: 3 | MAX: 4 | UNIT: mA"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-befb3f880577018e",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "quiescent_current",
+            "parameter_name": "静态电流 (Quiescent Current)",
+            "raw_name": "GND pin current",
+            "raw_symbol": "I_{GND}",
+            "section_domain": "electrical_characteristics",
+            "status": "found",
+            "value_type": "numeric",
+            "raw_values": {
+              "min": null,
+              "typ": "3",
+              "max": "4.3",
+              "nominal": null,
+              "unit": "mA"
+            },
+            "normalized_values": {
+              "min": null,
+              "typ": 0.003,
+              "max": 0.0043,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "A"
+            },
+            "conditions": {
+              "VIN": "6.5 V",
+              "IOUT": "5 mA"
+            },
+            "raw_condition_text": "V_{IN} = 6.5 V, I_{OUT} = 5 mA",
+            "applicable_mpn": [
+              "TPS7A8401A"
+            ],
+            "package": null,
+            "footnotes": [
+              "(1) $\\mathsf { V _ { O U T ( n o m ) } }$ is the calculated $\\mathsf { V } _ { \\mathsf { O U T } }$ target value from the ANY-OUT in a fixed configuration. In an adjustable configuration, $\\mathsf { V _ { O U T ( n o m ) } }$ is the expected $\\mathsf { V _ { O U T } }$ value set by the external feedback resistors.",
+              "(2) This 50-Ω load is disconnected when the test conditions specify an $\\mathsf { I _ { O U T } }$ value.",
+              "(3) When the device is connected to external feedback resistors at the FB pin, external resistor tolerances are not included.",
+              "(4) The device is not tested under conditions where $V _ { \\mathrm { I N } } > V _ { \\mathrm { O U T } } + 1 . 7 V$ and $\\mathsf { I } _ { \\mathsf { O U T } } = 3 \\mathsf { A } ,$ because the power dissipation is higher than the maximum rating of the package.",
+              "(5) For $V_{\\mathrm{OUT}} \\leq 5V, V_{\\mathrm{IN}} = V_{\\mathrm{OUT}} + 0.4V;$ For $V_{\\mathrm{OUT}}>5V,V_{\\mathrm{IN}}=V_{\\mathrm{OUT}}+0.45V$"
+            ],
+            "evidence": [
+              {
+                "chunk_id": "chunk-929cbaf6a6677a4eecd9db66",
+                "page": 8,
+                "bbox": [
+                  54.467999999999996,
+                  125.928,
+                  556.308,
+                  635.1840000000001
+                ],
+                "section_id": "sec-97e1c453c804c5c8fde3",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.7 Electrical Characteristics: TPS7A8401A",
+                "quote": "PARAMETER: I_{GND} | PARAMETER: GND pin current | PARAMETER: GND pin current | TEST CONDITIONS: V_{IN} = 6.5 V, I_{OUT} = 5 mA | TYP: 3 | MAX: 4.3 | UNIT: mA"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-c7702895239553c4",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "quiescent_current",
+            "parameter_name": "静态电流 (Quiescent Current)",
+            "raw_name": "GND pin current",
+            "raw_symbol": "I_{GND}",
+            "section_domain": "electrical_characteristics",
+            "status": "found",
+            "value_type": "numeric",
+            "raw_values": {
+              "min": null,
+              "typ": "4.3",
+              "max": "5.5",
+              "nominal": null,
+              "unit": "mA"
+            },
+            "normalized_values": {
+              "min": null,
+              "typ": 0.0043,
+              "max": 0.0055,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "A"
+            },
+            "conditions": {
+              "VIN": "1.4 V",
+              "IOUT": "3 A"
+            },
+            "raw_condition_text": "V_{IN} = 1.4 V, I_{OUT} = 3 A",
+            "applicable_mpn": [
+              "TPS7A8401A"
+            ],
+            "package": null,
+            "footnotes": [
+              "(1) $\\mathsf { V _ { O U T ( n o m ) } }$ is the calculated $\\mathsf { V } _ { \\mathsf { O U T } }$ target value from the ANY-OUT in a fixed configuration. In an adjustable configuration, $\\mathsf { V _ { O U T ( n o m ) } }$ is the expected $\\mathsf { V _ { O U T } }$ value set by the external feedback resistors.",
+              "(2) This 50-Ω load is disconnected when the test conditions specify an $\\mathsf { I _ { O U T } }$ value.",
+              "(3) When the device is connected to external feedback resistors at the FB pin, external resistor tolerances are not included.",
+              "(4) The device is not tested under conditions where $V _ { \\mathrm { I N } } > V _ { \\mathrm { O U T } } + 1 . 7 V$ and $\\mathsf { I } _ { \\mathsf { O U T } } = 3 \\mathsf { A } ,$ because the power dissipation is higher than the maximum rating of the package.",
+              "(5) For $V_{\\mathrm{OUT}} \\leq 5V, V_{\\mathrm{IN}} = V_{\\mathrm{OUT}} + 0.4V;$ For $V_{\\mathrm{OUT}}>5V,V_{\\mathrm{IN}}=V_{\\mathrm{OUT}}+0.45V$"
+            ],
+            "evidence": [
+              {
+                "chunk_id": "chunk-be7d698c1f18ccc1cd368674",
+                "page": 8,
+                "bbox": [
+                  54.467999999999996,
+                  125.928,
+                  556.308,
+                  635.1840000000001
+                ],
+                "section_id": "sec-97e1c453c804c5c8fde3",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.7 Electrical Characteristics: TPS7A8401A",
+                "quote": "PARAMETER: I_{GND} | PARAMETER: GND pin current | PARAMETER: GND pin current | TEST CONDITIONS: V_{IN} = 1.4 V, I_{OUT} = 3 A | TYP: 4.3 | MAX: 5.5 | UNIT: mA"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-ea0988f49b995a74",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "quiescent_current",
+            "parameter_name": "静态电流 (Quiescent Current)",
+            "raw_name": "GND pin current",
+            "raw_symbol": "I_{GND}",
+            "section_domain": "electrical_characteristics",
+            "status": "found",
+            "value_type": "numeric",
+            "raw_values": {
+              "min": null,
+              "typ": "1.2",
+              "max": "25",
+              "nominal": null,
+              "unit": "μA"
+            },
+            "normalized_values": {
+              "min": null,
+              "typ": 1.2e-06,
+              "max": 2.5e-05,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "A"
+            },
+            "conditions": {
+              "PG": "open",
+              "VEN": "0.5 V",
+              "VIN": "6.5 V",
+              "mode": "Shutdown"
+            },
+            "raw_condition_text": "Shutdown, PG = open, V_{IN} = 6.5 V, V_{EN} = 0.5 V",
+            "applicable_mpn": [
+              "TPS7A8401A"
+            ],
+            "package": null,
+            "footnotes": [
+              "(1) $\\mathsf { V _ { O U T ( n o m ) } }$ is the calculated $\\mathsf { V } _ { \\mathsf { O U T } }$ target value from the ANY-OUT in a fixed configuration. In an adjustable configuration, $\\mathsf { V _ { O U T ( n o m ) } }$ is the expected $\\mathsf { V _ { O U T } }$ value set by the external feedback resistors.",
+              "(2) This 50-Ω load is disconnected when the test conditions specify an $\\mathsf { I _ { O U T } }$ value.",
+              "(3) When the device is connected to external feedback resistors at the FB pin, external resistor tolerances are not included.",
+              "(4) The device is not tested under conditions where $V _ { \\mathrm { I N } } > V _ { \\mathrm { O U T } } + 1 . 7 V$ and $\\mathsf { I } _ { \\mathsf { O U T } } = 3 \\mathsf { A } ,$ because the power dissipation is higher than the maximum rating of the package.",
+              "(5) For $V_{\\mathrm{OUT}} \\leq 5V, V_{\\mathrm{IN}} = V_{\\mathrm{OUT}} + 0.4V;$ For $V_{\\mathrm{OUT}}>5V,V_{\\mathrm{IN}}=V_{\\mathrm{OUT}}+0.45V$"
+            ],
+            "evidence": [
+              {
+                "chunk_id": "chunk-c75bdde3d7996f501daeadbc",
+                "page": 8,
+                "bbox": [
+                  54.467999999999996,
+                  125.928,
+                  556.308,
+                  635.1840000000001
+                ],
+                "section_id": "sec-97e1c453c804c5c8fde3",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.7 Electrical Characteristics: TPS7A8401A",
+                "quote": "PARAMETER: I_{GND} | PARAMETER: GND pin current | PARAMETER: GND pin current | TEST CONDITIONS: Shutdown, PG = open, V_{IN} = 6.5 V, V_{EN} = 0.5 V | TYP: 1.2 | MAX: 25 | UNIT: μA"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-2d45ce6edf367e58",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "output_current_max",
+            "parameter_name": "最大输出电流 (Maximum Output Current)",
+            "raw_name": "Output current",
+            "raw_symbol": "I_OUT",
+            "section_domain": "recommended_operating",
+            "status": "found",
+            "value_type": "range",
+            "raw_values": {
+              "min": "0",
+              "typ": null,
+              "max": "3",
+              "nominal": null,
+              "unit": "A"
+            },
+            "normalized_values": {
+              "min": 0.0,
+              "typ": null,
+              "max": 3.0,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "A"
+            },
+            "conditions": {},
+            "raw_condition_text": "over junction temperature range (unless otherwise noted)",
+            "applicable_mpn": [],
+            "package": null,
+            "footnotes": [
+              "(1) BIAS supply is required when the $\\nabla _ { \\mathbb { M } }$ supply is below 1.4 V. Conversely, no BIAS supply is required when the $\\nabla _ { \\mathbb { M } }$ supply is higher than or equal to 1.4 V. A BIAS supply helps improve dc and ac performance for $V _ { | \\mathsf { N } } \\leq 2 . 2 \\mathsf { V } .$",
+              "(2) This output voltage range does not include device accuracy or accuracy of the feedback resistors.",
+              "(3) The recommended output capacitors are selected to optimize PSRR for the frequency range of 400 kHz to 700 kHz. This frequency range is a typical value for dc-dc supplies.",
+              "(4) The 12.1-kΩ resistor is selected to optimize PSRR and noise by matching the internal $\\mathsf { R } _ { 1 }$ value.",
+              "(5) The upper limit for the $\\mathsf { R } _ { 2 }$ resistor is to ensure accuracy by making the current through the feedback network much larger than the leakage current into the feedback node."
+            ],
+            "evidence": [
+              {
+                "chunk_id": "chunk-b4fa4cc595c625c2aa3df9ed",
+                "page": 5,
+                "bbox": [
+                  54.467999999999996,
+                  99.0,
+                  556.308,
+                  321.552
+                ],
+                "section_id": "sec-9af0da5bab455f0fcfa8",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.3 Recommended Operating Conditions",
+                "quote": "column_1: I_{OUT} | column_2: Output current | MIN: 0 | MAX: 3 | UNIT: A"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-b482a2627c9362a6",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "output_current_max",
+            "parameter_name": "最大输出电流 (Maximum Output Current)",
+            "raw_name": null,
+            "raw_symbol": null,
+            "section_domain": "electrical_characteristics",
+            "status": "found",
+            "value_type": "numeric",
+            "raw_values": {
+              "min": null,
+              "typ": null,
+              "max": "3",
+              "nominal": null,
+              "unit": "A"
+            },
+            "normalized_values": {
+              "min": null,
+              "typ": null,
+              "max": 3.0,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "A"
+            },
+            "conditions": {
+              "IOUT": "5 mA ≤ I_{OUT} ≤ 3 A",
+              "VOUT": "0.8 V ≤ V_{OUT} ≤ 5.15(5)V"
+            },
+            "raw_condition_text": "0.8 V ≤ V_{OUT} ≤ 5.15(5)V, 5 mA ≤ I_{OUT} ≤ 3 A, over V_{IN}",
+            "applicable_mpn": [
+              "TPS7A8400A"
+            ],
+            "package": null,
+            "footnotes": [],
+            "evidence": [
+              {
+                "chunk_id": "chunk-2d401b5766b0a466ab112bf3",
+                "page": 7,
+                "bbox": [
+                  54.467999999999996,
+                  125.928,
+                  556.308,
+                  626.472
+                ],
+                "section_id": "sec-a090030ab73b5856ae0e",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.6 Electrical Characteristics: TPS7A8400A",
+                "quote": "PARAMETER: V_{OUT} | PARAMETER: Output voltage | PARAMETER: Accuracy(3)(4) | TEST CONDITIONS: 0.8 V ≤ V_{OUT} ≤ 5.15(5)V, 5 mA ≤ I_{OUT} ≤ 3 A, over V_{IN} | TYP: -1.0% | MAX: 1.0%"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-20fffb1558a70eb1",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "min_output_capacitor",
+            "parameter_name": "最小输出电容要求 (Minimum Output Capacitor)",
+            "raw_name": "Output capacitor",
+            "raw_symbol": "C_OUT",
+            "section_domain": "recommended_operating",
+            "status": "found",
+            "value_type": "numeric",
+            "raw_values": {
+              "min": "47",
+              "typ": "47",
+              "max": null,
+              "nominal": null,
+              "unit": "μF"
+            },
+            "normalized_values": {
+              "min": 4.7e-05,
+              "typ": 4.7e-05,
+              "max": null,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "F"
+            },
+            "conditions": {},
+            "raw_condition_text": "over junction temperature range (unless otherwise noted); recommended output capacitors are selected to optimize PSRR for the frequency range of 400 kHz to 700 kHz",
+            "applicable_mpn": [],
+            "package": null,
+            "footnotes": [
+              "The recommended output capacitors are selected to optimize PSRR for the frequency range of 400 kHz to 700 kHz. This frequency range is a typical value for dc-dc supplies.",
+              "(1) BIAS supply is required when the $\\nabla _ { \\mathbb { M } }$ supply is below 1.4 V. Conversely, no BIAS supply is required when the $\\nabla _ { \\mathbb { M } }$ supply is higher than or equal to 1.4 V. A BIAS supply helps improve dc and ac performance for $V _ { | \\mathsf { N } } \\leq 2 . 2 \\mathsf { V } .$",
+              "(2) This output voltage range does not include device accuracy or accuracy of the feedback resistors.",
+              "(3) The recommended output capacitors are selected to optimize PSRR for the frequency range of 400 kHz to 700 kHz. This frequency range is a typical value for dc-dc supplies.",
+              "(4) The 12.1-kΩ resistor is selected to optimize PSRR and noise by matching the internal $\\mathsf { R } _ { 1 }$ value.",
+              "(5) The upper limit for the $\\mathsf { R } _ { 2 }$ resistor is to ensure accuracy by making the current through the feedback network much larger than the leakage current into the feedback node."
+            ],
+            "evidence": [
+              {
+                "chunk_id": "chunk-b778b86d1d8f124befe15c45",
+                "page": 5,
+                "bbox": [
+                  54.467999999999996,
+                  99.0,
+                  556.308,
+                  321.552
+                ],
+                "section_id": "sec-9af0da5bab455f0fcfa8",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.3 Recommended Operating Conditions",
+                "quote": "column_1: C_{OUT} | column_2: Output capacitor | MIN: 47 | NOM: 47 || 10 || 10^{(3)} | UNIT: μF"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-c1d6da0ad053d60d",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "min_output_capacitor",
+            "parameter_name": "最小输出电容要求 (Minimum Output Capacitor)",
+            "raw_name": null,
+            "raw_symbol": "COUT",
+            "section_domain": "electrical_characteristics",
+            "status": "found",
+            "value_type": "numeric",
+            "raw_values": {
+              "min": null,
+              "typ": null,
+              "max": null,
+              "nominal": "47",
+              "unit": "μF"
+            },
+            "normalized_values": {
+              "min": null,
+              "typ": null,
+              "max": null,
+              "nominal": 4.7e-05,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "F"
+            },
+            "conditions": {
+              "ESR": "not specified in this evidence",
+              "COUT": "47 μF",
+              "capacitor_type": "not specified in this evidence",
+              "effective_vs_nominal": "not specified in this evidence"
+            },
+            "raw_condition_text": "Over operating junction temperature range (TJ = -40°C to +125°C), VIN = 1.4 V or VIN = VOUT(norm) + 0.4V (whichever is greater), VBIAS = open, VOUT(norm) = 0.8V(1), OUT connected to 50 Ω to GND(2), V_EN=1.1 V, CIN=10 μF, COUT=47 μF, CNR/SS=0 NF without CFF, and PG pin pulled up to VIN with 100 kΩ, unless otherwise noted.",
+            "applicable_mpn": [],
+            "package": null,
+            "footnotes": [],
+            "evidence": [
+              {
+                "chunk_id": "chunk-fb998a0fce7ae3a8958d764e",
+                "page": 6,
+                "bbox": [
+                  53.244,
+                  91.872,
+                  550.188,
+                  125.136
+                ],
+                "section_id": "sec-13b1c6d7cbc05921fae3",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.5 Electrical Characteristics: General",
+                "quote": "Over operating junction temperature range $( \\mathsf{T}_{\\mathsf{J}} = - 40^{\\circ} \\mathsf{C}$ to +125°C), $V _ { \\mathrm { { I N } } } = 1 . 4 V$ or $V_{IN} = V_{OUT(norm)} + 0.4V$ (whichever is greater), $V _ { \\mathrm { B I A S } } = \\m"
+              },
+              {
+                "chunk_id": "chunk-146865046578453edb67176e",
+                "page": 7,
+                "bbox": [
+                  53.244,
+                  91.872,
+                  550.188,
+                  125.136
+                ],
+                "section_id": "sec-a090030ab73b5856ae0e",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.6 Electrical Characteristics: TPS7A8400A",
+                "quote": "Over operating junction temperature range (TJ = –40°C to +125°C), $V _ { \\mathrm { { I N } } } = 1 . 4 V$ or $V _ { \\mathsf { I N } } = V _ { \\mathsf { O U T ( n o m ) } } + 0 . 4 \\; \\mathsf { V }$ (whichever is greater), $\\mathrm{V}_{\\math"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source",
+              "value_not_verbatim_in_cited_chunk"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-a2f9edf71ac2a522",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "min_output_capacitor",
+            "parameter_name": "最小输出电容要求 (Minimum Output Capacitor)",
+            "raw_name": "Output Capacitor",
+            "raw_symbol": "COUT",
+            "section_domain": "pin_functions",
+            "status": "found",
+            "value_type": "numeric",
+            "raw_values": {
+              "min": null,
+              "typ": null,
+              "max": null,
+              "nominal": "1 uF",
+              "unit": "uF"
+            },
+            "normalized_values": {
+              "min": null,
+              "typ": null,
+              "max": null,
+              "nominal": 1e-06,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "F"
+            },
+            "conditions": {
+              "capacitor_location": "BIAS pin to ground"
+            },
+            "raw_condition_text": "BIAS supply voltage. ... A 1-μF capacitor (0.47-μF capacitance) or larger must be connected between this pin and ground.",
+            "applicable_mpn": [
+              "TPS7A8400A",
+              "TPS7A8401A"
+            ],
+            "package": "RGR Package (VQFN)",
+            "footnotes": [],
+            "evidence": [
+              {
+                "chunk_id": "chunk-23c53ce23ba5b7f6dc38cddd",
+                "page": 3,
+                "bbox": [
+                  53.855999999999995,
+                  361.944,
+                  556.9200000000001,
+                  733.392
+                ],
+                "section_id": "sec-d0799a918498c0275b74",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 5 Pin Configuration and Functions",
+                "quote": "PIN: BIAS | TPS7A8400A: 12 | TPS7A8401A: 12 | I/O: I | DESCRIPTION: BIAS supply voltage. This pin enables the use of low-input voltage, low-output (LILO) voltage conditions (that is, V_{IN} = 1.2 \\text{ V}, V_{OUT} = 1 \\text{ V} ) to reduce"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-ce7b8540d66510a1",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "min_output_capacitor",
+            "parameter_name": "最小输出电容要求 (Minimum Output Capacitor)",
+            "raw_name": "Regulated output pin",
+            "raw_symbol": "OUT",
+            "section_domain": "pin_functions",
+            "status": "found",
+            "value_type": "expression",
+            "raw_values": {
+              "min": null,
+              "typ": null,
+              "max": null,
+              "nominal": "47 μF or larger (25 μF of capacitance or greater)",
+              "unit": "μF"
+            },
+            "normalized_values": {
+              "min": null,
+              "typ": null,
+              "max": null,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": "47 μF or larger (25 μF of capacitance or greater)",
+              "unit": "F"
+            },
+            "conditions": {},
+            "raw_condition_text": "A 47-μF or larger ceramic capacitor (25 μF of capacitance or greater) from OUT to ground is required for stability and must be placed as close as possible to the output.",
+            "applicable_mpn": [
+              "TPS7A8400A",
+              "TPS7A8401A"
+            ],
+            "package": "RGR Package (20-Pin VQFN)",
+            "footnotes": [],
+            "evidence": [
+              {
+                "chunk_id": "chunk-5469c5df9c35bd3120c15493",
+                "page": 4,
+                "bbox": [
+                  54.467999999999996,
+                  83.16,
+                  556.9200000000001,
+                  260.568
+                ],
+                "section_id": "sec-d0799a918498c0275b74",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 5 Pin Configuration and Functions",
+                "quote": "PIN: OUT | TPS7A8400A: 1, 19, 20 | TPS7A8401A: 1, 19, 20 | I/O: O | DESCRIPTION: Regulated output pin. A 47-μF or larger ceramic capacitor (25 μF of capacitance or greater) from OUT to ground is required for stability and must be placed as"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-ac809fcd33c53fb1",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "min_input_capacitor",
+            "parameter_name": "最小输入电容要求 (Minimum Input Capacitor)",
+            "raw_name": "Input capacitor",
+            "raw_symbol": "C_IN",
+            "section_domain": "recommended_operating",
+            "status": "found",
+            "value_type": "numeric",
+            "raw_values": {
+              "min": "10",
+              "typ": "47",
+              "max": null,
+              "nominal": null,
+              "unit": "μF"
+            },
+            "normalized_values": {
+              "min": 1e-05,
+              "typ": 4.7e-05,
+              "max": null,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "F"
+            },
+            "conditions": {},
+            "raw_condition_text": "over junction temperature range (unless otherwise noted)",
+            "applicable_mpn": [],
+            "package": null,
+            "footnotes": [
+              "(1) BIAS supply is required when the $\\nabla _ { \\mathbb { M } }$ supply is below 1.4 V. Conversely, no BIAS supply is required when the $\\nabla _ { \\mathbb { M } }$ supply is higher than or equal to 1.4 V. A BIAS supply helps improve dc and ac performance for $V _ { | \\mathsf { N } } \\leq 2 . 2 \\mathsf { V } .$",
+              "(2) This output voltage range does not include device accuracy or accuracy of the feedback resistors.",
+              "(3) The recommended output capacitors are selected to optimize PSRR for the frequency range of 400 kHz to 700 kHz. This frequency range is a typical value for dc-dc supplies.",
+              "(4) The 12.1-kΩ resistor is selected to optimize PSRR and noise by matching the internal $\\mathsf { R } _ { 1 }$ value.",
+              "(5) The upper limit for the $\\mathsf { R } _ { 2 }$ resistor is to ensure accuracy by making the current through the feedback network much larger than the leakage current into the feedback node."
+            ],
+            "evidence": [
+              {
+                "chunk_id": "chunk-5dae638a960d539a15e13207",
+                "page": 5,
+                "bbox": [
+                  54.467999999999996,
+                  99.0,
+                  556.308,
+                  321.552
+                ],
+                "section_id": "sec-9af0da5bab455f0fcfa8",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.3 Recommended Operating Conditions",
+                "quote": "column_1: C_{IN} | column_2: Input capacitor | MIN: 10 | NOM: 47 | UNIT: μF"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-d76acff455867efc",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "min_input_capacitor",
+            "parameter_name": "最小输入电容要求 (Minimum Input Capacitor)",
+            "raw_name": null,
+            "raw_symbol": "CIN",
+            "section_domain": "electrical_characteristics",
+            "status": "found",
+            "value_type": "numeric",
+            "raw_values": {
+              "min": null,
+              "typ": null,
+              "max": null,
+              "nominal": "10",
+              "unit": "μF"
+            },
+            "normalized_values": {
+              "min": null,
+              "typ": null,
+              "max": null,
+              "nominal": 1e-05,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "F"
+            },
+            "conditions": {
+              "CIN": "10 μF",
+              "capacitor_type": "not specified in this evidence"
+            },
+            "raw_condition_text": "Over operating junction temperature range (TJ = -40°C to +125°C), VIN = 1.4 V or VIN = VOUT(norm) + 0.4V (whichever is greater), VBIAS = open, VOUT(norm) = 0.8V(1), OUT connected to 50 Ω to GND(2), V_EN=1.1 V, CIN=10 μF, COUT=47 μF, CNR/SS=0 NF without CFF, and PG pin pulled up to VIN with 100 kΩ, unless otherwise noted.",
+            "applicable_mpn": [],
+            "package": null,
+            "footnotes": [],
+            "evidence": [
+              {
+                "chunk_id": "chunk-fb998a0fce7ae3a8958d764e",
+                "page": 6,
+                "bbox": [
+                  53.244,
+                  91.872,
+                  550.188,
+                  125.136
+                ],
+                "section_id": "sec-13b1c6d7cbc05921fae3",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.5 Electrical Characteristics: General",
+                "quote": "Over operating junction temperature range $( \\mathsf{T}_{\\mathsf{J}} = - 40^{\\circ} \\mathsf{C}$ to +125°C), $V _ { \\mathrm { { I N } } } = 1 . 4 V$ or $V_{IN} = V_{OUT(norm)} + 0.4V$ (whichever is greater), $V _ { \\mathrm { B I A S } } = \\m"
+              },
+              {
+                "chunk_id": "chunk-146865046578453edb67176e",
+                "page": 7,
+                "bbox": [
+                  53.244,
+                  91.872,
+                  550.188,
+                  125.136
+                ],
+                "section_id": "sec-a090030ab73b5856ae0e",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.6 Electrical Characteristics: TPS7A8400A",
+                "quote": "Over operating junction temperature range (TJ = –40°C to +125°C), $V _ { \\mathrm { { I N } } } = 1 . 4 V$ or $V _ { \\mathsf { I N } } = V _ { \\mathsf { O U T ( n o m ) } } + 0 . 4 \\; \\mathsf { V }$ (whichever is greater), $\\mathrm{V}_{\\math"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-19f2d2dc3bde6c94",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "min_input_capacitor",
+            "parameter_name": "最小输入电容要求 (Minimum Input Capacitor)",
+            "raw_name": "Input Capacitor",
+            "raw_symbol": "CIN",
+            "section_domain": "pin_functions",
+            "status": "found",
+            "value_type": "numeric",
+            "raw_values": {
+              "min": null,
+              "typ": null,
+              "max": null,
+              "nominal": "10 uF",
+              "unit": "uF"
+            },
+            "normalized_values": {
+              "min": null,
+              "typ": null,
+              "max": null,
+              "nominal": 1e-05,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "F"
+            },
+            "conditions": {
+              "capacitor_type": "ceramic",
+              "effective_capacitance": "≥5 uF"
+            },
+            "raw_condition_text": "Input supply voltage pin. A 10-μF or larger ceramic capacitor (5 μF of capacitance or greater) from IN to ground is required to reduce the impedance of the input supply.",
+            "applicable_mpn": [
+              "TPS7A8400A",
+              "TPS7A8401A"
+            ],
+            "package": "RGR Package (VQFN)",
+            "footnotes": [],
+            "evidence": [
+              {
+                "chunk_id": "chunk-1aeca342e71e6f3c993b0526",
+                "page": 3,
+                "bbox": [
+                  53.855999999999995,
+                  361.944,
+                  556.9200000000001,
+                  733.392
+                ],
+                "section_id": "sec-d0799a918498c0275b74",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 5 Pin Configuration and Functions",
+                "quote": "PIN: IN | TPS7A8400A: 15-17 | TPS7A8401A: 15-17 | I/O: I | DESCRIPTION: Input supply voltage pin. A 10- \\mu\\text{F} or larger ceramic capacitor (5 \\mu\\text{F} of capacitance or greater) from IN to ground is required to reduce the impedance"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-d8b6834f34dbd62f",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "operating_temperature",
+            "parameter_name": "工作温度范围 (Operating Temperature Range)",
+            "raw_name": "Operating junction temperature",
+            "raw_symbol": "T_J",
+            "section_domain": "recommended_operating",
+            "status": "found",
+            "value_type": "range",
+            "raw_values": {
+              "min": "-40",
+              "typ": null,
+              "max": "125",
+              "nominal": null,
+              "unit": "°C"
+            },
+            "normalized_values": {
+              "min": -40.0,
+              "typ": null,
+              "max": 125.0,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "C"
+            },
+            "conditions": {
+              "ambient_or_junction": "junction"
+            },
+            "raw_condition_text": "over junction temperature range (unless otherwise noted)",
+            "applicable_mpn": [],
+            "package": null,
+            "footnotes": [
+              "(1) BIAS supply is required when the $\\nabla _ { \\mathbb { M } }$ supply is below 1.4 V. Conversely, no BIAS supply is required when the $\\nabla _ { \\mathbb { M } }$ supply is higher than or equal to 1.4 V. A BIAS supply helps improve dc and ac performance for $V _ { | \\mathsf { N } } \\leq 2 . 2 \\mathsf { V } .$",
+              "(2) This output voltage range does not include device accuracy or accuracy of the feedback resistors.",
+              "(3) The recommended output capacitors are selected to optimize PSRR for the frequency range of 400 kHz to 700 kHz. This frequency range is a typical value for dc-dc supplies.",
+              "(4) The 12.1-kΩ resistor is selected to optimize PSRR and noise by matching the internal $\\mathsf { R } _ { 1 }$ value.",
+              "(5) The upper limit for the $\\mathsf { R } _ { 2 }$ resistor is to ensure accuracy by making the current through the feedback network much larger than the leakage current into the feedback node.",
+              "(1) $\\mathsf { V _ { O U T ( n o m ) } }$ is the calculated $\\mathsf { V _ { O U T } }$ target value from the ANY-OUT in a fixed configuration. In an adjustable configuration, $\\mathsf { V _ { O U T ( n o m ) } }$ is the expected $\\mathsf { V _ { O U T } }$ value set by the external feedback resistors.",
+              "(2) This $5 0 - \\Omega$ load is disconnected when the test conditions specify $\\mathsf { a n l } _ { \\mathsf { O U T } }$ value."
+            ],
+            "evidence": [
+              {
+                "chunk_id": "chunk-3ff56d8211b62fc8e3773b9b",
+                "page": 5,
+                "bbox": [
+                  54.467999999999996,
+                  99.0,
+                  556.308,
+                  321.552
+                ],
+                "section_id": "sec-9af0da5bab455f0fcfa8",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.3 Recommended Operating Conditions",
+                "quote": "column_1: T_J | column_2: Operating junction temperature | MIN: -40 | MAX: 125 | UNIT: °C"
+              },
+              {
+                "chunk_id": "chunk-8c2a1860f8999caab87a4e54",
+                "page": 6,
+                "bbox": [
+                  54.467999999999996,
+                  125.928,
+                  556.9200000000001,
+                  388.872
+                ],
+                "section_id": "sec-13b1c6d7cbc05921fae3",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.5 Electrical Characteristics: General",
+                "quote": "PARAMETER: T_J | PARAMETER: Operating junction temperature | MIN: -40 | MAX: 125 | UNIT: °C"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          },
+          {
+            "fact_id": "fact-ecbbb98f437df92d",
+            "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+            "artifact_version": "3be756fea1ebc1e1",
+            "component_code": null,
+            "parameter_key": "operating_temperature",
+            "parameter_name": "工作温度范围 (Operating Temperature Range)",
+            "raw_name": "operating junction temperature range",
+            "raw_symbol": "T_J",
+            "section_domain": "electrical_characteristics",
+            "status": "found",
+            "value_type": "range",
+            "raw_values": {
+              "min": "-40",
+              "typ": null,
+              "max": "+125",
+              "nominal": null,
+              "unit": "°C"
+            },
+            "normalized_values": {
+              "min": -40.0,
+              "typ": null,
+              "max": 125.0,
+              "nominal": null,
+              "expression_min": null,
+              "expression_typ": null,
+              "expression_max": null,
+              "expression_nominal": null,
+              "unit": "C"
+            },
+            "conditions": {
+              "ambient_or_junction": "junction"
+            },
+            "raw_condition_text": "Over operating junction temperature range (T_J = -40°C to +125°C). Typical values are at T_J = 25°C.",
+            "applicable_mpn": [
+              "TPS7A8400A"
+            ],
+            "package": null,
+            "footnotes": [],
+            "evidence": [
+              {
+                "chunk_id": "chunk-d7f29a041087c21aefafdb26",
+                "page": 8,
+                "bbox": [
+                  53.244,
+                  91.872,
+                  550.188,
+                  125.136
+                ],
+                "section_id": "sec-97e1c453c804c5c8fde3",
+                "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.7 Electrical Characteristics: TPS7A8401A",
+                "quote": "Over operating junction temperature range $( \\mathsf{T}_{\\mathsf{J}} = - 40^{\\circ} \\mathsf{C}$ to +125°C), $V _ { \\mathrm { { I N } } } = 1 . 4 V$ or $V _ { \\mathsf { I N } } = V _ { \\mathsf { O U T ( n o m ) } } + 0 . 4 V$ (whichever is g"
+              }
+            ],
+            "conflict": false,
+            "warnings": [
+              "evidence_quote_replaced_with_source"
+            ],
+            "extraction_method": "llm_structured_v1",
+            "schema_version": "1.0.0",
+            "extractor_version": "1.0.0",
+            "created_at": "2026-12-11T01:21:38.266618Z",
+            "updated_at": "2026-12-11T01:21:38.266618Z"
+          }
+        ],
+        "warnings": [],
+        "error": null
+      }
+    ],
+    "warnings": [],
+    "error": null,
+    "schema_version": "1.0.0",
+    "extractor_version": "1.0.0",
+    "created_at": "2026-12-11T01:15:11.046056Z",
+    "updated_at": "2026-12-11T01:21:38.316143Z"
+  }
+}

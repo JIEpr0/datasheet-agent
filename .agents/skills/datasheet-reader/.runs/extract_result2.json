@@ -1,0 +1,902 @@
+{
+  "wait_status": "finished",
+  "kind": "extraction",
+  "id": "ext-0826071571ff4879",
+  "polls": 1,
+  "elapsed_seconds": 0.009,
+  "response": {
+    "http_status": 200,
+    "elapsed_seconds": 0.009,
+    "request_id": "a7ab25b268d749b99bf8b7724e8c8a84",
+    "payload": {
+      "job_id": "ext-0826071571ff4879",
+      "request_fingerprint": "c86ba8816cc4daf2",
+      "document_ids": [
+        "doc-70f97f78f6633aaf6bcadf446cb2969e"
+      ],
+      "profile_id": null,
+      "parameter_keys": [
+        "vds_max",
+        "vgs_max",
+        "vgs_th",
+        "rds_on",
+        "id_continuous",
+        "qg_total",
+        "operating_temperature"
+      ],
+      "target_mpn": null,
+      "status": "completed",
+      "results": [
+        {
+          "document_id": "doc-70f97f78f6633aaf6bcadf446cb2969e",
+          "source_name": "SPT202005217652414.pdf",
+          "component_code": null,
+          "revision": null,
+          "artifact_version": "a64ab3d7b4fa29a3",
+          "status": "completed",
+          "cached": true,
+          "facts": [
+            {
+              "fact_id": "fact-c8021950be5139a8",
+              "document_id": "doc-70f97f78f6633aaf6bcadf446cb2969e",
+              "artifact_version": "a64ab3d7b4fa29a3",
+              "component_code": null,
+              "parameter_key": "id_continuous",
+              "parameter_name": "持续漏极电流 (Continuous Drain Current)",
+              "raw_name": "drain current",
+              "raw_symbol": "I_D",
+              "section_domain": "absolute_max_ratings",
+              "status": "found",
+              "value_type": "numeric",
+              "raw_values": {
+                "min": null,
+                "typ": null,
+                "max": "0.95",
+                "nominal": null,
+                "unit": "A"
+              },
+              "normalized_values": {
+                "min": null,
+                "typ": null,
+                "max": 0.95,
+                "nominal": null,
+                "expression_min": null,
+                "expression_typ": null,
+                "expression_max": null,
+                "expression_nominal": null,
+                "unit": "A"
+              },
+              "conditions": {
+                "t": "≤5 s",
+                "V_GS": "4.5 V",
+                "T_amb": "25°C"
+              },
+              "raw_condition_text": "V_{GS}=4.5 V; T_{amb}=25°C; t≤5 s",
+              "applicable_mpn": [],
+              "package": null,
+              "footnotes": [
+                "[1] Device mounted on an FR4 Printed-Circuit Board (PCB), single-sided copper, tin-plated, mounting pad for drain 6 cm^2",
+                "[1] Device mounted on an FR4 Printed-Circuit Board (PCB), single-sided copper, tin-plated, mounting pad for drain $6 \\mathsf { c m } ^ { 2 }$",
+                "[2] Device mounted on an FR4 PCB, single-sided copper, tin-plated and standard footprint."
+              ],
+              "evidence": [
+                {
+                  "chunk_id": "chunk-ab54604a0134ad84d174bf20",
+                  "page": 3,
+                  "bbox": [
+                    48.217276977539065,
+                    181.00613006591797,
+                    547.0577474365234,
+                    503.44960827636714
+                  ],
+                  "section_id": "sec-e21dfed2972981809520",
+                  "section_title": "8. Limiting values",
+                  "quote": "Symbol: I_D | Parameter: drain current | Conditions: V_{GS}=4.5 V; T_{amb}=25°C; t≤5 s | Max: 0.95 | Unit: A"
+                }
+              ],
+              "conflict": false,
+              "warnings": [],
+              "extraction_method": "llm_structured_v1",
+              "schema_version": "1.0.0",
+              "extractor_version": "1.0.0",
+              "created_at": "2026-12-09T14:48:25.740404Z",
+              "updated_at": "2026-12-09T14:48:25.740404Z"
+            },
+            {
+              "fact_id": "fact-ec6520f7f0ec030a",
+              "document_id": "doc-70f97f78f6633aaf6bcadf446cb2969e",
+              "artifact_version": "a64ab3d7b4fa29a3",
+              "component_code": null,
+              "parameter_key": "id_continuous",
+              "parameter_name": "持续漏极电流 (Continuous Drain Current)",
+              "raw_name": "drain current",
+              "raw_symbol": "I_D",
+              "section_domain": "absolute_max_ratings",
+              "status": "found",
+              "value_type": "numeric",
+              "raw_values": {
+                "min": null,
+                "typ": null,
+                "max": "0.5",
+                "nominal": null,
+                "unit": "A"
+              },
+              "normalized_values": {
+                "min": null,
+                "typ": null,
+                "max": 0.5,
+                "nominal": null,
+                "expression_min": null,
+                "expression_typ": null,
+                "expression_max": null,
+                "expression_nominal": null,
+                "unit": "A"
+              },
+              "conditions": {
+                "V_GS": "4.5 V",
+                "T_amb": "100°C"
+              },
+              "raw_condition_text": "V_{GS}=4.5 V; T_{amb}=100°C",
+              "applicable_mpn": [],
+              "package": null,
+              "footnotes": [
+                "[1] Device mounted on an FR4 Printed-Circuit Board (PCB), single-sided copper, tin-plated, mounting pad for drain 6 cm^2",
+                "[1] Device mounted on an FR4 Printed-Circuit Board (PCB), single-sided copper, tin-plated, mounting pad for drain $6 \\mathsf { c m } ^ { 2 }$",
+                "[2] Device mounted on an FR4 PCB, single-sided copper, tin-plated and standard footprint."
+              ],
+              "evidence": [
+                {
+                  "chunk_id": "chunk-2fc69673ca3c6b4a47fe1d83",
+                  "page": 3,
+                  "bbox": [
+                    48.217276977539065,
+                    181.00613006591797,
+                    547.0577474365234,
+                    503.44960827636714
+                  ],
+                  "section_id": "sec-e21dfed2972981809520",
+                  "section_title": "8. Limiting values",
+                  "quote": "Symbol: I_D | Parameter: drain current | Conditions: V_{GS}=4.5 V; T_{amb}=100°C | Max: 0.5 | Unit: A"
+                }
+              ],
+              "conflict": false,
+              "warnings": [],
+              "extraction_method": "llm_structured_v1",
+              "schema_version": "1.0.0",
+              "extractor_version": "1.0.0",
+              "created_at": "2026-12-09T14:48:25.740404Z",
+              "updated_at": "2026-12-09T14:48:25.740404Z"
+            },
+            {
+              "fact_id": "fact-eeb8f809966cc7f9",
+              "document_id": "doc-70f97f78f6633aaf6bcadf446cb2969e",
+              "artifact_version": "a64ab3d7b4fa29a3",
+              "component_code": null,
+              "parameter_key": "id_continuous",
+              "parameter_name": "持续漏极电流 (Continuous Drain Current)",
+              "raw_name": "drain current",
+              "raw_symbol": "I_D",
+              "section_domain": "absolute_max_ratings",
+              "status": "found",
+              "value_type": "numeric",
+              "raw_values": {
+                "min": null,
+                "typ": null,
+                "max": "0.87",
+                "nominal": null,
+                "unit": "A"
+              },
+              "normalized_values": {
+                "min": null,
+                "typ": null,
+                "max": 0.87,
+                "nominal": null,
+                "expression_min": null,
+                "expression_typ": null,
+                "expression_max": null,
+                "expression_nominal": null,
+                "unit": "A"
+              },
+              "conditions": {
+                "V_GS": "4.5 V",
+                "T_amb": "25°C"
+              },
+              "raw_condition_text": "V_{GS}=4.5 V; T_{amb}=25°C",
+              "applicable_mpn": [],
+              "package": null,
+              "footnotes": [
+                "[1] Device mounted on an FR4 Printed-Circuit Board (PCB), single-sided copper, tin-plated, mounting pad for drain 6 cm^2",
+                "[1] Device mounted on an FR4 Printed-Circuit Board (PCB), single-sided copper, tin-plated, mounting pad for drain $6 \\mathsf { c m } ^ { 2 }$",
+                "[2] Device mounted on an FR4 PCB, single-sided copper, tin-plated and standard footprint."
+              ],
+              "evidence": [
+                {
+                  "chunk_id": "chunk-45e2dadb8498fe5bc001f789",
+                  "page": 3,
+                  "bbox": [
+                    48.217276977539065,
+                    181.00613006591797,
+                    547.0577474365234,
+                    503.44960827636714
+                  ],
+                  "section_id": "sec-e21dfed2972981809520",
+                  "section_title": "8. Limiting values",
+                  "quote": "Symbol: I_D | Parameter: drain current | Conditions: V_{GS}=4.5 V; T_{amb}=25°C | Max: 0.87 | Unit: A"
+                }
+              ],
+              "conflict": false,
+              "warnings": [],
+              "extraction_method": "llm_structured_v1",
+              "schema_version": "1.0.0",
+              "extractor_version": "1.0.0",
+              "created_at": "2026-12-09T14:48:25.740404Z",
+              "updated_at": "2026-12-09T14:48:25.740404Z"
+            },
+            {
+              "fact_id": "fact-1ad39968a96ebd3d",
+              "document_id": "doc-70f97f78f6633aaf6bcadf446cb2969e",
+              "artifact_version": "a64ab3d7b4fa29a3",
+              "component_code": null,
+              "parameter_key": "operating_temperature",
+              "parameter_name": "工作温度范围 (Operating Temperature Range)",
+              "raw_name": "ambient temperature",
+              "raw_symbol": "T_{amb}",
+              "section_domain": "absolute_max_ratings",
+              "status": "found",
+              "value_type": "range",
+              "raw_values": {
+                "min": "-55",
+                "typ": null,
+                "max": "150",
+                "nominal": null,
+                "unit": "°C"
+              },
+              "normalized_values": {
+                "min": -55.0,
+                "typ": null,
+                "max": 150.0,
+                "nominal": null,
+                "expression_min": null,
+                "expression_typ": null,
+                "expression_max": null,
+                "expression_nominal": null,
+                "unit": "C"
+              },
+              "conditions": {
+                "ambient_or_junction": "ambient"
+              },
+              "raw_condition_text": "",
+              "applicable_mpn": [],
+              "package": null,
+              "footnotes": [
+                "[1] Device mounted on an FR4 Printed-Circuit Board (PCB), single-sided copper, tin-plated, mounting pad for drain $6 \\mathsf { c m } ^ { 2 }$",
+                "[2] Device mounted on an FR4 PCB, single-sided copper, tin-plated and standard footprint."
+              ],
+              "evidence": [
+                {
+                  "chunk_id": "chunk-5d549438f4327d31ade1139d",
+                  "page": 3,
+                  "bbox": [
+                    48.217276977539065,
+                    181.00613006591797,
+                    547.0577474365234,
+                    503.44960827636714
+                  ],
+                  "section_id": "sec-e21dfed2972981809520",
+                  "section_title": "8. Limiting values",
+                  "quote": "Symbol: T_{amb} | Parameter: ambient temperature | Min: -55 | Max: 150 | Unit: °C"
+                }
+              ],
+              "conflict": false,
+              "warnings": [],
+              "extraction_method": "llm_structured_v1",
+              "schema_version": "1.0.0",
+              "extractor_version": "1.0.0",
+              "created_at": "2026-12-09T14:48:25.740404Z",
+              "updated_at": "2026-12-09T14:48:25.740404Z"
+            },
+            {
+              "fact_id": "fact-ef6b2d44fcdde818",
+              "document_id": "doc-70f97f78f6633aaf6bcadf446cb2969e",
+              "artifact_version": "a64ab3d7b4fa29a3",
+              "component_code": null,
+              "parameter_key": "operating_temperature",
+              "parameter_name": "工作温度范围 (Operating Temperature Range)",
+              "raw_name": "junction temperature",
+              "raw_symbol": "T_j",
+              "section_domain": "absolute_max_ratings",
+              "status": "found",
+              "value_type": "range",
+              "raw_values": {
+                "min": "-55",
+                "typ": null,
+                "max": "150",
+                "nominal": null,
+                "unit": "°C"
+              },
+              "normalized_values": {
+                "min": -55.0,
+                "typ": null,
+                "max": 150.0,
+                "nominal": null,
+                "expression_min": null,
+                "expression_typ": null,
+                "expression_max": null,
+                "expression_nominal": null,
+                "unit": "C"
+              },
+              "conditions": {
+                "ambient_or_junction": "junction"
+              },
+              "raw_condition_text": "",
+              "applicable_mpn": [],
+              "package": null,
+              "footnotes": [
+                "[1] Device mounted on an FR4 Printed-Circuit Board (PCB), single-sided copper, tin-plated, mounting pad for drain $6 \\mathsf { c m } ^ { 2 }$",
+                "[2] Device mounted on an FR4 PCB, single-sided copper, tin-plated and standard footprint."
+              ],
+              "evidence": [
+                {
+                  "chunk_id": "chunk-1d3977eecc9b6f244822479a",
+                  "page": 3,
+                  "bbox": [
+                    48.217276977539065,
+                    181.00613006591797,
+                    547.0577474365234,
+                    503.44960827636714
+                  ],
+                  "section_id": "sec-e21dfed2972981809520",
+                  "section_title": "8. Limiting values",
+                  "quote": "Symbol: T_j | Parameter: junction temperature | Min: -55 | Max: 150 | Unit: °C"
+                }
+              ],
+              "conflict": false,
+              "warnings": [],
+              "extraction_method": "llm_structured_v1",
+              "schema_version": "1.0.0",
+              "extractor_version": "1.0.0",
+              "created_at": "2026-12-09T14:48:25.740404Z",
+              "updated_at": "2026-12-09T14:48:25.740404Z"
+            },
+            {
+              "fact_id": "fact-6ccd34131fc18f01",
+              "document_id": "doc-70f97f78f6633aaf6bcadf446cb2969e",
+              "artifact_version": "a64ab3d7b4fa29a3",
+              "component_code": null,
+              "parameter_key": "qg_total",
+              "parameter_name": "总栅极电荷 (Total Gate Charge)",
+              "raw_name": "total gate charge",
+              "raw_symbol": "Q_{G(tot)}",
+              "section_domain": "electrical_characteristics",
+              "status": "found",
+              "value_type": "numeric",
+              "raw_values": {
+                "min": null,
+                "typ": "1.05",
+                "max": "1.65",
+                "nominal": null,
+                "unit": "nC"
+              },
+              "normalized_values": {
+                "min": null,
+                "typ": 1.05e-09,
+                "max": 1.65e-09,
+                "nominal": null,
+                "expression_min": null,
+                "expression_typ": null,
+                "expression_max": null,
+                "expression_nominal": null,
+                "unit": "C"
+              },
+              "conditions": {
+                "ID": "0.9 A",
+                "Tj": "25 °C",
+                "VDS": "15 V",
+                "VGS": "4.5 V"
+              },
+              "raw_condition_text": "V_{DS}=15 V; I_D=0.9 A; V_{GS}=4.5 V; T_j=25 °C",
+              "applicable_mpn": [],
+              "package": null,
+              "footnotes": [],
+              "evidence": [
+                {
+                  "chunk_id": "chunk-8ce98a9ea4df84ff69d37cd1",
+                  "page": 7,
+                  "bbox": [
+                    48.217276977539065,
+                    168.37779541015627,
+                    546.4624724121094,
+                    684.4557383422851
+                  ],
+                  "section_id": "sec-6df849d8c45a2092c881",
+                  "section_title": "10. Characteristics",
+                  "quote": "Q_{G(tot)} | total gate charge | V_{DS}=15 V; I_D=0.9 A; V_{GS}=4.5 V; T_j=25 °C | Typ: 1.05 | Max: 1.65 | nC"
+                }
+              ],
+              "conflict": false,
+              "warnings": [],
+              "extraction_method": "llm_structured_v1",
+              "schema_version": "1.0.0",
+              "extractor_version": "1.0.0",
+              "created_at": "2026-12-09T14:48:25.740404Z",
+              "updated_at": "2026-12-09T14:48:25.740404Z"
+            },
+            {
+              "fact_id": "fact-0bfed0714c031f7c",
+              "document_id": "doc-70f97f78f6633aaf6bcadf446cb2969e",
+              "artifact_version": "a64ab3d7b4fa29a3",
+              "component_code": null,
+              "parameter_key": "rds_on",
+              "parameter_name": "导通电阻 (Drain-Source On-Resistance)",
+              "raw_name": "drain-source on-state resistance",
+              "raw_symbol": "R_{DSon}",
+              "section_domain": "electrical_characteristics",
+              "status": "found",
+              "value_type": "numeric",
+              "raw_values": {
+                "min": null,
+                "typ": "267",
+                "max": "319",
+                "nominal": null,
+                "unit": "mΩ"
+              },
+              "normalized_values": {
+                "min": null,
+                "typ": 0.267,
+                "max": 0.319,
+                "nominal": null,
+                "expression_min": null,
+                "expression_typ": null,
+                "expression_max": null,
+                "expression_nominal": null,
+                "unit": "Ohm"
+              },
+              "conditions": {
+                "ID": "0.8 A",
+                "Tj": "25 °C",
+                "VGS": "2.5 V"
+              },
+              "raw_condition_text": "V_{GS}=2.5 V; I_D=0.8 A; T_j=25 °C",
+              "applicable_mpn": [],
+              "package": null,
+              "footnotes": [],
+              "evidence": [
+                {
+                  "chunk_id": "chunk-3b965a02cc4ec09b708933c0",
+                  "page": 7,
+                  "bbox": [
+                    48.217276977539065,
+                    168.37779541015627,
+                    546.4624724121094,
+                    684.4557383422851
+                  ],
+                  "section_id": "sec-6df849d8c45a2092c881",
+                  "section_title": "10. Characteristics",
+                  "quote": "R_{DSon} | drain-source on-state resistance | V_{GS}=2.5 V; I_D=0.8 A; T_j=25 °C | Typ: 267 | Max: 319 | mΩ"
+                }
+              ],
+              "conflict": false,
+              "warnings": [],
+              "extraction_method": "llm_structured_v1",
+              "schema_version": "1.0.0",
+              "extractor_version": "1.0.0",
+              "created_at": "2026-12-09T14:48:25.740404Z",
+              "updated_at": "2026-12-09T14:48:25.740404Z"
+            },
+            {
+              "fact_id": "fact-bd8f6065ebb145a5",
+              "document_id": "doc-70f97f78f6633aaf6bcadf446cb2969e",
+              "artifact_version": "a64ab3d7b4fa29a3",
+              "component_code": null,
+              "parameter_key": "rds_on",
+              "parameter_name": "导通电阻 (Drain-Source On-Resistance)",
+              "raw_name": "drain-source on-state resistance",
+              "raw_symbol": "R_{DSon}",
+              "section_domain": "electrical_characteristics",
+              "status": "found",
+              "value_type": "numeric",
+              "raw_values": {
+                "min": null,
+                "typ": "211",
+                "max": "252",
+                "nominal": null,
+                "unit": "mΩ"
+              },
+              "normalized_values": {
+                "min": null,
+                "typ": 0.211,
+                "max": 0.252,
+                "nominal": null,
+                "expression_min": null,
+                "expression_typ": null,
+                "expression_max": null,
+                "expression_nominal": null,
+                "unit": "Ohm"
+              },
+              "conditions": {
+                "ID": "0.9 A",
+                "Tj": "25 °C",
+                "VGS": "4.5 V"
+              },
+              "raw_condition_text": "V_{GS}=4.5 V; I_D=0.9 A; T_j=25 °C",
+              "applicable_mpn": [],
+              "package": null,
+              "footnotes": [
+                "[1] Device mounted on an FR4 Printed-Circuit Board (PCB), single-sided copper, tin-plated, mounting pad for drain $6 { \\sf c m } ^ { 2 } .$"
+              ],
+              "evidence": [
+                {
+                  "chunk_id": "chunk-b8cb52ffd52f79a5b6bc67c8",
+                  "page": 1,
+                  "bbox": [
+                    48.217276977539065,
+                    477.3510499877929,
+                    547.0577474365234,
+                    615.4208422241211
+                  ],
+                  "section_id": "sec-319d1a2ab6990b548579",
+                  "section_title": "4. Quick reference data",
+                  "quote": "R_{DSon} | drain-source on-state resistance | V_{GS}=4.5 V; I_D=0.9 A; T_j=25 °C | Typ: 211 | Max: 252 | mΩ"
+                },
+                {
+                  "chunk_id": "chunk-4ddd6adda8bad51b8f3373ec",
+                  "page": 7,
+                  "bbox": [
+                    48.217276977539065,
+                    168.37779541015627,
+                    546.4624724121094,
+                    684.4557383422851
+                  ],
+                  "section_id": "sec-6df849d8c45a2092c881",
+                  "section_title": "10. Characteristics",
+                  "quote": "R_{DSon} | drain-source on-state resistance | V_{GS}=4.5 V; I_D=0.9 A; T_j=25 °C | Typ: 211 | Max: 252 | mΩ"
+                }
+              ],
+              "conflict": false,
+              "warnings": [],
+              "extraction_method": "llm_structured_v1",
+              "schema_version": "1.0.0",
+              "extractor_version": "1.0.0",
+              "created_at": "2026-12-09T14:48:25.740404Z",
+              "updated_at": "2026-12-09T14:48:25.740404Z"
+            },
+            {
+              "fact_id": "fact-db845caa6223bcd7",
+              "document_id": "doc-70f97f78f6633aaf6bcadf446cb2969e",
+              "artifact_version": "a64ab3d7b4fa29a3",
+              "component_code": null,
+              "parameter_key": "rds_on",
+              "parameter_name": "导通电阻 (Drain-Source On-Resistance)",
+              "raw_name": "drain-source on-state resistance",
+              "raw_symbol": "R_{DSon}",
+              "section_domain": "electrical_characteristics",
+              "status": "found",
+              "value_type": "numeric",
+              "raw_values": {
+                "min": null,
+                "typ": "344",
+                "max": "411",
+                "nominal": null,
+                "unit": "mΩ"
+              },
+              "normalized_values": {
+                "min": null,
+                "typ": 0.344,
+                "max": 0.411,
+                "nominal": null,
+                "expression_min": null,
+                "expression_typ": null,
+                "expression_max": null,
+                "expression_nominal": null,
+                "unit": "Ohm"
+              },
+              "conditions": {
+                "ID": "0.9 A",
+                "Tj": "150 °C",
+                "VGS": "4.5 V"
+              },
+              "raw_condition_text": "V_{GS}=4.5 V; I_D=0.9 A; T_j=150 °C",
+              "applicable_mpn": [],
+              "package": null,
+              "footnotes": [],
+              "evidence": [
+                {
+                  "chunk_id": "chunk-a8beac878d79e910408000ec",
+                  "page": 7,
+                  "bbox": [
+                    48.217276977539065,
+                    168.37779541015627,
+                    546.4624724121094,
+                    684.4557383422851
+                  ],
+                  "section_id": "sec-6df849d8c45a2092c881",
+                  "section_title": "10. Characteristics",
+                  "quote": "R_{DSon} | drain-source on-state resistance | V_{GS}=4.5 V; I_D=0.9 A; T_j=150 °C | Typ: 344 | Max: 411 | mΩ"
+                }
+              ],
+              "conflict": false,
+              "warnings": [],
+              "extraction_method": "llm_structured_v1",
+              "schema_version": "1.0.0",
+              "extractor_version": "1.0.0",
+              "created_at": "2026-12-09T14:48:25.740404Z",
+              "updated_at": "2026-12-09T14:48:25.740404Z"
+            },
+            {
+              "fact_id": "fact-1c599b6b251c7bf5",
+              "document_id": "doc-70f97f78f6633aaf6bcadf446cb2969e",
+              "artifact_version": "a64ab3d7b4fa29a3",
+              "component_code": null,
+              "parameter_key": "vds_max",
+              "parameter_name": "漏源耐压 (Drain-Source Breakdown / Max Voltage)",
+              "raw_name": "drain-source breakdown voltage",
+              "raw_symbol": "V_{(BR)DSS}",
+              "section_domain": "electrical_characteristics",
+              "status": "found",
+              "value_type": "numeric",
+              "raw_values": {
+                "min": "30",
+                "typ": null,
+                "max": null,
+                "nominal": null,
+                "unit": "V"
+              },
+              "normalized_values": {
+                "min": 30.0,
+                "typ": null,
+                "max": null,
+                "nominal": null,
+                "expression_min": null,
+                "expression_typ": null,
+                "expression_max": null,
+                "expression_nominal": null,
+                "unit": "V"
+              },
+              "conditions": {
+                "ID": "250 μA",
+                "Tj": "25 °C",
+                "VGS": "0 V"
+              },
+              "raw_condition_text": "I_D=250 μA; V_{GS}=0 V; T_j=25 °C",
+              "applicable_mpn": [],
+              "package": null,
+              "footnotes": [],
+              "evidence": [
+                {
+                  "chunk_id": "chunk-5388006180dcc5bc0d878dd0",
+                  "page": 7,
+                  "bbox": [
+                    48.217276977539065,
+                    168.37779541015627,
+                    546.4624724121094,
+                    684.4557383422851
+                  ],
+                  "section_id": "sec-6df849d8c45a2092c881",
+                  "section_title": "10. Characteristics",
+                  "quote": "V_{(BR)DSS} | drain-source breakdown voltage | I_D=250 μA; V_{GS}=0 V; T_j=25 °C | Min: 30 | V"
+                }
+              ],
+              "conflict": false,
+              "warnings": [],
+              "extraction_method": "llm_structured_v1",
+              "schema_version": "1.0.0",
+              "extractor_version": "1.0.0",
+              "created_at": "2026-12-09T14:48:25.740404Z",
+              "updated_at": "2026-12-09T14:48:25.740404Z"
+            },
+            {
+              "fact_id": "fact-72fe3d1c36eeb1cb",
+              "document_id": "doc-70f97f78f6633aaf6bcadf446cb2969e",
+              "artifact_version": "a64ab3d7b4fa29a3",
+              "component_code": null,
+              "parameter_key": "vds_max",
+              "parameter_name": "漏源耐压 (Drain-Source Breakdown / Max Voltage)",
+              "raw_name": "drain-source voltage",
+              "raw_symbol": "V_{DS}",
+              "section_domain": "absolute_max_ratings",
+              "status": "found",
+              "value_type": "numeric",
+              "raw_values": {
+                "min": null,
+                "typ": null,
+                "max": "30",
+                "nominal": null,
+                "unit": "V"
+              },
+              "normalized_values": {
+                "min": null,
+                "typ": null,
+                "max": 30.0,
+                "nominal": null,
+                "expression_min": null,
+                "expression_typ": null,
+                "expression_max": null,
+                "expression_nominal": null,
+                "unit": "V"
+              },
+              "conditions": {
+                "T_j": "25°C"
+              },
+              "raw_condition_text": "T_j=25°C",
+              "applicable_mpn": [],
+              "package": null,
+              "footnotes": [
+                "[1] Device mounted on an FR4 Printed-Circuit Board (PCB), single-sided copper, tin-plated, mounting pad for drain $6 \\mathsf { c m } ^ { 2 }$",
+                "[2] Device mounted on an FR4 PCB, single-sided copper, tin-plated and standard footprint.",
+                "[1] Device mounted on an FR4 Printed-Circuit Board (PCB), single-sided copper, tin-plated, mounting pad for drain $6 { \\sf c m } ^ { 2 } .$"
+              ],
+              "evidence": [
+                {
+                  "chunk_id": "chunk-dc1eda5a5cd327413e7fd054",
+                  "page": 3,
+                  "bbox": [
+                    48.217276977539065,
+                    181.00613006591797,
+                    547.0577474365234,
+                    503.44960827636714
+                  ],
+                  "section_id": "sec-e21dfed2972981809520",
+                  "section_title": "8. Limiting values",
+                  "quote": "Symbol: V_{DS} | Parameter: drain-source voltage | Conditions: T_j=25°C | Max: 30 | Unit: V"
+                },
+                {
+                  "chunk_id": "chunk-cbf9ece0922acb38213a2db4",
+                  "page": 1,
+                  "bbox": [
+                    48.217276977539065,
+                    477.3510499877929,
+                    547.0577474365234,
+                    615.4208422241211
+                  ],
+                  "section_id": "sec-319d1a2ab6990b548579",
+                  "section_title": "4. Quick reference data",
+                  "quote": "V_{DS} | drain-source voltage | T_j=25°C | Max: 30 | V"
+                }
+              ],
+              "conflict": false,
+              "warnings": [],
+              "extraction_method": "llm_structured_v1",
+              "schema_version": "1.0.0",
+              "extractor_version": "1.0.0",
+              "created_at": "2026-12-09T14:48:25.740404Z",
+              "updated_at": "2026-12-09T14:48:25.740404Z"
+            },
+            {
+              "fact_id": "fact-28e2dd42f56ab90c",
+              "document_id": "doc-70f97f78f6633aaf6bcadf446cb2969e",
+              "artifact_version": "a64ab3d7b4fa29a3",
+              "component_code": null,
+              "parameter_key": "vgs_max",
+              "parameter_name": "栅源最大电压 (Gate-Source Max Voltage)",
+              "raw_name": "gate-source voltage",
+              "raw_symbol": "V_{GS}",
+              "section_domain": "absolute_max_ratings",
+              "status": "found",
+              "value_type": "range",
+              "raw_values": {
+                "min": "-12",
+                "typ": null,
+                "max": "12",
+                "nominal": null,
+                "unit": "V"
+              },
+              "normalized_values": {
+                "min": -12.0,
+                "typ": null,
+                "max": 12.0,
+                "nominal": null,
+                "expression_min": null,
+                "expression_typ": null,
+                "expression_max": null,
+                "expression_nominal": null,
+                "unit": "V"
+              },
+              "conditions": {
+                "T_j": "25°C"
+              },
+              "raw_condition_text": "T_j=25°C",
+              "applicable_mpn": [],
+              "package": null,
+              "footnotes": [
+                "[1] Device mounted on an FR4 Printed-Circuit Board (PCB), single-sided copper, tin-plated, mounting pad for drain $6 \\mathsf { c m } ^ { 2 }$",
+                "[2] Device mounted on an FR4 PCB, single-sided copper, tin-plated and standard footprint."
+              ],
+              "evidence": [
+                {
+                  "chunk_id": "chunk-877ec85ab24f735eba6202af",
+                  "page": 3,
+                  "bbox": [
+                    48.217276977539065,
+                    181.00613006591797,
+                    547.0577474365234,
+                    503.44960827636714
+                  ],
+                  "section_id": "sec-e21dfed2972981809520",
+                  "section_title": "8. Limiting values",
+                  "quote": "Symbol: V_{GS} | Parameter: gate-source voltage | Conditions: T_j=25°C | Min: -12 | Max: 12 | Unit: V"
+                }
+              ],
+              "conflict": false,
+              "warnings": [],
+              "extraction_method": "llm_structured_v1",
+              "schema_version": "1.0.0",
+              "extractor_version": "1.0.0",
+              "created_at": "2026-12-09T14:48:25.740404Z",
+              "updated_at": "2026-12-09T14:48:25.740404Z"
+            },
+            {
+              "fact_id": "fact-32e850bed35b7608",
+              "document_id": "doc-70f97f78f6633aaf6bcadf446cb2969e",
+              "artifact_version": "a64ab3d7b4fa29a3",
+              "component_code": null,
+              "parameter_key": "vgs_th",
+              "parameter_name": "栅源阈值电压 (Gate-Source Threshold Voltage)",
+              "raw_name": "gate-source threshold voltage",
+              "raw_symbol": "V_{GSth}",
+              "section_domain": "electrical_characteristics",
+              "status": "found",
+              "value_type": "numeric",
+              "raw_values": {
+                "min": "0.75",
+                "typ": "1",
+                "max": "1.25",
+                "nominal": null,
+                "unit": "V"
+              },
+              "normalized_values": {
+                "min": 0.75,
+                "typ": 1.0,
+                "max": 1.25,
+                "nominal": null,
+                "expression_min": null,
+                "expression_typ": null,
+                "expression_max": null,
+                "expression_nominal": null,
+                "unit": "V"
+              },
+              "conditions": {
+                "ID": "250 μA",
+                "Tj": "25 °C",
+                "VDS": "V_GS"
+              },
+              "raw_condition_text": "I_D=250 μA; V_{DS}=V_{GS}; T_j=25 °C",
+              "applicable_mpn": [],
+              "package": null,
+              "footnotes": [],
+              "evidence": [
+                {
+                  "chunk_id": "chunk-25da8e76875e06aeb5b71438",
+                  "page": 7,
+                  "bbox": [
+                    48.217276977539065,
+                    168.37779541015627,
+                    546.4624724121094,
+                    684.4557383422851
+                  ],
+                  "section_id": "sec-6df849d8c45a2092c881",
+                  "section_title": "10. Characteristics",
+                  "quote": "V_{GSth} | gate-source threshold voltage | I_D=250 μA; V_{DS}=V_{GS}; T_j=25 °C | Min: 0.75 | Typ: 1 | Max: 1.25 | V"
+                }
+              ],
+              "conflict": false,
+              "warnings": [],
+              "extraction_method": "llm_structured_v1",
+              "schema_version": "1.0.0",
+              "extractor_version": "1.0.0",
+              "created_at": "2026-12-09T14:48:25.740404Z",
+              "updated_at": "2026-12-09T14:48:25.740404Z"
+            }
+          ],
+          "warnings": [],
+          "error": null
+        }
+      ],
+      "warnings": [],
+      "error": null,
+      "schema_version": "1.0.0",
+      "extractor_version": "1.0.0",
+      "created_at": "2026-12-10T03:45:49.302888Z",
+      "updated_at": "2026-12-10T03:45:49.314021Z"
+    }
+  }
+}

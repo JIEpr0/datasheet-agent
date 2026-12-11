@@ -1,0 +1,42 @@
+{
+  "http_status": 200,
+  "elapsed_seconds": 0.008,
+  "request_id": "96ddde11ac5b4926be06b20ec055970e",
+  "payload": {
+    "document_id": "doc-70f97f78f6633aaf6bcadf446cb2969e",
+    "revision": null,
+    "artifact_version": "a64ab3d7b4fa29a3",
+    "blocks": [
+      {
+        "block_id": "chunk-ecebf75bbd0bdf863b1d5539",
+        "chunk_id": "chunk-ecebf75bbd0bdf863b1d5539",
+        "section_id": "sec-c29d566098147fa29f3f",
+        "section_title": "1. General description",
+        "sequence": 1,
+        "element_type": "text",
+        "element_subtype": "paragraph",
+        "content": "Dual N-channel enhancement mode Field-Effect Transistor (FET) in a very small SOT363 (TSSOP6) Surface-Mounted Device (SMD) plastic package using Trench MOSFET technology.",
+        "heading_path": [
+          "1. General description"
+        ],
+        "page": 1,
+        "bbox": {
+          "x0": 145.8423809814453,
+          "y0": 186.05746392822266,
+          "x1": 546.4624724121094,
+          "y1": 224.78435687255862,
+          "page_width": 595.2750244140625,
+          "page_height": 841.8889770507812,
+          "coordinate_system": "pdf_points_top_left"
+        },
+        "table_title": null,
+        "column_headers": [],
+        "footnotes": [],
+        "row_index": null,
+        "row_count": null
+      }
+    ],
+    "truncated": false,
+    "next_cursor": null
+  }
+}

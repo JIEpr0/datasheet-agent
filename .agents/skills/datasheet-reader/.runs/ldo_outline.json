@@ -1,0 +1,2014 @@
+{
+  "http_status": 200,
+  "elapsed_seconds": 0.009,
+  "request_id": "1a350ee69994486789e567e3d2d83b67",
+  "payload": {
+    "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+    "revision": null,
+    "artifact_version": "3be756fea1ebc1e1",
+    "section_count": 100,
+    "sections": [
+      {
+        "section_id": "sec-da5f8ae09823e39916fa",
+        "parent_section_id": null,
+        "title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+        "level": 1,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator"
+        ],
+        "page_from": 1,
+        "page_to": 1,
+        "chunk_count": 1,
+        "element_counts": {
+          "text": 0,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-495efc6438c3e71efa54",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "1 Features",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "1 Features"
+        ],
+        "page_from": 1,
+        "page_to": 1,
+        "chunk_count": 11,
+        "element_counts": {
+          "text": 10,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-4d13c4df70f3174e26c9",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "2 Applications",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "2 Applications"
+        ],
+        "page_from": 1,
+        "page_to": 1,
+        "chunk_count": 3,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 1,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-4f11e2cd332a5364ffff",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "3 Description",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "3 Description"
+        ],
+        "page_from": 1,
+        "page_to": 1,
+        "chunk_count": 8,
+        "element_counts": {
+          "text": 5,
+          "table": 1,
+          "image": 1,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-1821f04dcec266ff8072",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "Table of Contents",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "Table of Contents"
+        ],
+        "page_from": 2,
+        "page_to": 2,
+        "chunk_count": 10,
+        "element_counts": {
+          "text": 9,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-47175660a20eef4bc646",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "4 Revision History",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "4 Revision History"
+        ],
+        "page_from": 2,
+        "page_to": 2,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-19e1089ca6367d190ca1",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "Changes from Revision B (June 2020) to Revision C (December 2020) Page",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "Changes from Revision B (June 2020) to Revision C (December 2020) Page"
+        ],
+        "page_from": 2,
+        "page_to": 2,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-963f36054b7b0bed6cb2",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "Changes from Revision A (April 2020) to Revision B (June 2020) Page",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "Changes from Revision A (April 2020) to Revision B (June 2020) Page"
+        ],
+        "page_from": 2,
+        "page_to": 2,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-bf867cce216c4729fa15",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "Changes from Revision \\* (April 2017) to Revision A (April 2020) Page",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "Changes from Revision \\* (April 2017) to Revision A (April 2020) Page"
+        ],
+        "page_from": 2,
+        "page_to": 2,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-d0799a918498c0275b74",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "5 Pin Configuration and Functions",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "5 Pin Configuration and Functions"
+        ],
+        "page_from": 3,
+        "page_to": 4,
+        "chunk_count": 20,
+        "element_counts": {
+          "text": 0,
+          "table": 17,
+          "image": 2,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-79c4d5bc00264f13603e",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "6 Specifications",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "6 Specifications"
+        ],
+        "page_from": 4,
+        "page_to": 4,
+        "chunk_count": 1,
+        "element_counts": {
+          "text": 0,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-05c0e55c1ea985c171d7",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "6.1 Absolute Maximum Ratings",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "6.1 Absolute Maximum Ratings"
+        ],
+        "page_from": 4,
+        "page_to": 4,
+        "chunk_count": 15,
+        "element_counts": {
+          "text": 3,
+          "table": 11,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-9af0da5bab455f0fcfa8",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "6.3 Recommended Operating Conditions",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "6.3 Recommended Operating Conditions"
+        ],
+        "page_from": 5,
+        "page_to": 5,
+        "chunk_count": 16,
+        "element_counts": {
+          "text": 0,
+          "table": 15,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-92beeed3642bc6a9b9ca",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "6.4 Thermal Information",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "6.4 Thermal Information"
+        ],
+        "page_from": 5,
+        "page_to": 5,
+        "chunk_count": 9,
+        "element_counts": {
+          "text": 0,
+          "table": 8,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-13b1c6d7cbc05921fae3",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "6.5 Electrical Characteristics: General",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "6.5 Electrical Characteristics: General"
+        ],
+        "page_from": 6,
+        "page_to": 6,
+        "chunk_count": 19,
+        "element_counts": {
+          "text": 1,
+          "table": 17,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-a090030ab73b5856ae0e",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "6.6 Electrical Characteristics: TPS7A8400A",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "6.6 Electrical Characteristics: TPS7A8400A"
+        ],
+        "page_from": 7,
+        "page_to": 7,
+        "chunk_count": 30,
+        "element_counts": {
+          "text": 2,
+          "table": 27,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-97e1c453c804c5c8fde3",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "6.7 Electrical Characteristics: TPS7A8401A",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "6.7 Electrical Characteristics: TPS7A8401A"
+        ],
+        "page_from": 8,
+        "page_to": 8,
+        "chunk_count": 29,
+        "element_counts": {
+          "text": 1,
+          "table": 27,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-89aa1c3d3ce540e548e6",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "6.8 Typical Characteristics: TPS7A8400A",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "6.8 Typical Characteristics: TPS7A8400A"
+        ],
+        "page_from": 9,
+        "page_to": 9,
+        "chunk_count": 8,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 6,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-86b90b9bba615194ace3",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "6.8 Typical Characteristics: TPS7A8400A (continued)",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "6.8 Typical Characteristics: TPS7A8400A (continued)"
+        ],
+        "page_from": 10,
+        "page_to": 15,
+        "chunk_count": 48,
+        "element_counts": {
+          "text": 6,
+          "table": 0,
+          "image": 36,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-1c632555acab13d7395e",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "6.9 Typical Characteristics: TPS7A8401A",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "6.9 Typical Characteristics: TPS7A8401A"
+        ],
+        "page_from": 16,
+        "page_to": 16,
+        "chunk_count": 8,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 6,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-f55fc5680e5622c26ee4",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "6.9 Typical Characteristics: TPS7A8401A (continued)",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "6.9 Typical Characteristics: TPS7A8401A (continued)"
+        ],
+        "page_from": 17,
+        "page_to": 23,
+        "chunk_count": 75,
+        "element_counts": {
+          "text": 28,
+          "table": 0,
+          "image": 40,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-1d4412eb6f84480ad8f1",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "7 Detailed Description",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "7 Detailed Description"
+        ],
+        "page_from": 24,
+        "page_to": 24,
+        "chunk_count": 1,
+        "element_counts": {
+          "text": 0,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-c807eddd560fb10a04fa",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "7.1 Overview",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "7.1 Overview"
+        ],
+        "page_from": 24,
+        "page_to": 24,
+        "chunk_count": 8,
+        "element_counts": {
+          "text": 3,
+          "table": 4,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-b7b0e2fe27af055cdf0e",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "7.2 Functional Block Diagrams",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "7.2 Functional Block Diagrams"
+        ],
+        "page_from": 24,
+        "page_to": 25,
+        "chunk_count": 6,
+        "element_counts": {
+          "text": 2,
+          "table": 0,
+          "image": 3,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-b53b5e743d28570d36b8",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "7.3 Feature Description",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "7.3 Feature Description"
+        ],
+        "page_from": 26,
+        "page_to": 26,
+        "chunk_count": 1,
+        "element_counts": {
+          "text": 0,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-98191a7054ff8fcde2e7",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "7.3.1 Voltage Regulation Features",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "7.3.1 Voltage Regulation Features"
+        ],
+        "page_from": 26,
+        "page_to": 26,
+        "chunk_count": 1,
+        "element_counts": {
+          "text": 0,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-0f8dc970be6ba81dcdd2",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "7.3.1.1 DC Regulation",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "7.3.1.1 DC Regulation"
+        ],
+        "page_from": 26,
+        "page_to": 26,
+        "chunk_count": 7,
+        "element_counts": {
+          "text": 5,
+          "table": 0,
+          "image": 1,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-455500b5982ccf6c82a0",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "7.3.1.2 AC and Transient Response",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "7.3.1.2 AC and Transient Response"
+        ],
+        "page_from": 26,
+        "page_to": 26,
+        "chunk_count": 3,
+        "element_counts": {
+          "text": 2,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-620f72659b6b3bb6ebbd",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "7.3.2 System Start-Up Features",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "7.3.2 System Start-Up Features"
+        ],
+        "page_from": 26,
+        "page_to": 26,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-bdbf9335b700cc79084e",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "7.3.2.1 Programmable Soft Start (NR/SS)",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "7.3.2.1 Programmable Soft Start (NR/SS)"
+        ],
+        "page_from": 26,
+        "page_to": 27,
+        "chunk_count": 4,
+        "element_counts": {
+          "text": 2,
+          "table": 0,
+          "image": 1,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-ff8cd93ae530412db4ff",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "7.3.2.2 Internal Sequencing",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "7.3.2.2 Internal Sequencing"
+        ],
+        "page_from": 27,
+        "page_to": 27,
+        "chunk_count": 8,
+        "element_counts": {
+          "text": 1,
+          "table": 5,
+          "image": 1,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-053e5ec77db748e980f3",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "7.3.2.2.1 Enable (EN)",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "7.3.2.2.1 Enable (EN)"
+        ],
+        "page_from": 27,
+        "page_to": 27,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-4df36f3edfd35ff549d1",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "7.3.2.2.2 Undervoltage Lockout (UVLO) Control",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "7.3.2.2.2 Undervoltage Lockout (UVLO) Control"
+        ],
+        "page_from": 28,
+        "page_to": 28,
+        "chunk_count": 3,
+        "element_counts": {
+          "text": 2,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-e574b4b7aac73e7c202c",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "7.3.2.2.3 Active Discharge",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "7.3.2.2.3 Active Discharge"
+        ],
+        "page_from": 28,
+        "page_to": 28,
+        "chunk_count": 3,
+        "element_counts": {
+          "text": 2,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-79c22cef697c881a04d0",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "7.3.2.3 Power-Good Output (PG)",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "7.3.2.3 Power-Good Output (PG)"
+        ],
+        "page_from": 28,
+        "page_to": 28,
+        "chunk_count": 5,
+        "element_counts": {
+          "text": 3,
+          "table": 0,
+          "image": 1,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-6a2b9cb3a70c2f18321e",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "7.3.3 Internal Protection Features",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "7.3.3 Internal Protection Features"
+        ],
+        "page_from": 28,
+        "page_to": 28,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-a8792bcd0f3334bf6959",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "7.3.3.1 Foldback Current Limit $( l _ { C L } )$",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "7.3.3.1 Foldback Current Limit $( l _ { C L } )$"
+        ],
+        "page_from": 28,
+        "page_to": 28,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-a0aa89ac40303663609c",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "7.3.3.2 Thermal Protection $( T _ { s d } )$",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "7.3.3.2 Thermal Protection $( T _ { s d } )$"
+        ],
+        "page_from": 29,
+        "page_to": 29,
+        "chunk_count": 4,
+        "element_counts": {
+          "text": 3,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-33c7b017526124bb6eb6",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "7.4 Device Functional Modes",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "7.4 Device Functional Modes"
+        ],
+        "page_from": 29,
+        "page_to": 29,
+        "chunk_count": 5,
+        "element_counts": {
+          "text": 0,
+          "table": 4,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-f9646ef44470af817ac5",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "7.4.1 Regulation",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "7.4.1 Regulation"
+        ],
+        "page_from": 29,
+        "page_to": 29,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-6ebc4155f89399cd3672",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "7.4.2 Disabled",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "7.4.2 Disabled"
+        ],
+        "page_from": 29,
+        "page_to": 29,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-f83cefcf992b1f3af00b",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8 Application and Implementation",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8 Application and Implementation"
+        ],
+        "page_from": 30,
+        "page_to": 30,
+        "chunk_count": 1,
+        "element_counts": {
+          "text": 0,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-fe1500bae01f2af6d73b",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "Note",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "Note"
+        ],
+        "page_from": 30,
+        "page_to": 30,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-65dcf1e66a07701948ad",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1 Application Information",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1 Application Information"
+        ],
+        "page_from": 30,
+        "page_to": 30,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-22b0080e1a432d4532bc",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.1 External Component Selection",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.1 External Component Selection"
+        ],
+        "page_from": 30,
+        "page_to": 30,
+        "chunk_count": 1,
+        "element_counts": {
+          "text": 0,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-f325fb139f8b19eb0d74",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.1.1 Adjustable Operation",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.1.1 Adjustable Operation"
+        ],
+        "page_from": 30,
+        "page_to": 31,
+        "chunk_count": 35,
+        "element_counts": {
+          "text": 3,
+          "table": 30,
+          "image": 1,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-13a4d61dd6180069b54f",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.1.2 ANY-OUT Programmable Output Voltage",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.1.2 ANY-OUT Programmable Output Voltage"
+        ],
+        "page_from": 31,
+        "page_to": 32,
+        "chunk_count": 12,
+        "element_counts": {
+          "text": 5,
+          "table": 6,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-adfcbf03c1d6b7f8546e",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "Note",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "Note"
+        ],
+        "page_from": 32,
+        "page_to": 34,
+        "chunk_count": 68,
+        "element_counts": {
+          "text": 1,
+          "table": 66,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-2155896c3c23626a310f",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.1.3 ANY-OUT Operation",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.1.3 ANY-OUT Operation"
+        ],
+        "page_from": 35,
+        "page_to": 35,
+        "chunk_count": 6,
+        "element_counts": {
+          "text": 3,
+          "table": 0,
+          "image": 2,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-8429387e0a53647fa280",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.1.4 Increasing ANY-OUT Resolution for LILO Conditions",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.1.4 Increasing ANY-OUT Resolution for LILO Conditions"
+        ],
+        "page_from": 36,
+        "page_to": 36,
+        "chunk_count": 7,
+        "element_counts": {
+          "text": 1,
+          "table": 5,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-6224768f9a655a778c83",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.1.5 Current Sharing",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.1.5 Current Sharing"
+        ],
+        "page_from": 36,
+        "page_to": 36,
+        "chunk_count": 3,
+        "element_counts": {
+          "text": 2,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-1393f8da01a31a0a21e2",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.1.6 Recommended Capacitor Types",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.1.6 Recommended Capacitor Types"
+        ],
+        "page_from": 36,
+        "page_to": 36,
+        "chunk_count": 3,
+        "element_counts": {
+          "text": 2,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-7a4e853c0847bf07fa26",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.1.7 Input and Output Capacitor Requirements $\\langle C _ { I N }$ and C<sub>OUT</sub>)",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.1.7 Input and Output Capacitor Requirements $\\langle C _ { I N }$ and C<sub>OUT</sub>)"
+        ],
+        "page_from": 36,
+        "page_to": 36,
+        "chunk_count": 4,
+        "element_counts": {
+          "text": 3,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-52b4dec1448b73b4ed37",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.1.8 Feed-Forward Capacitor (C<sub>FF</sub>)",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.1.8 Feed-Forward Capacitor (C<sub>FF</sub>)"
+        ],
+        "page_from": 37,
+        "page_to": 37,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-71ff78466f933e73fb47",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.1.9 Noise-Reduction and Soft-Start Capacitor $( C _ { N R / S S } )$",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.1.9 Noise-Reduction and Soft-Start Capacitor $( C _ { N R / S S } )$"
+        ],
+        "page_from": 37,
+        "page_to": 37,
+        "chunk_count": 7,
+        "element_counts": {
+          "text": 6,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-191a2113fb2f51015704",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.2 Start-Up",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.2 Start-Up"
+        ],
+        "page_from": 37,
+        "page_to": 37,
+        "chunk_count": 1,
+        "element_counts": {
+          "text": 0,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-f9fb626536e2616bd78e",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.2.1 Circuit Soft-Start Control (NR/SS)",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.2.1 Circuit Soft-Start Control (NR/SS)"
+        ],
+        "page_from": 37,
+        "page_to": 37,
+        "chunk_count": 5,
+        "element_counts": {
+          "text": 4,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-fa349174d75fecc97652",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.2.1.1 Inrush Current",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.2.1.1 Inrush Current"
+        ],
+        "page_from": 38,
+        "page_to": 38,
+        "chunk_count": 5,
+        "element_counts": {
+          "text": 4,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-57bae2888e242763e6fd",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.2.2 Undervoltage Lockout (UVLO)",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.2.2 Undervoltage Lockout (UVLO)"
+        ],
+        "page_from": 38,
+        "page_to": 39,
+        "chunk_count": 12,
+        "element_counts": {
+          "text": 3,
+          "table": 7,
+          "image": 1,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-0b2dc745b209c7a4a2e8",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.2.3 Power-Good (PG) Function",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.2.3 Power-Good (PG) Function"
+        ],
+        "page_from": 39,
+        "page_to": 39,
+        "chunk_count": 14,
+        "element_counts": {
+          "text": 5,
+          "table": 7,
+          "image": 1,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-8dba982b1c538af58f75",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.3 AC and Transient Performance",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.3 AC and Transient Performance"
+        ],
+        "page_from": 40,
+        "page_to": 40,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-18176884810726b1b388",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.3.1 Power-Supply Rejection Ratio (PSRR)",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.3.1 Power-Supply Rejection Ratio (PSRR)"
+        ],
+        "page_from": 40,
+        "page_to": 40,
+        "chunk_count": 8,
+        "element_counts": {
+          "text": 6,
+          "table": 0,
+          "image": 1,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-97ff436a8c3cc5a1a2bf",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.3.2 Output Voltage Noise",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.3.2 Output Voltage Noise"
+        ],
+        "page_from": 41,
+        "page_to": 41,
+        "chunk_count": 5,
+        "element_counts": {
+          "text": 3,
+          "table": 0,
+          "image": 1,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-30f1d938fc97b2739f25",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.3.3 Optimizing Noise and PSRR",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.3.3 Optimizing Noise and PSRR"
+        ],
+        "page_from": 41,
+        "page_to": 42,
+        "chunk_count": 20,
+        "element_counts": {
+          "text": 8,
+          "table": 11,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-13a28b5124fd1249b707",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.3.3.1 Charge Pump Noise",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.3.3.1 Charge Pump Noise"
+        ],
+        "page_from": 42,
+        "page_to": 42,
+        "chunk_count": 5,
+        "element_counts": {
+          "text": 3,
+          "table": 0,
+          "image": 1,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-6aafefa1bcb790727dc3",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.3.4 Load Transient Response",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.3.4 Load Transient Response"
+        ],
+        "page_from": 43,
+        "page_to": 44,
+        "chunk_count": 13,
+        "element_counts": {
+          "text": 2,
+          "table": 8,
+          "image": 2,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-30597ceac8e5fbee4282",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.4 DC Performance",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.4 DC Performance"
+        ],
+        "page_from": 44,
+        "page_to": 44,
+        "chunk_count": 1,
+        "element_counts": {
+          "text": 0,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-40cdd10bee0d54e9b213",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.4.1 Output Voltage Accuracy (V<sub>OUT</sub>)",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.4.1 Output Voltage Accuracy (V<sub>OUT</sub>)"
+        ],
+        "page_from": 44,
+        "page_to": 44,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-309ae5b618a042bcb3b8",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.4.2 Dropout Voltage (V<sub>DO</sub>)",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.4.2 Dropout Voltage (V<sub>DO</sub>)"
+        ],
+        "page_from": 44,
+        "page_to": 44,
+        "chunk_count": 4,
+        "element_counts": {
+          "text": 2,
+          "table": 0,
+          "image": 1,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-36b625c71dba21d19078",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.4.2.1 Behavior When Transitioning From Dropout Into Regulation",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.4.2.1 Behavior When Transitioning From Dropout Into Regulation"
+        ],
+        "page_from": 45,
+        "page_to": 45,
+        "chunk_count": 4,
+        "element_counts": {
+          "text": 2,
+          "table": 0,
+          "image": 1,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-16f5f56ddb046fe69e64",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.5 Sequencing Requirements",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.5 Sequencing Requirements"
+        ],
+        "page_from": 45,
+        "page_to": 45,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-51c80c8804638efb8675",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.6 Negatively Biased Output",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.6 Negatively Biased Output"
+        ],
+        "page_from": 45,
+        "page_to": 45,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-4fe6f17f72bc1664b6eb",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.7 Reverse Current Protection",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.7 Reverse Current Protection"
+        ],
+        "page_from": 45,
+        "page_to": 46,
+        "chunk_count": 7,
+        "element_counts": {
+          "text": 5,
+          "table": 0,
+          "image": 1,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-8743fb1fafe272551380",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.8 Power Dissipation (P<sub>D</sub>)",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.8 Power Dissipation (P<sub>D</sub>)"
+        ],
+        "page_from": 46,
+        "page_to": 46,
+        "chunk_count": 10,
+        "element_counts": {
+          "text": 9,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-8b887e14c5db2aea5ef8",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.8.1 Estimating Junction Temperature",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.8.1 Estimating Junction Temperature"
+        ],
+        "page_from": 47,
+        "page_to": 47,
+        "chunk_count": 5,
+        "element_counts": {
+          "text": 4,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-e3e068f29261f1e1f62b",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.1.8.2 Recommended Area for Continuous Operation (RACO)",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.1.8.2 Recommended Area for Continuous Operation (RACO)"
+        ],
+        "page_from": 47,
+        "page_to": 48,
+        "chunk_count": 10,
+        "element_counts": {
+          "text": 2,
+          "table": 0,
+          "image": 7,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-3f827d0d9e895312f3ef",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.2 Typical Applications",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.2 Typical Applications"
+        ],
+        "page_from": 49,
+        "page_to": 49,
+        "chunk_count": 1,
+        "element_counts": {
+          "text": 0,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-220ec5ab447de70958e5",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.2.1 Low-Input, Low-Output (LILO) Voltage Conditions",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.2.1 Low-Input, Low-Output (LILO) Voltage Conditions"
+        ],
+        "page_from": 49,
+        "page_to": 49,
+        "chunk_count": 3,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 1,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-f1077250916fa4238524",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.2.1.1 Design Requirements",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.2.1.1 Design Requirements"
+        ],
+        "page_from": 49,
+        "page_to": 49,
+        "chunk_count": 9,
+        "element_counts": {
+          "text": 1,
+          "table": 7,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-c05ceb636659df65cc45",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.2.1.2 Detailed Design Procedure",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.2.1.2 Detailed Design Procedure"
+        ],
+        "page_from": 49,
+        "page_to": 50,
+        "chunk_count": 9,
+        "element_counts": {
+          "text": 8,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-4b2d69451e3660d484ee",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "8.2.1.3 Application Curves",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "8.2.1.3 Application Curves"
+        ],
+        "page_from": 50,
+        "page_to": 50,
+        "chunk_count": 3,
+        "element_counts": {
+          "text": 0,
+          "table": 0,
+          "image": 2,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-72ba048c54c84fd8fd49",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "9 Power Supply Recommendations",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "9 Power Supply Recommendations"
+        ],
+        "page_from": 50,
+        "page_to": 50,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-dbc3885063ca899aa4bc",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "10 Layout",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "10 Layout"
+        ],
+        "page_from": 51,
+        "page_to": 51,
+        "chunk_count": 1,
+        "element_counts": {
+          "text": 0,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-f73fa79e59dc421a583b",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "10.1 Layout Guidelines",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "10.1 Layout Guidelines"
+        ],
+        "page_from": 51,
+        "page_to": 51,
+        "chunk_count": 3,
+        "element_counts": {
+          "text": 2,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-e6f7605757772f83ea88",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "10.2 Layout Example",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "10.2 Layout Example"
+        ],
+        "page_from": 51,
+        "page_to": 51,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 0,
+          "table": 0,
+          "image": 1,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-60e17d14b1094eb46016",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "11 Device and Documentation Support",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "11 Device and Documentation Support"
+        ],
+        "page_from": 52,
+        "page_to": 52,
+        "chunk_count": 1,
+        "element_counts": {
+          "text": 0,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-0cb3a3547b020d47d120",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "11.1 Device Support",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "11.1 Device Support"
+        ],
+        "page_from": 52,
+        "page_to": 52,
+        "chunk_count": 1,
+        "element_counts": {
+          "text": 0,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-7eceef1eb1369421f66c",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "11.1.1 Development Support",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "11.1.1 Development Support"
+        ],
+        "page_from": 52,
+        "page_to": 52,
+        "chunk_count": 1,
+        "element_counts": {
+          "text": 0,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-756197163940e77b0ce2",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "11.1.1.1 Evaluation Models",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "11.1.1.1 Evaluation Models"
+        ],
+        "page_from": 52,
+        "page_to": 52,
+        "chunk_count": 4,
+        "element_counts": {
+          "text": 2,
+          "table": 1,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-ca19156a5abad5cb27c9",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "11.1.1.2 Spice Models",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "11.1.1.2 Spice Models"
+        ],
+        "page_from": 52,
+        "page_to": 52,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-a5d31bd482072c389ba7",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "11.2 Documentation Support",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "11.2 Documentation Support"
+        ],
+        "page_from": 52,
+        "page_to": 52,
+        "chunk_count": 1,
+        "element_counts": {
+          "text": 0,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-554bb1d3e9b7fbca090e",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "11.2.1 Related Documentation",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "11.2.1 Related Documentation"
+        ],
+        "page_from": 52,
+        "page_to": 52,
+        "chunk_count": 3,
+        "element_counts": {
+          "text": 2,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-ce660faf0e45c9de3fd6",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "11.3 Receiving Notification of Documentation Updates",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "11.3 Receiving Notification of Documentation Updates"
+        ],
+        "page_from": 52,
+        "page_to": 52,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-52f74c48ed142b8f77a1",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "11.4 Support Resources",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "11.4 Support Resources"
+        ],
+        "page_from": 52,
+        "page_to": 52,
+        "chunk_count": 3,
+        "element_counts": {
+          "text": 2,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-cb3fb43d7894e0af7274",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "11.5 Trademarks",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "11.5 Trademarks"
+        ],
+        "page_from": 52,
+        "page_to": 52,
+        "chunk_count": 4,
+        "element_counts": {
+          "text": 3,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-5a56da74b0adef10fc12",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "11.6 Electrostatic Discharge Caution",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "11.6 Electrostatic Discharge Caution"
+        ],
+        "page_from": 52,
+        "page_to": 52,
+        "chunk_count": 4,
+        "element_counts": {
+          "text": 2,
+          "table": 0,
+          "image": 1,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-9ccb77564e94de26c92a",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "11.7 Glossary",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "11.7 Glossary"
+        ],
+        "page_from": 53,
+        "page_to": 53,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-88171ca82bd21e258bac",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "Mechanical, Packaging, and Orderable Information",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "Mechanical, Packaging, and Orderable Information"
+        ],
+        "page_from": 53,
+        "page_to": 59,
+        "chunk_count": 25,
+        "element_counts": {
+          "text": 4,
+          "table": 13,
+          "image": 7,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-843ef77b82322a561215",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "THERMAL INFORMATION",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "THERMAL INFORMATION"
+        ],
+        "page_from": 59,
+        "page_to": 60,
+        "chunk_count": 10,
+        "element_counts": {
+          "text": 6,
+          "table": 0,
+          "image": 3,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-a5c7eb4db4371863e31d",
+        "parent_section_id": "sec-da5f8ae09823e39916fa",
+        "title": "IMPORTANT NOTICE AND DISCLAIMER",
+        "level": 2,
+        "heading_path": [
+          "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+          "IMPORTANT NOTICE AND DISCLAIMER"
+        ],
+        "page_from": 61,
+        "page_to": 61,
+        "chunk_count": 6,
+        "element_counts": {
+          "text": 5,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      }
+    ],
+    "truncated": false,
+    "next_cursor": null
+  }
+}

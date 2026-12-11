@@ -1,0 +1,53 @@
+{
+  "http_status": 200,
+  "elapsed_seconds": 0.007,
+  "request_id": "5abc5022f6ef4b1d8072ab377c6c8ef0",
+  "payload": {
+    "document": {
+      "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+      "source_name": "TPS7A8401-ldo.pdf",
+      "source_type": "application/pdf",
+      "status": "ready",
+      "is_legacy": false,
+      "page_count": 61,
+      "manufacturer": null,
+      "mpn": [],
+      "document_type": null,
+      "revision": null,
+      "sha256": "10a2307db8c8c6eef63fd628e47737e054388240ef0cdb4712a7fd8bc0e115bf"
+    },
+    "artifact_version": "3be756fea1ebc1e1",
+    "evidence": {
+      "chunk_id": "chunk-d7f29a041087c21aefafdb26",
+      "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+      "element_type": "paragraph",
+      "text": "Over operating junction temperature range $( \\mathsf{T}_{\\mathsf{J}} = - 40^{\\circ} \\mathsf{C}$ to +125°C), $V _ { \\mathrm { { I N } } } = 1 . 4 V$ or $V _ { \\mathsf { I N } } = V _ { \\mathsf { O U T ( n o m ) } } + 0 . 4 V$ (whichever is greater), $\\mathrm{V}_{\\mathrm{B} \\mathrm{I} \\mathrm{AS}}=\\mathrm{open}, \\mathrm{V}_{\\mathrm{OUT}(\\mathrm{norm})}=0.5 \\mathrm{V}^{(1)}$ , OUT connected to 50 Ω to GND(2), $V_{\\mathrm{EN}}=1.1 \\mathrm{V}, \\dot{C}_{\\mathrm{IN}}=10$ μF, $\\mathsf { C } _ { \\mathsf { O U T } } = 4 7 ~ \\mu \\mathsf { F } ,$ $C_{NR/SS}=0\\mathrm{~下}$ , without $\\mathsf { C } _ { \\mathsf { F F } }$ , and PG pin pulled up to $\\nabla _ { \\mathbb { M } }$ with 100 kΩ, unless otherwise noted. Typical values are at $T _ { \\mathsf { J } } = 2 5 ^ { \\circ } \\mathsf { C } .$",
+      "retrieval_text": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator\n6.7 Electrical Characteristics: TPS7A8401A\nOver operating junction temperature range $( \\mathsf{T}_{\\mathsf{J}} = - 40^{\\circ} \\mathsf{C}$ to +125°C), $V _ { \\mathrm { { I N } } } = 1 . 4 V$ or $V _ { \\mathsf { I N } } = V _ { \\mathsf { O U T ( n o m ) } } + 0 . 4 V$ (whichever is greater), $\\mathrm{V}_{\\mathrm{B} \\mathrm{I} \\mathrm{AS}}=\\mathrm{open}, \\mathrm{V}_{\\mathrm{OUT}(\\mathrm{norm})}=0.5 \\mathrm{V}^{(1)}$ , OUT connected to 50 Ω to GND(2), $V_{\\mathrm{EN}}=1.1 \\mathrm{V}, \\dot{C}_{\\mathrm{IN}}=10$ μF, $\\mathsf { C } _ { \\mathsf { O U T } } = 4 7 ~ \\mu \\mathsf { F } ,$ $C_{NR/SS}=0\\mathrm{~下}$ , without $\\mathsf { C } _ { \\mathsf { F F } }$ , and PG pin pulled up to $\\nabla _ { \\mathbb { M } }$ with 100 kΩ, unless otherwise noted. Typical values are at $T _ { \\mathsf { J } } = 2 5 ^ { \\circ } \\mathsf { C } .$\nSearch aliases: uV | microvolt | 微伏 | uF | microfarad | 微法 | 40 | 1.4 | 0.4 | 0.5 | 1 | 1.1 | 10 | 47 | 0 | 25 | TJ | T_J | VIN | V_IN | VOUTnom | V_OUTnom | VBIAS | V_BIAS | VOUTnorm | V_OUTnorm | VEN | V_EN | COUT | C_OUT | CFF | C_FF",
+      "heading_path": [
+        "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+        "6.7 Electrical Characteristics: TPS7A8401A"
+      ],
+      "section_id": "sec-97e1c453c804c5c8fde3",
+      "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.7 Electrical Characteristics: TPS7A8401A",
+      "page": 8,
+      "bbox": {
+        "x0": 53.244,
+        "y0": 91.872,
+        "x1": 550.188,
+        "y1": 125.136,
+        "page_width": 612.0,
+        "page_height": 792.0,
+        "coordinate_system": "pdf_points_top_left"
+      },
+      "conditions": [],
+      "footnotes": [],
+      "symbols": [],
+      "applicable_mpn": [],
+      "neighbor_ids": [
+        "chunk-cb829a5abf0a9979b6363dcd",
+        "chunk-1541ce7b78b72c421d3c042b"
+      ],
+      "table": null
+    }
+  }
+}

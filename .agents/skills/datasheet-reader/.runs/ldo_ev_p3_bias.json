@@ -1,0 +1,133 @@
+{
+  "http_status": 200,
+  "elapsed_seconds": 0.009,
+  "request_id": "f36bd5b0c5f54ca1aaf87f00b9ad6af3",
+  "payload": {
+    "document": {
+      "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+      "source_name": "TPS7A8401-ldo.pdf",
+      "source_type": "application/pdf",
+      "status": "ready",
+      "is_legacy": false,
+      "page_count": 61,
+      "manufacturer": null,
+      "mpn": [],
+      "document_type": null,
+      "revision": null,
+      "sha256": "10a2307db8c8c6eef63fd628e47737e054388240ef0cdb4712a7fd8bc0e115bf"
+    },
+    "artifact_version": "3be756fea1ebc1e1",
+    "evidence": {
+      "chunk_id": "chunk-23c53ce23ba5b7f6dc38cddd",
+      "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+      "element_type": "table_row",
+      "text": "PIN: BIAS | TPS7A8400A: 12 | TPS7A8401A: 12 | I/O: I | DESCRIPTION: BIAS supply voltage. This pin enables the use of low-input voltage, low-output (LILO) voltage conditions (that is, V_{IN} = 1.2 \\text{ V}, V_{OUT} = 1 \\text{ V} ) to reduce power dissipation across the die. The use of a BIAS voltage improves dc and ac performance for V_{IN} \\leq 2.2 \\text{ V} . A 1- \\mu\\text{F} capacitor (0.47- \\mu\\text{F} capacitance) or larger must be connected between this pin and ground. If not used, this pin must be left floating or tied to ground.",
+      "retrieval_text": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator\n5 Pin Configuration and Functions\nTable: Figure 5-1. RGR Package (TPS7A8400A), 20-Pin VQFN, Top View Table 5-1. Pin Functions\nColumns: PIN | TPS7A8400A | TPS7A8401A | I/O | DESCRIPTION\nPIN: BIAS | TPS7A8400A: 12 | TPS7A8401A: 12 | I/O: I | DESCRIPTION: BIAS supply voltage. This pin enables the use of low-input voltage, low-output (LILO) voltage conditions (that is, V_{IN} = 1.2 \\text{ V}, V_{OUT} = 1 \\text{ V} ) to reduce power dissipation across the die. The use of a BIAS voltage improves dc and ac performance for V_{IN} \\leq 2.2 \\text{ V} . A 1- \\mu\\text{F} capacitor (0.47- \\mu\\text{F} capacitance) or larger must be connected between this pin and ground. If not used, this pin must be left floating or tied to ground.\nSearch aliases: uV | microvolt | 微伏 | maximum power dissipation",
+      "heading_path": [
+        "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+        "5 Pin Configuration and Functions"
+      ],
+      "section_id": "sec-d0799a918498c0275b74",
+      "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 5 Pin Configuration and Functions",
+      "page": 3,
+      "bbox": {
+        "x0": 53.855999999999995,
+        "y0": 361.944,
+        "x1": 556.9200000000001,
+        "y1": 733.392,
+        "page_width": 612.0,
+        "page_height": 792.0,
+        "coordinate_system": "pdf_points_top_left"
+      },
+      "conditions": [],
+      "footnotes": [],
+      "symbols": [],
+      "applicable_mpn": [],
+      "neighbor_ids": [
+        "chunk-6436ca6004a8d69066326725",
+        "chunk-b3eff3e4918ee93df788863f"
+      ],
+      "table": {
+        "table_title": "Figure 5-1. RGR Package (TPS7A8400A), 20-Pin VQFN, Top View Table 5-1. Pin Functions",
+        "column_headers": [
+          "PIN",
+          "TPS7A8400A",
+          "TPS7A8401A",
+          "I/O",
+          "DESCRIPTION"
+        ],
+        "footnotes": [],
+        "row_index": 7,
+        "row_count": 13,
+        "rows": [
+          {
+            "chunk_id": "chunk-6d2beb2e3b25c186c2155d3f",
+            "page": 3,
+            "row_text": "PIN: 25mV | TPS7A8400A: — | TPS7A8401A: 5 | I/O: I | DESCRIPTION: ANY-OUT voltage setting pins. These pins connect to an internal feedback network. Connect these pins to ground, SNS, or leave floating. Connecting these pins to ground increases the output voltage, whereas connecting these pins to SNS increases the resolution of the ANY-OUT network but decreases the range of the network; multiple pins may be simultaneously connected to GND or SNS to select the desired output voltage. Leave these pins floating (open) when not in use. See the ANY-OUT Programmable Output Voltage section for additional details."
+          },
+          {
+            "chunk_id": "chunk-f86d5fefd164ab2d6e5a6780",
+            "page": 3,
+            "row_text": "PIN: 50mV | TPS7A8400A: 5 | TPS7A8401A: 6 | I/O: I | DESCRIPTION: ANY-OUT voltage setting pins. These pins connect to an internal feedback network. Connect these pins to ground, SNS, or leave floating. Connecting these pins to ground increases the output voltage, whereas connecting these pins to SNS increases the resolution of the ANY-OUT network but decreases the range of the network; multiple pins may be simultaneously connected to GND or SNS to select the desired output voltage. Leave these pins floating (open) when not in use. See the ANY-OUT Programmable Output Voltage section for additional details."
+          },
+          {
+            "chunk_id": "chunk-692ef0efd3a453b211afe02a",
+            "page": 3,
+            "row_text": "PIN: 100mV | TPS7A8400A: 6 | TPS7A8401A: 7 | I/O: I | DESCRIPTION: ANY-OUT voltage setting pins. These pins connect to an internal feedback network. Connect these pins to ground, SNS, or leave floating. Connecting these pins to ground increases the output voltage, whereas connecting these pins to SNS increases the resolution of the ANY-OUT network but decreases the range of the network; multiple pins may be simultaneously connected to GND or SNS to select the desired output voltage. Leave these pins floating (open) when not in use. See the ANY-OUT Programmable Output Voltage section for additional details."
+          },
+          {
+            "chunk_id": "chunk-6650e258d1364afee49fb3c4",
+            "page": 3,
+            "row_text": "PIN: 200mV | TPS7A8400A: 7 | TPS7A8401A: 9 | I/O: I | DESCRIPTION: ANY-OUT voltage setting pins. These pins connect to an internal feedback network. Connect these pins to ground, SNS, or leave floating. Connecting these pins to ground increases the output voltage, whereas connecting these pins to SNS increases the resolution of the ANY-OUT network but decreases the range of the network; multiple pins may be simultaneously connected to GND or SNS to select the desired output voltage. Leave these pins floating (open) when not in use. See the ANY-OUT Programmable Output Voltage section for additional details."
+          },
+          {
+            "chunk_id": "chunk-9b6f6b2c7cf0f930367e1ebe",
+            "page": 3,
+            "row_text": "PIN: 400mV | TPS7A8400A: 9 | TPS7A8401A: 10 | I/O: I | DESCRIPTION: ANY-OUT voltage setting pins. These pins connect to an internal feedback network. Connect these pins to ground, SNS, or leave floating. Connecting these pins to ground increases the output voltage, whereas connecting these pins to SNS increases the resolution of the ANY-OUT network but decreases the range of the network; multiple pins may be simultaneously connected to GND or SNS to select the desired output voltage. Leave these pins floating (open) when not in use. See the ANY-OUT Programmable Output Voltage section for additional details."
+          },
+          {
+            "chunk_id": "chunk-add3c4004b81bb11cb97eaa1",
+            "page": 3,
+            "row_text": "PIN: 800mV | TPS7A8400A: 10 | TPS7A8401A: 11 | I/O: I | DESCRIPTION: ANY-OUT voltage setting pins. These pins connect to an internal feedback network. Connect these pins to ground, SNS, or leave floating. Connecting these pins to ground increases the output voltage, whereas connecting these pins to SNS increases the resolution of the ANY-OUT network but decreases the range of the network; multiple pins may be simultaneously connected to GND or SNS to select the desired output voltage. Leave these pins floating (open) when not in use. See the ANY-OUT Programmable Output Voltage section for additional details."
+          },
+          {
+            "chunk_id": "chunk-6436ca6004a8d69066326725",
+            "page": 3,
+            "row_text": "PIN: 1.6V | TPS7A8400A: 11 | TPS7A8401A: — | I/O: I | DESCRIPTION: ANY-OUT voltage setting pins. These pins connect to an internal feedback network. Connect these pins to ground, SNS, or leave floating. Connecting these pins to ground increases the output voltage, whereas connecting these pins to SNS increases the resolution of the ANY-OUT network but decreases the range of the network; multiple pins may be simultaneously connected to GND or SNS to select the desired output voltage. Leave these pins floating (open) when not in use. See the ANY-OUT Programmable Output Voltage section for additional details."
+          },
+          {
+            "chunk_id": "chunk-23c53ce23ba5b7f6dc38cddd",
+            "page": 3,
+            "row_text": "PIN: BIAS | TPS7A8400A: 12 | TPS7A8401A: 12 | I/O: I | DESCRIPTION: BIAS supply voltage. This pin enables the use of low-input voltage, low-output (LILO) voltage conditions (that is, V_{IN} = 1.2 \\text{ V}, V_{OUT} = 1 \\text{ V} ) to reduce power dissipation across the die. The use of a BIAS voltage improves dc and ac performance for V_{IN} \\leq 2.2 \\text{ V} . A 1- \\mu\\text{F} capacitor (0.47- \\mu\\text{F} capacitance) or larger must be connected between this pin and ground. If not used, this pin must be left floating or tied to ground."
+          },
+          {
+            "chunk_id": "chunk-b3eff3e4918ee93df788863f",
+            "page": 3,
+            "row_text": "PIN: EN | TPS7A8400A: 14 | TPS7A8401A: 14 | I/O: I | DESCRIPTION: Enable pin. Driving this pin to logic high enables the device; driving this pin to logic low disables the device. If enable functionality is not required, this pin must be connected to IN or BIAS."
+          },
+          {
+            "chunk_id": "chunk-0b1200983277d4dfdd499dff",
+            "page": 3,
+            "row_text": "PIN: FB | TPS7A8400A: 3 | TPS7A8401A: 3 | I/O: I | DESCRIPTION: Feedback pin connected to the error amplifier. Although not required, TI recommends a 10-nF feed-forward capacitor from FB to OUT (as close to the device as possible) to maximize ac performance. The use of a feed-forward capacitor may disrupt Power-Good (PG) functionality. See the ANY-OUT Programmable Output Voltage and Adjustable Operation sections for more details."
+          },
+          {
+            "chunk_id": "chunk-7fa9ce4238f54ee5a99a1103",
+            "page": 3,
+            "row_text": "PIN: GND | TPS7A8400A: 8, 18 | TPS7A8401A: 8, 18 | I/O: — | DESCRIPTION: Ground pin. These pins must be connected to ground, the thermal pad, and each other with a low-impedance connection."
+          },
+          {
+            "chunk_id": "chunk-1aeca342e71e6f3c993b0526",
+            "page": 3,
+            "row_text": "PIN: IN | TPS7A8400A: 15-17 | TPS7A8401A: 15-17 | I/O: I | DESCRIPTION: Input supply voltage pin. A 10- \\mu\\text{F} or larger ceramic capacitor (5 \\mu\\text{F} of capacitance or greater) from IN to ground is required to reduce the impedance of the input supply. Place the input capacitor as close as possible to the input. See the Input and Output Capacitor Requirements section for more details."
+          },
+          {
+            "chunk_id": "chunk-be6243a1b15fc16d939a5a90",
+            "page": 3,
+            "row_text": "PIN: NR/SS | TPS7A8400A: 13 | TPS7A8401A: 13 | I/O: — | DESCRIPTION: Noise-reduction and soft-start pin. Connecting an external capacitor between this pin and ground reduces reference voltage noise and also enables the soft-start function. Although not required, TI recommends a 10-nF or larger capacitor be connected from NR/SS to GND (as close as possible to the pin) to maximize ac performance. See the Input and Output Capacitor Requirements section for more details."
+          }
+        ],
+        "truncated": false
+      }
+    }
+  }
+}

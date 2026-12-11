@@ -1,0 +1,395 @@
+{
+  "http_status": 200,
+  "elapsed_seconds": 0.021,
+  "request_id": "22dc5c2b5a68455bb64b99a08b14c430",
+  "payload": {
+    "document_id": "doc-70f97f78f6633aaf6bcadf446cb2969e",
+    "revision": null,
+    "artifact_version": "a64ab3d7b4fa29a3",
+    "section_count": 20,
+    "sections": [
+      {
+        "section_id": "sec-c29d566098147fa29f3f",
+        "parent_section_id": null,
+        "title": "1. General description",
+        "level": 1,
+        "heading_path": [
+          "1. General description"
+        ],
+        "page_from": 1,
+        "page_to": 1,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-80df9213c937bfcc374c",
+        "parent_section_id": null,
+        "title": "2. Features and benefits",
+        "level": 1,
+        "heading_path": [
+          "2. Features and benefits"
+        ],
+        "page_from": 1,
+        "page_to": 1,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-c3347e7a44d5dc660c01",
+        "parent_section_id": null,
+        "title": "3. Applications",
+        "level": 1,
+        "heading_path": [
+          "3. Applications"
+        ],
+        "page_from": 1,
+        "page_to": 1,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-319d1a2ab6990b548579",
+        "parent_section_id": null,
+        "title": "4. Quick reference data",
+        "level": 1,
+        "heading_path": [
+          "4. Quick reference data"
+        ],
+        "page_from": 1,
+        "page_to": 1,
+        "chunk_count": 7,
+        "element_counts": {
+          "text": 0,
+          "table": 6,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-c1cd290292ac6a0b6b36",
+        "parent_section_id": null,
+        "title": "5. Pinning information",
+        "level": 1,
+        "heading_path": [
+          "5. Pinning information"
+        ],
+        "page_from": 2,
+        "page_to": 2,
+        "chunk_count": 7,
+        "element_counts": {
+          "text": 0,
+          "table": 6,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-456aa02729c6f91b8920",
+        "parent_section_id": null,
+        "title": "6. Ordering information",
+        "level": 1,
+        "heading_path": [
+          "6. Ordering information"
+        ],
+        "page_from": 2,
+        "page_to": 2,
+        "chunk_count": 3,
+        "element_counts": {
+          "text": 0,
+          "table": 2,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-5d745e678ed6d2b7ad94",
+        "parent_section_id": null,
+        "title": "7. Marking",
+        "level": 1,
+        "heading_path": [
+          "7. Marking"
+        ],
+        "page_from": 2,
+        "page_to": 2,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 0,
+          "table": 1,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-e21dfed2972981809520",
+        "parent_section_id": null,
+        "title": "8. Limiting values",
+        "level": 1,
+        "heading_path": [
+          "8. Limiting values"
+        ],
+        "page_from": 3,
+        "page_to": 4,
+        "chunk_count": 24,
+        "element_counts": {
+          "text": 3,
+          "table": 17,
+          "image": 3,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-9b3de43c5a414c66480b",
+        "parent_section_id": null,
+        "title": "9. Thermal characteristics",
+        "level": 1,
+        "heading_path": [
+          "9. Thermal characteristics"
+        ],
+        "page_from": 5,
+        "page_to": 6,
+        "chunk_count": 12,
+        "element_counts": {
+          "text": 2,
+          "table": 7,
+          "image": 2,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-6df849d8c45a2092c881",
+        "parent_section_id": null,
+        "title": "10. Characteristics",
+        "level": 1,
+        "heading_path": [
+          "10. Characteristics"
+        ],
+        "page_from": 7,
+        "page_to": 10,
+        "chunk_count": 43,
+        "element_counts": {
+          "text": 6,
+          "table": 25,
+          "image": 11,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-7a5c09f162d379a14676",
+        "parent_section_id": null,
+        "title": "11. Test information",
+        "level": 1,
+        "heading_path": [
+          "11. Test information"
+        ],
+        "page_from": 10,
+        "page_to": 10,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 0,
+          "table": 0,
+          "image": 1,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-98a549252bce6ca10bbd",
+        "parent_section_id": null,
+        "title": "12. Package outline",
+        "level": 1,
+        "heading_path": [
+          "12. Package outline"
+        ],
+        "page_from": 11,
+        "page_to": 11,
+        "chunk_count": 9,
+        "element_counts": {
+          "text": 0,
+          "table": 3,
+          "image": 5,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-45ad1ccf8a11ce5789b7",
+        "parent_section_id": null,
+        "title": "13. Soldering",
+        "level": 1,
+        "heading_path": [
+          "13. Soldering"
+        ],
+        "page_from": 12,
+        "page_to": 12,
+        "chunk_count": 10,
+        "element_counts": {
+          "text": 0,
+          "table": 0,
+          "image": 9,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-bf63ab71d2156b7a2f7e",
+        "parent_section_id": null,
+        "title": "14. Revision history",
+        "level": 1,
+        "heading_path": [
+          "14. Revision history"
+        ],
+        "page_from": 13,
+        "page_to": 13,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 0,
+          "table": 1,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-5c767533d546bd125c6d",
+        "parent_section_id": null,
+        "title": "15. Legal information",
+        "level": 1,
+        "heading_path": [
+          "15. Legal information"
+        ],
+        "page_from": 14,
+        "page_to": 14,
+        "chunk_count": 1,
+        "element_counts": {
+          "text": 0,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-ddc3983995e2dc9ed962",
+        "parent_section_id": null,
+        "title": "15.1 Data sheet status",
+        "level": 1,
+        "heading_path": [
+          "15.1 Data sheet status"
+        ],
+        "page_from": 14,
+        "page_to": 14,
+        "chunk_count": 4,
+        "element_counts": {
+          "text": 0,
+          "table": 3,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-87a3c3b705889ea08dd8",
+        "parent_section_id": null,
+        "title": "15.2 Definitions",
+        "level": 1,
+        "heading_path": [
+          "15.2 Definitions"
+        ],
+        "page_from": 14,
+        "page_to": 14,
+        "chunk_count": 5,
+        "element_counts": {
+          "text": 4,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-e22a4c89f4d8c8881586",
+        "parent_section_id": null,
+        "title": "15.3 Disclaimers",
+        "level": 1,
+        "heading_path": [
+          "15.3 Disclaimers"
+        ],
+        "page_from": 14,
+        "page_to": 15,
+        "chunk_count": 19,
+        "element_counts": {
+          "text": 18,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-a1deb0e641ce1508e76a",
+        "parent_section_id": null,
+        "title": "15.4 Trademarks",
+        "level": 1,
+        "heading_path": [
+          "15.4 Trademarks"
+        ],
+        "page_from": 15,
+        "page_to": 15,
+        "chunk_count": 2,
+        "element_counts": {
+          "text": 1,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      },
+      {
+        "section_id": "sec-2cf4d72cd46c9dbc8714",
+        "parent_section_id": null,
+        "title": "16. Contents",
+        "level": 1,
+        "heading_path": [
+          "16. Contents"
+        ],
+        "page_from": 16,
+        "page_to": 16,
+        "chunk_count": 6,
+        "element_counts": {
+          "text": 5,
+          "table": 0,
+          "image": 0,
+          "code_block": 0,
+          "equation": 0
+        }
+      }
+    ],
+    "truncated": false,
+    "next_cursor": null
+  }
+}

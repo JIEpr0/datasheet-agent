@@ -1,0 +1,219 @@
+{
+  "http_status": 200,
+  "elapsed_seconds": 0.009,
+  "request_id": "5f1f37570fa54100b2971c9f2ecbd136",
+  "payload": {
+    "document": {
+      "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+      "source_name": "TPS7A8401-ldo.pdf",
+      "source_type": "application/pdf",
+      "status": "ready",
+      "is_legacy": false,
+      "page_count": 61,
+      "manufacturer": null,
+      "mpn": [],
+      "document_type": null,
+      "revision": null,
+      "sha256": "10a2307db8c8c6eef63fd628e47737e054388240ef0cdb4712a7fd8bc0e115bf"
+    },
+    "artifact_version": "3be756fea1ebc1e1",
+    "evidence": {
+      "chunk_id": "chunk-e88ffbf145dd91264779a013",
+      "document_id": "doc-10a2307db8c8c6eef63fd628e47737e0",
+      "element_type": "table_row",
+      "text": "PARAMETER: V_{DO} | PARAMETER: Dropout voltage | PARAMETER: Dropout voltage | TEST CONDITIONS: V_{IN} = 1.4 V, I_{OUT} = 3 A, V_{FB} = 0.5 V - 3% | TYP: 155 | MAX: 260 | UNIT: mV",
+      "retrieval_text": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator\n6.7 Electrical Characteristics: TPS7A8401A\nTable: 6.7 Electrical Characteristics: TPS7A8401A\nColumns: PARAMETER | PARAMETER | PARAMETER | TEST CONDITIONS | TEST CONDITIONS | MIN | TYP | MAX | UNIT\nPARAMETER: V_{DO} | PARAMETER: Dropout voltage | PARAMETER: Dropout voltage | TEST CONDITIONS: V_{IN} = 1.4 V, I_{OUT} = 3 A, V_{FB} = 0.5 V - 3% | TYP: 155 | MAX: 260 | UNIT: mV\nNotes: (1) $\\mathsf { V _ { O U T ( n o m ) } }$ is the calculated $\\mathsf { V } _ { \\mathsf { O U T } }$ target value from the ANY-OUT in a fixed configuration. In an adjustable configuration, $\\mathsf { V _ { O U T ( n o m ) } }$ is the expected $\\mathsf { V _ { O U T } }$ value set by the external feedback resistors. (2) This 50-Ω load is disconnected when the test conditions specify an $\\mathsf { I _ { O U T } }$ value. (3) When the device is connected to external feedback resistors at the FB pin, external resistor tolerances are not included. (4) The device is not tested under conditions where $V _ { \\mathrm { I N } } > V _ { \\mathrm { O U T } } + 1 . 7 V$ and $\\mathsf { I } _ { \\mathsf { O U T } } = 3 \\mathsf { A } ,$ because the power dissipation is higher than the maximum rating of the package. (5) For $V_{\\mathrm{OUT}} \\leq 5V, V_{\\mathrm{IN}} = V_{\\mathrm{OUT}} + 0.4V;$ For $V_{\\mathrm{OUT}}>5V,V_{\\mathrm{IN}}=V_{\\mathrm{OUT}}+0.45V$\nSearch aliases: uV | microvolt | 微伏 | 1.7 | 3 | 5 | 0.4 | 0.45 | VOUTnom | V_OUTnom | VOUT | V_OUT | IOUT | I_OUT | VIN | V_IN | maximum power dissipation",
+      "heading_path": [
+        "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator",
+        "6.7 Electrical Characteristics: TPS7A8401A"
+      ],
+      "section_id": "sec-97e1c453c804c5c8fde3",
+      "section_title": "TPS7A84A 3-A, High-Accuracy (0.75%), Low-Noise (4.4-µV<sub>RMS</sub>) LDO Regulator > 6.7 Electrical Characteristics: TPS7A8401A",
+      "page": 8,
+      "bbox": {
+        "x0": 54.467999999999996,
+        "y0": 125.928,
+        "x1": 556.308,
+        "y1": 635.1840000000001,
+        "page_width": 612.0,
+        "page_height": 792.0,
+        "coordinate_system": "pdf_points_top_left"
+      },
+      "conditions": [],
+      "footnotes": [
+        "(1) $\\mathsf { V _ { O U T ( n o m ) } }$ is the calculated $\\mathsf { V } _ { \\mathsf { O U T } }$ target value from the ANY-OUT in a fixed configuration. In an adjustable configuration, $\\mathsf { V _ { O U T ( n o m ) } }$ is the expected $\\mathsf { V _ { O U T } }$ value set by the external feedback resistors.",
+        "(2) This 50-Ω load is disconnected when the test conditions specify an $\\mathsf { I _ { O U T } }$ value.",
+        "(3) When the device is connected to external feedback resistors at the FB pin, external resistor tolerances are not included.",
+        "(4) The device is not tested under conditions where $V _ { \\mathrm { I N } } > V _ { \\mathrm { O U T } } + 1 . 7 V$ and $\\mathsf { I } _ { \\mathsf { O U T } } = 3 \\mathsf { A } ,$ because the power dissipation is higher than the maximum rating of the package.",
+        "(5) For $V_{\\mathrm{OUT}} \\leq 5V, V_{\\mathrm{IN}} = V_{\\mathrm{OUT}} + 0.4V;$ For $V_{\\mathrm{OUT}}>5V,V_{\\mathrm{IN}}=V_{\\mathrm{OUT}}+0.45V$"
+      ],
+      "symbols": [],
+      "applicable_mpn": [],
+      "neighbor_ids": [
+        "chunk-6af4597fb8c786add8ebd4fa",
+        "chunk-93da3b16c5a2ed548a55c766"
+      ],
+      "table": {
+        "table_title": "6.7 Electrical Characteristics: TPS7A8401A",
+        "column_headers": [
+          "PARAMETER",
+          "PARAMETER",
+          "PARAMETER",
+          "TEST CONDITIONS",
+          "TEST CONDITIONS",
+          "MIN",
+          "TYP",
+          "MAX",
+          "UNIT"
+        ],
+        "footnotes": [
+          "(1) $\\mathsf { V _ { O U T ( n o m ) } }$ is the calculated $\\mathsf { V } _ { \\mathsf { O U T } }$ target value from the ANY-OUT in a fixed configuration. In an adjustable configuration, $\\mathsf { V _ { O U T ( n o m ) } }$ is the expected $\\mathsf { V _ { O U T } }$ value set by the external feedback resistors.",
+          "(2) This 50-Ω load is disconnected when the test conditions specify an $\\mathsf { I _ { O U T } }$ value.",
+          "(3) When the device is connected to external feedback resistors at the FB pin, external resistor tolerances are not included.",
+          "(4) The device is not tested under conditions where $V _ { \\mathrm { I N } } > V _ { \\mathrm { O U T } } + 1 . 7 V$ and $\\mathsf { I } _ { \\mathsf { O U T } } = 3 \\mathsf { A } ,$ because the power dissipation is higher than the maximum rating of the package.",
+          "(5) For $V_{\\mathrm{OUT}} \\leq 5V, V_{\\mathrm{IN}} = V_{\\mathrm{OUT}} + 0.4V;$ For $V_{\\mathrm{OUT}}>5V,V_{\\mathrm{IN}}=V_{\\mathrm{OUT}}+0.45V$"
+        ],
+        "row_index": 10,
+        "row_count": 27,
+        "rows": [
+          {
+            "chunk_id": "chunk-1541ce7b78b72c421d3c042b",
+            "page": 8,
+            "row_text": "PARAMETER: V_{FB} | PARAMETER: Feedback voltage | PARAMETER: Feedback voltage | TYP: 0.5 | UNIT: V"
+          },
+          {
+            "chunk_id": "chunk-4c319a7d6260a0e35193c62e",
+            "page": 8,
+            "row_text": "PARAMETER: V_{NR/SS} | PARAMETER: NR/SS pin voltage | PARAMETER: NR/SS pin voltage | TYP: 0.5 | UNIT: V"
+          },
+          {
+            "chunk_id": "chunk-3f03935e5b1f77751b3fad2a",
+            "page": 8,
+            "row_text": "PARAMETER: V_{OUT} | PARAMETER: Output voltage | PARAMETER: Range | TEST CONDITIONS: Using the ANY-OUT pins | TEST CONDITIONS: Using the ANY-OUT pins | TYP: 0.5 - 1.2% | MAX: 2.075 + 1.0% | UNIT: V"
+          },
+          {
+            "chunk_id": "chunk-28c81e9030b851eaac8abb30",
+            "page": 8,
+            "row_text": "PARAMETER: V_{OUT} | PARAMETER: Output voltage | PARAMETER: Range | TEST CONDITIONS: Using external resistors(3) | TYP: 0.5 - 1.2% | MAX: 5.15 + 1.0% | UNIT: V"
+          },
+          {
+            "chunk_id": "chunk-f31bf727cc53692c0c6530c6",
+            "page": 8,
+            "row_text": "PARAMETER: V_{OUT} | PARAMETER: Output voltage | PARAMETER: Accuracy(3)(4) | TEST CONDITIONS: 0.5 V ≤ V_{OUT} ≤ 5.15(5)V, 5 mA ≤ I_{OUT} ≤ 3 A, over V_{IN} | TYP: -1.25% | MAX: 1.25%"
+          },
+          {
+            "chunk_id": "chunk-9c205e9c561059ce9f767d4b",
+            "page": 8,
+            "row_text": "PARAMETER: V_{OUT} | PARAMETER: Output voltage | PARAMETER: Accuracy with BIAS | TEST CONDITIONS: V_{IN} = 1.1 V, V_{OUT} = 0.5V, 5 mA ≤ I_{OUT} ≤ 3 A, 3.0 V ≤ V_{BIAS} ≤ 6.5 V | TYP: -1.0% | MAX: 1.1%"
+          },
+          {
+            "chunk_id": "chunk-237a2d56c1cd048abaf13e4b",
+            "page": 8,
+            "row_text": "PARAMETER: \\Delta V_{OUT}/ \\Delta V_{IN} | PARAMETER: Line regulation | PARAMETER: Line regulation | TEST CONDITIONS: I_{OUT} = 5 mA, 1.4 V ≤ V_{IN} ≤ 6.5 V | TYP: 0.03 | UNIT: mV/V"
+          },
+          {
+            "chunk_id": "chunk-4ac2e921ce419cf33ce1abe9",
+            "page": 8,
+            "row_text": "PARAMETER: \\Delta V_{OUT}/ \\Delta I_{OUT} | PARAMETER: Load regulation | PARAMETER: Load regulation | TEST CONDITIONS: 5 mA ≤ I_{OUT} ≤ 3 A, 3.0 V ≤ V_{BIAS} ≤ 6.5 V, V_{IN} = 1.1 V | TYP: 0.07 | UNIT: mV/A"
+          },
+          {
+            "chunk_id": "chunk-db62eb49ffb25566e78e756a",
+            "page": 8,
+            "row_text": "PARAMETER: \\Delta V_{OUT}/ \\Delta I_{OUT} | PARAMETER: Load regulation | PARAMETER: Load regulation | TEST CONDITIONS: 5 mA ≤ I_{OUT} ≤ 3 A | TYP: 0.08 | UNIT: mV/A"
+          },
+          {
+            "chunk_id": "chunk-6af4597fb8c786add8ebd4fa",
+            "page": 8,
+            "row_text": "PARAMETER: \\Delta V_{OUT}/ \\Delta I_{OUT} | PARAMETER: Load regulation | PARAMETER: Load regulation | TEST CONDITIONS: 5 mA ≤ I_{OUT} ≤ 3 A, V_{OUT} = 5.15 V | TYP: 0.04 | UNIT: mV/A"
+          },
+          {
+            "chunk_id": "chunk-e88ffbf145dd91264779a013",
+            "page": 8,
+            "row_text": "PARAMETER: V_{DO} | PARAMETER: Dropout voltage | PARAMETER: Dropout voltage | TEST CONDITIONS: V_{IN} = 1.4 V, I_{OUT} = 3 A, V_{FB} = 0.5 V - 3% | TYP: 155 | MAX: 260 | UNIT: mV"
+          },
+          {
+            "chunk_id": "chunk-93da3b16c5a2ed548a55c766",
+            "page": 8,
+            "row_text": "PARAMETER: V_{DO} | PARAMETER: Dropout voltage | PARAMETER: Dropout voltage | TEST CONDITIONS: V_{IN} = 5.4 V, I_{OUT} = 3 A, V_{FB} = 0.5 V - 3% | TYP: 225 | MAX: 375 | UNIT: mV"
+          },
+          {
+            "chunk_id": "chunk-f1116466e13bcf69a967f35d",
+            "page": 8,
+            "row_text": "PARAMETER: V_{DO} | PARAMETER: Dropout voltage | PARAMETER: Dropout voltage | TEST CONDITIONS: V_{IN} = 5.6 V, I_{OUT} = 3 A, V_{FB} = 0.5 V - 3% | TYP: 270 | MAX: 490 | UNIT: mV"
+          },
+          {
+            "chunk_id": "chunk-019e6e0f254c317ffb890a56",
+            "page": 8,
+            "row_text": "PARAMETER: V_{DO} | PARAMETER: Dropout voltage | PARAMETER: Dropout voltage | TEST CONDITIONS: V_{IN} = 1.1 V, V_{BIAS} = 5 V, I_{OUT} = 3 A, V_{FB} = 0.5 V - 3% | TYP: 110 | MAX: 180 | UNIT: mV"
+          },
+          {
+            "chunk_id": "chunk-fe1a48e7bd26760b92c52bce",
+            "page": 8,
+            "row_text": "PARAMETER: I_{LIM} | PARAMETER: Output current limit | PARAMETER: Output current limit | TEST CONDITIONS: V_{OUT} forced at 0.9 × V_{OUT(nom)} , V_{IN} = V_{OUT(nom)} + 0.4 V | MIN: 3.3 | TYP: 4.2 | MAX: 4.75 | UNIT: A"
+          },
+          {
+            "chunk_id": "chunk-ed2c67a0973649a976eba1ec",
+            "page": 8,
+            "row_text": "PARAMETER: I_{SC} | PARAMETER: Short-circuit current limit | PARAMETER: Short-circuit current limit | TEST CONDITIONS: R_{LOAD} = 20 mΩ, under foldback operation | TYP: 2.5 | UNIT: A"
+          },
+          {
+            "chunk_id": "chunk-5cab837dad607acb4f27c8ba",
+            "page": 8,
+            "row_text": "PARAMETER: PSRR | PARAMETER: Power-supply ripple rejection | PARAMETER: Power-supply ripple rejection | TEST CONDITIONS: V_{IN}-V_{OUT} = 0.4 V, I_{OUT} = 3 A, C_{NR/SS} = 100 nF, C_{FF} = 10 nF, C_{OUT} = 22 μF | TEST CONDITIONS: f = 10 kHz, V_{OUT} = 0.5 V, V_{BIAS} = 5.0 V | TYP: 42 | UNIT: dB"
+          },
+          {
+            "chunk_id": "chunk-39d637b8cf35a0a062d30ec5",
+            "page": 8,
+            "row_text": "PARAMETER: PSRR | PARAMETER: Power-supply ripple rejection | PARAMETER: Power-supply ripple rejection | TEST CONDITIONS: V_{IN}-V_{OUT} = 0.4 V, I_{OUT} = 3 A, C_{NR/SS} = 100 nF, C_{FF} = 10 nF, C_{OUT} = 22 μF | TEST CONDITIONS: f = 500 kHz, V_{OUT} = 0.5 V, V_{BIAS} = 5.0 V | TYP: 39 | UNIT: dB"
+          },
+          {
+            "chunk_id": "chunk-4b75ed41fb42ca9006798414",
+            "page": 8,
+            "row_text": "PARAMETER: PSRR | PARAMETER: Power-supply ripple rejection | PARAMETER: Power-supply ripple rejection | TEST CONDITIONS: V_{IN}-V_{OUT} = 0.4 V, I_{OUT} = 3 A, C_{NR/SS} = 100 nF, C_{FF} = 10 nF, C_{OUT} = 22 μF | TEST CONDITIONS: f = 10 kHz, V_{OUT} = 5.0 V | TYP: 40 | UNIT: dB"
+          },
+          {
+            "chunk_id": "chunk-210b066a5a480ae8b0094370",
+            "page": 8,
+            "row_text": "PARAMETER: PSRR | PARAMETER: Power-supply ripple rejection | PARAMETER: Power-supply ripple rejection | TEST CONDITIONS: V_{IN}-V_{OUT} = 0.4 V, I_{OUT} = 3 A, C_{NR/SS} = 100 nF, C_{FF} = 10 nF, C_{OUT} = 22 μF | TEST CONDITIONS: f = 500 kHz, V_{OUT} = 5.0 V | TYP: 25 | UNIT: dB"
+          },
+          {
+            "chunk_id": "chunk-0548f4d92ec5d1be4453d8d8",
+            "page": 8,
+            "row_text": "PARAMETER: V_{n} | PARAMETER: Output noise voltage | PARAMETER: Output noise voltage | TEST CONDITIONS: BW = 10 Hz to 100 kHz, V_{IN} = 1.1 V, V_{OUT} = 0.5 V, V_{BIAS} = 5.0 V, I_{OUT} = 3 A, C_{NR/SS} = 100 nF, C_{FF} = 10 nF, C_{OUT} = 47 μF || 10μF || 10μF | TYP: 4.8 | UNIT: μ V_{RMS}"
+          },
+          {
+            "chunk_id": "chunk-404ecd8bb4f59bc10f676ba8",
+            "page": 8,
+            "row_text": "PARAMETER: V_{n} | PARAMETER: Output noise voltage | PARAMETER: Output noise voltage | TEST CONDITIONS: BW = 10 Hz to 100 kHz, V_{OUT} = 5.0 V, I_{OUT} = 3 A, C_{NR/SS} = 100 nF, C_{FF} = 10 nF, C_{OUT} = 47 μF || 10μF || 10μF | TYP: 15.8 | UNIT: μ V_{RMS}"
+          },
+          {
+            "chunk_id": "chunk-929cbaf6a6677a4eecd9db66",
+            "page": 8,
+            "row_text": "PARAMETER: I_{GND} | PARAMETER: GND pin current | PARAMETER: GND pin current | TEST CONDITIONS: V_{IN} = 6.5 V, I_{OUT} = 5 mA | TYP: 3 | MAX: 4.3 | UNIT: mA"
+          },
+          {
+            "chunk_id": "chunk-be7d698c1f18ccc1cd368674",
+            "page": 8,
+            "row_text": "PARAMETER: I_{GND} | PARAMETER: GND pin current | PARAMETER: GND pin current | TEST CONDITIONS: V_{IN} = 1.4 V, I_{OUT} = 3 A | TYP: 4.3 | MAX: 5.5 | UNIT: mA"
+          },
+          {
+            "chunk_id": "chunk-c75bdde3d7996f501daeadbc",
+            "page": 8,
+            "row_text": "PARAMETER: I_{GND} | PARAMETER: GND pin current | PARAMETER: GND pin current | TEST CONDITIONS: Shutdown, PG = open, V_{IN} = 6.5 V, V_{EN} = 0.5 V | TYP: 1.2 | MAX: 25 | UNIT: μA"
+          },
+          {
+            "chunk_id": "chunk-61d2ba07482b67fbc3f2bc19",
+            "page": 8,
+            "row_text": "PARAMETER: V_{IT(PG)} | PARAMETER: PG pin threshold | PARAMETER: PG pin threshold | TEST CONDITIONS: For falling V_{OUT} | TEST CONDITIONS: For falling V_{OUT} | MIN: 80% x V_{OUT} | TYP: 86% x V_{OUT} | MAX: 91% x V_{OUT} | UNIT: V"
+          },
+          {
+            "chunk_id": "chunk-d17de8ba094df373609eaed4",
+            "page": 8,
+            "row_text": "PARAMETER: V_{HYS(PG)} | PARAMETER: PG pin hysteresis | PARAMETER: PG pin hysteresis | TEST CONDITIONS: For rising V_{OUT} | TEST CONDITIONS: For rising V_{OUT} | TYP: 5% x V_{OUT} | UNIT: V"
+          }
+        ],
+        "truncated": false
+      }
+    }
+  }
+}
