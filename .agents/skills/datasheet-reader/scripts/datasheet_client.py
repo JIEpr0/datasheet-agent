@@ -234,7 +234,8 @@ def main(argv=None):
     request = sub.add_parser("request")
     request.add_argument("method", choices=["GET", "POST"])
     request.add_argument("path")
-    request.add_argument("--body-file", type=Path, help="JSON请求文件，避免shell转义")
+    request.add_argument("--body", help="内联JSON请求体（短请求可直接传入，无需先写临时文件）")
+    request.add_argument("--body-file", type=Path, help="JSON请求文件，避免复杂JSON的shell转义")
     request.add_argument("--query", action="append", default=[], help="可重复的key=value")
     upload = sub.add_parser("upload")
     upload.add_argument("file", type=Path)
@@ -249,11 +250,14 @@ def main(argv=None):
             raise ClientError("output_exists", "结果文件已存在，不能覆盖原记录")
         client = Client(timeout=args.request_timeout)
         if args.command == "request":
-            body = (
-                json.loads(args.body_file.read_text(encoding="utf-8-sig"))
-                if args.body_file
-                else None
-            )
+            if args.body is not None and args.body_file is not None:
+                raise ClientError("invalid_body", "--body与--body-file不能同时传入")
+            if args.body is not None:
+                body = json.loads(args.body)
+            elif args.body_file is not None:
+                body = json.loads(args.body_file.read_text(encoding="utf-8-sig"))
+            else:
+                body = None
             if args.method == "GET" and body is not None:
                 raise ClientError("invalid_body", "GET请求不支持body")
             query = [tuple(pair.split("=", 1)) for pair in args.query]

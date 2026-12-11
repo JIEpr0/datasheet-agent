@@ -194,6 +194,33 @@ def test_cli_keeps_repeated_query_parameters_for_cached_parameter_filters(
     assert parse_qs(urlsplit(calls[-1][1]).query)["parameter_keys"] == ["voh", "vol"]
 
 
+def test_cli_supports_inline_body_and_rejects_body_conflict(http_service, monkeypatch, tmp_path):
+    _, calls, _, env = http_service
+    for key, value in env.items():
+        monkeypatch.setenv(key, value)
+    inline = '{"document_ids":["doc-test"],"profile_id":"thermal_package","wait":false}'
+    assert (
+        api.main(["request", "POST", "/v1/parameter-extractions", "--body", inline]) == 0
+    )
+    assert json.loads(calls[-1][3].decode())["profile_id"] == "thermal_package"
+    body_file = tmp_path / "req.json"
+    body_file.write_text(inline, encoding="utf8")
+    assert (
+        api.main(
+            [
+                "request",
+                "POST",
+                "/v1/parameter-extractions",
+                "--body",
+                inline,
+                "--body-file",
+                str(body_file),
+            ]
+        )
+        == 1
+    )
+
+
 @pytest.mark.parametrize(
     "path", ["https://evil.test", "//evil.test/a", "/mcp", "/../config", "/v1/%2e%2e"]
 )

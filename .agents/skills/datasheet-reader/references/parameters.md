@@ -1,69 +1,45 @@
-# 参数抽取专项参考（对齐yj实现）
+# 参数抽取标准操作规范（SOP）与速查表
 
-依据同事[JIEpr0/datasheet-agent ghb@64912d9的合入说明第4、6节](https://github.com/JIEpr0/datasheet-agent/blob/64912d9f30e4b0ef0e44f4d05cb279570ba5af4f/doc/参数抽取实现合入说明--yj.md)。
-其Skill相关内容是该文档的REST API与编排说明，并没有另一个完整的参数抽取Skill包。
-本Skill已将其作为独立子流程纳入。后端接口以当前项目OpenAPI为准。
+参数抽取仅需两个核心接口：`POST /v1/parameter-extractions`（异步提交 `wait: false`）与 `GET /v1/parameter-extractions/{job_id}`（`wait extraction` 轮询）。
 
-## 两个核心接口
+## 一、标准 4 步流程
 
-1. `POST /v1/parameter-extractions`：优先用wait=false提交一次。
-2. `GET /v1/parameter-extractions/{job_id}`：轮询同一个任务。
+1. **文档就绪**：复用已有 `document_id`，或直接 `upload` + `wait document` 至 `ready`（同 SHA-256 自动复用）。
+2. **单次合并提交**：对照下方速查表选定 `profile_id` / `parameter_keys` / `parameter_names`，**同一手册合并为 1 次 POST**（后端按 key 自动去重；仅当多册需不同 `target_mpn` 时分册提交），避免重复抽同一份手册，也无需每次前置调 `GET /v1/parameter-profiles`：
+   ```bash
+   <PY> "<SKILL_DIR>/scripts/datasheet_client.py" request POST /v1/parameter-extractions \
+     --body '{"document_ids":["doc-xxx"],"profile_id":"thermal_package","wait":false}'
+   <PY> "<SKILL_DIR>/scripts/datasheet_client.py" wait extraction "<job_id>" --timeout 600
+   ```
+   超时返回 `timeout_waiting` 时继续轮询原 `<job_id>`，不重提 POST。
+3. **分级核验（核心：省时提效）**：
+   - **直接采信（0 次额外调用）**：`status == "found"`、`conflict == false`、且不含严重警告（`value_not_verbatim_in_cited_chunk`、`ordering_violation`、`evidence_quote_replaced_with_source`）时，直接基于返回里的 `raw_values`、`normalized_values`、`conditions` 与 `evidence`（已含 `chunk_id`、`page`、`section_title`、`quote`）作答；**不要为了复核正常条目而调用 `GET outline`、`sections:read` 或逐条 `GET /v1/evidence`**。
+   - **定向复核（仅针对异常项）**：
+     - 某条出现 `conflict == true` 或严重警告 → 仅对该条 `chunk_id` 调 `GET /v1/evidence/{chunk_id}?expected_document_id=<id>` 核对表头/引脚/型号。
+     - 某参数为 `not_found` / `ambiguous` → 仅对缺项做 1 次 `POST /v1/search:batch` 补查，仍无证据则标未找到，不编造数值。
+4. **输出结果**：输出结构化表格（参数、原值 Min/Typ/Max/Nominal 与单位、归一化值、工况/型号/封装、引用 `[文件名 p.N; chunk-ID]` 与简短原文摘录），并单列缺项/冲突说明。常规抽取默认不写 `.runs/` 文件，用户明确要求留档时再加 `--output`。
 
-模板GET是辅助发现；缓存GET和compare POST属于可选能力。Skill自己按事实和条件生成多册报告，
-不需要为了输出比较表把全部流程再次交给后端Agent。
+## 二、内置 7 套模板与 40 个标准 `parameter_keys` 速查表
 
-## 参数选择
+| `profile_id` | 适用场景 | 包含的标准 `parameter_keys` |
+|---|---|---|
+| `ldo` | LDO 稳压器（9 项） | `supply_voltage_operating`, `vin_abs_max`, `output_voltage`, `dropout_voltage`, `quiescent_current`, `output_current_max`, `min_output_capacitor`, `min_input_capacitor`, `operating_temperature` |
+| `mosfet` | MOSFET（7 项） | `vds_max`, `vgs_max`, `vgs_th`, `rds_on`, `id_continuous`, `qg_total`, `operating_temperature` |
+| `logic_interface` | 逻辑/接口芯片（9 项） | `supply_voltage_operating`, `vin_abs_max`, `voh`, `vol`, `vih`, `vil`, `quiescent_current`, `propagation_delay`, `operating_temperature` |
+| `crystal` | 晶振（7 项） | `nominal_frequency`, `load_capacitance`, `esr_max`, `shunt_capacitance`, `crystal_type`, `oscillation_mode`, `operating_temperature` |
+| `fuse` | 保险丝（4 项） | `rated_current`, `rated_voltage`, `body_material`, `operating_temperature` |
+| `generic_ic` | 通用 IC（8 项） | `supply_voltage_operating`, `vin_abs_max`, `quiescent_current`, `voh`, `vol`, `vih`, `vil`, `operating_temperature` |
+| `thermal_package` | 热特性与封装外形（12 项） | `package_type`, `package_length`, `package_width`, `package_height`, `package_height_tolerance`, `operating_temperature`, `tc_max`, `tj_max`, `r_theta_jt`, `r_theta_jc`, `r_theta_jb`, `r_theta_ja` |
 
-| 用户需要 | 建议 |
-|---|---|
-| 明确若干指标 | parameter_keys精确指定，避免无谓全表抽取 |
-| 一整类器件参数 | profile_id：ldo、mosfet、logic_interface、crystal、fuse、generic_ic、thermal_package |
-| 中文/符号或标准模板以外指标 | parameter_names，后端优先查别名，未命中则自由参数抽取 |
-| 需要约束语义域、量纲、别名或条件 | custom_parameters，按OpenAPI中的ParameterSpec填写 |
+### 入参选用规则
+- **选整套指标**：传 `profile_id`；若只需某套模板里的部分指标，直接传 `parameter_keys`（不要整套拉完再丢弃）。
+- **模板外的新指标 / 中文或符号**：传 `parameter_names`（如 `["关断电流 (ISD)", "ESD HBM"]`），后端先匹配内置别名，未命中按自由参数抽取；同一请求可与 `profile_id` / `parameter_keys` 混传。
+- **严禁凭空猜测未在上表列出的 `parameter_keys`**；需完整字段描述时再查 `GET /v1/parameter-profiles`。
+- **多型号手册**：按需传 `target_mpn`；多册对应不同型号时分别提交，避免用单册型号误过滤另一册。
 
-关键标准key例：supply_voltage_operating（推荐工作供电）、vin_abs_max（输入极限）、
-voh/vol/vih/vil、quiescent_current、dropout_voltage、min_output_capacitor、vgs_th、rds_on、
-package_type/package_length/package_width/package_height/tc_max/tj_max/r_theta_ja/r_theta_jc/r_theta_jb/r_theta_jt（热设计与封装信息表）。
-完整定义请GET /v1/parameter-profiles；总共40个标准key，不能凭空猜key。
-自由参数名不是无限完备词典：例如“工作电压”当前映射为supply_voltage_operating，
-“工作电源电压”可能成为custom_键，缓存语义不同。只在确定定义时用标准key，不替用户偷换指标。
+## 三、对齐口径与缓存边界
 
-多种参数入口可混合并按key去重。每个请求只有一个target_mpn；多册对应不同型号时分别限定，
-或仅在原件本身型号唯一且用户不要求更严格限定时不传。不能为命中缓存省略必要的型号约束。
-
-## 最小调用
-
-request.json：
-```json
-{"document_ids":["doc-a","doc-b"],"parameter_keys":["supply_voltage_operating"],"wait":false}
-```
-```bash
-python '<SKILL_DIR>/scripts/datasheet_client.py' --output submit.json request POST /v1/parameter-extractions --body-file request.json
-python '<SKILL_DIR>/scripts/datasheet_client.py' --output finished.json wait extraction ext-xxx --timeout 300
-```
-如果等待超时，继续原ext-xxx。终态completed仅说明流程结束；仍需逐册检查results[].status，
-逐参数检查facts[].status、conflict和warnings。系统/模型失败不能被改写为“未在手册找到”。
-
-## 事实对齐与证据
-
-- 保留parameter_key、raw_name/raw_symbol、section_domain和value_type。
-- raw_values中的Min/Typ/Max/Nominal保持原属性，空列不从邻列复制。
-- normalized_values便于按SI单位比较，但公式如VCC−0.1仍是相对表达式，不能直接当固定电压。
-- conditions、raw_condition_text、applicable_mpn、package、footnotes影响适用性，必须一起看。
-- normalized_values的数值为null但expression_*非空时，表示保留了表达式，不是抽取失败。
-  例如`4.5 (±2.25)`是总供电与对称双电源的并列表示；先核对表头/VS定义，再选对应口径，
-  不把±2.25直接与另一册的总供电4 V比较。保留raw_values并通过原文确认后才计算交集。
-- evidence的chunk_id/page/bbox/section_title/quote用于回查真实原文；有必要时再GET evidence核对归属。
-- not_found/ambiguous先局部检索/章节读取补查一次，不编造数值或反复force_refresh。
-- 推荐工作、极限额定和不同温区不能混为共同结论；数值交集只在可比区间内计算并列来源。
-
-## 缓存与边界
-
-当前项目仅对同文档产物/Schema/抽取器版本的内置规格共享事实缓存。
-target_mpn和自定义规格按请求抽取，避免缓存键不完整导致串用；这是本次合入后的兼容修正，
-与同事原说明中“所有请求均优先缓存”的概述需区别。
-缓存读取可重复query参数：`--query parameter_keys=voh --query parameter_keys=vol`。
-force_refresh不默认开启。服务正常关停会标记未完成任务失败；强杀后的自动恢复还未实现。
-
-参数已抽取完后若调用可选`/v1/parameters:compare`，用auto_extract=false确认仅使用缓存；
-返回conditional_difference时逐项查看原条件，它可能只是不同的条件写法，不能直接解释为器件参数冲突。
+- **数值与表达式**：保留 `raw_values` 原列属性（空列不从邻列复制）；`normalized_values` 已统一标准单位（电压 `V`、电流 `A`、电阻 `Ohm`、电容 `F`、热阻 `C/W`、长度 `mm`、温度 `C`）；当数值为 `null` 但 `expression_*` 非空（如 `VCC - 0.1`、`0.3 * VDD`）时表示相对表达式，不可当固定常数直接相减。
+- **工况与域隔离**：推荐工作范围与绝对最大额定、不同温度/负载/供电/封装/top-bottom 条件必须分列比较，不混算交集；`applicable_mpn`、`package`、`footnotes` 决定适用性。
+- **缓存规则**：同文档产物/Schema/抽取器版本的内置标准规格自动共享持久化缓存；`target_mpn` 与自由自定义规格按请求执行不串用缓存。`force_refresh` 默认保持 `false`。
+- **可选接口**：`GET /v1/documents/{id}/parameters` 用于读取缓存；`POST /v1/parameters:compare` 为可选确定性对比（已抽完时可传 `auto_extract: false`），常规多手册报告由 Skill 直接按 `facts` 对齐生成即可。
