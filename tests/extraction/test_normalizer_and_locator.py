@@ -1098,7 +1098,7 @@ def test_quote_grounding_suppresses_table_markup_noise_but_flags_invented_quote(
     assert spec is not None
     chunk = Chunk(
         chunk_id="c-vin",
-        document_id="doc-ldo",
+        document_id="doc-test-1",
         element_type=ElementType.TABLE_ROW,
         page=5,
         heading_path=["Recommended Operating Conditions"],
@@ -1155,3 +1155,273 @@ def test_quote_grounding_suppresses_table_markup_noise_but_flags_invented_quote(
     )
     assert invented[0].evidence[0].quote == chunk.text
     assert "evidence_quote_replaced_with_source" in invented[0].warnings
+
+
+def test_quote_grounding_handles_abbreviations_greek_and_table_title(tmp_path: Path) -> None:
+    registry = ProfileRegistry()
+    rja_spec = registry.get_spec("r_theta_ja")
+    len_spec = registry.get_spec("package_length")
+    assert rja_spec and len_spec
+
+    chunks = [
+        Chunk(
+            chunk_id="c-dot",
+            document_id="doc-test-1",
+            element_type=ElementType.TABLE_ROW,
+            page=4,
+            heading_path=["Simulation Result"],
+            text=(
+                "Flow velocity. (LFM): 0 | Junction Temp.: 111.599 | "
+                "Ambient Temp.: 85 | Theta-Ja. (°C/W): 34.101"
+            ),
+            retrieval_text="Flow velocity 0 Theta-Ja 34.101",
+        ),
+        Chunk(
+            chunk_id="c-greek",
+            document_id="doc-test-1",
+            element_type=ElementType.TABLE_ROW,
+            page=7,
+            heading_path=["7.4 Thermal Information"],
+            text=(
+                r"$R_{\theta JA}$ | Junction-to-ambient thermal resistance | "
+                "LM5145: 36.8 | UNIT: °C/W"
+            ),
+            retrieval_text="RthetaJA Junction-to-ambient thermal resistance 36.8 C/W",
+        ),
+        Chunk(
+            chunk_id="c-title",
+            document_id="doc-test-1",
+            element_type=ElementType.TABLE_ROW,
+            page=42,
+            heading_path=["8 Ordering Information"],
+            table_title="Table 8 Ordering Information",
+            text="Part size: | CPR61664-A1-ACKY: 8.9 x 22.8 mm",
+            retrieval_text="Ordering Information Part size 8.9 x 22.8 mm",
+        ),
+    ]
+    document, catalog = _build_catalog(tmp_path, chunks)
+
+    facts = validate_and_merge_candidates(
+        document=document,
+        catalog=catalog,
+        specs=[rja_spec, len_spec],
+        known_symbols=registry.all_known_symbols(),
+        candidates=[
+            RawCandidateFact(
+                parameter_key="r_theta_ja",
+                raw_symbol="Theta-Ja",
+                section_domain=SectionDomain.THERMAL_CHARACTERISTICS,
+                status=ExtractionStatus.FOUND,
+                value_typ="34.101",
+                raw_unit="°C/W",
+                conditions={"airflow": "0 LFM"},
+                evidence_chunk_ids=["c-dot"],
+                evidence_quote="Flow velocity (LFM): 0 | Theta-Ja: 34.101 °C/W",
+            ),
+            RawCandidateFact(
+                parameter_key="r_theta_ja",
+                raw_symbol="RθJA",
+                section_domain=SectionDomain.THERMAL_CHARACTERISTICS,
+                status=ExtractionStatus.FOUND,
+                value_typ="36.8",
+                raw_unit="°C/W",
+                conditions={"package": "VQFN"},
+                evidence_chunk_ids=["c-greek"],
+                evidence_quote="RθJA | Junction-to-ambient thermal resistance | 36.8 °C/W",
+            ),
+            RawCandidateFact(
+                parameter_key="package_length",
+                raw_name="Part size",
+                section_domain=SectionDomain.PACKAGE_ORDERING,
+                status=ExtractionStatus.FOUND,
+                value_nominal="22.8",
+                raw_unit="mm",
+                evidence_chunk_ids=["c-title"],
+                evidence_quote="Table 8 Ordering Information — Part size: 8.9 x 22.8 mm",
+            ),
+        ],
+    )
+    assert len(facts) == 3
+    for fact in facts:
+        assert "evidence_quote_replaced_with_source" not in fact.warnings
+
+
+def test_pure_text_variants_do_not_conflict_while_numeric_freeform_still_does(
+    tmp_path: Path,
+) -> None:
+    registry = ProfileRegistry()
+    pkg_spec = registry.get_spec("package_type")
+    free_spec = registry.resolve_parameter_name("关断电流 (ISD)")
+    assert pkg_spec is not None
+
+    chunks = [
+        Chunk(
+            chunk_id="c-p1",
+            document_id="doc-test-1",
+            element_type=ElementType.TABLE_ROW,
+            page=1,
+            heading_path=["Device Information"],
+            text="PART NUMBER: LM5145 | PACKAGE: VQFN (20) | BODY SIZE (NOM): 4.50 mm x 3.50 mm",
+            retrieval_text="LM5145 VQFN 20 4.50 3.50",
+        ),
+        Chunk(
+            chunk_id="c-p64",
+            document_id="doc-test-1",
+            element_type=ElementType.PARAGRAPH,
+            page=64,
+            heading_path=["Package Outline"],
+            text="RGY0020B PLASTIC QUAD FLATPACK - NO LEAD VQFN - 1 mm max height",
+            retrieval_text="RGY0020B PLASTIC QUAD FLATPACK NO LEAD VQFN 1 mm max height",
+        ),
+        Chunk(
+            chunk_id="c-isd1",
+            document_id="doc-test-1",
+            element_type=ElementType.TABLE_ROW,
+            page=8,
+            heading_path=["Electrical Characteristics"],
+            text="ISD | Shutdown current | MAX: 1 uA",
+            retrieval_text="ISD Shutdown current 1 uA",
+        ),
+        Chunk(
+            chunk_id="c-isd2",
+            document_id="doc-test-1",
+            element_type=ElementType.TABLE_ROW,
+            page=9,
+            heading_path=["Electrical Characteristics"],
+            text="ISD | Shutdown current | MAX: 5 uA",
+            retrieval_text="ISD Shutdown current 5 uA",
+        ),
+    ]
+    document, catalog = _build_catalog(tmp_path, chunks)
+
+    facts = validate_and_merge_candidates(
+        document=document,
+        catalog=catalog,
+        specs=[pkg_spec, free_spec],
+        known_symbols=registry.all_known_symbols(),
+        candidates=[
+            RawCandidateFact(
+                parameter_key="package_type",
+                section_domain=SectionDomain.OTHER,
+                status=ExtractionStatus.FOUND,
+                value_nominal="VQFN (20)",
+                evidence_chunk_ids=["c-p1"],
+            ),
+            RawCandidateFact(
+                parameter_key="package_type",
+                section_domain=SectionDomain.PACKAGE_ORDERING,
+                status=ExtractionStatus.FOUND,
+                value_nominal="PLASTIC QUAD FLATPACK - NO LEAD",
+                evidence_chunk_ids=["c-p64"],
+            ),
+            RawCandidateFact(
+                parameter_key=free_spec.key,
+                section_domain=SectionDomain.ELECTRICAL_CHARACTERISTICS,
+                status=ExtractionStatus.FOUND,
+                value_max="1",
+                raw_unit="uA",
+                evidence_chunk_ids=["c-isd1"],
+            ),
+            RawCandidateFact(
+                parameter_key=free_spec.key,
+                section_domain=SectionDomain.ELECTRICAL_CHARACTERISTICS,
+                status=ExtractionStatus.FOUND,
+                value_max="5",
+                raw_unit="uA",
+                evidence_chunk_ids=["c-isd2"],
+            ),
+        ],
+    )
+    pkg_facts = [f for f in facts if f.parameter_key == "package_type"]
+    isd_facts = [f for f in facts if f.parameter_key == free_spec.key]
+    assert len(pkg_facts) == 2
+    assert all(not f.conflict for f in pkg_facts)
+    assert len(isd_facts) == 2
+    assert all(f.conflict for f in isd_facts)
+
+
+def test_locator_scans_long_other_prose_by_keyword_and_preserves_short_sections() -> None:
+    from types import SimpleNamespace
+
+    from datasheet_agent.extraction.locator import CandidateLocator
+
+    registry = ProfileRegistry()
+    pkg_spec = registry.get_spec("package_type")
+    len_spec = registry.get_spec("package_length")
+    height_spec = registry.get_spec("package_height")
+    assert pkg_spec and len_spec and height_spec
+    assert SectionDomain.OTHER in len_spec.allowed_domains
+    assert SectionDomain.OTHER in height_spec.allowed_domains
+    assert "Body size" in len_spec.aliases
+    assert "Max height" in height_spec.aliases
+
+    long_overview = SectionRecord(
+        section_id="sec-overview",
+        ordinal=0,
+        parent_section_id=None,
+        title="1 Overview",
+        level=1,
+        heading_path=("1 Overview",),
+        chunk_seq_from=0,
+        chunk_seq_to=19,
+        page_from=7,
+        page_to=7,
+        element_counts={"text": 20},
+    )
+    short_info = SectionRecord(
+        section_id="sec-short",
+        ordinal=1,
+        parent_section_id=None,
+        title="General Info",
+        level=1,
+        heading_path=("General Info",),
+        chunk_seq_from=20,
+        chunk_seq_to=21,
+        page_from=1,
+        page_to=1,
+        element_counts={"text": 2},
+    )
+
+    def _wrap_block(chunk_id: str, page: int, heading: str, text: str, seq: int) -> SimpleNamespace:
+        chunk = Chunk(
+            chunk_id=chunk_id,
+            document_id="doc-1",
+            element_type=ElementType.PARAGRAPH,
+            page=page,
+            heading_path=[heading],
+            text=text,
+            retrieval_text=text,
+        )
+        return SimpleNamespace(chunk=chunk, entry=SimpleNamespace(seq=seq))
+
+    overview_blocks = [
+        _wrap_block(f"ov-{i}", 7, "1 Overview", f"Supports PCIe feature bullet {i}", i)
+        for i in range(19)
+    ]
+    overview_blocks.append(
+        _wrap_block(
+            "ov-fccsp",
+            7,
+            "1 Overview",
+            "x16 Configuration, 8.9mm x 22.8mm FCCSP package based on Intel spec",
+            19,
+        )
+    )
+    short_blocks = [
+        _wrap_block("sh-1", 1, "General Info", "Compact spec note A", 20),
+        _wrap_block("sh-2", 1, "General Info", "Compact spec note B", 21),
+    ]
+
+    class _FakeReading:
+        def read_sections(self, _doc_id, *, section_ids, element_types, cursor=None, limit=200):
+            blocks = overview_blocks if section_ids == ["sec-overview"] else short_blocks
+            return SimpleNamespace(blocks=blocks, truncated=False, next_cursor=None)
+
+    locator = CandidateLocator(reading=_FakeReading(), retrieval=None)  # type: ignore[arg-type]
+    found = locator._traverse_sections("doc-1", [long_overview, short_info], [pkg_spec, len_spec])
+    found_ids = {b.chunk_id for b in found}
+    # Long OTHER prose (>15 blocks) keeps ONLY the keyword-matching line, dropping 19 noise rows.
+    assert "ov-fccsp" in found_ids
+    assert all(not cid.startswith("ov-") or cid == "ov-fccsp" for cid in found_ids)
+    # Existing short OTHER prose (<=15 blocks) behavior remains completely untouched.
+    assert {"sh-1", "sh-2"} <= found_ids

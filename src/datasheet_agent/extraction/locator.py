@@ -360,10 +360,10 @@ class CandidateLocator:
         # Prioritize explicit domain matches and table-bearing OTHER sections before soft-table
         # rescue and prose-only OTHER sections so max_sections_per_traversal never starves spec
         # tables.
-        primary: list[tuple[SectionRecord, SectionDomain, list[str], bool]] = []
-        secondary_other_tables: list[tuple[SectionRecord, SectionDomain, list[str], bool]] = []
-        secondary_soft_tables: list[tuple[SectionRecord, SectionDomain, list[str], bool]] = []
-        tertiary_other_prose: list[tuple[SectionRecord, SectionDomain, list[str], bool]] = []
+        primary: list[tuple[SectionRecord, SectionDomain, list[str], str]] = []
+        secondary_other_tables: list[tuple[SectionRecord, SectionDomain, list[str], str]] = []
+        secondary_soft_tables: list[tuple[SectionRecord, SectionDomain, list[str], str]] = []
+        tertiary_other_prose: list[tuple[SectionRecord, SectionDomain, list[str], str]] = []
 
         other_wanted = SectionDomain.OTHER in wanted_domains
         for section in sections:
@@ -383,12 +383,14 @@ class CandidateLocator:
                     el_types = ["table", "text"]
                 else:
                     el_types = ["table", "text"] if text_count <= 20 else ["table"]
-                primary.append((section, domain, el_types, False))
+                primary.append((section, domain, el_types, "normal"))
             elif domain is SectionDomain.OTHER and has_tables:
                 # Always inspect table-bearing OTHER sections so tables under non-standard headings
                 # (e.g. 'P-Channel 30-V MOSFET', 'Notes') can be re-classified by headers/symbols.
                 el_types = ["table", "text"] if (other_wanted and text_count <= 20) else ["table"]
-                secondary_other_tables.append((section, domain, el_types, False))
+                secondary_other_tables.append((section, domain, el_types, "normal"))
+                if other_wanted and text_count > 20:
+                    tertiary_other_prose.append((section, domain, ["text"], "keyword_only"))
             elif (
                 has_tables
                 and domain is not SectionDomain.APPLICATION_NOTES
@@ -396,18 +398,21 @@ class CandidateLocator:
             ):
                 # Soft preference for table-bearing sections outside wanted_domains (e.g. MinerU
                 # dropped an Electrical Characteristics heading under Recommended Operating).
-                secondary_soft_tables.append((section, domain, ["table"], True))
-            elif domain is SectionDomain.OTHER and other_wanted and text_count <= 15:
-                tertiary_other_prose.append((section, domain, ["text"], False))
+                secondary_soft_tables.append((section, domain, ["table"], "soft_table"))
+            elif domain is SectionDomain.OTHER and other_wanted:
+                # Keep existing full-section pass for short OTHER sections (<= 15 text blocks),
+                # and scan longer OTHER prose (e.g. Overview/Features) strictly by target keywords.
+                mode = "normal" if text_count <= 15 else "keyword_only"
+                tertiary_other_prose.append((section, domain, ["text"], mode))
 
         selected = (
             primary + secondary_other_tables + secondary_soft_tables + tertiary_other_prose
         )[: self.max_sections_per_traversal]
         terms = _spec_search_terms(specs)
         blocks: list[CandidateBlock] = []
-        for section, sec_domain, element_types, soft_table_only in selected:
+        for section, sec_domain, element_types, mode in selected:
             raw_blocks = self._read_section_blocks(document_id, section, sec_domain, element_types)
-            if soft_table_only:
+            if mode == "soft_table":
                 # Keep blocks re-classified into a wanted domain, plus symbol-matched table rows
                 # with +/-2 same-section neighbor context for multi-condition continuations.
                 keep_indices: set[int] = set()
@@ -424,6 +429,11 @@ class CandidateLocator:
                                 keep_indices.add(neighbor)
                 for idx in sorted(keep_indices):
                     blocks.append(raw_blocks[idx])
+                continue
+            if mode == "keyword_only":
+                for block in raw_blocks:
+                    if _block_matches_terms(block, terms):
+                        blocks.append(block)
                 continue
             for block in raw_blocks:
                 # Keep blocks that were re-classified into a wanted non-OTHER domain; for blocks

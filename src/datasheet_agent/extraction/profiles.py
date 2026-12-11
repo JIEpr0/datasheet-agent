@@ -537,20 +537,26 @@ _COMMON_SPECS: dict[str, ParameterSpec] = {
             "Package length",
             "Body length",
             "Outline length",
+            "Body size",
+            "Part size",
             "Package dimensions",
             "Outline dimensions",
+            "Dimensions",
             "封装长度",
             "外形长度",
             "器件长度",
         ],
-        allowed_domains=[SectionDomain.PACKAGE_ORDERING],
+        allowed_domains=[
+            SectionDomain.PACKAGE_ORDERING,
+            SectionDomain.OTHER,
+        ],
         dimension=ParameterDimension.LENGTH,
         canonical_unit="mm",
         expected_qualifiers=["min", "typ", "max", "nominal"],
         key_conditions=["package"],
         description=(
-            "封装本体外形长度（机械尺寸表中常对应 D 或 L，单位通常为 mm；"
-            "优先提取主本体尺寸而非引脚跨距或焊盘尺寸）。"
+            "封装本体外形长度（机械尺寸表中常对应 D 或 L，首页概览表常写作 Body size / Part size，"
+            "单位通常为 mm；优先提取主本体尺寸而非引脚跨距或焊盘尺寸）。"
         ),
     ),
     "package_width": ParameterSpec(
@@ -561,20 +567,26 @@ _COMMON_SPECS: dict[str, ParameterSpec] = {
             "Package width",
             "Body width",
             "Outline width",
+            "Body size",
+            "Part size",
             "Package dimensions",
             "Outline dimensions",
+            "Dimensions",
             "封装宽度",
             "外形宽度",
             "器件宽度",
         ],
-        allowed_domains=[SectionDomain.PACKAGE_ORDERING],
+        allowed_domains=[
+            SectionDomain.PACKAGE_ORDERING,
+            SectionDomain.OTHER,
+        ],
         dimension=ParameterDimension.LENGTH,
         canonical_unit="mm",
         expected_qualifiers=["min", "typ", "max", "nominal"],
         key_conditions=["package"],
         description=(
-            "封装本体外形宽度（机械尺寸表中常对应 E 或 W，单位通常为 mm；"
-            "优先提取主本体尺寸而非引脚跨距或焊盘尺寸）。"
+            "封装本体外形宽度（机械尺寸表中常对应 E 或 W，首页概览表常写作 Body size / Part size，"
+            "单位通常为 mm；优先提取主本体尺寸而非引脚跨距或焊盘尺寸）。"
         ),
     ),
     "package_height": ParameterSpec(
@@ -583,21 +595,27 @@ _COMMON_SPECS: dict[str, ParameterSpec] = {
         symbols=[],
         aliases=[
             "Package height",
+            "Max height",
             "Total height",
             "Overall height",
             "Seated height",
             "Package thickness",
+            "Body size",
+            "Part size",
             "封装高度",
             "外形高度",
             "器件高度",
         ],
-        allowed_domains=[SectionDomain.PACKAGE_ORDERING],
+        allowed_domains=[
+            SectionDomain.PACKAGE_ORDERING,
+            SectionDomain.OTHER,
+        ],
         dimension=ParameterDimension.LENGTH,
         canonical_unit="mm",
         expected_qualifiers=["min", "typ", "max", "nominal"],
         key_conditions=["package"],
         description=(
-            "封装总高度/厚度（机械尺寸表中常对应 A，单位通常为 mm；"
+            "封装总高度/厚度（机械尺寸表中常对应 A 或图标题中的 max height，单位通常为 mm；"
             "注意区分总高 A 与离板高度 A1、塑封体厚度 A2）。"
         ),
     ),

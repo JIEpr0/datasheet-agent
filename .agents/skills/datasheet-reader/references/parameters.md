@@ -13,10 +13,18 @@
    ```
    超时返回 `timeout_waiting` 时继续轮询原 `<job_id>`，不重提 POST。
 3. **分级核验（核心：省时提效）**：
-   - **直接采信（0 次额外调用）**：`status == "found"`、`conflict == false`、且不含严重警告（`value_not_verbatim_in_cited_chunk`、`ordering_violation`、`evidence_quote_replaced_with_source`）时，直接基于返回里的 `raw_values`、`normalized_values`、`conditions` 与 `evidence`（已含 `chunk_id`、`page`、`section_title`、`quote`）作答；**不要为了复核正常条目而调用 `GET outline`、`sections:read` 或逐条 `GET /v1/evidence`**。
-   - **定向复核（仅针对异常项）**：
-     - 某条出现 `conflict == true` 或严重警告 → 仅对该条 `chunk_id` 调 `GET /v1/evidence/{chunk_id}?expected_document_id=<id>` 核对表头/引脚/型号。
-     - 某参数为 `not_found` / `ambiguous` → 仅对缺项做 1 次 `POST /v1/search:batch` 补查，仍无证据则标未找到，不编造数值。
+   - **直接采信（0 次额外调用）**：`status == "found"`、`conflict == false`、且不含数值/顺序异常警告（`value_not_verbatim_in_cited_chunk`、`ordering_violation`）时，直接基于返回里的 `raw_values`、`normalized_values`、`conditions` 与 `evidence`（已含 `chunk_id`、`page`、`section_title`、`quote`）作答；`evidence_quote_replaced_with_source` 与 `domain_outside_preferred` 仅为提示信息（后端已回填真实原文），**不要触发回读**，也**不要为了复核正常条目而调用 `GET outline`、`sections:read` 或逐条 `GET /v1/evidence`**。
+   - **定向复核（仅针对异常项，查询参数必须用 `--query`，禁止拼 `?` 到路径）**：
+     - 某条出现 `conflict == true`、`value_not_verbatim_in_cited_chunk` 或 `ordering_violation` → 仅对该条 `chunk_id` 回读一次：
+       ```bash
+       <PY> "<SKILL_DIR>/scripts/datasheet_client.py" request GET /v1/evidence/<chunk_id> \
+         --query expected_document_id=<doc_id>
+       ```
+     - 某参数为 `not_found` / `ambiguous` → 仅对缺项做 1 次 `POST /v1/search:batch` 补查（注意单数 `document_id` 与对象数组 `queries`），仍无证据则标未找到，不编造数值：
+       ```bash
+       <PY> "<SKILL_DIR>/scripts/datasheet_client.py" request POST /v1/search:batch \
+         --body '{"document_id":"doc-xxx","queries":[{"query_id":"q1","query":"package height dimensions","limit":6}],"mode":"hybrid","rerank":true}'
+       ```
 4. **输出结果**：输出结构化表格（参数、原值 Min/Typ/Max/Nominal 与单位、归一化值、工况/型号/封装、引用 `[文件名 p.N; chunk-ID]` 与简短原文摘录），并单列缺项/冲突说明。常规抽取默认不写 `.runs/` 文件，用户明确要求留档时再加 `--output`。
 
 ## 二、内置 7 套模板与 40 个标准 `parameter_keys` 速查表

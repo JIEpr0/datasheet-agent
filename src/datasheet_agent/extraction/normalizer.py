@@ -729,13 +729,35 @@ def _normalize_symbol_token(symbol: str) -> str:
     return re.sub(r"[\s_]+", "", symbol).upper()
 
 
+_GREEK_QUOTE_MAP: tuple[tuple[str, str], ...] = (
+    ("θ", "theta"),
+    ("Θ", "theta"),
+    ("ψ", "psi"),
+    ("Ψ", "psi"),
+    ("µ", "u"),
+    ("μ", "u"),
+    ("Ω", "ohm"),
+    ("ω", "ohm"),
+)
+
+
 def _quote_tokens(text: str) -> list[str]:
-    """Extract normalized alphanumeric/CJK tokens, stripping MinerU table/LaTeX markup."""
+    """Extract normalized alphanumeric/CJK tokens, stripping MinerU table/LaTeX/Greek markup."""
     cleaned = re.sub(r"\bcolumn_\d+\s*:", " ", text, flags=re.IGNORECASE)
     cleaned = re.sub(r"\\(?:mathrm|mathsf|text|mathbf|mathit|operatorname|rm)\b", "", cleaned)
+    cleaned = re.sub(r"\\mu\b", "u", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\\omega\b", "ohm", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\\(?:times|cdot|pm)\b", " ", cleaned, flags=re.IGNORECASE)
+    for greek, word in _GREEK_QUOTE_MAP:
+        cleaned = cleaned.replace(greek, word)
     cleaned = re.sub(r"[\\{}$_]+", "", cleaned)
     cleaned = re.sub(r"[|`~*]+", " ", cleaned).lower()
-    return [tok for tok in re.findall(r"[a-z0-9.]+|[\u4e00-\u9fff]+", cleaned) if len(tok) >= 2]
+    tokens: list[str] = []
+    for raw in re.findall(r"[a-z0-9.]+|[\u4e00-\u9fff]+", cleaned):
+        tok = raw.strip(".")
+        if len(tok) >= 2:
+            tokens.append(tok)
+    return tokens
 
 
 def _quote_matches_chunk(quote: str, chunk_text: str) -> bool:
@@ -747,8 +769,12 @@ def _quote_matches_chunk(quote: str, chunk_text: str) -> bool:
     q_tokens = _quote_tokens(quote)
     if not q_tokens:
         return False
-    c_tokens = set(_quote_tokens(chunk_text))
-    matched = sum(1 for tok in q_tokens if tok in c_tokens)
+    c_token_list = _quote_tokens(chunk_text)
+    c_tokens = set(c_token_list)
+    c_compact = "".join(c_token_list)
+    matched = sum(
+        1 for tok in q_tokens if tok in c_tokens or (len(tok) >= 4 and tok in c_compact)
+    )
     return matched >= 2 and (matched / len(q_tokens)) >= 0.6
 
 
@@ -1159,9 +1185,20 @@ def validate_and_merge_candidates(
                 else None
             )
             # 引用必须来自当前块；模型摘录非原文子串时统一回填真实原文，仅对无依据编造记告警。
+            source_parts = [chunk.text]
+            if chunk.row_text and chunk.row_text != chunk.text:
+                source_parts.append(chunk.row_text)
+            if chunk.table_title:
+                source_parts.append(chunk.table_title)
+            if chunk.column_headers:
+                source_parts.extend(chunk.column_headers)
+            sec_title = section_title_for(section)
+            if sec_title:
+                source_parts.append(sec_title)
+            source_haystack = " ".join(source_parts)
             quote = (candidate.evidence_quote or "").strip()
             if not quote or quote not in chunk.text:
-                if quote and not _quote_matches_chunk(quote, chunk.text):
+                if quote and not _quote_matches_chunk(quote, source_haystack):
                     warnings.append("evidence_quote_replaced_with_source")
                 quote = chunk.text[:240].strip()
             evidence_items.append(
@@ -1345,7 +1382,11 @@ def validate_and_merge_candidates(
                         break
                 if not merged:
                     deduped.append(item)
-            if len(deduped) > 1:
+            is_pure_text_group = (
+                spec.dimension is ParameterDimension.TEXT
+                and all(item.value_type is ValueType.TEXT for item in deduped)
+            )
+            if len(deduped) > 1 and not is_pure_text_group:
                 for item in deduped:
                     final_facts.append(
                         item.model_copy(
@@ -1370,20 +1411,22 @@ def validate_and_merge_candidates(
                     )
                     ordinal += 1
             else:
-                item = deduped[0]
-                final_facts.append(
-                    item.model_copy(
-                        update={
-                            "fact_id": _make_fact_id(
-                                document.document_id,
-                                catalog.fingerprint,
-                                spec.key,
-                                canonical_condition_key(item.conditions, item.raw_condition_text),
-                                ordinal,
-                            )
-                        }
+                for item in deduped:
+                    final_facts.append(
+                        item.model_copy(
+                            update={
+                                "fact_id": _make_fact_id(
+                                    document.document_id,
+                                    catalog.fingerprint,
+                                    spec.key,
+                                    canonical_condition_key(
+                                        item.conditions, item.raw_condition_text
+                                    ),
+                                    ordinal,
+                                )
+                            }
+                        )
                     )
-                )
-                ordinal += 1
+                    ordinal += 1
 
     return final_facts
